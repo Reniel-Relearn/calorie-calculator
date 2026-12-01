@@ -521,3 +521,12 @@ This suite passed against development and production-build preview on 2026-11-23
 - Back/Forward, direct valid/invalid entry and refresh restore only an allowlisted destination; history contains destination only. Callback processing remains authoritative and no credentials, dates, food names or personal values are added to navigation state.
 - Switching destinations retains calculator results and selected date/week in memory. Hidden data completion must not steal focus. Settings Back returns to a safe prior destination; account controls remain reachable in Settings or the incomplete-profile shell.
 - Run `npm.cmd run check` and `npm.cmd run test:auth:local` against the local-only environment with local Supabase. The browser suite now navigates actual visible destinations and verifies the shell; human staging navigation approval remains required. See `V2_NAVIGATION_REVISION.md` for evidence and browser/device limitations.
+
+
+## V2-D4 Primary Flow Acceptance
+
+- Onboarding progresses through five stages with associated validation, Back/Continue/progress, truthful unsaved context, a real authoritative estimate review, disabled final Save until eligible/valid, and one atomic final save. No intermediate profile RPC, persistent draft or new forecasting fields. A failed save preserves answers and estimate for explicit retry.
+- Exercise the real auth/recovery and seven calculator states, preparation-specific matching, Advanced Input, sourced gram/cup/mL controls, invalid amount recovery, explicit logging failure/retry and confirmed View today's log navigation. Analysis alone must not write a log.
+- Today prioritizes consumed over its applicable estimated target, with neutral remaining/above text. Keep current-profile goal context distinct from historical daily targets. Verify empty/loading/error/retry and unavailable target, retained null/zero semantics, actual rows and immediate refresh after save/correction.
+- Check each onboarding stage and match/amount/result panels at 320/390/768/1280 CSS pixels and 200% root text scaling; verify consumed calories fit the small-phone first view above navigation. Retain D2 component gates and frozen domain tests. Hosted phone review, real-device behavior and full integrated accessibility/browser QA remain required in their assigned gates.
+- Commands, exact evidence, scope exclusions and the Windows alternate-port test configuration are documented in `V2_PRIMARY_FLOWS_REVISION.md`; no blanket certification or unperformed hosted test is implied.

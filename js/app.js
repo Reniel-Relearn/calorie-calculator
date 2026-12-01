@@ -530,11 +530,12 @@ export function createApplicationController(
   };
 }
 
-export function initializeApp({ foodLogService = null, onFoodLogSaved } = {}) {
+export function initializeApp({ foodLogService = null, onFoodLogSaved, onViewTodayLog } = {}) {
   let controller;
   let foodLogController = null;
   const ui = createUI({
     onAddToLog: () => controller.addCurrentResultToLog(),
+    onViewTodayLog,
     onAdjustServing: (direction) => controller.adjustServing(direction),
     onAdvancedAnalyze: (fields) => controller.analyzeAdvanced(fields),
     onAnalyze: (rawInput) => controller.analyze(rawInput),

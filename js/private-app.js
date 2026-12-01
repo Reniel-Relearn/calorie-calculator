@@ -24,6 +24,7 @@ export function createPrivateApplication(client, options = {}) {
   let settingsController = null;
   let weeklyController = null;
   let navigation = null;
+  let lastSavedLog = null;
   const navigationView = createNavigationView({
     onNavigate: (destination) => navigation?.navigate(destination),
   });
@@ -101,7 +102,13 @@ export function createPrivateApplication(client, options = {}) {
 
   const calculator = initializeApp({
     foodLogService: createFoodLogService(client),
+    onViewTodayLog: async () => {
+      if (!navigation.navigate("today", { focus: false })) return;
+      await dailyController.today();
+      dailyView.focusSavedLog(lastSavedLog?.localDate);
+    },
     onFoodLogSaved: (log) => {
+      lastSavedLog = log;
       if (typeof document === "undefined" || typeof CustomEvent === "undefined") {
         return;
       }
@@ -127,6 +134,7 @@ export function createPrivateApplication(client, options = {}) {
       settingsController.activate(profile, target);
     },
     onProfileUnavailable: () => {
+      lastSavedLog = null;
       navigation.suspend();
       calculator.deactivateFoodLogging();
       dailyController.reset();

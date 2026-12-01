@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="./css/settings.css">
     <link rel="stylesheet" href="./css/responsive.css">
     <link rel="stylesheet" href="./css/navigation.css">
+    <link rel="stylesheet" href="./css/primary-flows.css">
     <script type="module" src="./js/main.js"></script>
   </head>
   <body>
@@ -171,20 +172,22 @@
       <main class="profile-shell profile-shell--wide page-container" id="profile-onboarding" tabindex="-1" aria-labelledby="profile-onboarding-heading" hidden>
         <header class="profile-intro">
           <p class="eyebrow">Private profile setup</p>
-          <h1 class="profile-heading" id="profile-onboarding-heading" tabindex="-1">Set up your maintenance estimate.</h1>
+          <h1 class="profile-heading" id="profile-onboarding-heading" tabindex="-1">Set up your calorie estimate.</h1>
           <p>These required details select the National Academies energy equation and establish your local day. Your profile and first target are saved together.</p>
         </header>
 
+        <p class="onboarding-context" id="profile-step-context">Step 1 of 5 &middot; Personal information</p>
+        <progress class="onboarding-progress" id="profile-step-progress" value="1" max="5" aria-label="Profile setup progress"></progress>
         <form class="profile-form" id="profile-onboarding-form" novalidate>
-          <p class="profile-required-note">All fields are required.</p>
+          <p class="profile-required-note">Complete each step. Safety confirmations apply to the selected goal; nothing is saved until the final review.</p>
           <p class="form-error profile-form__error" id="profile-form-error" role="alert" tabindex="-1" hidden></p>
           <p class="form-error profile-form__error" id="profile-error-message" role="alert" tabindex="-1" hidden></p>
 
-          <section class="profile-card" aria-labelledby="profile-basics-heading">
+          <section class="profile-card" data-onboarding-step="1" aria-labelledby="profile-basics-heading">
             <div class="profile-section-heading">
               <span class="profile-step" aria-hidden="true">1</span>
               <div>
-                <h2 id="profile-basics-heading">About you</h2>
+                <h2 id="profile-basics-heading" tabindex="-1">About you</h2>
                 <p>Used for eligibility, equation selection, and your greeting.</p>
               </div>
             </div>
@@ -219,11 +222,11 @@
             </fieldset>
           </section>
 
-          <section class="profile-card" aria-labelledby="profile-measurements-heading">
+          <section class="profile-card" data-onboarding-step="2" aria-labelledby="profile-measurements-heading" hidden>
             <div class="profile-section-heading">
               <span class="profile-step" aria-hidden="true">2</span>
               <div>
-                <h2 id="profile-measurements-heading">Measurements</h2>
+                <h2 id="profile-measurements-heading" tabindex="-1">Measurements</h2>
                 <p>Stored in the canonical units used by the calculation.</p>
               </div>
             </div>
@@ -240,11 +243,11 @@
             <p class="field-help" id="profile-measurements-help">Use centimeters and kilograms. Imperial storage is not enabled in Version 2.</p>
           </section>
 
-          <section class="profile-card" aria-labelledby="profile-activity-heading">
+          <section class="profile-card" data-onboarding-step="3" aria-labelledby="profile-activity-heading" hidden>
             <div class="profile-section-heading">
               <span class="profile-step" aria-hidden="true">3</span>
               <div>
-                <h2 id="profile-activity-heading">Usual physical activity</h2>
+                <h2 id="profile-activity-heading" tabindex="-1">Usual physical activity</h2>
                 <p>Choose the closest overall description. Activity level is approximate.</p>
               </div>
             </div>
@@ -272,11 +275,11 @@
             </fieldset>
           </section>
 
-          <section class="profile-card" aria-labelledby="profile-goal-heading">
+          <section class="profile-card" data-onboarding-step="4" aria-labelledby="profile-goal-heading" hidden>
             <div class="profile-section-heading">
               <span class="profile-step" aria-hidden="true">4</span>
               <div>
-                <h2 id="profile-goal-heading">Calorie goal</h2>
+                <h2 id="profile-goal-heading" tabindex="-1">Calorie goal</h2>
                 <p>Choose a maintenance estimate or a directional starting estimate for weight change.</p>
               </div>
             </div>
@@ -297,11 +300,11 @@
             </fieldset>
           </section>
 
-          <section class="profile-card" aria-labelledby="profile-time-heading">
+          <section class="profile-card" data-onboarding-step="4" aria-labelledby="profile-time-heading" hidden>
             <div class="profile-section-heading">
               <span class="profile-step" aria-hidden="true">5</span>
               <div>
-                <h2 id="profile-time-heading">Local day and eligibility</h2>
+                <h2 id="profile-time-heading" tabindex="-1">Local day and eligibility</h2>
                 <p>Your timezone defines “today” for future tracking.</p>
               </div>
             </div>
@@ -334,13 +337,22 @@
             <p class="field-help" id="profile-directional-safety-help">Required only for Lose or Gain. CalorieCheck does not medically screen or store this confirmation. If any circumstance applies or you are unsure, seek qualified guidance.</p>
           </section>
 
-          <aside class="profile-privacy-note" aria-labelledby="profile-privacy-heading">
+          <section class="profile-card profile-review" data-onboarding-step="5" aria-labelledby="profile-review-heading" hidden>
+            <p class="eyebrow">Review before saving</p>
+            <h2 id="profile-review-heading" tabindex="-1">Your estimated daily calories</h2>
+            <p class="profile-review__estimate" id="profile-review-estimate">Estimate unavailable</p>
+            <p id="profile-review-outcome"></p>
+            <dl class="profile-review__values" id="profile-review-values"></dl>
+          </section>
+
+          <aside data-onboarding-step="5" hidden class="profile-privacy-note" aria-labelledby="profile-privacy-heading">
             <h2 id="profile-privacy-heading">What is saved</h2>
             <p>Your private profile, canonical measurements, selected activity and goal, timezone, and a versioned calculation snapshot. Email stays with account authentication. Health conditions, gender identity, and pregnancy or breastfeeding status are not stored.</p>
           </aside>
 
+          <div class="onboarding-actions"><button class="button button--secondary" id="profile-back" type="button" disabled>Back</button><button class="button button--primary" id="profile-continue" type="button" aria-describedby="profile-submit-help" disabled>Continue</button></div>
           <p class="field-help" id="profile-submit-help">Complete the required information and confirmations before saving.</p>
-          <button class="button button--primary profile-submit" id="profile-submit" type="submit" aria-describedby="profile-submit-help" disabled>Save Profile and Calculate</button>
+          <button class="button button--primary profile-submit" id="profile-submit" type="submit" aria-describedby="profile-submit-help" disabled hidden>Save Profile and Calculate</button>
           <p class="profile-disclaimer">This is a population-based estimate, not a medical prescription. Individual energy needs can be higher or lower.</p>
         </form>
       </main>
@@ -371,25 +383,11 @@
       <section class="profile-home page-container" id="profile-home" aria-labelledby="profile-home-greeting" hidden>
         <div class="profile-home__intro">
           <div>
-            <p class="eyebrow">Your private nutrition space</p>
-            <h1 class="profile-home__greeting" id="profile-home-greeting" tabindex="-1">Welcome</h1>
+            <p class="eyebrow">Your day, at a glance</p>
+            <h2 class="profile-home__greeting" id="profile-home-greeting" tabindex="-1">Welcome</h2>
           </div>
-          <button class="button button--secondary" id="settings-open" type="button" aria-controls="settings-panel" aria-expanded="false">Profile &amp; Settings</button>
-        </div>
-        <article class="target-summary" aria-labelledby="target-summary-heading">
-          <div>
-            <p class="target-summary__label" id="target-summary-heading">Estimated daily calories</p>
-            <p class="target-summary__value"><strong id="profile-home-target">—</strong> <span>kcal/day</span></p>
-          </div>
-          <dl class="target-summary__details">
-            <div><dt>Goal</dt><dd id="profile-home-goal">—</dd></div>
-            <div><dt>Activity</dt><dd id="profile-home-activity">—</dd></div>
-            <div><dt>Method</dt><dd id="profile-home-method">—</dd></div>
-            <div><dt>Target history</dt><dd id="profile-home-effective">—</dd></div>
-          </dl>
-          <p class="target-summary__note">This estimate has meaningful individual uncertainty. Monitor weight trends over time and seek qualified guidance for personal health questions.</p>
-        </article>
 
+        </div>
         <section class="daily-tracker" id="daily-tracker" aria-labelledby="daily-heading" hidden>
           <p class="visually-hidden" id="daily-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
           <header class="daily-tracker__header">
@@ -416,7 +414,7 @@
           </div>
 
           <div class="daily-state daily-state--error" id="daily-error" hidden>
-            <p id="daily-error-message" role="alert">We couldn't load this day.</p>
+            <p id="daily-error-message" role="alert" tabindex="-1">We couldn't load this day.</p>
             <button class="button button--secondary" id="daily-retry" type="button">Try Again</button>
           </div>
 
@@ -429,7 +427,7 @@
                   <dd id="daily-calories">0 kcal</dd>
                 </div>
                 <div>
-                  <dt>Estimated target</dt>
+                  <dt>of estimated target</dt>
                   <dd id="daily-target">Not available</dd>
                 </div>
               </dl>
@@ -439,6 +437,18 @@
                 <meter id="daily-calorie-meter" min="0" max="1" value="0" aria-labelledby="daily-meter-label"></meter>
               </div>
             </article>
+
+        <details class="goal-context">
+          <summary><span>Current goal: <strong id="profile-home-goal">Goal</strong></span><span><strong id="profile-home-target">&mdash;</strong> kcal/day estimate</span></summary>
+          <dl class="target-summary__details">
+            <div><dt>Activity</dt><dd id="profile-home-activity">&mdash;</dd></div>
+            <div><dt>Method</dt><dd id="profile-home-method">&mdash;</dd></div>
+            <div><dt>Effective target</dt><dd id="profile-home-effective">&mdash;</dd></div>
+          </dl>
+          <p>This estimate has meaningful individual uncertainty. Seek qualified guidance for personal health questions.</p>
+          <button class="button button--secondary" id="settings-open" type="button" aria-controls="settings-panel" aria-expanded="false">Profile &amp; Settings</button>
+          <p class="field-help">This is your current profile target. The selected day's applicable target is shown above.</p>
+        </details>
 
             <section class="daily-nutrients" aria-labelledby="daily-nutrients-heading">
               <h3 id="daily-nutrients-heading">Nutrition totals</h3>
@@ -454,7 +464,7 @@
 
             <section class="daily-foods" aria-labelledby="daily-log-heading">
               <div class="daily-foods__heading">
-                <h3 id="daily-log-heading">Logged foods (0)</h3>
+                <h3 id="daily-log-heading" tabindex="-1">Logged foods (0)</h3>
                 <span>Demo nutrition dataset</span>
               </div>
               <div class="daily-empty" id="daily-empty">
@@ -462,6 +472,7 @@
                 <p>Analyze a supported food, then choose Add to Today's Log.</p>
                 <a class="button button--secondary" href="?view=analyze" data-navigate="analyze">Go to Food Calculator</a>
               </div>
+              <p class="field-help" id="daily-saved-context" hidden></p>
               <ul class="daily-log-list" id="daily-log-list" hidden></ul>
             </section>
           </div>
@@ -692,8 +703,8 @@
       <section class="app-state app-state--idle" id="state-idle" data-state="IDLE" aria-labelledby="idle-heading">
         <div class="hero">
           <p class="eyebrow">A healthier you</p>
-          <h1 id="idle-heading">Know what's on your plate.</h1>
-          <p class="hero__description">Enter a supported food and instantly see its calories and nutrition.</p>
+          <h2 id="idle-heading">What did you eat?</h2>
+          <p class="hero__description">Enter a food and amount. Choose its preparation when needed, then review the nutrition before logging.</p>
         </div>
 
         <form class="search-form" id="food-search-form">
@@ -811,11 +822,6 @@
             <span class="serving-value__normalized" id="result-normalized-serving" hidden></span>
           </p>
         </header>
-        <section class="macro-grid" aria-label="Macronutrients">
-          <div class="nutrient-card nutrient-card--protein"><span>Protein</span><strong><output id="result-protein">—</output></strong></div>
-          <div class="nutrient-card nutrient-card--carbs"><span>Carbs</span><strong><output id="result-carbs">—</output></strong></div>
-          <div class="nutrient-card nutrient-card--fat"><span>Fat</span><strong><output id="result-fat">—</output></strong></div>
-        </section>
         <section class="result-card result-card--serving" aria-labelledby="serving-adjustment-heading">
           <h3 id="serving-adjustment-heading">Adjust serving</h3>
           <label for="serving-adjustment">Amount <span class="serving-context" id="serving-adjustment-context"></span></label>
@@ -823,21 +829,25 @@
             <button id="decrease-serving" type="button" aria-label="Decrease serving amount">−</button>
             <input id="serving-adjustment" name="serving-adjustment" type="number" inputmode="decimal" min="0" step="any" autocomplete="off" placeholder="Amount" aria-describedby="serving-adjustment-unit serving-adjustment-error">
             <span class="serving-control__unit" id="serving-adjustment-unit">unit</span>
-            <button id="increase-serving" type="button" aria-label="Increase serving amount">+</button>
+            <button id="increase-serving" type="button" aria-label="Increase serving amount"><svg class="ui-icon" aria-hidden="true"><use href="./assets/icons/interface.svg#plus"/></svg></button>
           </div>
           <p class="form-error" id="serving-adjustment-error" role="status" hidden></p>
         </section>
         <section class="result-card result-card--nutrition" aria-labelledby="other-nutrition-heading">
-          <h3 id="other-nutrition-heading">Other Nutrition</h3>
+          <h3 class="visually-hidden" id="other-nutrition-heading">Nutrition for this amount</h3>
           <dl class="nutrition-list">
-            <div><dt>Fiber</dt><dd><output id="result-fiber">—</output></dd></div>
-            <div><dt>Sugar</dt><dd><output id="result-sugar">—</output></dd></div>
-            <div><dt>Sodium</dt><dd><output id="result-sodium">—</output></dd></div>
+            <div><dt>Protein</dt><dd><output id="result-protein">&mdash;</output></dd></div>
+            <div><dt>Carbohydrates</dt><dd><output id="result-carbs">&mdash;</output></dd></div>
+            <div><dt>Fat</dt><dd><output id="result-fat">&mdash;</output></dd></div>
+            <div><dt>Fiber</dt><dd><output id="result-fiber">&mdash;</output></dd></div>
+            <div><dt>Sugar</dt><dd><output id="result-sugar">&mdash;</output></dd></div>
+            <div><dt>Sodium</dt><dd><output id="result-sodium">&mdash;</output></dd></div>
           </dl>
-          <dl class="result-meta">
-            <div><dt>Matched food:</dt><dd id="result-match-description">—</dd></div>
-            <div><dt>Data:</dt><dd>Demo nutrition dataset</dd></div>
-          </dl>
+          <p class="field-help" id="result-missing-note" hidden></p>
+          <details class="result-provenance"><summary>Nutrition source &middot; Demo nutrition dataset</summary><dl class="result-meta">
+            <div><dt>Matched food</dt><dd id="result-match-description">&mdash;</dd></div>
+            <div><dt>Source</dt><dd id="result-source">&mdash;</dd></div>
+          </dl></details>
         </section>
         <section class="result-card result-card--log" aria-labelledby="food-log-heading">
           <div>
@@ -845,10 +855,10 @@
             <p>Food is added only when you choose the button below.</p>
           </div>
           <button class="button button--primary" id="add-to-log" type="button">Add to Today's Log</button>
-          <p class="food-log-status" id="food-log-status" role="status" aria-live="polite" hidden></p>
+          <div class="food-log-feedback" id="food-log-feedback" hidden><p class="food-log-status" id="food-log-status" role="status" aria-live="polite" hidden></p><button class="button button--secondary" id="view-today-log" type="button" hidden>View today's log</button></div>
         </section>
         <div class="result__actions">
-          <button class="button button--primary" id="analyze-another" type="button">Analyze Another Food</button>
+          <button class="button button--text" id="analyze-another" type="button">Analyze Another Food</button>
           <button class="button button--text" id="change-amount" type="button">Change Amount</button>
         </div>
       </section>

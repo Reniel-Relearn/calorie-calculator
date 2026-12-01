@@ -1,6 +1,6 @@
 import { ENERGY_TARGET_CODES } from "../targets/energy-target.js";
 import { roundKcalForDisplay } from "../targets/target-format.js";
-import { validateProfileInput } from "./profile-validation.js";
+import { createOnboardingFlow } from "./onboarding-flow.js";
 
 const ACTIVITY_LABELS = Object.freeze({
   inactive: "Inactive",
@@ -58,6 +58,7 @@ function formatEffectiveDate(value) {
 export function createProfileView(handlers) {
   let announcementToken = 0;
   let busy = false;
+  let onboarding = null;
 
   const elements = {
     announcement: requiredElement("profile-announcement"),
@@ -90,17 +91,7 @@ export function createProfileView(handlers) {
   ];
 
   function updateSubmitAvailability() {
-    if (busy) {
-      elements.submit.disabled = true;
-      return;
-    }
-    const validation = validateProfileInput(formValues(elements.form));
-    elements.submit.disabled = !validation.ok || !elements.form.checkValidity();
-    elements.submitHelp.textContent = !validation.ok
-      ? `Before saving: ${validation.errors[validation.firstField]}`
-      : elements.submit.disabled
-        ? "Check that all required values use the indicated format and increments."
-        : "Required information and confirmations are complete. You can save your profile.";
+    onboarding?.refresh(busy);
   }
 
   function announce(message) {
@@ -135,6 +126,7 @@ export function createProfileView(handlers) {
   }
 
   function clearErrors() {
+    onboarding?.clearErrors();
     elements.errorSummary.textContent = "";
     elements.errorSummary.hidden = true;
     elements.errorMessage.textContent = "";
@@ -146,6 +138,8 @@ export function createProfileView(handlers) {
   }
 
   function showValidationErrors(errors, firstField) {
+    onboarding?.revealField(firstField);
+    onboarding?.showErrors(errors);
     const messages = Object.values(errors);
     elements.errorSummary.textContent = `Check your profile: ${messages.join(" ")}`;
     elements.errorSummary.hidden = false;
@@ -175,6 +169,8 @@ export function createProfileView(handlers) {
 
     elements.errorSummary.textContent = message;
     elements.errorSummary.hidden = false;
+    const name = Object.keys(FIELD_IDS).find((name) => FIELD_IDS[name] === field);
+    if (name) onboarding?.revealField(name);
     requiredElement(field).focus();
   }
 
@@ -201,6 +197,7 @@ export function createProfileView(handlers) {
 
   elements.form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (onboarding.getStep() < 5) { onboarding.advance(); return; }
     updateSubmitAvailability();
     if (elements.submit.disabled) return;
     handlers.onSubmit(formValues(event.currentTarget));
@@ -209,14 +206,23 @@ export function createProfileView(handlers) {
   elements.form.addEventListener("change", updateSubmitAvailability);
   elements.form.addEventListener("reset", () => queueMicrotask(updateSubmitAvailability));
   elements.retry.addEventListener("click", handlers.onRetry);
+  onboarding = createOnboardingFlow({
+    form: elements.form,
+    readValues: () => formValues(elements.form),
+    fieldIds: FIELD_IDS,
+    showErrors: showValidationErrors,
+  });
   updateSubmitAvailability();
 
   return Object.freeze({
     clearErrors,
     reset() {
+      busy = false;
+      for (const field of elements.form.elements) field.disabled = false;
       clearErrors();
       elements.form.reset();
       elements.timezone.value = "";
+      onboarding.reset();
       elements.app.hidden = true;
       for (const section of sections) section.hidden = true;
     },

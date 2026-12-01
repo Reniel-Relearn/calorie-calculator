@@ -1,7 +1,7 @@
 # V2-D3 Mobile App Shell and Navigation
 
 **Date:** 2026-11-23 (Asia/Manila)
-**Status:** Local review APPROVED by the user on 2026-11-23; commit/push explicitly authorized. Staging navigation acceptance pending. Not DONE.
+**Status:** DONE - user confirmed staging acceptance on 2026-12-01. Commit `26e5d7d` pushed; all five PR checks passed and hosted markup smoke returned HTTP 200.
 **Prerequisite:** The user confirmed D2 staging acceptance and authorized D3. D2 is committed/pushed as `4f9d708`; all five PR checks passed and the component preview returned HTTP 200.
 
 ## Review locally

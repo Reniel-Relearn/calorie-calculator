@@ -154,6 +154,9 @@ export function createDailyView(handlers) {
   }
 
   function hideStates() {
+    const savedContext = document.getElementById("daily-saved-context");
+    savedContext.hidden = true;
+    savedContext.textContent = "";
     elements.loading.hidden = true;
     elements.error.hidden = true;
     elements.content.hidden = true;
@@ -214,6 +217,14 @@ export function createDailyView(handlers) {
   );
 
   return Object.freeze({
+    focusSavedLog(savedDate) {
+      if (elements.section.closest("[hidden]")) return;
+      const context = document.getElementById("daily-saved-context");
+      context.hidden = !savedDate || savedDate === elements.date.value;
+      context.textContent = context.hidden ? "" : `The saved entry belongs to ${savedDate}. You are viewing ${elements.date.value}; use the date controls to review that entry.`;
+      if (!elements.error.hidden) elements.errorMessage.focus();
+      else if (!elements.content.hidden) elements.listHeading.focus();
+    },
     reset() {
       hideStates();
       elements.section.hidden = true;

@@ -2,10 +2,10 @@
 
 **Current Version:** V2
 
-**Current Program:** V2 design integration / V2-D3 local navigation review
+**Current Program:** V2 design integration / V2-D4 staging primary-flow review
 
-**Current Status:** BLOCKED - USER ACTION REQUIRED: D3 STAGING NAVIGATION ACCEPTANCE. Local review approved and commit/push authorized 2026-11-23. D2 staging passed per user confirmation on 2026-11-23. D3 is implemented locally, not DONE.
-**Next Phase after D3 acceptance:** V2-D4 - Authentication, Onboarding, Calculator, and Today Revision (not started)
+**Current Status:** BLOCKED - USER ACTION REQUIRED: D4 STAGING ACCEPTANCE. D3 staging passed per user confirmation on 2026-12-01. D4 is implemented, verified and locally approved by the user on 2026-12-01, with commit/push explicitly authorized. Staging acceptance remains pending; not DONE.
+**Next Phase after D4 acceptance:** V2-D5 - Weekly, Settings, and Data-Control Revision (not started)
 
 ## Completed Baseline
 
@@ -70,13 +70,24 @@ Verified on 2026-11-23:
 
 ## Current Blockers / Human Actions
 
-D2 staging acceptance passed per user confirmation on 2026-11-23. Its commit `4f9d708` is pushed, all five PR checks passed, and its Ready preview component page returned HTTP 200. The user authorized D3; D3 local navigation review passed; commit/push is authorized and staging navigation acceptance remains pending.
+D3 is DONE: user confirmed staging passed on 2026-12-01 and authorized D4. D3 commit `26e5d7d` is pushed, all five PR checks passed, and its Ready preview served the expected guarded shell. The stable design-branch hostname is the consistent authenticated staging review origin.
 
-- Open http://localhost:5173/?view=today and use a local account. Vite and local Supabase remain running for this review; hosted accounts are separate. Local confirmation mail: http://127.0.0.1:55324/.
-- Review four destinations, mobile bottom navigation, desktop horizontal navigation, Back/Forward, refresh, Settings Back/logout and retained calculator results. See [V2_NAVIGATION_REVISION.md](V2_NAVIGATION_REVISION.md).
-- After local approval, explicitly request commit/push; then review the authenticated Ready preview and confirm staging acceptance before authorizing D4. No new provider configuration is needed for local review.
-- D3 local review passed and commit/push is authorized. The two research PDFs remain excluded. No merge, remote migration or production deployment occurred.
-- Backup-factor enrollment remains recommended and unconfirmed, not a design blocker. Prior Advisor findings and professional-review limitations remain recorded in `V2_G3_STAGING_VERIFICATION.md` and ADR-032.
+- D4 local review is approved by the user on 2026-12-01, with explicit commit/push authorization. Local review remains available at http://localhost:5173/?view=today; local confirmation mail is at http://127.0.0.1:56324/.
+- Vite and local Supabase are running using ignored alternate-port configuration because Windows reserved the normal ports. Tracked Supabase configuration and `.env.local` are unchanged; data was not reset. Exact restart/test commands and limitations are in [V2_PRIMARY_FLOWS_REVISION.md](V2_PRIMARY_FLOWS_REVISION.md).
+- Commit/push is authorized. After CI/preview checks pass, review staging at https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ and confirm acceptance before authorizing D5.
+- The approved D4 files are authorized for commit/push. Research PDFs and temporary local configuration remain excluded. No merge, remote migration or production deployment is authorized.
+- Backup-factor enrollment remains recommended, not a design blocker. Prior Advisor findings and professional-review limitations remain recorded in `V2_G3_STAGING_VERIFICATION.md` and ADR-032.
+
+## V2-D4 Evidence
+
+- Five-stage, memory-only onboarding with Back/Continue/progress, field-associated errors, disabled incomplete progression/Save, real authoritative target review and the existing atomic final save. No new fields, formula, forecast or partial server write.
+- Updated existing auth/recovery surfaces; Today consumed-of-estimated-target hierarchy, current-goal context, actual food list and date/error/missing-target states; Analyze/result/nutrition/source/serving and padded saved-log feedback.
+- View today's log appears after confirmed save only, selects the current profile-local day and focuses refreshed log/error context. Captured-date differences have explicit explanatory text.
+- `npm.cmd run check`: 148 tests passed, 110-module build passed, npm audit zero vulnerabilities, security scan passed. D2 specimen browser suite: all 16 grouped checks passed.
+- Real local browser journey passed: five-stage progression, no intermediate onboarding RPC, failed final Save and retry, all calculator states, serving and Advanced Input, log-write failure/retry, View today's log, Today failure/retry/missing target and prior auth/navigation/settings/edit/delete/account-deletion regressions.
+- The same full journey passed against the compiled Vite artifact locally. Vite development mode was restored for review; no hosted D4 deployment occurred.
+- Onboarding stages and match/amount/result panels passed four responsive widths and 200% root text scaling. Small-phone first-view consumed-calorie visibility and dominance were asserted. Local settled screenshots were inspected; hosted D4 acceptance, real-device/assistive technology, actual midnight and Firefox/Safari are not claimed.
+- Week/Settings detail and management revision remain D5; integrated design QA remains D6. No domain engine, dataset, service, migration, provider or dependency changes.
 
 ## V2-D3 Evidence
 
@@ -87,7 +98,7 @@ D2 staging acceptance passed per user confirmation on 2026-11-23. Its commit `4f
 - Mobile bottom bar, safe-area padding and tablet/desktop horizontal row; original local icons and text labels. No sidebar, framework or new dependency.
 - `npm.cmd run check`: 144 JavaScript tests, 108-module build, npm audit zero vulnerabilities and security scan passed. D2 specimen suite: 16 grouped browser checks passed.
 - Real local authentication/navigation integration verifies owner/session/profile guards, four destination reflow/touch areas, history, keyboard activation, refresh, calculator-result preservation and existing auth/settings/logging/deletion journeys. Exact final result and limitations are recorded in `V2_NAVIGATION_REVISION.md`.
-- Local screenshots are ignored under `.vercel/navigation-review/`. Hosted D3 acceptance, real-device safe areas, Firefox/Safari and dedicated assistive technology are not claimed.
+- Local screenshots are ignored under `.vercel/navigation-review/`. D3 hosted acceptance passed per user confirmation on 2026-12-01; agent-run hosted journey, real-device safe areas, Firefox/Safari and dedicated assistive technology are not claimed.
 
 ## V2-D2 Evidence
 
@@ -116,9 +127,9 @@ D2 staging acceptance passed per user confirmation on 2026-11-23. Its commit `4f
 5. V2-G1 — **DONE LOCALLY; UNIT/REGRESSION VERIFIED**
 6. V2-G2 — **STAGING MIGRATION APPLIED; LOCAL/REMOTE LEDGERS MATCH; REMOTE LINT PASSED**
 7. V2-G3 — **DONE — STAGING CHECKLIST PASSED, USER-CONFIRMED 2026-11-23**
-8. V2-D1 — **DONE — USER-APPROVED/PUSHED**; V2-D2 **DONE - STAGING PASSED**; V2-D3 **LOCAL REVIEW APPROVED - STAGING REVIEW PENDING**; V2-D4 through V2-D6 **NOT STARTED**
+8. V2-D1 — **DONE — USER-APPROVED/PUSHED**; V2-D2 **DONE - STAGING PASSED**; V2-D3 **DONE - STAGING PASSED**; V2-D4 **LOCALLY APPROVED - STAGING ACCEPTANCE PENDING**; V2-D5 through V2-D6 **NOT STARTED**
 9. V2-P10 onward — **NOT STARTED**
 
 ## Next Intended Action
 
-Local D3 review passed and commit/push is authorized; verify CI/preview and obtain staging acceptance. D4 starts only after acceptance and authorization. Review instructions, file ownership, verification and boundaries are in [V2_NAVIGATION_REVISION.md](V2_NAVIGATION_REVISION.md).
+Commit/push the locally approved D4 work as explicitly requested. Verify CI/preview readiness, then obtain staging acceptance using the existing stable branch URL. D5 starts only after review and authorization. Review instructions, files, evidence and the temporary local-port workaround are in [V2_PRIMARY_FLOWS_REVISION.md](V2_PRIMARY_FLOWS_REVISION.md).

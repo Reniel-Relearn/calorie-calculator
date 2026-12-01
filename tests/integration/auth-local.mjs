@@ -209,6 +209,10 @@ async function createPage() {
   return {
     callFunction,
     capture: async (name) => {
+      await callFunction(`async function () {
+        await Promise.all(document.getAnimations().filter(animation => animation.effect?.getTiming().iterations !== Infinity).map(animation => animation.finished.catch(() => {})));
+        return true;
+      }`);
       await mkdir('.vercel/navigation-review', { recursive: true });
       const shot = await send('Page.captureScreenshot', { format: 'png' });
       await writeFile(`.vercel/navigation-review/${name}.png`, Buffer.from(shot.data, 'base64'));
@@ -447,39 +451,91 @@ async function run() {
     }
     await page.setViewport(390, 844);
 
+    await page.evaluate(`(() => {
+      const original = window.fetch;
+      window.__onboardingAttempts = 0;
+      window.__failOnboardingOnce = true;
+      window.fetch = async (...args) => {
+        const url = typeof args[0] === 'string' ? args[0] : args[0].url;
+        if (url.includes('/rpc/complete_profile_onboarding')) {
+          window.__onboardingAttempts++;
+          if (window.__failOnboardingOnce) { window.__failOnboardingOnce = false; throw new TypeError('Controlled local test failure'); }
+        }
+        return original(...args);
+      };
+      return true;
+    })()`);
     assert.equal(await page.evaluate("document.querySelector('#profile-submit').disabled"), true);
     await page.evaluate("document.querySelector('#profile-onboarding-form').requestSubmit(); true");
     assert.equal(await page.evaluate("document.querySelector('#primary-navigation').hidden"), true);
-    await setForm(page, {
-      "#profile-display-name": "Local Test User",
-      "#profile-date-of-birth": "1990-01-01",
-      "#profile-height-cm": "165",
-      "#profile-weight-kg": "63",
-      "#profile-timezone": "Asia/Manila",
-    });
+    await setForm(page, { "#profile-display-name": "Local Test User", "#profile-date-of-birth": "1990-01-01" });
     await click(page, "#profile-equation-sex-female");
-    await click(page, "#profile-activity-low-active");
-    assert.equal(await page.evaluate("document.querySelector('#profile-submit').disabled"), true);
-    await click(page, "#profile-life-stage-confirmation");
-    assert.equal(await page.evaluate("document.querySelector('#profile-submit').disabled"), false);
-    await setForm(page, { "#profile-height-cm": "" });
-    assert.equal(await page.evaluate("document.querySelector('#profile-submit').disabled"), true);
-    await setForm(page, { "#profile-height-cm": "165" });
-    assert.equal(await page.evaluate("document.querySelector('#profile-submit').disabled"), false);
-    await click(page, "#profile-life-stage-confirmation");
-    assert.equal(await page.evaluate("document.querySelector('#profile-submit').disabled"), true);
-    await click(page, "#profile-life-stage-confirmation");
-    for (const goal of ["lose", "gain"]) {
-      await click(page, `#profile-goal-${goal}`);
-      assert.equal(await page.evaluate("document.querySelector('#profile-submit').disabled"), true);
-      await click(page, "#profile-directional-safety-confirmation");
-      assert.equal(await page.evaluate("document.querySelector('#profile-submit').disabled"), false);
-      await click(page, "#profile-directional-safety-confirmation");
-      assert.equal(await page.evaluate("document.querySelector('#profile-submit').disabled"), true);
+    async function verifyPrimaryReflow(name) {
+      for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1280, 800]]) {
+        await page.setViewport(width, height);
+        assert.equal(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${name} overflow at ${width}`);
+      }
+      await page.setViewport(390, 844);
+      await page.evaluate('document.documentElement.style.fontSize = "32px"; true');
+      assert.equal(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${name} overflow at 200% text scaling`);
+      await page.evaluate('document.documentElement.style.fontSize = ""; true');
     }
-    await click(page, "#profile-goal-maintain");
+    await verifyPrimaryReflow('onboarding-1');
+    await page.capture('d4-onboarding-1');
+    assert.equal(await page.evaluate("document.querySelector('#profile-submit').disabled"), true);
+    await click(page, '#profile-continue');
+    await waitForVisible(page, '#profile-height-cm');
+    assert.equal(await page.evaluate("document.querySelector('#profile-continue').disabled"), true);
+    await setForm(page, { '#profile-height-cm': '165', '#profile-weight-kg': '63' });
+    await click(page, '#profile-back');
+    assert.equal(await page.evaluate("document.querySelector('#profile-display-name').value"), 'Local Test User');
+    await click(page, '#profile-continue');
+    await setForm(page, { '#profile-height-cm': '' });
+    assert.equal(await page.evaluate("document.querySelector('#profile-continue').disabled"), true);
+    await setForm(page, { '#profile-height-cm': '165' });
+    await verifyPrimaryReflow('d4-onboarding-2');
+    await page.capture('d4-onboarding-2');
+    await click(page, '#profile-continue');
+    await click(page, '#profile-activity-low-active');
+    await verifyPrimaryReflow('d4-onboarding-3');
+    await page.capture('d4-onboarding-3');
+    await click(page, '#profile-continue');
+    await setForm(page, { '#profile-timezone': 'Asia/Manila' });
+    assert.equal(await page.evaluate("document.querySelector('#profile-continue').disabled"), true);
+    await click(page, '#profile-life-stage-confirmation');
+    assert.equal(await page.evaluate("document.querySelector('#profile-continue').disabled"), false);
+    await click(page, '#profile-life-stage-confirmation');
+    assert.equal(await page.evaluate("document.querySelector('#profile-continue').disabled"), true);
+    await click(page, '#profile-life-stage-confirmation');
+    for (const goal of ['lose', 'gain']) {
+      await click(page, `#profile-goal-${goal}`);
+      assert.equal(await page.evaluate("document.querySelector('#profile-continue').disabled"), true);
+      await click(page, '#profile-directional-safety-confirmation');
+      assert.equal(await page.evaluate("document.querySelector('#profile-continue').disabled"), false);
+      await click(page, '#profile-directional-safety-confirmation');
+    }
+    await click(page, '#profile-goal-maintain');
+    await verifyPrimaryReflow('d4-onboarding-4');
+    await page.capture('d4-onboarding-4');
+    await click(page, '#profile-continue');
+    await waitForVisible(page, '#profile-review-heading');
     assert.equal(await page.evaluate("document.querySelector('#profile-submit').disabled"), false);
-    await click(page, "#profile-submit");
+    assert.equal(await page.evaluate("document.querySelector('#profile-review-estimate').textContent.includes('kcal / day')"), true);
+    assert.equal(await page.evaluate("document.querySelector('#primary-navigation').hidden"), true);
+    await verifyPrimaryReflow('d4-onboarding-5');
+    await page.capture('d4-onboarding-5');
+    await click(page, '#profile-back');
+    await click(page, '#profile-life-stage-confirmation');
+    assert.equal(await page.evaluate("document.querySelector('#profile-submit').disabled"), true);
+    await click(page, '#profile-life-stage-confirmation');
+    await click(page, '#profile-continue');
+    assert.equal(await page.evaluate('window.__onboardingAttempts'), 0);
+    await click(page, '#profile-submit');
+    await waitForVisible(page, '#profile-error-message');
+    assert.equal(await page.evaluate('window.__onboardingAttempts'), 1);
+    assert.equal(await page.evaluate('document.querySelector("#profile-review-estimate").textContent.includes("kcal / day")'), true);
+    assert.equal(await page.evaluate('document.querySelector("#profile-submit").disabled'), false);
+    await click(page, '#profile-submit');
     await waitForVisible(page, "#destination-week", 15_000);
     assert.equal(await page.evaluate('document.querySelector("#primary-navigation [aria-current=page]").dataset.navigate'), 'week');
     await click(page, '#primary-navigation [data-navigate="today"]');
@@ -511,6 +567,29 @@ async function run() {
       await page.evaluate("document.querySelector('#daily-next').disabled && document.querySelector('#daily-today').disabled"),
       true,
     );
+    await page.evaluate(`(() => {
+      const original = window.fetch;
+      window.__failDayOnce = true;
+      window.fetch = async (...args) => {
+        const url = typeof args[0] === 'string' ? args[0] : args[0].url;
+        if (url.includes('/rest/v1/food_logs') && window.__failDayOnce) {
+          window.__failDayOnce = false;
+          return new Response(JSON.stringify({ code: 'LOCAL_TEST_FAILURE', message: 'Controlled local day failure' }), { status: 400, headers: { 'Content-Type': 'application/json' } });
+        }
+        return original(...args);
+      };
+      return true;
+    })()`);
+    await click(page, '#daily-previous');
+    await waitForVisible(page, '#daily-error');
+    await page.capture('d4-daily-error');
+    await click(page, '#daily-retry');
+    await waitForVisible(page, '#daily-content');
+    assert.equal(await page.evaluate('document.querySelector("#daily-target").textContent'), 'Not available');
+    assert.equal(await page.evaluate('document.querySelector("#daily-meter-group").hidden'), true);
+    await page.capture('d4-missing-target');
+    await click(page, '#daily-today');
+    await waitForVisible(page, '#daily-content');
     await click(page, '[data-navigate="week"]');
     await waitForVisible(page, "#weekly-tracker");
     await page.waitFor(
@@ -582,6 +661,11 @@ async function run() {
         assert.equal(await page.evaluate('document.querySelector("#skip-app").hash'), '#destination-title');
         assert.equal(await page.evaluate('document.querySelectorAll("main:not([hidden])").length'), 1);
         assert.equal(await page.evaluate('Object.keys(history.state).join()'), 'view');
+        if (destination === 'today' && width === 320) {
+          assert.equal(await page.evaluate('document.querySelector("#daily-calories").getBoundingClientRect().bottom < document.querySelector("#primary-navigation").getBoundingClientRect().top'), true, 'Consumed calories should be visible in the small-phone first view.');
+          assert.equal(await page.evaluate('parseFloat(getComputedStyle(document.querySelector("#daily-calories")).fontSize) > parseFloat(getComputedStyle(document.querySelector("#daily-target")).fontSize)'), true);
+        }
+
         if (width === 390 || width === 1280) await page.capture(`${destination}-${width}`);
       }
     }
@@ -709,6 +793,61 @@ async function run() {
     assert.equal(gainTarget > maintenanceTarget, true);
 
     await click(page, '[data-navigate="analyze"]');
+    // D4 calculator state matrix, real UI controls and unchanged domain behavior.
+    await click(page, '#analyze-food-button');
+    await waitForVisible(page, '#food-query-error');
+    await setForm(page, { '#food-query': 'chicken' });
+    const analyzing = await page.evaluate('document.querySelector("#food-search-form").requestSubmit(); document.querySelector("#app").dataset.appState');
+    assert.equal(analyzing, 'ANALYZING');
+    await waitForVisible(page, '#state-ambiguous');
+    await verifyPrimaryReflow('d4-matches');
+    await page.capture('d4-matches');
+    await click(page, '#match-list button');
+    await waitForVisible(page, '#state-needs-amount');
+    await verifyPrimaryReflow('d4-needs-amount');
+    await page.capture('d4-needs-amount');
+    await setForm(page, { '#needs-amount-value': '0' });
+    await click(page, '#needs-amount-form button[type=submit]');
+    await waitForVisible(page, '#needs-amount-error');
+    await setForm(page, { '#needs-amount-value': '150' });
+    await click(page, '#needs-amount-form button[type=submit]');
+    await waitForVisible(page, '#state-success');
+    assert.equal(await page.evaluate('document.querySelector("#result-sugar").textContent'), '0 g');
+    assert.equal(await page.evaluate('document.querySelector("#result-missing-note").hidden'), true);
+    await click(page, '#increase-serving');
+    assert.equal(await page.evaluate('document.querySelector("#serving-adjustment").value'), '160');
+    await click(page, '#decrease-serving');
+    assert.equal(await page.evaluate('document.querySelector("#serving-adjustment").value'), '150');
+    await setForm(page, { '#serving-adjustment': '0' });
+    await waitForVisible(page, '#serving-adjustment-error');
+    assert.equal(await page.evaluate('document.querySelector("#serving-adjustment").value'), '150');
+    await verifyPrimaryReflow('d4-result');
+    await page.capture('d4-result');
+    await click(page, '#analyze-another');
+    for (const [query, state, recovery] of [
+      ['150g unknownfoodxyz', 'not-found', '#try-another-search'],
+      ['0g rice', 'invalid', '#edit-invalid-search'],
+    ]) {
+      await setForm(page, { '#food-query': query });
+      await click(page, '#analyze-food-button');
+      await waitForVisible(page, '#state-' + state);
+      await page.capture('d4-' + state);
+      await click(page, recovery);
+      await waitForVisible(page, '#state-idle');
+    }
+    await setForm(page, { '#food-query': '250ml whole milk' });
+    await click(page, '#analyze-food-button');
+    await waitForVisible(page, '#state-success');
+    assert.equal(await page.evaluate('document.querySelector("#serving-adjustment-unit").textContent'), 'mL');
+    await click(page, '#increase-serving');
+    assert.equal(await page.evaluate('document.querySelector("#serving-adjustment").value'), '260');
+    await click(page, '#analyze-another');
+    await page.evaluate('document.querySelector(".advanced-input").open = true; true');
+    await setForm(page, { '#advanced-food': 'cooked white rice', '#advanced-amount': '1', '#advanced-unit': 'cups' });
+    await click(page, '#advanced-analyze-button');
+    await waitForVisible(page, '#state-success');
+    assert.equal(await page.evaluate('document.querySelector("#result-calories").value'), '204');
+    await click(page, '#analyze-another');
     await setForm(page, { "#food-query": "1 cup cooked white rice" });
     await click(page, "#analyze-food-button");
     await waitForVisible(page, "#state-success");
@@ -736,6 +875,23 @@ async function run() {
       await page.evaluate("document.querySelector('#add-to-log').disabled"),
       false,
     );
+    await page.evaluate(`(() => {
+      const original = window.fetch;
+      window.__failLogOnce = true;
+      window.fetch = async (...args) => {
+        const url = typeof args[0] === 'string' ? args[0] : args[0].url;
+        if (url.includes('/rpc/create_food_log') && window.__failLogOnce) {
+          window.__failLogOnce = false; throw new TypeError('Controlled local test failure');
+        }
+        return original(...args);
+      };
+      return true;
+    })()`);
+    await click(page, '#add-to-log');
+    await page.waitFor('document.querySelector("#food-log-status").dataset.status === "error"', 'Log error did not preserve retry.');
+    assert.equal(await page.evaluate('document.querySelector("#result-calories").value'), '204');
+    assert.equal(await page.evaluate('document.querySelector("#view-today-log").hidden'), true);
+    await page.capture('d4-log-error');
     await click(page, "#add-to-log");
     await page.waitFor(
       "document.querySelector('#food-log-status').textContent === \"Added to today's log.\"",
@@ -751,6 +907,11 @@ async function run() {
       "The daily tracker did not refresh after the confirmed food log.",
       15_000,
     );
+    await page.evaluate('document.querySelector("#food-log-feedback").scrollIntoView({block:"center"}); true');
+    await page.capture('d4-log-success');
+    await click(page, '#view-today-log');
+    await waitForVisible(page, '#destination-today');
+    await page.waitFor('document.activeElement.id === "daily-log-heading"', 'Saved-log action did not focus the refreshed log.');
     assert.equal(
       await page.evaluate("document.querySelector('#daily-calories').textContent"),
       "204 kcal",
@@ -996,7 +1157,11 @@ async function run() {
     await waitForVisible(page, "#auth-error");
     assert.equal(await page.evaluate("document.querySelector('#protected-app').hidden"), true);
 
-    console.log("Local integration passed: guarded four-destination navigation, Back/Forward, refresh, keyboard/phone/desktop shell, signup, confirmation, onboarding, Maintain/Lose/Gain target settings, captured-snapshot log edit/delete, daily and weekly refresh, protected account deletion, session restoration, password recovery, and bad-link handling.");
+    console.log("Local integration passed: five-stage onboarding/review with no intermediate writes and safe retry, seven calculator states/serving/Advanced Input, explicit log retry and View today navigation, guarded four-destination navigation, Back/Forward, refresh, keyboard/phone/desktop shell, signup, confirmation, onboarding, Maintain/Lose/Gain target settings, captured-snapshot log edit/delete, daily and weekly refresh, protected account deletion, session restoration, password recovery, and bad-link handling.");
+  } catch (error) {
+    await page.capture('d4-failure');
+    const messages = await page.evaluate('[...document.querySelectorAll("[role=alert]")].filter(el => !el.closest("[hidden]")).map(el => el.textContent).join(" | ")');
+    throw new Error(`${error.message} Visible feedback: ${messages}`);
   } finally {
     await page.close();
   }

@@ -43,7 +43,7 @@ function formatQuantity(value) {
   return formatNumber(value, 2);
 }
 
-function formatNutrient(value, maximumFractionDigits, unit) {
+export function formatNutrient(value, maximumFractionDigits, unit) {
   const formattedValue = formatNumber(value, maximumFractionDigits);
   return formattedValue === MISSING_VALUE
     ? MISSING_VALUE
@@ -210,6 +210,10 @@ export function createUI(handlers) {
     resultMatchDescription: getRequiredElement("result-match-description"),
     addToLog: getRequiredElement("add-to-log"),
     foodLogStatus: getRequiredElement("food-log-status"),
+    foodLogFeedback: getRequiredElement("food-log-feedback"),
+    viewTodayLog: getRequiredElement("view-today-log"),
+    missingNote: getRequiredElement("result-missing-note"),
+    resultSource: getRequiredElement("result-source"),
     servingAdjustment: getRequiredElement("serving-adjustment"),
     servingAdjustmentContext: getRequiredElement("serving-adjustment-context"),
     servingAdjustmentUnit: getRequiredElement("serving-adjustment-unit"),
@@ -357,6 +361,11 @@ export function createUI(handlers) {
       "mg",
     );
     elements.resultMatchDescription.textContent = food.sourceDescription;
+    elements.resultSource.textContent = `${food.sourceName} · ${food.sourceReference}`;
+    const missing = [["Protein", "proteinG"], ["Carbohydrates", "carbohydratesG"], ["Fat", "fatG"], ["Fiber", "fiberG"], ["Sugar", "sugarG"], ["Sodium", "sodiumMg"]]
+      .filter(([, key]) => nutrition[key] === null || nutrition[key] === undefined).map(([name]) => name);
+    elements.missingNote.hidden = missing.length === 0;
+    elements.missingNote.textContent = missing.length ? `${missing.join(", ")} not available from this source. Missing values are not treated as zero.` : "";
     elements.servingAdjustment.value = servingInput.quantity;
     committedServingValue = String(servingInput.quantity);
     elements.servingAdjustment.step = "any";
@@ -432,6 +441,9 @@ export function createUI(handlers) {
     elements.resultNormalizedServing.textContent = "";
     elements.resultNormalizedServing.hidden = true;
     elements.resultMatchDescription.textContent = MISSING_VALUE;
+    elements.resultSource.textContent = MISSING_VALUE;
+    elements.missingNote.textContent = "";
+    elements.missingNote.hidden = true;
     for (const output of [
       elements.resultCalories,
       elements.resultProtein,
@@ -454,6 +466,9 @@ export function createUI(handlers) {
   }
 
   function resetFoodLogStatus() {
+    elements.foodLogFeedback.hidden = true;
+    elements.viewTodayLog.hidden = true;
+    elements.foodLogFeedback.removeAttribute("data-status");
     elements.addToLog.disabled = false;
     elements.addToLog.textContent = "Add to Today's Log";
     elements.addToLog.setAttribute("aria-busy", "false");
@@ -467,11 +482,19 @@ export function createUI(handlers) {
     elements.addToLog.setAttribute("aria-busy", String(isBusy));
     if (isBusy) {
       elements.addToLog.textContent = "Adding…";
-      elements.foodLogStatus.hidden = true;
+      elements.foodLogFeedback.hidden = false;
+      elements.foodLogFeedback.dataset.status = "pending";
+      elements.foodLogStatus.dataset.status = "pending";
+      elements.foodLogStatus.textContent = "Adding to today's log…";
+      elements.foodLogStatus.hidden = false;
+      elements.viewTodayLog.hidden = true;
     }
   }
 
   function showFoodLogError(message) {
+    elements.foodLogFeedback.hidden = false;
+    elements.foodLogFeedback.dataset.status = "error";
+    elements.viewTodayLog.hidden = true;
     elements.addToLog.disabled = false;
     elements.addToLog.textContent = "Try Adding Again";
     elements.foodLogStatus.dataset.status = "error";
@@ -480,6 +503,9 @@ export function createUI(handlers) {
   }
 
   function showFoodLogSuccess(message) {
+    elements.foodLogFeedback.hidden = false;
+    elements.foodLogFeedback.dataset.status = "success";
+    elements.viewTodayLog.hidden = false;
     elements.addToLog.disabled = true;
     elements.addToLog.textContent = "Added to Today's Log";
     elements.foodLogStatus.dataset.status = "success";
@@ -578,6 +604,7 @@ export function createUI(handlers) {
   elements.analyzeAnother.addEventListener("click", handlers.onAnalyzeAnother);
   elements.changeAmount.addEventListener("click", handlers.onChangeAmount);
   elements.addToLog.addEventListener("click", handlers.onAddToLog);
+  elements.viewTodayLog.addEventListener("click", () => handlers.onViewTodayLog?.());
 
   return {
     clearAmountError,
