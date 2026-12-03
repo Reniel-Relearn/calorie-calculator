@@ -1,0 +1,123 @@
+/* D4 primary journeys use the existing D2 tokens and native form semantics. */
+.auth-shell { max-width: 36rem; padding-block: var(--space-5) var(--space-10); }
+.auth-card { padding: clamp(1.25rem, 5vw, 2.5rem); }
+.auth-heading { font-size: clamp(2rem, 7vw, 2.75rem); line-height: 1.15; }
+.auth-card > p { color: var(--color-text-muted); }
+.auth-form input { min-height: var(--control-height); }
+.auth-form .button--primary { width: 100%; }
+.auth-card .auth-links { gap: var(--space-3); }
+.auth-symbol { width: 3rem; height: 3rem; }
+
+#profile-onboarding { max-width: 48rem; }
+#profile-onboarding .profile-intro { margin-block-end: var(--space-4); }
+#profile-onboarding .profile-heading { font-size: clamp(1.75rem, 7vw, 2.5rem); }
+#profile-onboarding .profile-intro > p:last-child { max-width: 58ch; font-size: var(--font-size-small); color: var(--color-text-muted); }
+.onboarding-context { margin: 0 0 var(--space-2); color: var(--color-primary-dark); font-weight: 700; }
+.onboarding-progress { width: 100%; height: .6rem; margin-block-end: var(--space-5); accent-color: var(--color-primary); border: 0; }
+.onboarding-progress::-webkit-progress-bar { background: var(--color-border); border-radius: var(--radius-pill); }
+.onboarding-progress::-webkit-progress-value { background: var(--color-primary); border-radius: var(--radius-pill); }
+.onboarding-progress::-moz-progress-bar { background: var(--color-primary); }
+#profile-onboarding .profile-step { display: none; }
+#profile-onboarding [data-onboarding-step] h2 { font-size: 1.35rem; }
+#profile-onboarding .profile-card { padding: var(--space-5); }
+#profile-onboarding .profile-choice { min-height: 3.25rem; }
+.onboarding-actions { display: grid; grid-template-columns: minmax(0, .4fr) minmax(0, 1fr); gap: var(--space-3); }
+.profile-review__estimate { margin-block: var(--space-6) var(--space-4); font-size: clamp(2rem, 7vw, 3rem); font-weight: 800; color: var(--color-primary-dark); }
+.profile-review__values { display: grid; gap: var(--space-3); margin-block-start: var(--space-6); }
+.profile-review__values > div { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); gap: var(--space-3); padding-block-end: var(--space-3); border-block-end: 1px solid var(--color-border); }
+.profile-review__values dt { color: var(--color-text-muted); }
+.profile-review__values dd { margin: 0; overflow-wrap: anywhere; font-weight: 600; }
+#profile-submit { width: 100%; }
+
+#destination-today .profile-home { padding-block-end: 0; }
+.profile-home__intro { margin-block-end: var(--space-4); }
+.private-navigation-ready .destination-header { padding-block: var(--space-2) var(--space-4); }
+.private-navigation-ready .destination-header .eyebrow { display: none; }
+.profile-home__intro .eyebrow { display: none; }
+.profile-home__greeting { font-size: 1.2rem; margin: 0; }
+#settings-open { min-height: 2.75rem; font-size: var(--font-size-small); }
+.goal-context { padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-medium); background: var(--color-surface); }
+.goal-context summary { min-height: var(--touch-target); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); font-size: var(--font-size-small); cursor: pointer; }
+.goal-context summary::after { content: "+"; font-size: 1.2rem; }
+.goal-context[open] summary::after { content: "−"; }
+.goal-context summary > span:first-child { font-weight: 700; color: var(--color-primary-dark); }
+.goal-context > p { margin-block-end: 0; font-size: var(--font-size-small); color: var(--color-text-muted); }
+#daily-tracker { padding: 0; border: 0; box-shadow: none; background: transparent; }
+#daily-tracker .daily-tracker__header h2 { font-size: 1.2rem; }
+#daily-tracker .daily-tracker__header .eyebrow { display: none; }
+#daily-tracker .daily-tracker__header p:last-child { font-size: var(--font-size-small); }
+#daily-tracker .daily-summary,
+#daily-tracker .daily-nutrients,
+#daily-tracker .daily-foods { padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--color-surface); }
+#daily-tracker .daily-calorie-totals { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); align-items: end; }
+#daily-tracker .daily-calorie-totals > div:first-child dd { font-size: clamp(2.5rem, 11vw, 3.75rem); color: var(--color-text); }
+#daily-tracker .daily-calorie-totals > div:last-child dd { font-size: 1.3rem; color: var(--color-text-muted); }
+#daily-tracker .daily-comparison { font-size: var(--font-size-small); color: var(--color-text-muted); font-weight: 500; }
+#daily-tracker .daily-nutrient-grid { gap: 0 var(--space-4); }
+#daily-tracker .daily-nutrient-grid > div { border: 0; border-block-end: 1px solid var(--color-border); border-radius: 0; background: transparent; }
+#daily-tracker .daily-log-item { border: 0; border-block-end: 1px solid var(--color-border); border-radius: 0; padding: var(--space-4) 0; }
+#daily-tracker .daily-log-item:last-child { border-block-end: 0; }
+#daily-tracker .daily-log-item__actions .button { font-size: var(--font-size-small); }
+
+#app { max-width: 70rem; }
+#app .app-state--idle { padding: 0; box-shadow: none; border: 0; background: transparent; grid-template-columns: 1fr; grid-template-areas: none; gap: var(--space-5); }
+#app .app-state--idle > * { grid-area: auto; }
+#app .hero { padding-block: 0; }
+#app .hero h2 { font-size: clamp(1.75rem, 6vw, 2.5rem); margin-block-end: var(--space-3); }
+#app .hero__description { max-width: 52ch; }
+#app .search-form { padding: var(--space-5); border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--color-surface); gap: var(--space-3); }
+#app .search-form input { min-height: var(--control-height); }
+#app #analyze-food-button { min-height: var(--control-height); }
+#app .advanced-input { margin: 0; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-medium); background: var(--color-surface); }
+#app .advanced-input summary { min-height: var(--touch-target); }
+#app .search-help { padding: var(--space-3) 0; }
+#app .popular-searches { padding-block-start: 0; }
+#app .popular-searches h2 { font-size: 1rem; }
+#app .match-list { display: grid; grid-template-columns: 1fr; max-height: 60vh; overflow-y: auto; padding: var(--space-1); scroll-padding: var(--space-3); }
+#app .match-card { min-height: 5rem; padding: var(--space-4); box-shadow: none; }
+#app .state-panel { padding: var(--space-6); border: 1px solid var(--color-border); background: var(--color-surface); border-radius: var(--radius-large); }
+#state-success.result { width: 100%; max-width: 48rem; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: none; gap: 0; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-large); background: var(--color-surface); overflow: hidden; box-shadow: var(--shadow-soft); }
+#state-success > * { grid-area: auto; min-width: 0; }
+#state-success .success-banner { margin: 0; padding: var(--space-4) var(--space-5) 0; background: transparent; border: 0; color: var(--color-success); }
+#state-success .result__header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3); padding: var(--space-5); background: var(--color-primary-soft); }
+#state-success .result__header > div:first-child { grid-column: 1 / -1; }
+#state-success .result__header h2 { font-size: clamp(1.4rem, 5vw, 2rem); }
+#state-success .calorie-value { margin: 0; font-size: clamp(2.25rem, 10vw, 3.5rem); color: var(--color-text); }
+#state-success .calorie-value span { font-size: 1rem; }
+#state-success .serving-value { display: flex; flex-direction: column; align-items: end; justify-content: end; margin: 0; font-size: 1.15rem; color: var(--color-text-muted); }
+#state-success .result-card { margin: 0; padding: var(--space-5); border: 0; border-block-end: 1px solid var(--color-border); border-radius: 0; background: transparent; }
+#state-success .result-card--serving > h3 { display: none; }
+#state-success .serving-control { max-width: none; grid-template-columns: 3.25rem minmax(0, 1fr) auto 3.25rem; align-items: center; gap: var(--space-2); }
+#state-success .serving-control button { width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--color-surface); }
+#state-success .serving-control input { min-height: 3.25rem; appearance: textfield; }
+#state-success .serving-control input::-webkit-inner-spin-button,
+#state-success .serving-control input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+#state-success .nutrition-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-4); }
+#state-success .nutrition-list > div,
+#state-success .nutrition-list > div:first-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); padding: var(--space-3) 0; border: 0; border-block-end: 1px solid var(--color-border); border-radius: 0; background: transparent; }
+#state-success .nutrition-list dt { font-size: var(--font-size-small); color: var(--color-text-muted); }
+#state-success .nutrition-list dd { margin: 0; font-weight: 700; }
+.result-provenance { margin-block-start: var(--space-4); color: var(--color-text-muted); font-size: var(--font-size-small); }
+.result-provenance summary { display: flex; align-items: center; min-height: var(--touch-target); cursor: pointer; }
+#state-success .result-card--log { display: grid; grid-template-columns: minmax(0, 1fr); border: 0; padding-block-end: var(--space-5); gap: var(--space-4); }
+#state-success .result-card--log h3 { font-size: 1rem; }
+#state-success .result-card--log p { font-size: var(--font-size-small); margin: 0; }
+#state-success #add-to-log { width: 100%; min-width: 0; }
+.food-log-feedback { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-medium); background: var(--color-primary-soft); }
+.food-log-feedback[data-status="success"] { background: var(--color-success-soft); color: var(--color-success); }
+.food-log-feedback[data-status="error"] { background: var(--color-danger-soft); color: var(--color-danger); }
+.food-log-feedback .button { min-width: 0; font-size: var(--font-size-small); }
+#state-success .result__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); padding: 0 var(--space-5) var(--space-6); margin: 0; }
+@media (min-width: 48rem) {
+  #app .app-state--idle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #app .hero, #app .search-form, #app .advanced-input { grid-column: 1 / -1; }
+  #daily-tracker .daily-content { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "summary foods" "goal foods" "nutrients foods"; align-items: start; }
+  #daily-tracker .goal-context { grid-area: goal; }
+  #daily-tracker .daily-summary { grid-area: summary; }
+  #daily-tracker .daily-nutrients { grid-area: nutrients; }
+  #daily-tracker .daily-foods { grid-area: foods; }
+  #daily-tracker .daily-calorie-totals { grid-template-columns: 1fr; }
+}
+@media (min-width: 64rem) {
+  #daily-tracker .daily-calorie-totals { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+}

@@ -2,6 +2,9 @@ import {
   normalizeProfile,
   normalizeTarget,
 } from "../profile/profile-service.js";
+import {
+  DASHBOARD_TARGET_COLUMNS, fetchDashboardPages, normalizeDashboardTarget,
+} from "../dashboard/dashboard-data.js";
 
 function failure(code, error = null) {
   return { ok: false, code, error };
@@ -18,6 +21,22 @@ function isAuthenticationError(error) {
 
 export function createSettingsService(client) {
   return Object.freeze({
+    async loadTargetHistory(userId) {
+      if (!userId) return failure("SESSION_REQUIRED");
+      try {
+        const result = await fetchDashboardPages(() => client
+          .from("calorie_targets")
+          .select(DASHBOARD_TARGET_COLUMNS)
+          .eq("user_id", userId)
+          .order("effective_from", { ascending: false })
+          .order("id", { ascending: false }));
+        if (!result.ok) return failure(isAuthenticationError(result.error)
+          ? "SESSION_REQUIRED" : "TARGET_HISTORY_LOAD_FAILED");
+        return { ok: true, targets: result.rows.map(normalizeDashboardTarget) };
+      } catch {
+        return failure("TARGET_HISTORY_LOAD_FAILED");
+      }
+    },
     async deleteAccount({ currentPassword, confirmation, captchaToken }) {
       let result;
       try {

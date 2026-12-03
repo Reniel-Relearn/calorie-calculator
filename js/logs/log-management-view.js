@@ -15,6 +15,20 @@ function closeDialog(dialog) {
 }
 
 export function createLogManagementView(handlers) {
+  let returnFocus = null;
+  function rememberFocus(trigger) { returnFocus = trigger ?? document.activeElement; }
+  function restoreFocus() {
+    const trigger = returnFocus;
+    requestAnimationFrame(() => {
+      if (trigger?.isConnected && !trigger.closest("[hidden]")) trigger.focus();
+      else {
+        const logHeading = document.getElementById("daily-log-heading");
+        const fallback = logHeading && !logHeading.closest("[hidden]")
+          ? logHeading : document.getElementById("daily-heading");
+        if (fallback && !fallback.closest("[hidden]")) fallback.focus();
+      }
+    });
+  }
   const elements = {
     announcement: requiredElement("log-management-announcement"),
     deleteCancel: requiredElement("log-delete-cancel"),
@@ -59,16 +73,18 @@ export function createLogManagementView(handlers) {
       elements.editError.hidden = true;
       elements.editError.textContent = "";
     },
-    closeDelete: () => closeDialog(elements.deleteDialog),
-    closeEdit: () => closeDialog(elements.editDialog),
-    openDelete(log) {
+    closeDelete() { closeDialog(elements.deleteDialog); restoreFocus(); },
+    closeEdit() { closeDialog(elements.editDialog); restoreFocus(); },
+    openDelete(log, trigger) {
+      rememberFocus(trigger);
       elements.deleteError.hidden = true;
       elements.deleteError.textContent = "";
       elements.deleteName.textContent = log.foodNameSnapshot;
       openDialog(elements.deleteDialog);
       requestAnimationFrame(() => elements.deleteCancel.focus());
     },
-    openEdit(log, localFields) {
+    openEdit(log, localFields, trigger) {
+      rememberFocus(trigger);
       this.clearEditError();
       elements.editName.textContent = log.foodNameSnapshot;
       elements.editServing.textContent = `Saved serving basis: ${formatLoggedServing(log)}. The unit and source snapshot stay fixed.`;
@@ -79,6 +95,7 @@ export function createLogManagementView(handlers) {
       requestAnimationFrame(() => elements.editQuantity.focus());
     },
     reset() {
+      returnFocus = null;
       closeDialog(elements.editDialog);
       closeDialog(elements.deleteDialog);
       elements.announcement.textContent = "";
