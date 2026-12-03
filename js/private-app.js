@@ -14,6 +14,8 @@ import { createLogManagementView } from "./logs/log-management-view.js";
 import { createSettingsController } from "./settings/settings-controller.js";
 import { createSettingsService } from "./settings/settings-service.js";
 import { createSettingsView } from "./settings/settings-view.js";
+import { createTargetHistoryController } from "./settings/target-history-controller.js";
+import { createTargetHistoryView } from "./settings/target-history-view.js";
 import { createNavigationController } from "./navigation/navigation-controller.js";
 import { createNavigationView } from "./navigation/navigation-view.js";
 
@@ -25,12 +27,21 @@ export function createPrivateApplication(client, options = {}) {
   let weeklyController = null;
   let navigation = null;
   let lastSavedLog = null;
+  let targetHistory = null;
+  const settingsService = createSettingsService(client);
+  targetHistory = createTargetHistoryController({
+    service: settingsService,
+    view: createTargetHistoryView({
+      onLoad: () => targetHistory?.load(),
+      onClose: () => targetHistory?.close(),
+    }),
+  });
   const navigationView = createNavigationView({
     onNavigate: (destination) => navigation?.navigate(destination),
   });
   const dailyView = createDailyView({
-    onDeleteLog: (log) => logManagementController?.requestDelete(log),
-    onEditLog: (log) => logManagementController?.edit(log),
+    onDeleteLog: (log, trigger) => logManagementController?.requestDelete(log, trigger),
+    onEditLog: (log, trigger) => logManagementController?.edit(log, trigger),
     onNext: () => dailyController?.next(),
     onPrevious: () => dailyController?.previous(),
     onRetry: () => dailyController?.retry(),
@@ -73,7 +84,7 @@ export function createPrivateApplication(client, options = {}) {
     onSubmit: (values) => settingsController?.submit(values),
   }, options.captcha);
   settingsController = createSettingsController({
-    service: createSettingsService(client),
+    service: settingsService,
     view: settingsView,
     onAccountDeleted: options.onAccountDeleted,
     onProfileSaved: (_profile, _target, result) =>
@@ -89,7 +100,10 @@ export function createPrivateApplication(client, options = {}) {
     onChange: (destination, { focus }) => {
       if (destination === "settings") {
         if (document.getElementById("settings-panel").hidden) settingsView.resume({ focus });
-      } else settingsView.hide();
+      } else {
+        settingsView.hide();
+        targetHistory.close();
+      }
     },
   });
 
@@ -132,6 +146,7 @@ export function createPrivateApplication(client, options = {}) {
       dailyController.activate(profile);
       weeklyController.activate(profile);
       settingsController.activate(profile, target);
+      targetHistory.activate(profile);
     },
     onProfileUnavailable: () => {
       lastSavedLog = null;
@@ -141,6 +156,7 @@ export function createPrivateApplication(client, options = {}) {
       weeklyController.reset();
       logManagementController.reset();
       settingsController.reset();
+      targetHistory.reset();
     },
   });
 

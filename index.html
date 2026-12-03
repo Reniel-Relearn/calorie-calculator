@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="./css/responsive.css">
     <link rel="stylesheet" href="./css/navigation.css">
     <link rel="stylesheet" href="./css/primary-flows.css">
+    <link rel="stylesheet" href="./css/history-settings.css">
     <script type="module" src="./js/main.js"></script>
   </head>
   <body>
@@ -393,7 +394,7 @@
           <header class="daily-tracker__header">
             <div>
               <p class="eyebrow">Daily tracker</p>
-              <h2 id="daily-heading">Your day</h2>
+              <h2 id="daily-heading" tabindex="-1">Your day</h2>
               <p id="daily-date-label">Selected day</p>
             </div>
             <button class="button button--text" id="daily-today" type="button">Today</button>
@@ -508,10 +509,10 @@
           </form>
         </dialog>
 
-        <dialog class="management-dialog" id="log-delete-dialog" aria-labelledby="log-delete-heading">
+        <dialog class="management-dialog" id="log-delete-dialog" aria-labelledby="log-delete-heading" aria-describedby="log-delete-description">
           <div class="management-dialog__content">
             <h2 id="log-delete-heading">Delete food entry?</h2>
-            <p><strong id="log-delete-name">Food entry</strong> will be permanently removed from your log and totals.</p>
+            <p id="log-delete-description"><strong id="log-delete-name">Food entry</strong> will be permanently removed from your log and totals.</p>
             <p class="form-error" id="log-delete-error" role="alert" tabindex="-1" hidden></p>
             <div class="management-dialog__actions">
               <button class="button button--secondary" id="log-delete-cancel" type="button">Cancel</button>
@@ -575,6 +576,7 @@
                 <h3 id="weekly-history-heading">Monday to Sunday</h3>
                 <span>Demo nutrition dataset</span>
               </div>
+              <p class="field-help weekly-bar-key">Bars compare consumed calories across this week. The vertical mark shows each available target. Exact values are listed for every day.</p>
               <ol class="weekly-day-list" id="weekly-day-list"></ol>
             </section>
           </div>
@@ -593,7 +595,24 @@
 
           <section class="settings-account" id="settings-account" aria-label="Signed-in account"></section>
 
-          <form class="settings-form" id="settings-profile-form" novalidate>
+          <section class="settings-summary" aria-labelledby="settings-summary-heading">
+            <h3 id="settings-summary-heading">Your current estimate</h3>
+            <p class="settings-summary__target" id="settings-current-target">&mdash;</p>
+            <p id="settings-current-context"></p>
+            <p class="field-help">A starting estimate, not a weight-change prediction. Saving target-related changes starts a new effective period; earlier periods and saved food dates remain intact.</p>
+            <button class="button button--secondary" id="target-history-toggle" type="button" aria-controls="target-history" aria-expanded="false">View target history</button>
+            <section id="target-history" aria-labelledby="target-history-heading" hidden>
+              <h4 id="target-history-heading">Saved target history</h4>
+              <p id="target-history-status" role="status" aria-live="polite"></p>
+              <p class="field-help" id="target-history-zone"></p>
+              <button class="button button--secondary" id="target-history-retry" type="button" hidden>Try Again</button>
+              <ol id="target-history-list" class="target-history-list" tabindex="0" aria-label="Saved targets, newest first"></ol>
+            </section>
+          </section>
+
+          <form class="settings-form" id="settings-profile-form" aria-labelledby="settings-edit-heading" novalidate>
+            <h3 id="settings-edit-heading">Edit your profile</h3>
+            <p class="field-help">Keep your measurements and activity up to date. Review the confirmations when changing your estimated target.</p>
             <p class="form-error" id="settings-profile-error" role="alert" tabindex="-1" hidden></p>
 
             <div class="form-field form-field--full">
@@ -602,6 +621,7 @@
               <p class="field-help">Changing only your display name does not create a new calorie target.</p>
             </div>
 
+            <h4 class="settings-group-heading">Personal information &amp; measurements</h4>
             <div class="settings-form__grid">
               <div class="form-field">
                 <label for="settings-date-of-birth">Date of birth</label>
@@ -663,14 +683,20 @@
             </label>
             <p class="field-help" id="settings-directional-safety-help">Required only when a new Lose or Gain target is created. CalorieCheck does not medically screen or store this confirmation.</p>
 
-            <button class="button button--primary" id="settings-profile-submit" type="submit">Save Settings</button>
+            <button class="button button--primary" id="settings-profile-submit" type="submit" aria-describedby="settings-save-help">Save Settings</button>
+            <p class="field-help" id="settings-save-help" role="status" aria-live="polite"></p>
             <p class="settings-form__note">Changes to birth date, equation category, measurements, activity, goal, or timezone create a new effective target. Earlier target history remains unchanged.</p>
           </form>
 
           <section class="settings-danger" aria-labelledby="settings-delete-heading">
             <h3 id="settings-delete-heading">Delete account</h3>
             <p>This permanently deletes your account, profile, target history, and food logs. This action cannot be undone.</p>
-            <form id="settings-delete-form" novalidate>
+            <button class="button button--secondary" id="settings-delete-open" type="button" aria-haspopup="dialog" aria-controls="settings-delete-dialog">Review account deletion</button>
+          </section>
+          <dialog class="management-dialog" id="settings-delete-dialog" aria-labelledby="account-delete-heading" aria-describedby="account-delete-description">
+            <form class="management-dialog__content" id="settings-delete-form" novalidate>
+              <h2 id="account-delete-heading">Permanently delete account?</h2>
+              <p id="account-delete-description">Your account, profile, target history, and all food logs will be permanently deleted. There is no Undo. Confirm only if you intend to remove everything.</p>
               <p class="form-error" id="settings-delete-error" role="alert" tabindex="-1" hidden></p>
               <div class="form-field">
                 <label for="settings-current-password">Current password</label>
@@ -681,9 +707,12 @@
                 <input id="settings-delete-confirmation" name="confirmation" type="text" autocomplete="off" required aria-describedby="settings-delete-error">
               </div>
               <div class="auth-captcha" id="settings-delete-captcha" aria-label="Security verification"></div>
-              <button class="button settings-danger__button" id="settings-delete-submit" type="submit">Permanently Delete Account</button>
+              <div class="management-dialog__actions">
+                <button class="button button--secondary" id="settings-delete-cancel" type="button">Keep my account</button>
+                <button class="button settings-danger__button" id="settings-delete-submit" type="submit">Permanently Delete Account</button>
+              </div>
             </form>
-          </section>
+          </dialog>
 
           <section class="settings-estimate-disclaimer" aria-labelledby="settings-estimate-disclaimer-heading">
             <h3 id="settings-estimate-disclaimer-heading">About calorie estimates</h3>

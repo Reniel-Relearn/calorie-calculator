@@ -11,7 +11,7 @@ export function createLogManagementController({
   let selectedLog = null;
   let pending = false;
 
-  function edit(log) {
+  function edit(log, trigger) {
     if (pending) return;
     const localFields = getFoodLogLocalFields(log);
     if (!localFields) {
@@ -19,7 +19,7 @@ export function createLogManagementController({
       return;
     }
     selectedLog = log;
-    view.openEdit(log, localFields);
+    view.openEdit(log, localFields, trigger);
   }
 
   async function submitEdit(values) {
@@ -59,10 +59,10 @@ export function createLogManagementController({
     }
   }
 
-  function requestDelete(log) {
+  function requestDelete(log, trigger) {
     if (pending) return;
     selectedLog = log;
-    view.openDelete(log);
+    view.openDelete(log, trigger);
   }
 
   async function confirmDelete() {

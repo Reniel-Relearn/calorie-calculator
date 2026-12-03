@@ -1,7 +1,7 @@
 # V2-D4 Primary Mobile Flows
 
 **Date:** 2026-12-01 (Asia/Manila)
-**Status:** Locally approved by the user on 2026-12-01; commit/push explicitly authorized. Staging acceptance pending. Not DONE.
+**Status:** DONE - staging passed per user confirmation on 2026-12-03. Committed/pushed as `b77b3a3` (`Revise V2 primary mobile flows`); all five PR checks passed and the Ready preview smoke returned HTTP 200. Hosted functional acceptance is human-reported.
 **Prerequisite:** User confirmed D3 staging passed and authorized D4 on 2026-12-01. D3 commit `26e5d7d` was pushed with all five PR checks passing; the stable design-branch preview is the hosted review origin.
 
 ## Local review
@@ -12,7 +12,7 @@ Use an existing local account or create one. Hosted accounts do not automaticall
 
 http://127.0.0.1:56324/
 
-Vite and the local stack are running for review. The user approved D4 locally and explicitly authorized commit/push on 2026-12-01. Hosted staging acceptance remains pending; no merge, production deployment or remote migration is authorized.
+D4 local review was approved on 2026-12-01 and staging acceptance was confirmed on 2026-12-03. D5 is now authorized. The local stack may be used for subsequent design review; no production merge/deployment or remote migration is authorized.
 
 ## Implemented scope
 
@@ -100,14 +100,6 @@ The normal tracked setup remains authoritative for fresh checkouts and hosted bu
 
 ## Human review / next phase
 
-1. Local review was approved by the user on 2026-12-01: auth/recovery, onboarding progression/review, Today, Analyze and saved-log feedback are ready for staging review.
-2. Commit/push the approved D4 files as explicitly authorized, excluding third-party reference PDFs and temporary local configuration.
-3. After CI/preview checks, use the stable design-branch URL already configured in Supabase/Turnstile for authenticated staging review:
+D4 local review was approved on 2026-12-01. Commit `b77b3a3` (`Revise V2 primary mobile flows`) was pushed, all five PR checks passed, and the stable branch preview was Ready with HTTP 200 and guarded D4 markup.
 
-https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
-
-Use this stable branch alias after the D4 preview is Ready. Do not add a new per-deployment auth hostname merely to review each phase.
-
-4. Confirm D4 staging acceptance before authorizing D5: Weekly presentation, Settings/profile management/target history, log correction/deletion and account-data controls. D6 follows with integrated design verification. No D5 implementation began here.
-
-Authorized commit message: `Revise V2 primary mobile flows`.
+The user confirmed D4 staging acceptance and authorized D5 on 2026-12-03. Hosted functional acceptance is human-reported. D5 evidence and review actions are in [V2_HISTORY_SETTINGS_REVISION.md](V2_HISTORY_SETTINGS_REVISION.md). D6 follows only after D5 local/staging acceptance and explicit authorization. No production merge/deployment is authorized by this D4 closeout.

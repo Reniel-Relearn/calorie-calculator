@@ -2,10 +2,10 @@
 
 **Current Version:** V2
 
-**Current Program:** V2 design integration / V2-D4 staging primary-flow review
+**Current Program:** V2 design integration / V2-D5 staging history/settings/data-control review
 
-**Current Status:** BLOCKED - USER ACTION REQUIRED: D4 STAGING ACCEPTANCE. D3 staging passed per user confirmation on 2026-12-01. D4 is implemented, verified and locally approved by the user on 2026-12-01, with commit/push explicitly authorized. Staging acceptance remains pending; not DONE.
-**Next Phase after D4 acceptance:** V2-D5 - Weekly, Settings, and Data-Control Revision (not started)
+**Current Status:** BLOCKED - USER ACTION REQUIRED: D5 STAGING ACCEPTANCE. D4 staging passed per user confirmation on 2026-12-03. D5 is implemented, locally verified and user-approved on 2026-12-03, with commit/push explicitly authorized. Staging acceptance remains pending; not DONE.
+**Next Phase after D5 acceptance:** V2-D6 - Integrated Design Verification and Approval (not started)
 
 ## Completed Baseline
 
@@ -70,13 +70,26 @@ Verified on 2026-11-23:
 
 ## Current Blockers / Human Actions
 
-D3 is DONE: user confirmed staging passed on 2026-12-01 and authorized D4. D3 commit `26e5d7d` is pushed, all five PR checks passed, and its Ready preview served the expected guarded shell. The stable design-branch hostname is the consistent authenticated staging review origin.
+D4 is DONE: the user confirmed staging passed and authorized D5 on 2026-12-03. D4 commit `b77b3a3` is pushed; all five PR checks and Ready preview smoke passed. Hosted functional acceptance is human-reported.
 
-- D4 local review is approved by the user on 2026-12-01, with explicit commit/push authorization. Local review remains available at http://localhost:5173/?view=today; local confirmation mail is at http://127.0.0.1:56324/.
-- Vite and local Supabase are running using ignored alternate-port configuration because Windows reserved the normal ports. Tracked Supabase configuration and `.env.local` are unchanged; data was not reset. Exact restart/test commands and limitations are in [V2_PRIMARY_FLOWS_REVISION.md](V2_PRIMARY_FLOWS_REVISION.md).
-- Commit/push is authorized. After CI/preview checks pass, review staging at https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ and confirm acceptance before authorizing D5.
-- The approved D4 files are authorized for commit/push. Research PDFs and temporary local configuration remain excluded. No merge, remote migration or production deployment is authorized.
-- Backup-factor enrollment remains recommended, not a design blocker. Prior Advisor findings and professional-review limitations remain recorded in `V2_G3_STAGING_VERIFICATION.md` and ADR-032.
+- D5 local review was approved by the user on 2026-12-03. Local review remains available: http://localhost:5173/?view=week and http://localhost:5173/?view=settings. Use a local account; hosted accounts are separate. Local confirmation/recovery mail: http://127.0.0.1:56324/.
+- The development server and preserved local Supabase stack are running. The documented ignored alternate-port configuration is reused; tracked config and environment files are unchanged. No database reset occurred.
+- Commit/push is explicitly authorized. After PR checks and Ready preview pass, review https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ and confirm staging acceptance before authorizing D6.
+- The reviewed D5 files are authorized for commit/push. Research PDFs, test screenshots/logs and temporary local configuration remain excluded. No remote migration, merge or production deployment occurred.
+- Backup-factor enrollment remains recommended, not a design blocker. Advisor/professional-review limitations remain recorded in `V2_G3_STAGING_VERIFICATION.md` and ADR-032.
+
+## V2-D5 Evidence
+
+- Weekly CSS bars derive from the same semantic seven-day summary, with a common scale, non-color target mark, exact text, no future-day bars and preserved partial/missing-target/average semantics.
+- Grouped Settings/current estimate, explicit read-only effective target history with owner-filtered, stable ordered, five-page bounded reads; loading/empty/error/retry/session states and stale-response invalidation. No history mutation, private IDs or input snapshots displayed.
+- Required fields/confirmations gate Settings Save. Existing atomic name-only versus target-affecting save rules, failed-save input retention and bottommost estimate disclaimer remain intact.
+- Existing edit/delete dialogs retain captured context, failure/retry and both-date refresh. Explicit return-focus targets and durable Today fallback handle removed/rerendered rows.
+- Separate account-deletion dialog has safe initial focus/cancel, pending guards and cleared password/confirmation on exit. Exact confirmation, current password, hosted CAPTCHA, protected deletion, server throttle and signed-out completion remain authoritative.
+- `npm.cmd run check`: 153 tests passed; 113-module build passed; npm audit 0 vulnerabilities; security scan passed. Five new tests cover bar semantics and bounded/owner-scoped history/error/stale-response behavior.
+- Full real local browser journey passed against both development and the compiled Vite artifact, including settings/history failures and retry, name-only history preservation, edit/delete validation/pending/cancel/failure/refresh, focus return, account-dialog cancellation, simulated HTTP 429 guidance, wrong password and real disposable-account deletion.
+- Development-only synthetic rendering fixtures passed for dense/partial/above-target/upcoming weeks and empty/session-required/unavailable/long escaped history. These fixtures are never persisted. Page and open-dialog content reflow passed 320/390/768/1280 widths and 200% root text scaling; ignored phone/desktop captures inspected.
+- Hosted D5 acceptance, real-device soft keyboards/notches, dedicated assistive technology, full 400%/contrast/browser matrix and live throttle/load testing are not claimed. Integrated design coverage remains D6; P10/P11 retain security/browser QA.
+- No food/target algorithm, nutrition data, dependency, schema/RPC/policy or remote provider change. Exact file list/review instructions: [V2_HISTORY_SETTINGS_REVISION.md](V2_HISTORY_SETTINGS_REVISION.md).
 
 ## V2-D4 Evidence
 
@@ -85,8 +98,8 @@ D3 is DONE: user confirmed staging passed on 2026-12-01 and authorized D4. D3 co
 - View today's log appears after confirmed save only, selects the current profile-local day and focuses refreshed log/error context. Captured-date differences have explicit explanatory text.
 - `npm.cmd run check`: 148 tests passed, 110-module build passed, npm audit zero vulnerabilities, security scan passed. D2 specimen browser suite: all 16 grouped checks passed.
 - Real local browser journey passed: five-stage progression, no intermediate onboarding RPC, failed final Save and retry, all calculator states, serving and Advanced Input, log-write failure/retry, View today's log, Today failure/retry/missing target and prior auth/navigation/settings/edit/delete/account-deletion regressions.
-- The same full journey passed against the compiled Vite artifact locally. Vite development mode was restored for review; no hosted D4 deployment occurred.
-- Onboarding stages and match/amount/result panels passed four responsive widths and 200% root text scaling. Small-phone first-view consumed-calorie visibility and dominance were asserted. Local settled screenshots were inspected; hosted D4 acceptance, real-device/assistive technology, actual midnight and Firefox/Safari are not claimed.
+- The same full journey passed against the compiled Vite artifact locally. D4 subsequently shipped to the branch preview as `b77b3a3`; all five checks and hosted smoke passed, and the user confirmed staging acceptance on 2026-12-03.
+- Onboarding stages and match/amount/result panels passed four responsive widths and 200% root text scaling. Small-phone first-view consumed-calorie visibility and dominance were asserted. Local settled screenshots were inspected; hosted D4 acceptance is user-reported; real-device/assistive technology, actual midnight and Firefox/Safari are not claimed.
 - Week/Settings detail and management revision remain D5; integrated design QA remains D6. No domain engine, dataset, service, migration, provider or dependency changes.
 
 ## V2-D3 Evidence
@@ -127,9 +140,9 @@ D3 is DONE: user confirmed staging passed on 2026-12-01 and authorized D4. D3 co
 5. V2-G1 — **DONE LOCALLY; UNIT/REGRESSION VERIFIED**
 6. V2-G2 — **STAGING MIGRATION APPLIED; LOCAL/REMOTE LEDGERS MATCH; REMOTE LINT PASSED**
 7. V2-G3 — **DONE — STAGING CHECKLIST PASSED, USER-CONFIRMED 2026-11-23**
-8. V2-D1 — **DONE — USER-APPROVED/PUSHED**; V2-D2 **DONE - STAGING PASSED**; V2-D3 **DONE - STAGING PASSED**; V2-D4 **LOCALLY APPROVED - STAGING ACCEPTANCE PENDING**; V2-D5 through V2-D6 **NOT STARTED**
+8. V2-D1 — **DONE — USER-APPROVED/PUSHED**; V2-D2 **DONE - STAGING PASSED**; V2-D3 **DONE - STAGING PASSED**; V2-D4 **DONE - STAGING PASSED**; V2-D5 **LOCALLY APPROVED - STAGING ACCEPTANCE PENDING**; V2-D6 **NOT STARTED**
 9. V2-P10 onward — **NOT STARTED**
 
 ## Next Intended Action
 
-Commit/push the locally approved D4 work as explicitly requested. Verify CI/preview readiness, then obtain staging acceptance using the existing stable branch URL. D5 starts only after review and authorization. Review instructions, files, evidence and the temporary local-port workaround are in [V2_PRIMARY_FLOWS_REVISION.md](V2_PRIMARY_FLOWS_REVISION.md).
+Commit/push D5 as explicitly requested after local user approval. Verify all PR checks and preview readiness, then obtain staging acceptance on the consistent branch URL. D6 starts only after review and authorization. See [V2_HISTORY_SETTINGS_REVISION.md](V2_HISTORY_SETTINGS_REVISION.md).

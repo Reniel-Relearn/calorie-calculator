@@ -474,6 +474,7 @@ async function run() {
       for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1280, 800]]) {
         await page.setViewport(width, height);
         assert.equal(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${name} overflow at ${width}`);
+        assert.equal(await page.evaluate('[...document.querySelectorAll("dialog[open]")].every(dialog => dialog.scrollWidth <= dialog.clientWidth + 1)'), true, `${name} dialog overflow at ${width}`);
       }
       await page.setViewport(390, 844);
       await page.evaluate('document.documentElement.style.fontSize = "32px"; true');
@@ -620,7 +621,7 @@ async function run() {
       assert.equal(
         await page.evaluate(`[
           ...document.querySelectorAll('#daily-tracker button, #daily-tracker input, #daily-tracker a.button')
-        ].filter((control) => !control.closest('[hidden]'))
+        ].filter((control) => !control.closest('[hidden]') && control.getClientRects().length > 0)
           .every((control) => {
             const rect = control.getBoundingClientRect();
             return rect.height >= 44 && rect.width >= 44;
@@ -632,7 +633,7 @@ async function run() {
       assert.equal(
         await page.evaluate(`[
           ...document.querySelectorAll('#weekly-tracker button')
-        ].filter((control) => !control.closest('[hidden]'))
+        ].filter((control) => !control.closest('[hidden]') && control.getClientRects().length > 0)
           .every((control) => {
             const rect = control.getBoundingClientRect();
             return rect.height >= 44 && rect.width >= 44;
@@ -711,7 +712,7 @@ async function run() {
       );
       assert.equal(
         await page.evaluate(`[...document.querySelectorAll('#settings-panel button, #settings-panel input')]
-          .filter((control) => !control.closest('[hidden]'))
+          .filter((control) => !control.closest('[hidden]') && control.getClientRects().length > 0)
           .every((control) => {
             const target = ['radio', 'checkbox'].includes(control.type)
               ? control.closest('label')
@@ -791,6 +792,69 @@ async function run() {
       ),
     );
     assert.equal(gainTarget > maintenanceTarget, true);
+
+    // D5: real owner history, name-only preservation, failure/retry and management layouts.
+    await click(page, '#primary-navigation [data-navigate="settings"]');
+    assert.equal(await page.evaluate('document.querySelector("#settings-current-target").textContent.includes("kcal/day")'), true);
+    await click(page, '#target-history-toggle');
+    await page.waitFor('document.querySelectorAll("#target-history-list > li").length === 4', 'History did not show onboarding, measurement, Lose and Gain targets.');
+    assert.equal(await page.evaluate('document.querySelector("#target-history-list li").textContent.includes("Gain Weight")'), true);
+    await verifyPrimaryReflow('d5-settings-history');
+    await page.capture('d5-settings-history');
+    await setForm(page, { '#settings-display-name': '' });
+    assert.equal(await page.evaluate('document.querySelector("#settings-profile-submit").disabled'), true);
+    await setForm(page, { '#settings-display-name': 'Renamed Local Reviewer' });
+    assert.equal(await page.evaluate('document.querySelector("#settings-profile-submit").disabled'), false);
+    await page.evaluate(`(() => {
+      const original = window.fetch;
+      window.__d5FailSettingsOnce = true;
+      window.fetch = async (...args) => {
+        const url = typeof args[0] === 'string' ? args[0] : args[0].url;
+        if (url.includes('/rpc/update_profile_settings') && window.__d5FailSettingsOnce) {
+          window.__d5FailSettingsOnce = false; throw new TypeError('Controlled local failure');
+        }
+        return original(...args);
+      };
+      return true;
+    })()`);
+    await click(page, '#settings-profile-submit');
+    await waitForVisible(page, '#settings-profile-error');
+    assert.equal(await page.evaluate('document.querySelector("#settings-display-name").value'), 'Renamed Local Reviewer');
+    await page.capture('d5-settings-error');
+    await click(page, '#settings-profile-submit');
+    await page.waitFor('document.querySelector("#settings-panel").hidden', 'Name-only retry did not complete.');
+    await click(page, '#primary-navigation [data-navigate="settings"]');
+    await click(page, '#target-history-toggle');
+    await page.waitFor('document.querySelectorAll("#target-history-list > li").length === 4', 'Name-only edit changed target history.');
+    await click(page, '#target-history-toggle');
+    await page.evaluate(`(() => {
+      const original = window.fetch;
+      window.__d5FailHistoryOnce = true;
+      window.fetch = async (...args) => {
+        const url = new URL(typeof args[0] === 'string' ? args[0] : args[0].url);
+        if (url.pathname.endsWith('/calorie_targets') && url.searchParams.get('order')?.includes('id.desc') && window.__d5FailHistoryOnce) {
+          window.__d5FailHistoryOnce = false;
+          return new Response(JSON.stringify({code:'LOCAL_TEST_FAILURE'}), {status:400, headers:{'Content-Type':'application/json'}});
+        }
+        return original(...args);
+      };
+      return true;
+    })()`);
+    await click(page, '#target-history-toggle');
+    await waitForVisible(page, '#target-history-retry');
+    assert.equal(await page.evaluate('document.querySelectorAll("#target-history-list > li").length'), 0);
+    await page.capture('d5-history-error');
+    await click(page, '#target-history-retry');
+    await page.waitFor('document.querySelectorAll("#target-history-list > li").length === 4', 'Target history retry did not recover.');
+    await setForm(page, {'#settings-weight-kg': '75'});
+    assert.equal(await page.evaluate('document.querySelector("#settings-profile-submit").disabled'), true);
+    // Navigation preserves the in-memory settings draft; refresh restores canonical data.
+    await click(page, '#settings-close');
+    await click(page, '#primary-navigation [data-navigate="settings"]');
+    // Navigation preserves settings drafts; a full reload restores canonical values.
+    await page.navigate(APP_URL + '?view=settings');
+    await waitForVisible(page, '#settings-panel', 15000);
+
 
     await click(page, '[data-navigate="analyze"]');
     // D4 calculator state matrix, real UI controls and unchanged domain behavior.
@@ -947,11 +1011,45 @@ async function run() {
       "document.querySelector('#log-edit-dialog').open",
       "The edit-entry dialog did not open.",
     );
+
+    await verifyPrimaryReflow('d5-log-edit');
+    await page.capture('d5-log-edit');
+    await setForm(page, { '#log-edit-quantity': '0' });
+    await click(page, '#log-edit-submit');
+    await waitForVisible(page, '#log-edit-error');
+    await page.evaluate(`(() => {
+      const original = window.fetch;
+      window.__d5FailEditOnce = true;
+      window.__d5FailDeleteOnce = true;
+      window.fetch = async (...args) => {
+        const url = typeof args[0] === 'string' ? args[0] : args[0].url;
+        if (url.includes('/rpc/update_food_log') && window.__d5FailEditOnce) {
+          window.__d5FailEditOnce = false;
+          await new Promise(resolve => setTimeout(resolve, 800));
+          throw new TypeError('Controlled local edit failure');
+        }
+        if (url.includes('/food_logs?') && args[1]?.method === 'DELETE' && window.__d5FailDeleteOnce) {
+          window.__d5FailDeleteOnce = false;
+          await new Promise(resolve => setTimeout(resolve, 800));
+          throw new TypeError('Controlled local delete failure');
+        }
+        return original(...args);
+      };
+      return true;
+    })()`);
     await setForm(page, {
       "#log-edit-quantity": "2",
       "#log-edit-date": previousDate,
       "#log-edit-time": "12:00",
     });
+
+    await click(page, '#log-edit-submit');
+    await page.waitFor('document.querySelector("#log-edit-submit").disabled', 'Edit pending controls were not disabled.');
+    await page.evaluate('document.querySelector("#log-edit-dialog").dispatchEvent(new Event("cancel", {cancelable:true})); true');
+    assert.equal(await page.evaluate('document.querySelector("#log-edit-dialog").open'), true);
+    await waitForVisible(page, '#log-edit-error');
+    assert.equal(await page.evaluate('document.querySelector("#log-edit-quantity").value'), '2');
+    await page.capture('d5-log-edit-error');
     await click(page, "#log-edit-submit");
     await page.waitFor(
       "!document.querySelector('#log-edit-dialog').open && !document.querySelector('#daily-empty').hidden && document.querySelector('#daily-calories').textContent === '0 kcal'",
@@ -975,12 +1073,23 @@ async function run() {
       "document.querySelector('#log-delete-dialog').open",
       "The delete-entry confirmation did not open.",
     );
+    await verifyPrimaryReflow('d5-log-delete');
+    await page.capture('d5-log-delete');
+    assert.equal(await page.evaluate('document.activeElement.id'), 'log-delete-cancel');
     await click(page, "#log-delete-cancel");
+    await page.waitFor('document.activeElement.getAttribute("aria-label") === "Delete Cooked White Rice"', 'Cancel did not return focus to its invoking action.');
     assert.equal(
       await page.evaluate("document.querySelectorAll('#daily-log-list > li').length"),
       1,
     );
     await click(page, '#daily-log-list button[aria-label="Delete Cooked White Rice"]');
+
+    await click(page, '#log-delete-confirm');
+    await page.waitFor('document.querySelector("#log-delete-confirm").disabled', 'Delete pending controls were not disabled.');
+    await page.evaluate('document.querySelector("#log-delete-dialog").dispatchEvent(new Event("cancel", {cancelable:true})); true');
+    assert.equal(await page.evaluate('document.querySelector("#log-delete-dialog").open'), true);
+    await waitForVisible(page, '#log-delete-error');
+    await page.capture('d5-log-delete-error');
     await click(page, "#log-delete-confirm");
     await page.waitFor(
       "!document.querySelector('#log-delete-dialog').open && !document.querySelector('#daily-empty').hidden && document.querySelector('#daily-calories').textContent === '0 kcal'",
@@ -1019,6 +1128,83 @@ async function run() {
       "Current-week navigation did not restore the weekly history.",
     );
 
+
+    await verifyPrimaryReflow('d5-week');
+    await page.capture('d5-week');
+    assert.equal(await page.evaluate('[...document.querySelectorAll("#weekly-day-list > li")].every(row => row.classList.contains("weekly-day--future") ? !row.querySelector(".weekly-bar") : row.querySelector(".weekly-bar")?.getAttribute("aria-hidden") === "true")'), true);
+    await page.evaluate(`(() => {
+      const original = window.fetch;
+      window.__d5WeekFailOnce = true;
+      window.fetch = async (...args) => {
+        const url = typeof args[0] === 'string' ? args[0] : args[0].url;
+        if (url.includes('/food_logs?') && url.includes('local_date=gte') && window.__d5WeekFailOnce) {
+          window.__d5WeekFailOnce = false;
+          return new Response(JSON.stringify({code:'LOCAL_TEST_FAILURE'}), {status:400, headers:{'Content-Type':'application/json'}});
+        }
+        return original(...args);
+      };
+      return true;
+    })()`);
+    await click(page, '#weekly-previous');
+    await waitForVisible(page, '#weekly-error');
+    await page.capture('d5-week-error');
+    await click(page, '#weekly-retry');
+    await waitForVisible(page, '#weekly-content');
+    await waitForVisible(page, '#weekly-empty');
+    assert.equal(await page.evaluate('document.querySelectorAll("#weekly-day-list > li").length'), 7);
+    await page.capture('d5-week-empty');
+
+    if (process.env.AUTH_TEST_RENDER_FIXTURES === '1') {
+      // Presentation-only synthetic fixtures. No record is sent to Supabase.
+      await page.evaluate(`(async () => {
+        const {createWeeklyView} = await import('/js/dashboard/weekly-view.js');
+        const {buildWeeklySummary} = await import('/js/dashboard/weekly-summary.js');
+        const logs = Array.from({length:100}, (_, i) => ({
+          localDate: i < 50 ? '2026-12-02' : '2026-12-03', caloriesKcal: 70,
+          proteinG:null, carbohydratesG:0, fatG:0, fiberG:null, sugarG:null, sodiumMg:null
+        }));
+        const summary = buildWeeklySummary({
+          logs, targets:[{targetKcal:2000, effectiveFrom:'2026-12-02T00:00:00Z', effectiveTo:null}],
+          selectedWeekStart:'2026-11-30', timezoneName:'Asia/Manila', now:new Date('2026-12-03T04:00:00Z')
+        });
+        const noop = () => {};
+        createWeeklyView({onPrevious:noop,onNext:noop,onCurrent:noop,onRetry:noop}).showSummary(summary);
+        return true;
+      })()`);
+      assert.equal(await page.evaluate('document.querySelector("#weekly-average-note").textContent.includes("2 of those days")'), true);
+      assert.equal(await page.evaluate('document.querySelector("#weekly-day-list li:nth-child(3)").textContent.includes("above target")'), true);
+      assert.equal(await page.evaluate('document.querySelectorAll("#weekly-day-list .weekly-bar__target").length'), 2);
+      assert.equal(await page.evaluate('document.querySelectorAll("#weekly-day-list .weekly-day--future").length'), 3);
+      await verifyPrimaryReflow('d5-fixture-dense-partial-week');
+      await page.capture('d5-fixture-dense-partial-week');
+      await page.setViewport(1280,800);
+      await page.capture('d5-fixture-dense-partial-week-desktop');
+      await page.setViewport(390,844);
+      await click(page, '#primary-navigation [data-navigate="settings"]');
+      await page.evaluate(`(async () => {
+        const {createTargetHistoryView} = await import('/js/settings/target-history-view.js');
+        const noop = () => {};
+        const view = createTargetHistoryView({onLoad:noop,onClose:noop});
+        view.showHistory([], 'Asia/Manila');
+        if (!document.querySelector('#target-history-status').textContent.includes('No saved')) throw new Error('Empty history message missing');
+        view.showError(true);
+        if (!document.querySelector('#target-history-retry').hidden) throw new Error('Session-required history must not offer retry');
+        view.showHistory(Array.from({length:30}, (_, i) => ({
+          goalType: i % 2 ? 'maintain' : 'lose', targetKcal: i===1 ? null : 2000,
+          methodology:i===2 ? '<img src=x onerror=alert(1)>'.repeat(8) : 'nasem-dri-energy-2023-directional-sepv',
+          methodologyVersion:'1.0.0', effectiveFrom:'2026-12-01T04:00:00Z', effectiveTo:i ? '2026-12-02T04:00:00Z' : null
+        })), 'Asia/Manila');
+        return true;
+      })()`);
+      assert.equal(await page.evaluate('document.querySelectorAll("#target-history-list img").length'), 0);
+      assert.equal(await page.evaluate('document.querySelectorAll("#target-history-list > li").length'), 30);
+      await verifyPrimaryReflow('d5-fixture-long-history');
+      await page.evaluate('document.querySelector("#target-history").scrollIntoView({block:"start"}); true');
+      await page.capture('d5-fixture-long-history');
+      await page.setViewport(1280,800);
+      await page.capture('d5-fixture-long-history-desktop');
+      await page.setViewport(390,844);
+    }
     await page.navigate(APP_URL);
     await waitForVisible(page, "#protected-app", 15_000);
     await waitForVisible(page, "#profile-home", 15_000);
@@ -1121,10 +1307,43 @@ async function run() {
     await waitForVisible(page, "#profile-home");
 
     await click(page, '#primary-navigation [data-navigate="settings"]');
+
+    await click(page, '#settings-delete-open');
+    await page.waitFor('document.querySelector("#settings-delete-dialog").open', 'Account confirmation did not open.');
+    assert.equal(await page.evaluate('document.activeElement.id'), 'settings-delete-cancel');
+    assert.equal(await page.evaluate('document.querySelector("#settings-delete-submit").disabled'), true);
+    await verifyPrimaryReflow('d5-account-delete');
+    await page.capture('d5-account-delete');
+    await click(page, '#settings-delete-cancel');
+    assert.equal(await page.evaluate('document.activeElement.id'), 'settings-delete-open');
+
+    await click(page, '#settings-delete-open');
+    await page.evaluate(`(() => {
+      const original = window.fetch;
+      window.__d5ThrottleOnce = true;
+      window.fetch = async (...args) => {
+        const url = typeof args[0] === 'string' ? args[0] : args[0].url;
+        if (url.includes('/functions/v1/delete-account') && window.__d5ThrottleOnce) {
+          window.__d5ThrottleOnce = false;
+          await new Promise(resolve => setTimeout(resolve, 800));
+          return new Response(JSON.stringify({error:'rate_limited'}), {status:429, headers:{'Content-Type':'application/json'}});
+        }
+        return original(...args);
+      };
+      return true;
+    })()`);
     await setForm(page, {
       "#settings-current-password": "incorrect-password",
       "#settings-delete-confirmation": "DELETE",
     });
+
+    await click(page, '#settings-delete-submit');
+    await page.waitFor('document.querySelector("#settings-delete-cancel").disabled', 'Account deletion did not lock pending controls.');
+    await page.evaluate('document.querySelector("#settings-delete-dialog").dispatchEvent(new Event("cancel", {cancelable:true})); true');
+    assert.equal(await page.evaluate('document.querySelector("#settings-delete-dialog").open'), true);
+    await waitForVisible(page, '#settings-delete-error', 15000);
+    assert.equal(await page.evaluate('document.querySelector("#settings-delete-error").textContent.includes("15 minutes")'), true);
+    await page.capture('d5-account-throttled');
     await click(page, "#settings-delete-submit");
     await waitForVisible(page, "#settings-delete-error", 15_000);
     assert.equal(
@@ -1157,11 +1376,11 @@ async function run() {
     await waitForVisible(page, "#auth-error");
     assert.equal(await page.evaluate("document.querySelector('#protected-app').hidden"), true);
 
-    console.log("Local integration passed: five-stage onboarding/review with no intermediate writes and safe retry, seven calculator states/serving/Advanced Input, explicit log retry and View today navigation, guarded four-destination navigation, Back/Forward, refresh, keyboard/phone/desktop shell, signup, confirmation, onboarding, Maintain/Lose/Gain target settings, captured-snapshot log edit/delete, daily and weekly refresh, protected account deletion, session restoration, password recovery, and bad-link handling.");
+    console.log("Local integration passed: D5 owner target-history/retry/name-only preservation, settings validation/save retry, account-dialog cancel/focus; five-stage onboarding/review with no intermediate writes and safe retry, seven calculator states/serving/Advanced Input, explicit log retry and View today navigation, guarded four-destination navigation, Back/Forward, refresh, keyboard/phone/desktop shell, signup, confirmation, onboarding, Maintain/Lose/Gain target settings, captured-snapshot log edit/delete, daily and weekly refresh, protected account deletion, session restoration, password recovery, and bad-link handling.");
   } catch (error) {
-    await page.capture('d4-failure');
+    await page.capture('d5-failure');
     const messages = await page.evaluate('[...document.querySelectorAll("[role=alert]")].filter(el => !el.closest("[hidden]")).map(el => el.textContent).join(" | ")');
-    throw new Error(`${error.message} Visible feedback: ${messages}`);
+    throw new Error(`${error.message} Visible feedback: ${messages}`, { cause: error });
   } finally {
     await page.close();
   }

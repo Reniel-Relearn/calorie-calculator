@@ -1,3 +1,7 @@
+import { goalLabel, methodLabel, formatEffectiveTime } from "./target-history-view.js";
+import { validateProfileInput } from "../profile/profile-validation.js";
+import { hasTargetAffectingProfileChanges } from "./settings-validation.js";
+
 const PROFILE_FIELD_IDS = Object.freeze({
   activityCategory: "settings-activity-inactive",
   dateOfBirth: "settings-date-of-birth",
@@ -50,6 +54,9 @@ export function createSettingsView(handlers, captcha) {
   const elements = {
     close: requiredElement("settings-close"),
     deleteConfirmation: requiredElement("settings-delete-confirmation"),
+    deleteDialog: requiredElement("settings-delete-dialog"),
+    deleteOpen: requiredElement("settings-delete-open"),
+    deleteCancel: requiredElement("settings-delete-cancel"),
     deleteError: requiredElement("settings-delete-error"),
     deleteForm: requiredElement("settings-delete-form"),
     deletePassword: requiredElement("settings-current-password"),
@@ -61,6 +68,36 @@ export function createSettingsView(handlers, captcha) {
     profileForm: requiredElement("settings-profile-form"),
     profileSubmit: requiredElement("settings-profile-submit"),
   };
+  let currentProfile = null;
+  let profileBusy = false;
+  let deleteBusy = false;
+
+  function refreshAvailability() {
+    if (profileBusy) {
+      elements.profileSubmit.disabled = true;
+      requiredElement("settings-save-help").textContent = "Saving your settings…";
+    } else {
+      const values = formValues(elements.profileForm);
+      const validation = currentProfile && validateProfileInput(values, {
+        requireEligibilityConfirmation: hasTargetAffectingProfileChanges(currentProfile, values),
+      });
+      const nativeValid = [...elements.profileForm.elements].every(field => !field.validity || field.validity.valid);
+      elements.profileSubmit.disabled = !validation?.ok || !nativeValid;
+      requiredElement("settings-save-help").textContent = !validation?.ok
+        ? (validation?.errors[validation.firstField] ?? "Complete the required profile fields.")
+        : !nativeValid ? "Check the field format and supported range." : "Required fields are complete. Saving revalidates the estimate.";
+    }
+    elements.deleteSubmit.disabled = deleteBusy || !elements.deletePassword.value
+      || elements.deleteConfirmation.value !== "DELETE";
+  }
+  function closeDeletion({ focus = false } = {}) {
+    if (elements.deleteDialog.open) elements.deleteDialog.close();
+    captcha.reset("delete");
+    elements.deleteForm.reset();
+    clearErrors(elements.deleteError, elements.deleteForm);
+    refreshAvailability();
+    if (focus && !elements.panel.closest("[hidden]")) elements.deleteOpen.focus();
+  }
 
   function clearErrors(errorElement, form) {
     errorElement.hidden = true;
@@ -80,6 +117,23 @@ export function createSettingsView(handlers, captcha) {
   }
 
   elements.open.addEventListener("click", handlers.onOpen);
+  elements.profileForm.addEventListener("input", refreshAvailability);
+  elements.profileForm.addEventListener("change", refreshAvailability);
+  elements.deleteForm.addEventListener("input", refreshAvailability);
+  elements.deleteOpen.addEventListener("click", () => {
+    if (deleteBusy || profileBusy) return;
+    closeDeletion();
+    elements.deleteDialog.showModal();
+    captcha.prepare("delete");
+    elements.deleteCancel.focus();
+  });
+  elements.deleteCancel.addEventListener("click", () => {
+    if (!deleteBusy) closeDeletion({ focus: true });
+  });
+  elements.deleteDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    if (!deleteBusy) closeDeletion({ focus: true });
+  });
   elements.close.addEventListener("click", handlers.onClose);
   elements.profileForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -100,50 +154,60 @@ export function createSettingsView(handlers, captcha) {
       clearErrors(elements.profileError, elements.profileForm),
     getDeleteCaptchaToken: () => captcha.getToken("delete"),
     close() {
-      captcha.reset("delete");
+      closeDeletion();
       elements.panel.hidden = true;
       elements.open.setAttribute("aria-expanded", "false");
       if (handlers.onClosed) handlers.onClosed();
       else elements.open.focus();
     },
     hide() {
-      captcha.reset("delete");
+      closeDeletion();
       elements.panel.hidden = true;
       elements.open.setAttribute("aria-expanded", "false");
       elements.deletePassword.value = "";
       elements.deleteConfirmation.value = "";
     },
-    open(profile) {
-      this.setProfile(profile);
+    open(profile, target) {
+      this.setProfile(profile, target);
       this.resume();
     },
     resume({ focus = true } = {}) {
       elements.panel.hidden = false;
       elements.open.setAttribute("aria-expanded", "true");
-      captcha.prepare("delete");
       requestAnimationFrame(() => {
         if (focus && !elements.panel.closest("[hidden]")) elements.heading.focus();
       });
     },
     reset() {
-      captcha.reset("delete");
+      currentProfile = null;
+      closeDeletion();
       elements.panel.hidden = true;
       elements.open.setAttribute("aria-expanded", "false");
       elements.profileForm.reset();
       elements.deleteForm.reset();
       this.clearProfileErrors();
       this.clearDeleteErrors();
+      requiredElement("settings-current-target").textContent = "";
+      requiredElement("settings-current-context").textContent = "";
     },
     setDeleteBusy(isBusy) {
+      deleteBusy = isBusy;
       for (const field of elements.deleteForm.elements) field.disabled = isBusy;
+      elements.deleteOpen.disabled = isBusy;
+      elements.deleteDialog.setAttribute("aria-busy", String(isBusy));
       elements.deleteSubmit.setAttribute("aria-busy", String(isBusy));
       elements.deleteSubmit.textContent = isBusy
         ? "Deleting account…"
         : "Permanently Delete Account";
+      refreshAvailability();
     },
     resetDeleteCaptcha: () => captcha.reset("delete"),
-    setProfile(profile) {
+    setProfile(profile, target) {
       if (!profile) return;
+      currentProfile = profile;
+      requiredElement("settings-current-target").textContent = Number.isFinite(target?.targetKcal)
+        ? `${Math.round(target.targetKcal).toLocaleString()} kcal/day` : "Target unavailable";
+      requiredElement("settings-current-context").textContent = `${goalLabel(profile.goalType)} · ${methodLabel(target?.methodology)} · version ${target?.methodologyVersion ?? "unavailable"}. Effective from ${formatEffectiveTime(target?.effectiveFrom, profile.timezoneName)} (${profile.timezoneName}).`;
       elements.profileForm.elements.displayName.value = profile.displayName;
       elements.profileForm.elements.dateOfBirth.value = profile.dateOfBirth;
       elements.profileForm.elements.heightCm.value = profile.heightCm;
@@ -162,11 +226,14 @@ export function createSettingsView(handlers, captcha) {
         profile.activityCategory,
       );
       setRadio(elements.profileForm, "goalType", profile.goalType);
+      refreshAvailability();
     },
     setProfileBusy(isBusy) {
+      profileBusy = isBusy;
       for (const field of elements.profileForm.elements) field.disabled = isBusy;
       elements.profileSubmit.setAttribute("aria-busy", String(isBusy));
       elements.profileSubmit.textContent = isBusy ? "Saving…" : "Save Settings";
+      refreshAvailability();
     },
     showDeleteError(message) {
       elements.deleteError.textContent = message;

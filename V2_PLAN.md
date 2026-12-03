@@ -234,11 +234,11 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ---
 
-**Design program status:** V2-D1/D2/D3 DONE; D3 staging accepted by the user on 2026-12-01 (`26e5d7d`). V2-D4 implemented, verified and locally approved by the user on 2026-12-01; commit/push authorized, staging acceptance pending. D5/D6 have not started.
+**Design program status:** V2-D1 through D4 DONE; D4 staging accepted by the user on 2026-12-03 (`b77b3a3`). V2-D5 is implemented, locally verified and user-approved on 2026-12-03; commit/push authorized, staging acceptance pending. D6 has not started.
 
 **Disposition:** The user visually approved the complete isolated prototype on 2026-11-03 and authorized a separate V2 Lose/Gain scientific/product phase. The screenshot-derived visual baseline may proceed without waiting for a hands-on Lose It! walkthrough; that behavioral research is deferred and cannot retroactively imply copied behavior. Production design integration remains sequenced after the active V2-G0 methodology gate and its approved implementation stages.
 
-**Sequence rule:** V2-D0 and V2-G0 through V2-G3 are complete for staging. The user approved [V2_DESIGN_TRACEABILITY.md](V2_DESIGN_TRACEABILITY.md) and authorized V2-D2 on 2026-11-23. The user confirmed D2 staging acceptance and authorized D3 on 2026-11-23. The user confirmed D3 staging acceptance and authorized D4 on 2026-12-01. Implement D4 only, then follow reviewed D5/D6. Do not begin V2-P10 until the goal and design programs are complete and verified.
+**Sequence rule:** V2-D0 and V2-G0 through V2-G3 are complete for staging. The user approved [V2_DESIGN_TRACEABILITY.md](V2_DESIGN_TRACEABILITY.md) and authorized V2-D2 on 2026-11-23. The user confirmed D2 staging acceptance and authorized D3 on 2026-11-23. The user confirmed D3 staging acceptance and authorized D4 on 2026-12-01. The user confirmed D4 staging acceptance and authorized D5 on 2026-12-03. Implement D5 only, then stop for local/staging review before D6. Do not begin V2-P10 until the goal and design programs are complete and verified.
 
 **Purpose:** Revise the complete implemented V2 experience as one coherent mobile-first application after its principal screens and workflows exist, while leaving enough time for security, accessibility, browser, staging, and production verification against the settled interface.
 
@@ -444,7 +444,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ### V2-D4 — Authentication, Onboarding, Calculator, and Today Revision
 
-**Status:** BLOCKED - USER ACTION REQUIRED: STAGING ACCEPTANCE. Implemented, verified and locally approved by the user on 2026-12-01; commit/push explicitly authorized; see [V2_PRIMARY_FLOWS_REVISION.md](V2_PRIMARY_FLOWS_REVISION.md). Not DONE; D5 unstarted.
+**Status:** DONE - staging passed per user confirmation on 2026-12-03. Pushed as `b77b3a3`; five PR checks and Ready preview smoke passed. See [V2_PRIMARY_FLOWS_REVISION.md](V2_PRIMARY_FLOWS_REVISION.md).
 
 **Objective:** Apply the approved interface to the primary acquisition and daily-use journeys.
 
@@ -474,7 +474,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ### V2-D5 — Weekly, Settings, and Data-Control Revision
 
-**Status:** NOT STARTED — BLOCKED BY V2-D4
+**Status:** BLOCKED - USER ACTION REQUIRED: STAGING ACCEPTANCE. Implemented, verified and locally approved by the user on 2026-12-03; commit/push explicitly authorized; see [V2_HISTORY_SETTINGS_REVISION.md](V2_HISTORY_SETTINGS_REVISION.md). Not DONE; D6 unstarted.
 
 **Objective:** Apply the approved interface to history, settings, correction, deletion, and account-control journeys.
 
@@ -647,8 +647,8 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 17. V2-D1 — Interface Audit and Design Traceability — **DONE — USER-APPROVED 2026-11-23**
 18. V2-D2 — Visual Foundations and Shared Components — **DONE - STAGING PASSED**
 19. V2-D3 — Mobile App Shell and Navigation Revision — **DONE - STAGING PASSED**
-20. V2-D4 — Authentication, Onboarding, Calculator, and Today Revision — **LOCALLY APPROVED; STAGING ACCEPTANCE PENDING**
-21. V2-D5 — Weekly, Settings, and Data-Control Revision
+20. V2-D4 - Authentication, Onboarding, Calculator, and Today Revision - **DONE - STAGING PASSED 2026-12-03**
+21. V2-D5 - Weekly, Settings, and Data-Control Revision - **LOCALLY APPROVED; STAGING ACCEPTANCE PENDING**
 22. V2-D6 — Integrated Design Verification and Approval
 23. V2-P10 — Security, Privacy, Data Integrity, and RLS QA
 24. V2-P11 — Responsive, Accessibility, and Cross-Browser QA

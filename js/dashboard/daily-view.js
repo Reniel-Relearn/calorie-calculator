@@ -88,13 +88,13 @@ function createLogItem(log, handlers) {
   edit.type = "button";
   edit.textContent = "Edit";
   edit.setAttribute("aria-label", `Edit ${log.foodNameSnapshot}`);
-  edit.addEventListener("click", () => handlers.onEditLog(log));
+  edit.addEventListener("click", () => handlers.onEditLog(log, edit));
   const remove = document.createElement("button");
   remove.className = "button button--text daily-log-item__delete";
   remove.type = "button";
   remove.textContent = "Delete";
   remove.setAttribute("aria-label", `Delete ${log.foodNameSnapshot}`);
-  remove.addEventListener("click", () => handlers.onDeleteLog(log));
+  remove.addEventListener("click", () => handlers.onDeleteLog(log, remove));
   actions.append(edit, remove);
 
   item.append(details, calories, actions);
