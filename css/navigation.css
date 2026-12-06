@@ -1,7 +1,7 @@
 .private-shell { padding-block-end: calc(6rem + env(safe-area-inset-bottom, 0px)); }
 .private-navigation-ready .private-shell,
 .private-navigation-ready .site-header { padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px); }
-.private-navigation-ready :is(input, button, a, [tabindex]) { scroll-margin-block: 6rem; }
+.private-navigation-ready :is(input, button, a, summary, [tabindex]) { scroll-margin-block: 6rem; }
 .destination-header { padding-block: var(--space-4) var(--space-5); }
 .destination-header h1 { margin: 0; font-size: var(--font-size-title); }
 .destination-header .eyebrow { margin-block-end: var(--space-1); }

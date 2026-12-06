@@ -134,6 +134,9 @@ export function createSettingsView(handlers, captcha) {
     event.preventDefault();
     if (!deleteBusy) closeDeletion({ focus: true });
   });
+  elements.deleteDialog.addEventListener("keydown", (event) => {
+    if (deleteBusy && event.key === "Escape") event.preventDefault();
+  });
   elements.close.addEventListener("click", handlers.onClose);
   elements.profileForm.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -192,6 +195,7 @@ export function createSettingsView(handlers, captcha) {
     },
     setDeleteBusy(isBusy) {
       deleteBusy = isBusy;
+      elements.deleteDialog.setAttribute("closedby", isBusy ? "none" : "closerequest");
       for (const field of elements.deleteForm.elements) field.disabled = isBusy;
       elements.deleteOpen.disabled = isBusy;
       elements.deleteDialog.setAttribute("aria-busy", String(isBusy));

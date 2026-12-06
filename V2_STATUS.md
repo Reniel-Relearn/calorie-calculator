@@ -2,10 +2,10 @@
 
 **Current Version:** V2
 
-**Current Program:** V2 design integration / V2-D5 staging history/settings/data-control review
+**Current Program:** V2-D6 - Integrated Design Verification and Approval
 
-**Current Status:** BLOCKED - USER ACTION REQUIRED: D5 STAGING ACCEPTANCE. D4 staging passed per user confirmation on 2026-12-03. D5 is implemented, locally verified and user-approved on 2026-12-03, with commit/push explicitly authorized. Staging acceptance remains pending; not DONE.
-**Next Phase after D5 acceptance:** V2-D6 - Integrated Design Verification and Approval (not started)
+**Current Status:** BLOCKED - USER ACTION REQUIRED: D6 STAGING REVIEW. The user explicitly authorized commit/push for phone/staging review on 2026-12-06; this is not a claim of completed visual acceptance. D5 staging passed per user confirmation on 2026-12-05 (`d9f020d`). D6 is locally verified; final evidence and the review checklist are in `V2_DESIGN_VERIFICATION.md`. D6 is not DONE.
+**Next Phase after D6 approval:** V2-P10 - Security, Privacy, Data Integrity, and RLS QA (not started)
 
 ## Completed Baseline
 
@@ -70,13 +70,26 @@ Verified on 2026-11-23:
 
 ## Current Blockers / Human Actions
 
-D4 is DONE: the user confirmed staging passed and authorized D5 on 2026-12-03. D4 commit `b77b3a3` is pushed; all five PR checks and Ready preview smoke passed. Hosted functional acceptance is human-reported.
+- D5 is DONE: the user confirmed staging acceptance and authorized D6 on 2026-12-05. Hosted acceptance is human-reported.
+- Optional local review remains at http://localhost:5173/ using a local account; confirmation/recovery mail is at http://127.0.0.1:56324/. Hosted accounts are separate. The preserved alternate-port stack is used; no database reset or tracked environment/configuration change.
+- Review all four destinations, onboarding, logging, Week, Settings/history and safe destructive confirmations on phone/desktop, with keyboard and native browser 200%/400% zoom. Follow `V2_DESIGN_VERIFICATION.md`.
+- Commit/push for staging review was explicitly authorized on 2026-12-06. Verify PR checks/Ready preview and review the same stable staging origin: https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ . Confirm preview readiness against the pushed D6 commit before reviewing.
+- D6 remains open until final staged visual acceptance and explicit authorization for P10. Commit/push for D6 staging review is authorized; merge, remote migration and production deployment are not.
+- Unsafe reference PDFs, test captures/logs and temporary local configuration remain excluded. Backup-factor enrollment and professional-review limitations remain as previously documented.
 
-- D5 local review was approved by the user on 2026-12-03. Local review remains available: http://localhost:5173/?view=week and http://localhost:5173/?view=settings. Use a local account; hosted accounts are separate. Local confirmation/recovery mail: http://127.0.0.1:56324/.
-- The development server and preserved local Supabase stack are running. The documented ignored alternate-port configuration is reused; tracked config and environment files are unchanged. No database reset occurred.
-- Commit/push is explicitly authorized. After PR checks and Ready preview pass, review https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ and confirm staging acceptance before authorizing D6.
-- The reviewed D5 files are authorized for commit/push. Research PDFs, test screenshots/logs and temporary local configuration remain excluded. No remote migration, merge or production deployment occurred.
-- Backup-factor enrollment remains recommended, not a design blocker. Advisor/professional-review limitations remain recorded in `V2_G3_STAGING_VERIFICATION.md` and ADR-032.
+## V2-D6 Evidence
+
+- `npm.cmd run check`: 153 tests passed, 113-module build passed, npm audit 0 vulnerabilities and repository security scan passed (192 tracked/build files).
+- Existing local database regression: 10 files / 189 pgTAP tests passed; no reset.
+- D2 shared-foundations browser suite: all 16 grouped checks passed.
+- Full real development journey plus conditional view fixtures: 60 checkpoints / 960 layout checks / 18 keyboard checks passed.
+- Full real compiled-artifact journey without source fixtures: 42 checkpoints / 672 layout checks / 18 keyboard checks passed.
+- Layouts include 320/360/390/430 phones, maintained tablet/desktop sizes, 200%/400% root text and short 640/320 reflow equivalents. No page/modal horizontal overflow in checked states. Native browser zoom remains a human staging check, not an automated claim.
+- Solid-background text contrast passed across 2,519 development samples, minimum 4.839:1; gradients/images excluded from numerical certification. Semantics, reduced motion, keyboard focus and inert dialog backgrounds passed. Representative phone/desktop and error/fixture captures inspected.
+- Fixed enlarged-text Today/Week/Settings overflow, amount-control width and bottom-navigation disclosure focus. Repeated native Escape exposed pending native-dialog cancellation bypass; two existing views now set explicit pending close behavior and retain an Escape fallback. No persistence, target/food algorithm, dataset, dependency or provider change.
+- Local test infrastructure and ignored evidence only; no merge, remote database operation or production deployment. Commit/push was subsequently authorized for staging review. Unsafe reference PDFs remain untracked.
+
+See `V2_DESIGN_VERIFICATION.md` for mapped artifact/state groups, accepted D1/D5 translations, exact methodology and remaining human review.
 
 ## V2-D5 Evidence
 
@@ -88,7 +101,7 @@ D4 is DONE: the user confirmed staging passed and authorized D5 on 2026-12-03. D
 - `npm.cmd run check`: 153 tests passed; 113-module build passed; npm audit 0 vulnerabilities; security scan passed. Five new tests cover bar semantics and bounded/owner-scoped history/error/stale-response behavior.
 - Full real local browser journey passed against both development and the compiled Vite artifact, including settings/history failures and retry, name-only history preservation, edit/delete validation/pending/cancel/failure/refresh, focus return, account-dialog cancellation, simulated HTTP 429 guidance, wrong password and real disposable-account deletion.
 - Development-only synthetic rendering fixtures passed for dense/partial/above-target/upcoming weeks and empty/session-required/unavailable/long escaped history. These fixtures are never persisted. Page and open-dialog content reflow passed 320/390/768/1280 widths and 200% root text scaling; ignored phone/desktop captures inspected.
-- Hosted D5 acceptance, real-device soft keyboards/notches, dedicated assistive technology, full 400%/contrast/browser matrix and live throttle/load testing are not claimed. Integrated design coverage remains D6; P10/P11 retain security/browser QA.
+- Hosted D5 acceptance passed per user confirmation on 2026-12-05. Real-device soft keyboards/notches, dedicated assistive technology, full browser certification and live throttle/load testing are not claimed. Integrated design coverage remains D6; P10/P11 retain security/browser QA.
 - No food/target algorithm, nutrition data, dependency, schema/RPC/policy or remote provider change. Exact file list/review instructions: [V2_HISTORY_SETTINGS_REVISION.md](V2_HISTORY_SETTINGS_REVISION.md).
 
 ## V2-D4 Evidence
@@ -140,9 +153,9 @@ D4 is DONE: the user confirmed staging passed and authorized D5 on 2026-12-03. D
 5. V2-G1 — **DONE LOCALLY; UNIT/REGRESSION VERIFIED**
 6. V2-G2 — **STAGING MIGRATION APPLIED; LOCAL/REMOTE LEDGERS MATCH; REMOTE LINT PASSED**
 7. V2-G3 — **DONE — STAGING CHECKLIST PASSED, USER-CONFIRMED 2026-11-23**
-8. V2-D1 — **DONE — USER-APPROVED/PUSHED**; V2-D2 **DONE - STAGING PASSED**; V2-D3 **DONE - STAGING PASSED**; V2-D4 **DONE - STAGING PASSED**; V2-D5 **LOCALLY APPROVED - STAGING ACCEPTANCE PENDING**; V2-D6 **NOT STARTED**
+8. V2-D1 — **DONE — USER-APPROVED/PUSHED**; V2-D2 **DONE - STAGING PASSED**; V2-D3 **DONE - STAGING PASSED**; V2-D4 **DONE - STAGING PASSED**; V2-D5 **DONE - STAGING PASSED**; V2-D6 **IN VERIFICATION - LOCAL/STAGING REVIEW REQUIRED**
 9. V2-P10 onward — **NOT STARTED**
 
 ## Next Intended Action
 
-Commit/push D5 as explicitly requested after local user approval. Verify all PR checks and preview readiness, then obtain staging acceptance on the consistent branch URL. D6 starts only after review and authorization. See [V2_HISTORY_SETTINGS_REVISION.md](V2_HISTORY_SETTINGS_REVISION.md).
+Commit/push the verified D6 files as authorized on 2026-12-06. Verify PR checks and Ready preview, then obtain phone/desktop staging approval and explicit authorization for V2-P10. See [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md).

@@ -43,6 +43,12 @@
 .goal-context summary > span:first-child { font-weight: 700; color: var(--color-primary-dark); }
 .goal-context > p { margin-block-end: 0; font-size: var(--font-size-small); color: var(--color-text-muted); }
 #daily-tracker { padding: 0; border: 0; box-shadow: none; background: transparent; }
+#daily-tracker { grid-template-columns: minmax(0, 1fr); }
+#daily-tracker .daily-tracker__header { flex-wrap: wrap; }
+#daily-tracker .daily-tracker__header > div { flex: 1 1 0; }
+#daily-tracker .daily-tracker__header > div,
+#daily-tracker .daily-date-controls > .form-field,
+#daily-tracker .daily-state { min-width: 0; overflow-wrap: anywhere; }
 #daily-tracker .daily-tracker__header h2 { font-size: 1.2rem; }
 #daily-tracker .daily-tracker__header .eyebrow { display: none; }
 #daily-tracker .daily-tracker__header p:last-child { font-size: var(--font-size-small); }
@@ -87,8 +93,8 @@
 #state-success .serving-value { display: flex; flex-direction: column; align-items: end; justify-content: end; margin: 0; font-size: 1.15rem; color: var(--color-text-muted); }
 #state-success .result-card { margin: 0; padding: var(--space-5); border: 0; border-block-end: 1px solid var(--color-border); border-radius: 0; background: transparent; }
 #state-success .result-card--serving > h3 { display: none; }
-#state-success .serving-control { max-width: none; grid-template-columns: 3.25rem minmax(0, 1fr) auto 3.25rem; align-items: center; gap: var(--space-2); }
-#state-success .serving-control button { width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--color-surface); }
+#state-success .serving-control { --amount-button-size: clamp(44px, 14vw, 3.25rem); max-width: none; grid-template-columns: var(--amount-button-size) minmax(44px, 1fr) auto var(--amount-button-size); align-items: center; gap: var(--space-2); }
+#state-success .serving-control button { width: var(--amount-button-size); height: var(--amount-button-size); border-radius: 50%; background: var(--color-surface); }
 #state-success .serving-control input { min-height: 3.25rem; appearance: textfield; }
 #state-success .serving-control input::-webkit-inner-spin-button,
 #state-success .serving-control input::-webkit-outer-spin-button { appearance: none; margin: 0; }

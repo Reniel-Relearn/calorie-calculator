@@ -262,3 +262,10 @@ No new files named here exist yet merely because they are proposed. Keep phase c
 Validation for this documentation pass: source state/anchor/prototype-value comparison (10 auth states, 7 calculator states, 38 production anchors, and all inventoried prototype variants); 65 local Markdown file references resolved; repository security scan; and `git diff --check`. Automated inventory presence checks complement the manual disposition review and do not prove interaction correctness. Prior runtime/staging evidence is attributed to its original pass; no new runtime tests, visual checks, or database changes are claimed by D1.
 
 **Next phase after review:** V2-D2 — Visual Foundations and Shared Components. Recommended eventual D1 commit: `Map V2 interface revision work`.
+
+
+## 11. D6 integrated verification handoff
+
+D1 remains the accepted state/ownership contract above. D2-D5 passed their local/staging user gates; D5 staging was confirmed on 2026-12-05 (`d9f020d`). D6 conformance groups, retained approved translations, narrow presentation fixes, executable audit and human review gates are recorded in [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md).
+
+D6 is not DONE until final staged visual acceptance. No approval for P10, merge or production deployment is implied by local verification.

@@ -67,6 +67,11 @@ export function createLogManagementView(handlers) {
     event.preventDefault();
     handlers.onCancelDelete();
   });
+  for (const dialog of [elements.editDialog, elements.deleteDialog]) {
+    dialog.addEventListener("keydown", (event) => {
+      if (dialog.getAttribute("aria-busy") === "true" && event.key === "Escape") event.preventDefault();
+    });
+  }
 
   return Object.freeze({
     clearEditError() {
@@ -101,12 +106,16 @@ export function createLogManagementView(handlers) {
       elements.announcement.textContent = "";
     },
     setDeleteBusy(isBusy) {
+      elements.deleteDialog.setAttribute("closedby", isBusy ? "none" : "closerequest");
+      elements.deleteDialog.setAttribute("aria-busy", String(isBusy));
       elements.deleteCancel.disabled = isBusy;
       elements.deleteConfirm.disabled = isBusy;
       elements.deleteConfirm.setAttribute("aria-busy", String(isBusy));
       elements.deleteConfirm.textContent = isBusy ? "Deleting…" : "Delete Entry";
     },
     setEditBusy(isBusy) {
+      elements.editDialog.setAttribute("closedby", isBusy ? "none" : "closerequest");
+      elements.editDialog.setAttribute("aria-busy", String(isBusy));
       for (const field of elements.editForm.elements) field.disabled = isBusy;
       elements.editSubmit.setAttribute("aria-busy", String(isBusy));
       elements.editSubmit.textContent = isBusy ? "Saving…" : "Save Changes";

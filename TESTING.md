@@ -540,3 +540,21 @@ This suite passed against development and production-build preview on 2026-11-23
 - Edit/delete dialogs preserve captured serving/source/timezone context, cancel safely, reject Escape while pending, retain edits after errors, and refresh both affected dates/weeks. Focus returns to the invoker, or a durable visible Today heading if refresh removes it.
 - Account deletion opens a separate native confirmation dialog with a safe initial focus. Preserve exact DELETE, current password, real hosted CAPTCHA, server throttle and cascade requirements. Cancellation clears password/confirmation; pending cannot cancel; 429 guidance remains 15 minutes. Keep the exact estimate disclaimer as the bottommost Settings section.
 - Run `npm.cmd run check` and local authenticated integration. Optional development-only `AUTH_TEST_RENDER_FIXTURES=1` exercises the real rendering adapters with clearly synthetic dense/partial/long-content fixtures and never persists them. Built-artifact verification runs without this source-module fixture flag. Check phone/tablet/desktop reflow and modal content overflow, not only page width. D6/P11 retain integrated zoom/browser/assistive-device gates.
+
+
+## V2-D6 Integrated Design Verification
+
+Run `npm.cmd run check`, the existing local pgTAP suite, and `npm.cmd run test:design:local`. With the local-only app and Supabase running, opt into the integrated audit in PowerShell:
+
+```powershell
+$env:AUTH_TEST_DESIGN_AUDIT = '1'
+$env:AUTH_TEST_RENDER_FIXTURES = '1'
+$env:AUTH_TEST_MAILPIT_URL = 'http://127.0.0.1:56324'
+npm.cmd run test:auth:local
+```
+
+The mail port above applies to the documented preserved alternate-port stack; use the actual local port for another setup. Do not target hosted infrastructure with this disposable-account suite. For compiled-artifact verification, build against the local API, serve the build on the allowlisted local origin, and remove `AUTH_TEST_RENDER_FIXTURES` because source-module imports are development-only. Remove both opt-in flags after the run.
+
+The audit covers 16 layouts per captured checkpoint, including 320/360/390/430 phone widths, maintained tablet/desktop sizes, 200%/400% root text and short reflow equivalents; page/modal overflow, enabled control targets, semantic references, measured solid-background text contrast, reduced motion and native keyboard/modal focus. It records only checkpoint labels, element IDs and test results in ignored `.vercel/d6-design-review/checks.json`. Contrast on gradients/images and native browser zoom need visual review; these automated checks are not full accessibility/browser certification.
+
+Conditional render fixtures use real view modules and no persistence handlers after the real journey. They cannot substitute for service or hosted CAPTCHA tests. Native modal keyboard tests allow browser chrome while proving the application background inert. Real keyboard activation is used when testing native cancellation; synthetic DOM clicks do not establish browser user activation. See `V2_DESIGN_VERIFICATION.md` for the complete state/artifact matrix, limitations and final human staging gate.

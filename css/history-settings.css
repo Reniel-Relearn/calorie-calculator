@@ -6,6 +6,9 @@
   background: transparent;
   box-shadow: none;
 }
+#weekly-tracker { grid-template-columns: minmax(0, 1fr); }
+#weekly-tracker .weekly-tracker__header > div { min-width: 0; flex: 1 1 0; overflow-wrap: anywhere; }
+#weekly-tracker .weekly-navigation { width: min(100%, 28rem); justify-self: center; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #weekly-tracker .eyebrow, #settings-panel .eyebrow { display: none; }
 #weekly-tracker .weekly-tracker__header { flex-wrap: wrap; }
 #weekly-tracker h2, #settings-panel h2 { font-size: 1.4rem; }
@@ -35,6 +38,8 @@
 #settings-current-context, #target-history-status { overflow-wrap: anywhere; }
 .settings-group-heading { margin: var(--space-3) 0 0; font-size: 1rem; }
 #settings-profile-form .profile-choice { min-height: var(--control-height); }
+#settings-profile-form .profile-choice > span { min-width: 0; overflow-wrap: anywhere; }
+#settings-profile-form .profile-confirmation > span { min-width: 0; overflow-wrap: anywhere; }
 #settings-profile-submit, #settings-delete-open { width: 100%; }
 #target-history { margin-block-start: var(--space-5); padding-block-start: var(--space-4); border-block-start: 1px solid var(--color-border); }
 .target-history-list { display: grid; gap: var(--space-4); max-height: 32rem; overflow: auto; overscroll-behavior: contain; padding: var(--space-1); list-style: none; scrollbar-gutter: stable; }

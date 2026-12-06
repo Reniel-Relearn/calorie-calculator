@@ -1,7 +1,7 @@
 # V2-D5 Week, Settings, and Data Controls
 
 **Date:** 2026-12-03 (Asia/Manila)
-**Status:** Locally approved by the user on 2026-12-03; commit/push explicitly authorized. BLOCKED - USER ACTION REQUIRED: STAGING ACCEPTANCE. Not DONE.
+**Status:** DONE - D5 staging passed per user confirmation on 2026-12-05 (`d9f020d`); D6 authorized. Hosted acceptance is human-reported.
 **Prerequisite:** D4 staging passed per user confirmation on 2026-12-03. D4 commit `b77b3a3` has five passing PR checks and a Ready preview. Hosted functional acceptance is human-reported.
 
 ## Local review
@@ -81,17 +81,10 @@ Remove `AUTH_TEST_RENDER_FIXTURES` when testing the compiled artifact; that opti
 
 No architectural deviation: the bounded history reader/view was explicitly anticipated by D1. No new RPC, table, API, framework, scientific rule, nutrition value or future feature.
 
-## Human review and next actions
+## Accepted handoff
 
-1. Open the local Week and Settings links. Check phone and desktop layout, history expansion and explanations, profile editing and Save availability.
-2. Use disposable local entries to review Edit, Cancel, date/amount changes and Delete. Open account deletion, inspect the password/confirmation requirements and cancel; use only a disposable account for actual deletion.
-3. The user approved D5 locally and explicitly authorized commit/push on 2026-12-03. Commit the reviewed files, excluding reference PDFs and temporary local configuration.
-4. After passing PR checks and Ready preview, review the same stable branch origin configured in Supabase and Turnstile:
+The user approved D5 locally on 2026-12-03 and subsequently confirmed staging passed on 2026-12-05. Commit `d9f020d` (`Revise V2 history and settings flows`) is pushed. The stable preview remains:
 
 https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
 
-Use this stable branch alias once the D5 preview is Ready. No new deployment hostname is needed.
-
-5. Confirm **D5 staging passed. Proceed with V2-D6.** D6 verifies the complete design traceability/state matrix, responsive behavior, keyboard/focus, contrast, reduced motion and staged visual conformance before requesting approval for P10. D6 has not started.
-
-Authorized commit message: `Revise V2 history and settings flows`.
+D6 is now authorized. Its integrated verification and human review handoff are in [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md). D5 acceptance does not close D6 or authorize P10/production deployment.

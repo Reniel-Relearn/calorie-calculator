@@ -3,6 +3,10 @@ import { spawn } from "node:child_process";
 import { access, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { auditDesignScreen, auditDialogKeyboard, auditNavigationKeyboard, finalizeDesignAudit } from "./integrated-design-audit.mjs";
+import { auditConditionalDesignStates } from "./design-state-fixtures.mjs";
+
+const DESIGN_AUDIT = process.env.AUTH_TEST_DESIGN_AUDIT === "1";
 
 const APP_URL = process.env.AUTH_TEST_APP_URL ?? "http://127.0.0.1:5173/";
 const CDP_URL = process.env.AUTH_TEST_CDP_URL ?? "http://127.0.0.1:9223";
@@ -206,9 +210,14 @@ async function createPage() {
     "Initial application page did not load.",
   );
 
-  return {
+  const page = {
     callFunction,
+    activate: () => send("Page.bringToFront"),
     capture: async (name) => {
+      if (DESIGN_AUDIT) await auditDesignScreen(page, name);
+      if (DESIGN_AUDIT && !name.endsWith('failure') && await evaluate('Boolean(document.querySelector("dialog[open]"))')) {
+        await auditDialogKeyboard(page, name);
+      }
       await callFunction(`async function () {
         await Promise.all(document.getAnimations().filter(animation => animation.effect?.getTiming().iterations !== Infinity).map(animation => animation.finished.catch(() => {})));
         return true;
@@ -223,6 +232,15 @@ async function createPage() {
     },
     evaluate,
     navigate,
+    pressKey: async (key, shift = false) => {
+      const windowsVirtualKeyCode = { Tab: 9, Escape: 27, Enter: 13 }[key];
+      for (const type of ["rawKeyDown", "keyUp"]) {
+        await send("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode, modifiers: shift ? 8 : 0 });
+      }
+    },
+    setReducedMotion: (reduce) => send("Emulation.setEmulatedMedia", {
+      features: reduce ? [{ name: "prefers-reduced-motion", value: "reduce" }] : [],
+    }),
     pressEnter: async () => {
       await send("Input.dispatchKeyEvent", {
         type: "rawKeyDown",
@@ -259,6 +277,7 @@ async function createPage() {
     waitFor,
     waitForFunction,
   };
+  return page;
 }
 
 async function setForm(page, values) {
@@ -278,15 +297,18 @@ async function setForm(page, values) {
 }
 
 async function click(page, selector) {
-  await page.callFunction(
+  const authView = await page.callFunction(
     `function (selector) {
     const element = document.querySelector(selector);
     if (!element) throw new Error('Missing element: ' + selector);
     element.click();
-    return true;
+    return element.dataset.authView ?? null;
   }`,
     [selector],
   );
+  if(DESIGN_AUDIT && ['login','signup','forgot'].includes(authView)) {
+    await page.capture(`d6-auth-${authView==='forgot'?'forgot-password':authView}`);
+  }
 }
 
 async function waitForVisible(page, selector, timeout = 10_000) {
@@ -299,6 +321,9 @@ async function waitForVisible(page, selector, timeout = 10_000) {
     `Expected visible element: ${selector}`,
     timeout,
   );
+  if (DESIGN_AUDIT && /^#auth-[a-z-]+$/.test(selector)) {
+    await page.capture(`d6-${selector.slice(1)}`);
+  }
 }
 
 async function waitForMail(recipient, subjectPattern, afterId = null) {
@@ -671,6 +696,7 @@ async function run() {
       }
     }
     await page.setViewport(390, 844);
+    if (DESIGN_AUDIT) await auditNavigationKeyboard(page);
     await click(page, '#primary-navigation [data-navigate="today"]');
     await click(page, '#primary-navigation [data-navigate="analyze"]');
     await setForm(page, { '#food-query': '150g grilled chicken breast' });
@@ -1045,7 +1071,8 @@ async function run() {
 
     await click(page, '#log-edit-submit');
     await page.waitFor('document.querySelector("#log-edit-submit").disabled', 'Edit pending controls were not disabled.');
-    await page.evaluate('document.querySelector("#log-edit-dialog").dispatchEvent(new Event("cancel", {cancelable:true})); true');
+    if (DESIGN_AUDIT) { await page.pressKey("Escape"); await page.pressKey("Escape"); }
+    else await page.evaluate('document.querySelector("#log-edit-dialog").dispatchEvent(new Event("cancel", {cancelable:true})); true');
     assert.equal(await page.evaluate('document.querySelector("#log-edit-dialog").open'), true);
     await waitForVisible(page, '#log-edit-error');
     assert.equal(await page.evaluate('document.querySelector("#log-edit-quantity").value'), '2');
@@ -1086,7 +1113,8 @@ async function run() {
 
     await click(page, '#log-delete-confirm');
     await page.waitFor('document.querySelector("#log-delete-confirm").disabled', 'Delete pending controls were not disabled.');
-    await page.evaluate('document.querySelector("#log-delete-dialog").dispatchEvent(new Event("cancel", {cancelable:true})); true');
+    if (DESIGN_AUDIT) { await page.pressKey("Escape"); await page.pressKey("Escape"); }
+    else await page.evaluate('document.querySelector("#log-delete-dialog").dispatchEvent(new Event("cancel", {cancelable:true})); true');
     assert.equal(await page.evaluate('document.querySelector("#log-delete-dialog").open'), true);
     await waitForVisible(page, '#log-delete-error');
     await page.capture('d5-log-delete-error');
@@ -1278,6 +1306,7 @@ async function run() {
 
     await click(page, '[data-auth-view="login"]');
     await click(page, '[data-auth-view="forgot"]');
+    if (DESIGN_AUDIT) await page.capture('d6-auth-forgot-password');
     await setForm(page, { "#forgot-email": EMAIL });
     await click(page, "#forgot-submit");
     await waitForVisible(page, "#auth-reset-requested");
@@ -1314,10 +1343,13 @@ async function run() {
     assert.equal(await page.evaluate('document.querySelector("#settings-delete-submit").disabled'), true);
     await verifyPrimaryReflow('d5-account-delete');
     await page.capture('d5-account-delete');
-    await click(page, '#settings-delete-cancel');
-    assert.equal(await page.evaluate('document.activeElement.id'), 'settings-delete-open');
+    if (DESIGN_AUDIT) await page.pressKey("Escape");
+    else await click(page, '#settings-delete-cancel');
+    await page.waitFor('document.activeElement.id === "settings-delete-open"', 'Account cancel did not restore focus.');
 
-    await click(page, '#settings-delete-open');
+    // A trusted activation is required for native CloseWatcher cancellation.
+    if (DESIGN_AUDIT) await page.pressEnter();
+    else await click(page, '#settings-delete-open');
     await page.evaluate(`(() => {
       const original = window.fetch;
       window.__d5ThrottleOnce = true;
@@ -1325,7 +1357,7 @@ async function run() {
         const url = typeof args[0] === 'string' ? args[0] : args[0].url;
         if (url.includes('/functions/v1/delete-account') && window.__d5ThrottleOnce) {
           window.__d5ThrottleOnce = false;
-          await new Promise(resolve => setTimeout(resolve, 800));
+          await new Promise(resolve => { window.__d5ReleaseThrottle = resolve; });
           return new Response(JSON.stringify({error:'rate_limited'}), {status:429, headers:{'Content-Type':'application/json'}});
         }
         return original(...args);
@@ -1339,8 +1371,12 @@ async function run() {
 
     await click(page, '#settings-delete-submit');
     await page.waitFor('document.querySelector("#settings-delete-cancel").disabled', 'Account deletion did not lock pending controls.');
-    await page.evaluate('document.querySelector("#settings-delete-dialog").dispatchEvent(new Event("cancel", {cancelable:true})); true');
+    await page.waitFor('typeof window.__d5ReleaseThrottle === "function"', 'Controlled throttle request did not start.');
+    assert.equal(await page.evaluate('document.querySelector("#settings-delete-dialog").open'), true, 'Account dialog closed before pending cancellation');
+    if (DESIGN_AUDIT) { await page.pressKey("Escape"); await page.pressKey("Escape"); }
+    else await page.evaluate('document.querySelector("#settings-delete-dialog").dispatchEvent(new Event("cancel", {cancelable:true})); true');
     assert.equal(await page.evaluate('document.querySelector("#settings-delete-dialog").open'), true);
+    await page.evaluate('window.__d5ReleaseThrottle(); true');
     await waitForVisible(page, '#settings-delete-error', 15000);
     assert.equal(await page.evaluate('document.querySelector("#settings-delete-error").textContent.includes("15 minutes")'), true);
     await page.capture('d5-account-throttled');
@@ -1375,6 +1411,14 @@ async function run() {
     await page.navigate(`${APP_URL}?auth=recovery&error_code=otp_expired`);
     await waitForVisible(page, "#auth-error");
     assert.equal(await page.evaluate("document.querySelector('#protected-app').hidden"), true);
+
+    if (DESIGN_AUDIT && process.env.AUTH_TEST_RENDER_FIXTURES === '1') {
+      await auditConditionalDesignStates(page);
+      await page.navigate(APP_URL);
+      await waitForVisible(page, '#auth-signed-out');
+    }
+
+    if (DESIGN_AUDIT) await finalizeDesignAudit({fixtures:process.env.AUTH_TEST_RENDER_FIXTURES === '1'});
 
     console.log("Local integration passed: D5 owner target-history/retry/name-only preservation, settings validation/save retry, account-dialog cancel/focus; five-stage onboarding/review with no intermediate writes and safe retry, seven calculator states/serving/Advanced Input, explicit log retry and View today navigation, guarded four-destination navigation, Back/Forward, refresh, keyboard/phone/desktop shell, signup, confirmation, onboarding, Maintain/Lose/Gain target settings, captured-snapshot log edit/delete, daily and weekly refresh, protected account deletion, session restoration, password recovery, and bad-link handling.");
   } catch (error) {
