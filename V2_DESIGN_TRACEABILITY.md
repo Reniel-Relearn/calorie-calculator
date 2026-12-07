@@ -269,3 +269,8 @@ Validation for this documentation pass: source state/anchor/prototype-value comp
 D1 remains the accepted state/ownership contract above. D2-D5 passed their local/staging user gates; D5 staging was confirmed on 2026-12-05 (`d9f020d`). D6 conformance groups, retained approved translations, narrow presentation fixes, executable audit and human review gates are recorded in [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md).
 
 D6 is not DONE until final staged visual acceptance. No approval for P10, merge or production deployment is implied by local verification.
+
+
+## 12. Approved D6 staging-review follow-up
+
+The 2026-12-07 approval (ADR-033) supersedes the retained-result-after-save presentation above: confirmed saves now prepare IDLE and retain independent confirmation/View today's log. Failed/pending and unsaved analyses remain intact; newer analyses and owner resets cannot be overwritten by late responses. Today uses Consumed/Nutrition/Logged foods/Current goal document order with a persistent contextual Analyze action. Full follow-up evidence and review gates are in `V2_DESIGN_VERIFICATION.md`. No timer, floating action, schema or science change.

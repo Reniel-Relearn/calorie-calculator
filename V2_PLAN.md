@@ -234,7 +234,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ---
 
-**Design program status:** V2-D1 through D5 DONE; D5 staging accepted by the user on 2026-12-05 (`d9f020d`). D6 is locally verified; commit/push for staging review authorized on 2026-12-06, final staging approval pending; see [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md).
+**Design program status:** V2-D1 through D5 DONE; D5 staging accepted by the user on 2026-12-05 (`d9f020d`). D6 baseline was pushed as `04baa95`; user-approved follow-up revisions from 2026-12-07 are locally verified, commit/push for revised staging review explicitly authorized on 2026-12-07, final staging acceptance pending; see [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md).
 
 **Disposition:** The user visually approved the complete isolated prototype on 2026-11-03 and authorized a separate V2 Lose/Gain scientific/product phase. The screenshot-derived visual baseline may proceed without waiting for a hands-on Lose It! walkthrough; that behavioral research is deferred and cannot retroactively imply copied behavior. Production design integration remains sequenced after the active V2-G0 methodology gate and its approved implementation stages.
 
@@ -504,7 +504,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ### V2-D6 — Integrated Design Verification and Approval
 
-**Status:** BLOCKED - USER ACTION REQUIRED: FINAL STAGING APPROVAL. Commit/push for phone/staging review authorized on 2026-12-06; D6 authorized on 2026-12-05; local verification passed (153 unit tests, 189 database tests, development and compiled browser/design journeys). See [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md). Not DONE.
+**Status:** BLOCKED - USER ACTION REQUIRED: REVISED STAGING REVIEW. User-approved follow-up from 2026-12-07 implemented and locally verified: corrected icon, Today hierarchy, persistent log action and confirmed-save reset with independent feedback. Commit/push for phone review explicitly authorized on 2026-12-07; final staging acceptance pending. See [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md). Not DONE.
 
 **Objective:** Verify the complete revision against the approved design baseline and obtain staging approval before security hardening begins.
 

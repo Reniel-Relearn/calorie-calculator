@@ -4,7 +4,7 @@
 
 **Current Program:** V2-D6 - Integrated Design Verification and Approval
 
-**Current Status:** BLOCKED - USER ACTION REQUIRED: D6 STAGING REVIEW. The user explicitly authorized commit/push for phone/staging review on 2026-12-06; this is not a claim of completed visual acceptance. D5 staging passed per user confirmation on 2026-12-05 (`d9f020d`). D6 is locally verified; final evidence and the review checklist are in `V2_DESIGN_VERIFICATION.md`. D6 is not DONE.
+**Current Status:** BLOCKED - USER ACTION REQUIRED: D6 REVISED STAGING REVIEW. Preview `04baa95` was reviewed and the user approved four follow-up revisions on 2026-12-07. They are implemented and locally verified (156 tests; 60 browser checkpoints / 960 layouts / 18 keyboard checks), Commit/push for phone review was explicitly authorized on 2026-12-07; hosted visual acceptance remains pending. Hosted D6 acceptance is not yet granted. See `V2_DESIGN_VERIFICATION.md`.
 **Next Phase after D6 approval:** V2-P10 - Security, Privacy, Data Integrity, and RLS QA (not started)
 
 ## Completed Baseline
@@ -70,12 +70,11 @@ Verified on 2026-11-23:
 
 ## Current Blockers / Human Actions
 
-- D5 is DONE: the user confirmed staging acceptance and authorized D6 on 2026-12-05. Hosted acceptance is human-reported.
-- Optional local review remains at http://localhost:5173/ using a local account; confirmation/recovery mail is at http://127.0.0.1:56324/. Hosted accounts are separate. The preserved alternate-port stack is used; no database reset or tracked environment/configuration change.
-- Review all four destinations, onboarding, logging, Week, Settings/history and safe destructive confirmations on phone/desktop, with keyboard and native browser 200%/400% zoom. Follow `V2_DESIGN_VERIFICATION.md`.
-- Commit/push for staging review was explicitly authorized on 2026-12-06. Verify PR checks/Ready preview and review the same stable staging origin: https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ . Confirm preview readiness against the pushed D6 commit before reviewing.
-- D6 remains open until final staged visual acceptance and explicit authorization for P10. Commit/push for D6 staging review is authorized; merge, remote migration and production deployment are not.
-- Unsafe reference PDFs, test captures/logs and temporary local configuration remain excluded. Backup-factor enrollment and professional-review limitations remain as previously documented.
+- Review the 2026-12-07 D6 follow-up locally: http://localhost:5173/ . Local confirmation/recovery mail: http://127.0.0.1:56324/ . Local accounts are separate from hosted accounts.
+- Changes: corrected house icon; Today order Consumed/Nutrition/Logged foods/Current goal; always-available Logged foods Analyze action; fresh calculator after confirmed save with separate saved confirmation/View action. Failed/pending saves and newer unsaved results are preserved; no timer or floating overlay.
+- The user explicitly authorized commit/push for phone review on 2026-12-07. Verify PR checks and the Ready preview before reviewing the follow-up at: https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ .
+- Final staging phone/desktop acceptance and authorization are required before P10. Commit/push is authorized; merge, remote database operation and production rollout are not.
+- Reference PDFs remain untouched/untracked; ignored captures and local configuration remain excluded. No database reset or tracked environment change.
 
 ## V2-D6 Evidence
 
@@ -158,4 +157,4 @@ See `V2_DESIGN_VERIFICATION.md` for mapped artifact/state groups, accepted D1/D5
 
 ## Next Intended Action
 
-Commit/push the verified D6 files as authorized on 2026-12-06. Verify PR checks and Ready preview, then obtain phone/desktop staging approval and explicit authorization for V2-P10. See [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md).
+Push the verified D6 follow-up as authorized on 2026-12-07, verify PR checks/Ready preview, then obtain final phone/desktop staging acceptance. P10 begins only after explicit authorization. Full evidence: [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md).

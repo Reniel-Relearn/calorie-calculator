@@ -992,6 +992,9 @@ async function run() {
       await page.evaluate("document.querySelector('#add-to-log').disabled"),
       true,
     );
+    assert.equal(await page.evaluate('document.querySelector("#app").dataset.appState'), 'IDLE');
+    assert.equal(await page.evaluate('document.querySelector("#food-query").value'), '');
+    assert.equal(await page.evaluate('document.activeElement.id'), 'food-query');
     await page.waitFor(
       "!document.querySelector('#daily-log-list').hidden && document.querySelectorAll('#daily-log-list > li').length === 1",
       "The daily tracker did not refresh after the confirmed food log.",
@@ -1002,6 +1005,19 @@ async function run() {
     await click(page, '#view-today-log');
     await waitForVisible(page, '#destination-today');
     await page.waitFor('document.activeElement.id === "daily-log-heading"', 'Saved-log action did not focus the refreshed log.');
+    assert.equal(await page.evaluate('Boolean(document.querySelector("#daily-analyze-another").getClientRects().length)'), true);
+    assert.deepEqual(await page.evaluate('[...document.querySelector("#daily-content").children].map(el=>el.className)'),
+      ['daily-summary','daily-nutrients','daily-foods','goal-context']);
+    await click(page, '#daily-analyze-another');
+    await waitForVisible(page, '#state-idle');
+    await setForm(page, { '#food-query': '100g banana' });
+    await click(page, '#analyze-food-button');
+    await waitForVisible(page, '#state-success');
+    await click(page, '#primary-navigation [data-navigate="week"]');
+    await click(page, '#primary-navigation [data-navigate="analyze"]');
+    assert.equal(await page.evaluate('document.querySelector("#app").dataset.appState'), 'SUCCESS');
+    assert.equal(await page.evaluate('document.querySelector("#food-query").value'), '100g banana');
+    await click(page, '#primary-navigation [data-navigate="today"]');
     assert.equal(
       await page.evaluate("document.querySelector('#daily-calories').textContent"),
       "204 kcal",

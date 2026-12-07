@@ -502,15 +502,18 @@ export function createUI(handlers) {
     elements.foodLogStatus.hidden = false;
   }
 
-  function showFoodLogSuccess(message) {
+  function showFoodLogSuccess(message, { saved = true, ready = false } = {}) {
     elements.foodLogFeedback.hidden = false;
     elements.foodLogFeedback.dataset.status = "success";
     elements.viewTodayLog.hidden = false;
-    elements.addToLog.disabled = true;
-    elements.addToLog.textContent = "Added to Today's Log";
+    if (saved) {
+      elements.addToLog.disabled = true;
+      elements.addToLog.textContent = "Added to Today's Log";
+    }
     elements.foodLogStatus.dataset.status = "success";
     elements.foodLogStatus.textContent = message;
     elements.foodLogStatus.hidden = false;
+    if (ready && !elements.app.closest("[hidden]")) elements.foodQuery.focus();
   }
 
   function reset({ clearSearch = true } = {}) {

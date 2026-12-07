@@ -253,3 +253,14 @@ Adopt fail-closed product safeguards: age 18–18.99 remains Maintain-only; Lose
 **Reason:** NASEM 2023 Chapter 7 explicitly applies `EER ± 1.96 × SEPV` as adult starting intakes likely to fall outside an individual's maintenance range and supplies both Lose and Gain examples. The method is traceable, deterministic, compatible with the existing EER inputs, and does not require the unlicensed planner implementation or forecasting inputs rejected in V2-ADR-011.
 
 **Consequences:** Directional targets use methodology `nasem-dri-energy-2023-directional-sepv`, version `1.0.0`, and store the SEPV displacement provenance in the effective-dated input snapshot. Recalculation happens only after explicit target-affecting profile changes. All eligible authenticated accounts receive the same behavior; no allowlist or feature flag is added. Licensed-professional review remains outstanding and recommended, but the product owner explicitly removed it as a release prerequisite. CalorieCheck claims neither professional endorsement nor clinical validation.
+
+
+## V2-ADR-033 - D6 Today hierarchy and consecutive logging feedback
+
+**Status:** ACCEPTED - user-approved 2026-12-07.
+
+**Decision:** Today presents Consumed, Nutrition totals, Logged foods, then Current goal in document order. Logged foods always offers Analyze another food; the existing global Analyze destination supplies persistent navigation without a floating overlay. Confirmed logging prepares a fresh Analyze input while preserving a separate accessible confirmation and View today's log action. No timed reset. Failed/pending saves retain retry context; unsaved analyses survive destination changes. Late completion must not clear a newer result or expose feedback after owner reset.
+
+**Reason:** Prioritize frequently changing daily data and reduce friction for consecutive foods without hiding success feedback or introducing an unpredictable timer.
+
+**Consequences:** Presentation/controller coordination changes only. Each food still requires explicit logging, current-day assignment and existing idempotent server behavior. Current goals remain distinct from historical daily targets. D6 must be reviewed again before closing; no scientific/data/schema change.

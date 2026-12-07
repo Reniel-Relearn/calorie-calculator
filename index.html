@@ -439,18 +439,6 @@
               </div>
             </article>
 
-        <details class="goal-context">
-          <summary><span>Current goal: <strong id="profile-home-goal">Goal</strong></span><span><strong id="profile-home-target">&mdash;</strong> kcal/day estimate</span></summary>
-          <dl class="target-summary__details">
-            <div><dt>Activity</dt><dd id="profile-home-activity">&mdash;</dd></div>
-            <div><dt>Method</dt><dd id="profile-home-method">&mdash;</dd></div>
-            <div><dt>Effective target</dt><dd id="profile-home-effective">&mdash;</dd></div>
-          </dl>
-          <p>This estimate has meaningful individual uncertainty. Seek qualified guidance for personal health questions.</p>
-          <button class="button button--secondary" id="settings-open" type="button" aria-controls="settings-panel" aria-expanded="false">Profile &amp; Settings</button>
-          <p class="field-help">This is your current profile target. The selected day's applicable target is shown above.</p>
-        </details>
-
             <section class="daily-nutrients" aria-labelledby="daily-nutrients-heading">
               <h3 id="daily-nutrients-heading">Nutrition totals</h3>
               <dl class="daily-nutrient-grid">
@@ -471,11 +459,24 @@
               <div class="daily-empty" id="daily-empty">
                 <p><strong>No food logged for this day.</strong></p>
                 <p>Analyze a supported food, then choose Add to Today's Log.</p>
-                <a class="button button--secondary" href="?view=analyze" data-navigate="analyze">Go to Food Calculator</a>
               </div>
+              <a class="button button--secondary daily-analyze-action" id="daily-analyze-another" href="?view=analyze" data-navigate="analyze">Analyze another food</a>
+              <p class="field-help">New foods are added to today's log, even when viewing a past day.</p>
               <p class="field-help" id="daily-saved-context" hidden></p>
               <ul class="daily-log-list" id="daily-log-list" hidden></ul>
             </section>
+
+            <details class="goal-context">
+              <summary><span>Current goal: <strong id="profile-home-goal">Goal</strong></span><span><strong id="profile-home-target">&mdash;</strong> kcal/day estimate</span></summary>
+              <dl class="target-summary__details">
+                <div><dt>Activity</dt><dd id="profile-home-activity">&mdash;</dd></div>
+                <div><dt>Method</dt><dd id="profile-home-method">&mdash;</dd></div>
+                <div><dt>Effective target</dt><dd id="profile-home-effective">&mdash;</dd></div>
+              </dl>
+              <p>This estimate has meaningful individual uncertainty. Seek qualified guidance for personal health questions.</p>
+              <button class="button button--secondary" id="settings-open" type="button" aria-controls="settings-panel" aria-expanded="false">Profile &amp; Settings</button>
+              <p class="field-help">This is your current profile target. The selected day's applicable target is shown above.</p>
+            </details>
           </div>
         </section>
 
@@ -729,6 +730,11 @@
     <section class="app-shell page-container" id="app" tabindex="-1" hidden>
       <p class="visually-hidden" id="state-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
 
+      <div class="food-log-feedback" id="food-log-feedback" hidden>
+        <p class="food-log-status" id="food-log-status" role="status" aria-live="polite" hidden></p>
+        <button class="button button--secondary" id="view-today-log" type="button" hidden>View today's log</button>
+      </div>
+
       <section class="app-state app-state--idle" id="state-idle" data-state="IDLE" aria-labelledby="idle-heading">
         <div class="hero">
           <p class="eyebrow">A healthier you</p>
@@ -884,7 +890,6 @@
             <p>Food is added only when you choose the button below.</p>
           </div>
           <button class="button button--primary" id="add-to-log" type="button">Add to Today's Log</button>
-          <div class="food-log-feedback" id="food-log-feedback" hidden><p class="food-log-status" id="food-log-status" role="status" aria-live="polite" hidden></p><button class="button button--secondary" id="view-today-log" type="button" hidden>View today's log</button></div>
         </section>
         <div class="result__actions">
           <button class="button button--text" id="analyze-another" type="button">Analyze Another Food</button>

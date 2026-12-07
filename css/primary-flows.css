@@ -117,7 +117,7 @@
 @media (min-width: 48rem) {
   #app .app-state--idle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #app .hero, #app .search-form, #app .advanced-input { grid-column: 1 / -1; }
-  #daily-tracker .daily-content { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "summary foods" "goal foods" "nutrients foods"; align-items: start; }
+  #daily-tracker .daily-content { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); grid-template-areas: "summary foods" "nutrients foods" "goal goal"; align-items: start; }
   #daily-tracker .goal-context { grid-area: goal; }
   #daily-tracker .daily-summary { grid-area: summary; }
   #daily-tracker .daily-nutrients { grid-area: nutrients; }
@@ -127,3 +127,6 @@
 @media (min-width: 64rem) {
   #daily-tracker .daily-calorie-totals { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
 }
+
+.daily-analyze-action { width: 100%; margin-block-start: var(--space-4); }
+#app > .food-log-feedback { margin-block-end: var(--space-5); }

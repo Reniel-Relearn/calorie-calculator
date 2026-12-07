@@ -1,7 +1,7 @@
 # V2-D6 Integrated Design Verification
 
 **Date:** 2026-12-05 (Asia/Manila)
-**Status:** BLOCKED - USER ACTION REQUIRED: final phone/desktop staging review. The user explicitly authorized commit/push for staging review on 2026-12-06; visual acceptance is not inferred. D6 is not DONE. V2-P10 has not started.
+**Status:** BLOCKED - USER ACTION REQUIRED: revised phone/desktop staging acceptance. Commit/push for phone review explicitly authorized on 2026-12-07. The user approved D6 review revisions on 2026-12-07. The follow-up is authorized for commit/push; verify PR checks and preview readiness before hosted review. D6 is not DONE; P10 has not started.
 **Prerequisite:** The user confirmed D5 staging passed and authorized D6 on 2026-12-05. D5 commit: `d9f020d`.
 
 ## Scope and conformance
@@ -102,3 +102,29 @@ http://127.0.0.1:56324/
 https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
 
 5. Explicitly confirm **D6 staging passed. Proceed with V2-P10.** Only then close D6 and start the planned security/privacy/data-integrity/RLS QA phase. No merge or production rollout is included in this handoff.
+
+
+## D6 staging-review revisions - 2026-12-07
+
+The user approved the proposed revisions after reviewing preview commit `04baa95`:
+
+- Correct the malformed local home SVG outline. No icon library or external asset.
+- Today document order is Consumed, Nutrition totals, Logged foods, Current goal. Desktop keeps restrained columns with Goal below the main data; no CSS-only reading-order workaround.
+- Logged foods always offers **Analyze another food**, including populated logs. A short note explains that new entries go to today even while inspecting a past day. The four-destination navigation remains the persistent global action; no floating overlay added.
+- A confirmed save returns Analyze to IDLE with a blank input. The independent confirmation and **View today's log** remain available above the input until the next analysis/reset. No five-second timer, automatic navigation or page reload.
+- Failed/pending saves preserve the current result and request identity. A later success cannot clear a newer unsaved analysis or republish private feedback after an owner reset. New food logging requires a new explicit action. Background-tab navigation preserves unsaved work; full reload still starts a fresh calculator. Browser tab restoration is not equated with a reload.
+- Focus moves to the ready input only when the saved analysis is still current and Analyze is visible. A completion in another destination does not move focus into hidden content.
+
+### Revised verification
+
+- `npm.cmd run check`: 156 tests passed, 113-module build passed, dependency audit 0 vulnerabilities, security scan passed.
+- Full real local journey plus render audit: 60 checkpoints / 960 layout checks / 18 keyboard checks passed. Browser assertions cover fresh IDLE/input/focus after save, retained success/View action, populated-log action, card document order and unsaved-result preservation across destinations.
+- Three added lifecycle tests cover failed-save preservation plus consecutive explicit saves/request identity; stale owner completion; and late success with a newer unsaved analysis.
+- Revised Today and saved/ready Analyze captures inspected. The house outline is corrected at navigation size. Layout/keyboard matrix remains the same as above. Earlier compiled-artifact and database results above describe the preceding D6 baseline, not a rerun of this follow-up.
+- Docker/local Edge Runtime and the local development server were restarted without database reset or tracked environment changes. No remote mutation, new dependency, schema, dataset or scientific change.
+
+Changed files in this follow-up: `assets/icons/interface.svg`, `index.html`, `css/primary-flows.css`, `js/app.js`, `js/ui.js`, `js/logs/food-log-controller.js`, `tests/food-log-controller.test.js`, `tests/integration/auth-local.mjs`, plus `V2_DECISIONS.md`, `V2_DESIGN_TRACEABILITY.md`, `V2_PLAN.md`, `V2_STATUS.md`, `TESTING.md`, `README.md` and this report.
+
+Review locally at http://localhost:5173/ . Local email is at http://127.0.0.1:56324/ . Use a local account; hosted accounts are separate. Review the corrected icon, Today order, persistent log action and repeated Analyze/save flow. The user explicitly authorized commit/push for phone review on 2026-12-07. After that push and passing checks/Ready preview, review the same stable branch URL listed above. No local visual approval is inferred. Final staged acceptance is still required before P10.
+
+Suggested follow-up commit: `Refine Today hierarchy and consecutive food logging`.
