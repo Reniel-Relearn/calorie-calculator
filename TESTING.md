@@ -572,3 +572,10 @@ Verify Today document order and the corrected house outline, and an Analyze anot
 - Direct REST tests cover anonymous/owner/other-user reads and writes, ownership spoof/reassignment, invalid token, service-only throttle RPC, malformed/oversized/inconsistent snapshot input, replay and cascade. Test current/future table TRUNCATE denial, no future browser table/sequence/function access and no public schema CREATE. Temporary SQL test helpers must have explicit grants, never implicit PUBLIC EXECUTE.
 - Replay all application migrations against an isolated empty application schema with only a local schema-only Auth/extension baseline; verify the full pgTAP suite and remove the test database. Do not label this a hosted backup/restore drill or reset the developer database.
 - Verify constrained callbacks, CORS/auth/throttle/body limits, safe text rendering and logs, no privileged secrets in source/build, truthful privacy/deletion text and no dependency finding left unaddressed. Hosted Auth/settings, synthetic-data confirmation and reviewed remote application are separate closure gates; P10 is not done from local tests alone.
+
+
+### Post-P10 Turnstile and Today revisions
+
+- CAPTCHA remains centered/unclipped on narrow phones and desktop; use compact below 300px available width and flexible at/above 300px. Verify resize/reorientation, hidden forms, completion, error, expiry and replacement-token invalidation. Local provider-size fixtures do not certify hosted CAPTCHA.
+- Explicit Today-tab activation resets to the profile-timezone current date and refreshes, including a repeated tap and midnight rollover. Historical controls, Back/Forward, profile reactivation and stale/session/error boundaries remain valid.
+- Review login, signup, recovery and account deletion on the deployed preview after authorized push; no key or dashboard changes required.

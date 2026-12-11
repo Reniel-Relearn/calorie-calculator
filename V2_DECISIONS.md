@@ -268,10 +268,21 @@ Adopt fail-closed product safeguards: age 18–18.99 remains Maintain-only; Lose
 
 ## V2-ADR-034 - P10 lifecycle isolation and explicit future-object grants
 
-**Status:** IMPLEMENTED/VERIFIED LOCALLY AND APPLIED TO STAGING - hosted P10 acceptance pending (2026-12-11).
+**Status:** IMPLEMENTED/VERIFIED - P10 hosted acceptance reported passed by user (2026-12-11).
 
 **Decision:** Ignore stale Auth/private-operation completions after a lifecycle reset, clear private form/summary remnants, and default future public objects to no browser grants. Remove PostgreSQL's implicit global PUBLIC EXECUTE for future postgres-created routines so all new application RPC access is explicit. Existing application read/delete/RPC grants and creator defaults for other roles remain unchanged.
 
 **Reason:** Runtime owner reset must invalidate asynchronous UI effects; new tables/functions must not accidentally inherit unsafe browser access. Per-schema revocation cannot remove PostgreSQL's global PUBLIC EXECUTE default (R-030).
 
 **Consequences:** Review future postgres-created functions in every schema for deliberate grants, including provider/custom migration compatibility. No existing function grants, business data, scientific contract or paid provider changes. Apply the reviewed additive migration to staging only after explicit approval. P10 cannot close before staged/provider verification.
+
+
+## V2-ADR-035 - Today destination returns to the current day
+
+**Status:** ACCEPTED - user-approved 2026-12-11; local verification passed, staging review pending.
+
+**Decision:** Keep Today as the primary destination label. Explicit activation selects the current profile-timezone date and reloads its tracker, including when Today is already selected. Back/Forward and profile reactivation preserve the existing navigation contract; they do not trigger the explicit reset. Keep historical date controls and the upper Today shortcut.
+
+**Reason:** Match the destination label to its action without resetting historical browsing unexpectedly during background/profile/history navigation.
+
+**Consequences:** Reuse the existing daily controller and its stale-load/error handling. No new date persistence, routes, schema, calculator or backend behavior.

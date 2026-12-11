@@ -534,7 +534,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ## V2-P10 — Security, Privacy, Data Integrity, and RLS QA
 
-**Status:** BLOCKED - USER ACTION REQUIRED: HOSTED ACCEPTANCE. Reviewed staging migration applied, pinned function ACTIVE v4/JWT enabled, seven ledgers match, lint and Ready preview smoke passed; existing provider settings reconfirmed by user on 2026-12-11. Local work verified on 2026-12-11; see [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md). Not DONE.
+**Status:** DONE - staging passed per user confirmation on 2026-12-11 for `a6a5bb5`; see [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md). Subsequent approved Turnstile/Today chores are tracked separately in `V2_STATUS.md`; P11 is not started.
 **Objective:** Perform focused adversarial hardening of all implemented V2 trust boundaries before release QA.  
 **Why this phase exists:** Core controls are built earlier; this phase verifies the integrated system and closes gaps before production.  
 **Dependencies:** V2-P2 through V2-P9 and V2-D0 through V2-D6 complete on staging.

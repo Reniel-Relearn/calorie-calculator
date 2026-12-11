@@ -2,10 +2,10 @@
 
 **Current Version:** V2
 
-**Current Program:** V2-P10 - Security, Privacy, Data Integrity, and RLS QA
+**Current Program:** Approved post-P10 Turnstile layout and Today-navigation chores
 
-**Current Status:** BLOCKED - USER ACTION REQUIRED: P10 HOSTED ACCEPTANCE. Reviewed implementation committed/pushed as `b9bc5b2`; approved staging migration applied, seven ledgers match, lint clean, pinned delete-account ACTIVE v4 with JWT enabled, five PR checks passed and Ready preview smoke passed on 2026-12-11. Existing provider settings reconfirmed by user (human-reported). No merge or production rollout. See `V2_P10_SECURITY_VERIFICATION.md`.
-**Next Phase after P10 closure:** V2-P11 - Responsive, Accessibility, and Cross-Browser QA (not started)
+**Current Status:** P10 DONE - full staging checklist passed per user confirmation on 2026-12-11 for pushed `a6a5bb5`. This is human-reported hosted acceptance, in addition to agent-run local/technical staging evidence. Two subsequently approved UI chores passed local verification and are authorized for commit/push and hosted staging review; hosted acceptance remains pending. No merge or production rollout.
+**Next Phase:** V2-P11 - Responsive, Accessibility, and Cross-Browser QA (not started; requires authorization after chore review)
 
 ## Completed Baseline
 
@@ -71,10 +71,17 @@ Verified on 2026-11-23:
 
 ## Current Blockers / Human Actions
 
-1. Review the new P10 build at the stable preview on phone and desktop: login/CAPTCHA, profile load, Analyze/save, Today/Week, Settings save, readable public privacy disclosure, logout and signed-out refresh.
-2. With a disposable staging account only, verify wrong-password deletion, bounded throttle/Retry-After guidance and successful deletion with private rows removed. Do not delete a real account or flood Auth endpoints. Report sanitized pass/fail.
-3. User approved staging application and reconfirmed existing provider settings on 2026-12-11. Agent applied the reviewed migration and deployed the function; technical checks passed. Hosted P10 acceptance remains outstanding; P11 has not started.
-4. Reference PDFs remain untouched/untracked. Local dumps/status/credentials/captures stay excluded. No production personal-data launch, merge or paid service authorized.
+1. Review the separately approved Turnstile layout and Today-navigation changes on the stable Vercel preview after deployment. P10's staging acceptance covers `a6a5bb5`, not these later changes.
+2. P11 has not started. No database/provider mutation is needed for these chores.
+3. Reference PDFs remain untouched/untracked. Local dumps/status/credentials/captures stay excluded. No production personal-data launch, merge or paid service authorized.
+
+## Approved post-P10 chores
+
+- Center Turnstile, use flexible sizing with at least 300px available and compact sizing below that, adapt on container resize and remove clipping. Keep verification/token enforcement unchanged; a size replacement invalidates the old token.
+- An explicit Today destination tap resets to the current profile-timezone date and refreshes data, including repeated taps. History traversal, profile refresh and other destinations do not request that reset. Keep the upper Today shortcut and historical date controls.
+- Verification: 165 unit/regression tests, 113-module build, npm audit (0 vulnerabilities), and 197-file source/build security scan passed. Full real local auth-to-delete browser journey passed with Today-tab date reset. Its name-only Settings retry wait now requires the completed profile reload before reopening Settings.
+- Isolated real-browser layout fixture (local placeholder iframe, not Cloudflare verification): centered and unclipped at 320/390/768/1280px and a return to 320px. Compact 140px height on narrow containers; flexible 65px height where at least 300px fits. Actual hosted CAPTCHA rendering/verification still needs review after deployment.
+- User authorized commit/push for staging review. Use the existing stable preview URL; phone review does not require localhost. Separate implementation commits: `Refine responsive Turnstile placement`; `Reset Today destination to the current local day`; `Record P10 staging acceptance`.
 
 ## V2-P10 Local Evidence
 
@@ -84,7 +91,7 @@ Verified on 2026-11-23:
 - Full real local browser auth-to-delete journey passed, including private name/form clearing on logout and all existing goals/logging/settings/history flows.
 - Fixed stale completions across Auth/onboarding/Settings/log mutation lifecycle resets; private hidden form/summary remnants cleared. Six new regression cases; Settings browser waits now require completed profile reload instead of stale hidden text.
 - Pinned Edge SDK to the audited frontend version; added truthful provider/session/retention/deletion/privacy notice. No food or target formula change.
-- Read-only staging: six existing migration ledgers match, schema lint clean, RLS/owner/RPC grants inspected, Ready D6 preview HTTP 200/security headers. Seventh migration subsequently applied after approval; ledgers match, lint and schema-only grant inspection passed. Function ACTIVE v4/JWT enabled, five PR checks and Ready P10 preview HTTP/security/privacy smoke passed. Hosted acceptance remains pending.
+- Read-only staging: six existing migration ledgers match, schema lint clean, RLS/owner/RPC grants inspected, Ready D6 preview HTTP 200/security headers. Seventh migration subsequently applied after approval; ledgers match, lint and schema-only grant inspection passed. Function ACTIVE v4/JWT enabled, five PR checks and Ready P10 preview HTTP/security/privacy smoke passed. Hosted P10 acceptance subsequently passed per user confirmation on 2026-12-11 (`a6a5bb5`).
 - See `V2_P10_SECURITY_VERIFICATION.md` for trust model, findings, changes, methodology, residual risks and exact human steps. No compliance/pentest/absolute-security claim.
 
 ## V2-D6 Evidence

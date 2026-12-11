@@ -1,7 +1,7 @@
 # V2-P10 Security, Privacy, Data Integrity and RLS Verification
 
 **Date:** 2026-12-11 (Asia/Manila)
-**Status:** BLOCKED - USER ACTION REQUIRED. Local work and verification complete; technical staging application verified; hosted acceptance remains. User approved commit/push and staging application and reconfirmed provider settings on 2026-12-11 (human-reported). Not DONE. No production rollout or P11 work.
+**Status:** DONE - user reported the P10 staging checklist passed on 2026-12-11 for `a6a5bb5`. Hosted acceptance and provider settings are human-reported; technical local/staging checks are agent-run as described below. No production rollout or P11 work. Subsequent Turnstile-layout/Today-navigation chores require their own review.
 **Prerequisite:** User confirmed D6 staging passed at `6610cee` and authorized P10 on 2026-12-11. D6 hosted acceptance is human-reported.
 
 ## Trust model and data flows
@@ -90,7 +90,7 @@ On 2026-12-11 the user approved commit/push, the reviewed migration and pinned d
 - `delete-account` deployment is ACTIVE version 4, `verify_jwt: true`, bundle SHA-256 `6807ab09ea01e082311e6be625b639f06b21965801264f58c256a63bd6e88ea1`. SDK import pinned to `2.117.2`.
 - Preview `dpl_7stDgKgUje2jf5W583UUGm6jv9wc` reached Ready for the implementation; authenticated preview smoke returned HTTP 200, expected CSP/HSTS/frame/MIME/referrer headers and the privacy disclosure.
 - All five PR #14 checks passed for the implementation commit. No merge or production frontend deployment.
-- Post-deployment human browser acceptance below remains required. Provider-setting confirmation does not substitute for this new build's hosted acceptance.
+- Post-deployment human browser acceptance below was reported passed on 2026-12-11. Provider-setting confirmation does not substitute for this new build's hosted acceptance.
 
 ### 2. Confirm provider-only settings; do not send secrets
 
@@ -114,7 +114,7 @@ https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.ap
 
 Keep staging synthetic. No reliable hosted backup recovery, PITR, SLA, uninterrupted email delivery or paid WAF/password features are claimed. Before accepting real user data in a production launch, P12 must establish the approved environment, backup/export handling and recovery procedure. A schema replay alone does not meet that requirement. No paid upgrade is authorized here.
 
-P10 closes only after the pending review/application/settings and staged acceptance gates pass. P11 remains not started. Suggested commit: `Harden V2 security privacy and data integrity`.
+Review/application/settings and staged acceptance gates passed; P10 closed after user confirmation on 2026-12-11. P11 remains not started. Suggested commit: `Harden V2 security privacy and data integrity`.
 
 ## Changed files
 
