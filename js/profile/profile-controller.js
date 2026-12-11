@@ -24,6 +24,8 @@ export function createProfileController({
   async function activate(user, options = {}) {
     const token = ++activationToken;
     activeUser = user;
+    saving = false;
+    view.setBusy(false);
     onProfileUnavailable();
     view.showLoading({ focus: options.focus !== false });
 
@@ -74,6 +76,7 @@ export function createProfileController({
     saving = true;
     view.setBusy(true);
     const userId = activeUser.id;
+    const token = activationToken;
 
     try {
       let result;
@@ -85,7 +88,7 @@ export function createProfileController({
         result = { ok: false };
       }
 
-      if (!activeUser || activeUser.id !== userId) return;
+      if (token !== activationToken || !activeUser || activeUser.id !== userId) return;
       if (!result.ok) {
         view.showSaveError();
         return;
@@ -98,8 +101,10 @@ export function createProfileController({
           : "Profile saved. Your calorie estimate is ready.",
       });
     } finally {
-      saving = false;
-      view.setBusy(false);
+      if (token === activationToken) {
+        saving = false;
+        view.setBusy(false);
+      }
     }
   }
 
@@ -107,6 +112,7 @@ export function createProfileController({
     activationToken += 1;
     activeUser = null;
     saving = false;
+    view.setBusy(false);
     onProfileUnavailable();
     view.reset();
   }

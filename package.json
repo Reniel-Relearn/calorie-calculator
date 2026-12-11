@@ -12,6 +12,8 @@
     "preview": "vite preview",
     "test": "node --test",
     "test:auth:local": "node tests/integration/auth-local.mjs",
+    "test:security:local": "node tests/integration/security-local.mjs",
+    "test:migrations:local": "node tests/integration/migrations-local.mjs",
     "test:design:local": "node tests/integration/design-foundations.mjs",
     "test:db": "supabase test db",
     "security:scan": "node scripts/security-scan.mjs",

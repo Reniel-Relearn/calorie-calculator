@@ -274,3 +274,8 @@ D6 is not DONE until final staged visual acceptance. No approval for P10, merge 
 ## 12. Approved D6 staging-review follow-up
 
 The 2026-12-07 approval (ADR-033) supersedes the retained-result-after-save presentation above: confirmed saves now prepare IDLE and retain independent confirmation/View today's log. Failed/pending and unsaved analyses remain intact; newer analyses and owner resets cannot be overwritten by late responses. Today uses Consumed/Nutrition/Logged foods/Current goal document order with a persistent contextual Analyze action. Full follow-up evidence and review gates are in `V2_DESIGN_VERIFICATION.md`. No timer, floating action, schema or science change.
+
+
+## 13. Final integrated design acceptance
+
+D6 staging at `6610cee` was accepted by the user on 2026-12-11 and P10 authorized. Earlier pending D6 gates are historical. Security/data-integrity verification now follows `V2_P10_SECURITY_VERIFICATION.md`; P11 remains the full browser/assistive-device QA phase.

@@ -754,7 +754,7 @@ async function run() {
     await setForm(page, { "#settings-display-name": "Updated Local User" });
     await click(page, "#settings-profile-submit");
     await page.waitFor(
-      "document.querySelector('#settings-panel').hidden && document.querySelector('#profile-home-greeting').textContent === 'Welcome, Updated Local User'",
+      "document.querySelector('#settings-panel').hidden && !document.querySelector('#private-shell').hidden && document.querySelector('#profile-home-greeting').textContent === 'Welcome, Updated Local User'",
       "Display-name-only settings update did not refresh the profile.",
       15_000,
     );
@@ -763,7 +763,7 @@ async function run() {
     await click(page, "#settings-life-stage-confirmation");
     await click(page, "#settings-profile-submit");
     await page.waitFor(
-      "document.querySelector('#settings-panel').hidden && document.querySelector('#profile-home-greeting').textContent === 'Welcome, Updated Local User'",
+      "document.querySelector('#settings-panel').hidden && !document.querySelector('#private-shell').hidden && document.querySelector('#profile-home-greeting').textContent === 'Welcome, Updated Local User'",
       "Target-affecting settings update did not complete.",
       15_000,
     );
@@ -785,7 +785,7 @@ async function run() {
     await click(page, "#settings-directional-safety-confirmation");
     await click(page, "#settings-profile-submit");
     await page.waitFor(
-      "document.querySelector('#settings-panel').hidden && document.querySelector('#profile-home-goal').textContent === 'Lose Weight'",
+      "document.querySelector('#settings-panel').hidden && !document.querySelector('#private-shell').hidden && document.querySelector('#profile-home-goal').textContent === 'Lose Weight'",
       "Eligible Lose settings did not create a directional target.",
       15_000,
     );
@@ -808,7 +808,7 @@ async function run() {
     await click(page, "#settings-directional-safety-confirmation");
     await click(page, "#settings-profile-submit");
     await page.waitFor(
-      "document.querySelector('#settings-panel').hidden && document.querySelector('#profile-home-goal').textContent === 'Gain Weight'",
+      "document.querySelector('#settings-panel').hidden && !document.querySelector('#private-shell').hidden && document.querySelector('#profile-home-goal').textContent === 'Gain Weight'",
       "Eligible Gain settings did not create a directional target.",
       15_000,
     );
@@ -1258,6 +1258,8 @@ async function run() {
     await click(page, "#logout-button");
     await waitForVisible(page, "#auth-signed-out");
     assert.equal(await page.evaluate("document.querySelector('#protected-app').hidden"), true);
+    assert.deepEqual(await page.evaluate('["profile-home-greeting","log-edit-name","log-delete-name"].map(id=>document.getElementById(id).textContent)'), ['', '', '']);
+    assert.equal(await page.evaluate('document.querySelector("#log-edit-quantity").value'), '');
 
     await click(page, '[data-auth-view="signup"]');
     await setForm(page, {

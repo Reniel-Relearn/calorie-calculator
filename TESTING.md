@@ -563,3 +563,12 @@ Conditional render fixtures use real view modules and no persistence handlers af
 ### D6 review follow-up acceptance (2026-12-07)
 
 Verify Today document order and the corrected house outline, and an Analyze another food action in both empty and populated logs. Historical-day views must clearly state new entries are logged to today. After a confirmed save, assert blank IDLE and appropriate visible input focus, persistent independent success/View action, no duplicate save, and another food requiring a fresh explicit action/request. Pending/failed saves must not reset; retry retains the same request. Newer unsaved analyses and owner resets must reject stale UI effects. Switching destinations retains unsaved results; no timer or automatic page navigation. Run the logging lifecycle unit tests and the integrated local browser/design audit.
+
+
+## V2-P10 Security/Privacy Acceptance
+
+- Run `npm.cmd run check`, `npm.cmd run test:security:local`, `npm.cmd run test:migrations:local`, the local pgTAP suite and existing local browser auth journey. Local-only credential/config setup and exact safe commands are in `V2_P10_SECURITY_VERIFICATION.md`; never point disposable-account scripts at hosted data.
+- Reject stale Auth, same-user reactivated onboarding, Settings save/deletion and log edit/deletion responses after reset. A stale finalizer cannot unlock a new lifecycle. Logout clears private names/dialog form remnants as well as hiding private views.
+- Direct REST tests cover anonymous/owner/other-user reads and writes, ownership spoof/reassignment, invalid token, service-only throttle RPC, malformed/oversized/inconsistent snapshot input, replay and cascade. Test current/future table TRUNCATE denial, no future browser table/sequence/function access and no public schema CREATE. Temporary SQL test helpers must have explicit grants, never implicit PUBLIC EXECUTE.
+- Replay all application migrations against an isolated empty application schema with only a local schema-only Auth/extension baseline; verify the full pgTAP suite and remove the test database. Do not label this a hosted backup/restore drill or reset the developer database.
+- Verify constrained callbacks, CORS/auth/throttle/body limits, safe text rendering and logs, no privileged secrets in source/build, truthful privacy/deletion text and no dependency finding left unaddressed. Hosted Auth/settings, synthetic-data confirmation and reviewed remote application are separate closure gates; P10 is not done from local tests alone.

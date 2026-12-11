@@ -217,6 +217,9 @@ export function createProfileView(handlers) {
   return Object.freeze({
     clearErrors,
     reset() {
+      for (const id of ["profile-home-greeting", "profile-home-goal", "profile-home-target", "profile-home-activity", "profile-home-method", "profile-home-effective"]) {
+        requiredElement(id).textContent = "";
+      }
       busy = false;
       for (const field of elements.form.elements) field.disabled = false;
       clearErrors();

@@ -103,6 +103,12 @@ export function createLogManagementView(handlers) {
       returnFocus = null;
       closeDialog(elements.editDialog);
       closeDialog(elements.deleteDialog);
+      elements.editForm.reset();
+      elements.editName.textContent = "";
+      elements.editServing.textContent = "";
+      elements.deleteName.textContent = "";
+      elements.editError.textContent = "";
+      elements.deleteError.textContent = "";
       elements.announcement.textContent = "";
     },
     setDeleteBusy(isBusy) {

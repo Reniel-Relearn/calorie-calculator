@@ -699,3 +699,16 @@ The product owner explicitly authorized implementation without treating licensed
 | V2-S0 | Auth/CAPTCHA rate controls, Edge Function CORS and throttling, Vercel/GitHub free security controls, CSP, dependency and secret scanning |
 | V2-G0 | NASEM Chapter 7 directional method, adult SEPV constants, BMI/referral policy, low-intake boundary, raw precision, non-forecasting scope, and professional-review status |
 | V2-P12 | Current provider plan limits, production SMTP, domain/DNS/HTTPS, exact redirects, backup/operational settings |
+
+
+## R-030 - P10 integrated security recheck (2026-12-11)
+
+Primary references reviewed:
+
+- [Supabase secure data](https://supabase.com/docs/guides/database/secure-data) and [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security): publishable configuration is public; grants/RLS and validated bearer identity protect data; privileged keys stay server-side.
+- [Supabase production security checklist](https://supabase.com/docs/guides/security/production-checklist), [Auth rate limits](https://supabase.com/docs/guides/auth/rate-limits) and [password security](https://supabase.com/docs/guides/auth/password-security): recheck provider settings rather than assuming source files enforce hosted email, CAPTCHA, password or rate limits. Preserve free-tier scope; no paid leaked-password feature required.
+- [Supabase backups](https://supabase.com/docs/guides/platform/backups) and [production checklist](https://supabase.com/docs/guides/deployment/going-into-prod): Free does not promise downloadable managed backups/PITR; logical export and tested restore are separate operations. A clean application-schema replay is not hosted data recovery.
+- [Vercel deployment protection](https://vercel.com/docs/deployment-protection) and [security](https://vercel.com/security): provider/plan controls and application data-plane controls differ. Vercel protects frontend delivery, not direct Supabase Auth/REST traffic.
+- [PostgreSQL default privileges](https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html): per-schema defaults add to global defaults; they cannot revoke implicit global PUBLIC function EXECUTE. P10 therefore removes that global default for future postgres-created routines while preserving existing explicit function grants.
+
+Repository application: generation guards for stale private completions, explicit cleanup of private DOM fields, SDK version pin, accurate privacy notice, future-object ACL migration and direct local REST/replay checks. No scientific change. npm audit reported zero vulnerabilities at verification; this is time-specific, not an assurance about future advisories. See `V2_P10_SECURITY_VERIFICATION.md` for limits and remaining provider/staging gates.

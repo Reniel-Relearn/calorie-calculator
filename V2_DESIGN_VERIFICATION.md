@@ -1,7 +1,7 @@
 # V2-D6 Integrated Design Verification
 
 **Date:** 2026-12-05 (Asia/Manila)
-**Status:** BLOCKED - USER ACTION REQUIRED: revised phone/desktop staging acceptance. Commit/push for phone review explicitly authorized on 2026-12-07. The user approved D6 review revisions on 2026-12-07. The follow-up is authorized for commit/push; verify PR checks and preview readiness before hosted review. D6 is not DONE; P10 has not started.
+**Status:** DONE - final staging passed per user confirmation on 2026-12-11 at follow-up commit `6610cee`. Hosted acceptance is human-reported; P10 authorized. Earlier local-review handoffs below are historical.
 **Prerequisite:** The user confirmed D5 staging passed and authorized D6 on 2026-12-05. D5 commit: `d9f020d`.
 
 ## Scope and conformance
@@ -128,3 +128,8 @@ Changed files in this follow-up: `assets/icons/interface.svg`, `index.html`, `cs
 Review locally at http://localhost:5173/ . Local email is at http://127.0.0.1:56324/ . Use a local account; hosted accounts are separate. Review the corrected icon, Today order, persistent log action and repeated Analyze/save flow. The user explicitly authorized commit/push for phone review on 2026-12-07. After that push and passing checks/Ready preview, review the same stable branch URL listed above. No local visual approval is inferred. Final staged acceptance is still required before P10.
 
 Suggested follow-up commit: `Refine Today hierarchy and consecutive food logging`.
+
+
+## Final D6 acceptance - 2026-12-11
+
+The user confirmed **D6 staging passed. Proceed with V2-P10.** Follow-up commit `6610cee` was previously pushed with five passing PR checks and Ready preview. This closes D6; it does not imply P10 security completion, production launch or P11 browser certification. Active handoff: `V2_P10_SECURITY_VERIFICATION.md`.

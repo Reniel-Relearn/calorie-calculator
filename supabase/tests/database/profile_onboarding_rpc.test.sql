@@ -41,6 +41,14 @@ as $$
   );
 $$;
 
+-- Test-only helpers run as the role under test; do not rely on PUBLIC EXECUTE.
+do $$
+begin
+  execute format('grant execute on all functions in schema %I to anon, authenticated',
+    (select nspname from pg_namespace where oid = pg_my_temp_schema()));
+end;
+$$;
+
 select plan(28);
 
 select ok(

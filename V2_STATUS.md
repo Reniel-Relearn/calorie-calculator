@@ -2,16 +2,17 @@
 
 **Current Version:** V2
 
-**Current Program:** V2-D6 - Integrated Design Verification and Approval
+**Current Program:** V2-P10 - Security, Privacy, Data Integrity, and RLS QA
 
-**Current Status:** BLOCKED - USER ACTION REQUIRED: D6 REVISED STAGING REVIEW. Preview `04baa95` was reviewed and the user approved four follow-up revisions on 2026-12-07. They are implemented and locally verified (156 tests; 60 browser checkpoints / 960 layouts / 18 keyboard checks), Commit/push for phone review was explicitly authorized on 2026-12-07; hosted visual acceptance remains pending. Hosted D6 acceptance is not yet granted. See `V2_DESIGN_VERIFICATION.md`.
-**Next Phase after D6 approval:** V2-P10 - Security, Privacy, Data Integrity, and RLS QA (not started)
+**Current Status:** BLOCKED - USER ACTION REQUIRED: P10 HOSTED ACCEPTANCE AFTER AUTHORIZED STAGING APPLICATION. User approved commit/push and staging application and reconfirmed provider settings on 2026-12-11 (human-reported). D6 staging passed per user confirmation on 2026-12-11 (`6610cee`). P10 local work is verified; new privilege-default migration and pinned deletion function are not applied remotely. See `V2_P10_SECURITY_VERIFICATION.md`.
+**Next Phase after P10 closure:** V2-P11 - Responsive, Accessibility, and Cross-Browser QA (not started)
 
 ## Completed Baseline
 
 - V2-P1 through V2-P9 are complete and staging-verified.
 - V2-S0 public-exposure security hardening is complete and production-verified.
 - V2-D0 design planning, references, wireframes, and isolated prototype were approved on 2026-11-03.
+- V2-D1 through V2-D6 are DONE; final D6 staging acceptance was confirmed by the user on 2026-12-11 at `6610cee`.
 - V2-G0 scientific/product methodology was authorized by the product owner on 2026-11-03.
 - V2-G1 through V2-G3 are complete for staging; the user confirmed the full G3 staging checklist passed on 2026-11-23. Evidence and its attribution are in `V2_G3_STAGING_VERIFICATION.md`.
 
@@ -70,11 +71,22 @@ Verified on 2026-11-23:
 
 ## Current Blockers / Human Actions
 
-- Review the 2026-12-07 D6 follow-up locally: http://localhost:5173/ . Local confirmation/recovery mail: http://127.0.0.1:56324/ . Local accounts are separate from hosted accounts.
-- Changes: corrected house icon; Today order Consumed/Nutrition/Logged foods/Current goal; always-available Logged foods Analyze action; fresh calculator after confirmed save with separate saved confirmation/View action. Failed/pending saves and newer unsaved results are preserved; no timer or floating overlay.
-- The user explicitly authorized commit/push for phone review on 2026-12-07. Verify PR checks and the Ready preview before reviewing the follow-up at: https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ .
-- Final staging phone/desktop acceptance and authorization are required before P10. Commit/push is authorized; merge, remote database operation and production rollout are not.
-- Reference PDFs remain untouched/untracked; ignored captures and local configuration remain excluded. No database reset or tracked environment change.
+1. Review `V2_P10_SECURITY_VERIFICATION.md` and `20261211090000_harden_browser_role_defaults.sql`. The migration removes unsafe defaults for future objects; existing private tables were already protected. Future postgres-created functions require explicit EXECUTE grants. Applied/tested locally only.
+2. Commit/push, the reviewed staging migration and pinned delete-account deployment were explicitly authorized on 2026-12-11. Record technical application evidence; no production deployment or merge.
+3. User reconfirmed existing staging email/CAPTCHA/password/rate-limit/URL settings, JWT/origin restrictions, SSL, unused Storage/providers and test-only data on 2026-12-11 (human-reported). Exact beginner steps are in the report. Do not send keys, passwords or personal rows.
+4. After authorized deployment, review the stable preview on phone/desktop, including privacy, logout and disposable-account deletion. P10 remains open until staged verification/provider confirmation pass; P11 has not started.
+5. Reference PDFs remain untouched/untracked. Local dumps/status/credentials/captures stay excluded; temporary local credential/status files are removed after tests. Free-tier backup/availability limits remain explicit; no paid service or production personal-data launch is authorized.
+
+## V2-P10 Local Evidence
+
+- 162 unit/controller/V1 tests; 113-module build; npm audit 0 vulnerabilities; source/build pattern secret scan passed.
+- 11 local pgTAP suites / 211 checks passed, including 22 new current/future object privilege tests. Seven application migrations replayed cleanly in a disposable local database with the same 211 checks; original local database preserved, no user rows copied.
+- Two-disposable-user direct REST/RPC suite: 12 grouped isolation/bypass/malformed/replay/cascade checks passed. Accounts cleaned up. No hosted attack/load test.
+- Full real local browser auth-to-delete journey passed, including private name/form clearing on logout and all existing goals/logging/settings/history flows.
+- Fixed stale completions across Auth/onboarding/Settings/log mutation lifecycle resets; private hidden form/summary remnants cleared. Six new regression cases; Settings browser waits now require completed profile reload instead of stale hidden text.
+- Pinned Edge SDK to the audited frontend version; added truthful provider/session/retention/deletion/privacy notice. No food or target formula change.
+- Read-only staging: six existing migration ledgers match, schema lint clean, RLS/owner/RPC grants inspected, Ready D6 preview HTTP 200/security headers. New seventh migration dry run reviewed; remote application and P10 code/function verification still pending.
+- See `V2_P10_SECURITY_VERIFICATION.md` for trust model, findings, changes, methodology, residual risks and exact human steps. No compliance/pentest/absolute-security claim.
 
 ## V2-D6 Evidence
 
@@ -152,9 +164,9 @@ See `V2_DESIGN_VERIFICATION.md` for mapped artifact/state groups, accepted D1/D5
 5. V2-G1 — **DONE LOCALLY; UNIT/REGRESSION VERIFIED**
 6. V2-G2 — **STAGING MIGRATION APPLIED; LOCAL/REMOTE LEDGERS MATCH; REMOTE LINT PASSED**
 7. V2-G3 — **DONE — STAGING CHECKLIST PASSED, USER-CONFIRMED 2026-11-23**
-8. V2-D1 — **DONE — USER-APPROVED/PUSHED**; V2-D2 **DONE - STAGING PASSED**; V2-D3 **DONE - STAGING PASSED**; V2-D4 **DONE - STAGING PASSED**; V2-D5 **DONE - STAGING PASSED**; V2-D6 **IN VERIFICATION - LOCAL/STAGING REVIEW REQUIRED**
+8. V2-D1 — **DONE — USER-APPROVED/PUSHED**; V2-D2 **DONE - STAGING PASSED**; V2-D3 **DONE - STAGING PASSED**; V2-D4 **DONE - STAGING PASSED**; V2-D5 **DONE - STAGING PASSED**; V2-D6 **DONE - STAGING PASSED 2026-12-11**
 9. V2-P10 onward — **NOT STARTED**
 
 ## Next Intended Action
 
-Push the verified D6 follow-up as authorized on 2026-12-07, verify PR checks/Ready preview, then obtain final phone/desktop staging acceptance. P10 begins only after explicit authorization. Full evidence: [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md).
+Obtain review/authorization for P10 commit/push and the reviewed staging migration/function application. Complete provider confirmation and staged acceptance before closing P10. Do not begin P11. See [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md).

@@ -231,3 +231,21 @@ test("does not call deletion until the security check is complete", async () => 
     /complete the security check/i,
   );
 });
+
+for (const operation of ['submit','deleteAccount']) {
+  test(`late ${operation} cannot affect a replacement session`, async () => {
+    let finish;
+    const view=fakeView(); const published=[];
+    const controller=createSettingsController({view,service:{
+      updateProfile:()=>new Promise(resolve=>{finish=resolve;}),
+      deleteAccount:()=>new Promise(resolve=>{finish=resolve;}),
+    },onProfileSaved:()=>published.push('profile'),onAccountDeleted:()=>published.push('deleted')});
+    controller.activate(PROFILE,TARGET);
+    const pending=controller[operation](operation==='submit'?values({displayName:'Renamed'}):{currentPassword:'password-123',confirmation:'DELETE'});
+    controller.reset(); controller.activate({...PROFILE,userId:'user-b'},TARGET);
+    const before=view.calls.length;
+    finish({ok:true,profile:PROFILE,target:TARGET}); await pending;
+    assert.equal(view.calls.length,before);
+    assert.deepEqual(published,[]);
+  });
+}

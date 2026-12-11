@@ -234,11 +234,11 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ---
 
-**Design program status:** V2-D1 through D5 DONE; D5 staging accepted by the user on 2026-12-05 (`d9f020d`). D6 baseline was pushed as `04baa95`; user-approved follow-up revisions from 2026-12-07 are locally verified, commit/push for revised staging review explicitly authorized on 2026-12-07, final staging acceptance pending; see [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md).
+**Design program status:** V2-D1 through D6 DONE. Final D6 staging acceptance confirmed by the user on 2026-12-11 (`6610cee`); P10 is active, pending its external gates.
 
 **Disposition:** The user visually approved the complete isolated prototype on 2026-11-03 and authorized a separate V2 Lose/Gain scientific/product phase. The screenshot-derived visual baseline may proceed without waiting for a hands-on Lose It! walkthrough; that behavioral research is deferred and cannot retroactively imply copied behavior. Production design integration remains sequenced after the active V2-G0 methodology gate and its approved implementation stages.
 
-**Sequence rule:** V2-D0 and V2-G0 through V2-G3 are complete for staging. D1-D5 passed their user review gates. The user confirmed D5 staging acceptance and authorized D6 on 2026-12-05. Execute D6 only, then stop for local/staging review. Do not begin V2-P10 until the goal and design programs are complete and verified.
+**Sequence rule:** Goal/design staging gates have passed. The user authorized P10 on 2026-12-11. Execute P10 only; P11 waits for secure integrated staging verification and review.
 
 **Purpose:** Revise the complete implemented V2 experience as one coherent mobile-first application after its principal screens and workflows exist, while leaving enough time for security, accessibility, browser, staging, and production verification against the settled interface.
 
@@ -504,7 +504,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ### V2-D6 — Integrated Design Verification and Approval
 
-**Status:** BLOCKED - USER ACTION REQUIRED: REVISED STAGING REVIEW. User-approved follow-up from 2026-12-07 implemented and locally verified: corrected icon, Today hierarchy, persistent log action and confirmed-save reset with independent feedback. Commit/push for phone review explicitly authorized on 2026-12-07; final staging acceptance pending. See [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md). Not DONE.
+**Status:** DONE - staging passed per user confirmation on 2026-12-11 at `6610cee`; P10 authorized. See [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md).
 
 **Objective:** Verify the complete revision against the approved design baseline and obtain staging approval before security hardening begins.
 
@@ -534,7 +534,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ## V2-P10 — Security, Privacy, Data Integrity, and RLS QA
 
-**Status:** NOT STARTED  
+**Status:** BLOCKED - USER ACTION REQUIRED: HOSTED ACCEPTANCE AFTER AUTHORIZED STAGING APPLICATION. Commit/push and staging application approved; existing provider settings reconfirmed by user on 2026-12-11. Local work verified on 2026-12-11; see [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md). Not DONE.
 **Objective:** Perform focused adversarial hardening of all implemented V2 trust boundaries before release QA.  
 **Why this phase exists:** Core controls are built earlier; this phase verifies the integrated system and closes gaps before production.  
 **Dependencies:** V2-P2 through V2-P9 and V2-D0 through V2-D6 complete on staging.

@@ -264,3 +264,14 @@ Adopt fail-closed product safeguards: age 18–18.99 remains Maintain-only; Lose
 **Reason:** Prioritize frequently changing daily data and reduce friction for consecutive foods without hiding success feedback or introducing an unpredictable timer.
 
 **Consequences:** Presentation/controller coordination changes only. Each food still requires explicit logging, current-day assignment and existing idempotent server behavior. Current goals remain distinct from historical daily targets. D6 must be reviewed again before closing; no scientific/data/schema change.
+
+
+## V2-ADR-034 - P10 lifecycle isolation and explicit future-object grants
+
+**Status:** IMPLEMENTED/VERIFIED LOCALLY - staging migration review/application pending (2026-12-11).
+
+**Decision:** Ignore stale Auth/private-operation completions after a lifecycle reset, clear private form/summary remnants, and default future public objects to no browser grants. Remove PostgreSQL's implicit global PUBLIC EXECUTE for future postgres-created routines so all new application RPC access is explicit. Existing application read/delete/RPC grants and creator defaults for other roles remain unchanged.
+
+**Reason:** Runtime owner reset must invalidate asynchronous UI effects; new tables/functions must not accidentally inherit unsafe browser access. Per-schema revocation cannot remove PostgreSQL's global PUBLIC EXECUTE default (R-030).
+
+**Consequences:** Review future postgres-created functions in every schema for deliberate grants, including provider/custom migration compatibility. No existing function grants, business data, scientific contract or paid provider changes. Apply the reviewed additive migration to staging only after explicit approval. P10 cannot close before staged/provider verification.
