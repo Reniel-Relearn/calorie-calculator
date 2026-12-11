@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { createNavigationController } from "../js/navigation/navigation-controller.js";
 import { destinationUrl, readDestination } from "../js/navigation/navigation-routes.js";
 
-function fixture(href = "https://example.test/?view=week") {
+function fixture(href = "https://example.test/?view=week", onChange = () => {}) {
   const entries = [];
   const events = new Map();
   const shown = [];
@@ -17,7 +17,7 @@ function fixture(href = "https://example.test/?view=week") {
     addEventListener: (name, fn) => events.set(name, fn),
     removeEventListener: (name, fn) => { if (events.get(name) === fn) events.delete(name); },
   };
-  const controller = createNavigationController({ browser, view: {
+  const controller = createNavigationController({ browser, onChange, view: {
     setReady: (ready) => readiness.push(ready),
     show: (destination, options) => shown.push({ destination, options }),
   } });
@@ -77,4 +77,23 @@ test("removes callback credentials before destination history and clears owner s
   assert.equal(f.shown.at(-1).destination, "today");
   f.controller.destroy();
   assert.equal(f.events.has("popstate"), false);
+});
+
+
+test("only an explicit Today action requests the current day, including repeated taps", () => {
+  const changes = [];
+  const f = fixture(undefined, (destination, options) => changes.push({ destination, ...options }));
+  f.controller.activate();
+  f.controller.navigate("today", { resetToday: true });
+  assert.equal(changes.at(-1).resetToday, true);
+  const entries = f.entries.length;
+  f.controller.navigate("today", { resetToday: true });
+  assert.equal(changes.at(-1).resetToday, true);
+  assert.equal(f.entries.length, entries);
+  f.events.get("popstate")();
+  assert.equal(changes.at(-1).resetToday, false);
+  f.controller.activate();
+  assert.equal(changes.at(-1).resetToday, false);
+  f.controller.navigate("week", { resetToday: true });
+  assert.equal(changes.at(-1).resetToday, false);
 });

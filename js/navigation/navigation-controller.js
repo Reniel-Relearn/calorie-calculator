@@ -6,7 +6,7 @@ export function createNavigationController({ view, browser = window, onChange = 
   let destination = null;
   let previous = "today";
 
-  function navigate(next, { replace = false, focus = true, fromHistory = false } = {}) {
+  function navigate(next, { replace = false, focus = true, fromHistory = false, resetToday = false } = {}) {
     if (!ready || !Object.hasOwn(DESTINATIONS, next)) return false;
     const changed = next !== destination;
     if (changed && destination && destination !== "settings") previous = destination;
@@ -20,7 +20,7 @@ export function createNavigationController({ view, browser = window, onChange = 
       }
     }
     view.show(next, { focus });
-    onChange(next, { changed, focus });
+    onChange(next, { changed, focus, resetToday: resetToday && !fromHistory && next === "today" });
     return true;
   }
 

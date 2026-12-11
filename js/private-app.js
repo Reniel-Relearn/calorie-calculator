@@ -37,7 +37,7 @@ export function createPrivateApplication(client, options = {}) {
     }),
   });
   const navigationView = createNavigationView({
-    onNavigate: (destination) => navigation?.navigate(destination),
+    onNavigate: (destination) => navigation?.navigate(destination, { resetToday: destination === "today" }),
   });
   const dailyView = createDailyView({
     onDeleteLog: (log, trigger) => logManagementController?.requestDelete(log, trigger),
@@ -97,7 +97,8 @@ export function createPrivateApplication(client, options = {}) {
   });
   navigation = createNavigationController({
     view: navigationView,
-    onChange: (destination, { focus }) => {
+    onChange: (destination, { focus, resetToday }) => {
+      if (resetToday) dailyController.today();
       if (destination === "settings") {
         if (document.getElementById("settings-panel").hidden) settingsView.resume({ focus });
       } else {

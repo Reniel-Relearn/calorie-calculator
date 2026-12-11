@@ -848,7 +848,7 @@ async function run() {
     assert.equal(await page.evaluate('document.querySelector("#settings-display-name").value'), 'Renamed Local Reviewer');
     await page.capture('d5-settings-error');
     await click(page, '#settings-profile-submit');
-    await page.waitFor('document.querySelector("#settings-panel").hidden', 'Name-only retry did not complete.');
+    await page.waitFor('document.querySelector("#settings-panel").hidden && !document.querySelector("#private-shell").hidden && document.querySelector("#profile-home-greeting").textContent.includes("Renamed Local Reviewer")', 'Name-only retry did not finish reloading the profile.');
     await click(page, '#primary-navigation [data-navigate="settings"]');
     await click(page, '#target-history-toggle');
     await page.waitFor('document.querySelectorAll("#target-history-list > li").length === 4', 'Name-only edit changed target history.');
@@ -1140,7 +1140,7 @@ async function run() {
       "Confirmed food-log deletion did not refresh the selected day.",
       15_000,
     );
-    await click(page, "#daily-today");
+    await click(page, '#primary-navigation [data-navigate="today"]');
     await page.waitForFunction(
       `function (expectedDate) {
         return document.querySelector('#daily-date').value === expectedDate
