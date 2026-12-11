@@ -268,7 +268,7 @@ Adopt fail-closed product safeguards: age 18–18.99 remains Maintain-only; Lose
 
 ## V2-ADR-034 - P10 lifecycle isolation and explicit future-object grants
 
-**Status:** IMPLEMENTED/VERIFIED LOCALLY - staging migration review/application pending (2026-12-11).
+**Status:** IMPLEMENTED/VERIFIED LOCALLY AND APPLIED TO STAGING - hosted P10 acceptance pending (2026-12-11).
 
 **Decision:** Ignore stale Auth/private-operation completions after a lifecycle reset, clear private form/summary remnants, and default future public objects to no browser grants. Remove PostgreSQL's implicit global PUBLIC EXECUTE for future postgres-created routines so all new application RPC access is explicit. Existing application read/delete/RPC grants and creator defaults for other roles remain unchanged.
 

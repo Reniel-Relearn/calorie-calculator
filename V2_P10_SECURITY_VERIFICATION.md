@@ -1,7 +1,7 @@
 # V2-P10 Security, Privacy, Data Integrity and RLS Verification
 
 **Date:** 2026-12-11 (Asia/Manila)
-**Status:** BLOCKED - USER ACTION REQUIRED. Local work and verification complete; staged code/function verification and hosted acceptance remain. User approved commit/push and staging application and reconfirmed provider settings on 2026-12-11 (human-reported). Not DONE. No production rollout or P11 work.
+**Status:** BLOCKED - USER ACTION REQUIRED. Local work and verification complete; technical staging application verified; hosted acceptance remains. User approved commit/push and staging application and reconfirmed provider settings on 2026-12-11 (human-reported). Not DONE. No production rollout or P11 work.
 **Prerequisite:** User confirmed D6 staging passed at `6610cee` and authorized P10 on 2026-12-11. D6 hosted acceptance is human-reported.
 
 ## Trust model and data flows
@@ -31,13 +31,13 @@ Prepared [20261211090000_harden_browser_role_defaults.sql](supabase/migrations/2
 - Revoke browser/public CREATE on the public schema and non-row-scoped administrative table privileges for browser roles; MAINTAIN is conditional on PostgreSQL 17+.
 - Preserve existing SELECT, food DELETE and explicitly granted application RPC access. No data, table shape, target formula or source change.
 
-**Review implication:** future routines created by `postgres`, including outside public, now need deliberate EXECUTE grants. Existing routines and defaults for other creator roles are unchanged. Future provider/custom migrations must be reviewed for explicit grants; do not blindly restore permissive defaults as a rollback. The migration is applied locally. Staging application was explicitly approved on 2026-12-11; application evidence follows after execution.
+**Review implication:** future routines created by `postgres`, including outside public, now need deliberate EXECUTE grants. Existing routines and defaults for other creator roles are unchanged. Future provider/custom migrations must be reviewed for explicit grants; do not blindly restore permissive defaults as a rollback. The migration is applied locally. Applied successfully to staging on 2026-12-11 after explicit approval; linked ledger and schema-only grant review passed.
 
 The new 22-check pgTAP file creates disposable future tables/functions/sequences without manual revocation and proves browser denial. Existing role-switching SQL test helpers now receive explicit temporary-schema grants; production permissions are not relaxed for tests.
 
 ### P10-03: reproducibility and privacy communication
 
-- Pin the deletion function SDK import to `2.117.2`, matching the audited frontend dependency, instead of floating on major version 2. Hosted function deployment/verification remains pending; no claim of a Deno transitive lockfile or complete supply-chain certification.
+- Pin the deletion function SDK import to `2.117.2`, matching the audited frontend dependency, instead of floating on major version 2. Hosted deployment completed as ACTIVE version 4 with JWT verification enabled; no claim of a Deno transitive lockfile or complete supply-chain certification.
 - Add a public, functioning Privacy and data disclosure: providers, session-token storage, no added analytics/advertising, no automatic data expiry, user deletion controls and provider-log/backup limitations.
 - No privileged credential finding, applicable npm audit advisory, current cross-user access or active-table anonymous grant was found in the completed checks. Pattern scans and finite tests are not proof of absence of every vulnerability.
 
@@ -52,7 +52,7 @@ The new 22-check pgTAP file creates disposable future tables/functions/sequences
 | Real local browser | Signup/confirmation/login/recovery, onboarding, goals, Settings/history, food save/retry, correction, deletion, session restoration/expiry, logout and private-field clearing passed |
 | Edge handler | Existing tests cover exact CORS/method/content type, invalid JWT, bounded/malformed input, spoofed owner field, unavailable throttle, wrong password/CAPTCHA path, 429/Retry-After and hard-delete behavior |
 | XSS/redirect/log handling | Frontend sink and console scans, safe text rendering/history fixture tests, fixed same-origin callbacks, token URL cleanup and sanitized errors passed |
-| Read-only staging ledger/lint | Six existing migrations match; no schema lint errors. New seventh migration is pending, not applied remotely |
+| Read-only staging ledger/lint | All seven migrations match after application; no schema lint errors |
 | Read-only staging schema | RLS enabled on all three application tables and private throttle; owner policies and explicit RPC grants inspected; future-default gap recorded above |
 | Staging frontend baseline | `dpl_7MEvkVeb2vWeaAEkXLAK3xD2eyQF` Ready; HTTP 200; CSP, HSTS, frame denial, MIME sniffing denial, referrer policy and expected application HTML inspected. This is D6 `6610cee`, not the unpushed P10 code |
 
@@ -79,17 +79,18 @@ The replay uses only `supabase_db_calorie-calculator`, a random disposable datab
 
 ## Human actions and closure order
 
-### 1. Review the prepared changes
+### 1. Reviewed staging application completed
 
-Review the SQL above, controller guards, privacy notice and SDK pin. No new paid service, framework, nutrition data, formula or product feature. Local review:
+On 2026-12-11 the user approved commit/push, the reviewed migration and pinned deletion-function deployment and reconfirmed existing provider settings (human-reported, not dashboard inspection by the agent).
 
-http://localhost:5173/
-
-Approve commit/push and the reviewed **P10 staging migration plus pinned delete-account deployment** when satisfied. A suitable reply is:
-
-**Approve P10 staging application. Commit and push the reviewed changes, apply the reviewed migration, deploy delete-account, and verify staging.**
-
-That authorization was explicitly given on 2026-12-11, together with human confirmation that existing provider settings remain configured. The deployment dry run must show only `20261211090000_harden_browser_role_defaults.sql`. No production operation is included.
+- P10 implementation committed/pushed as `b9bc5b2` (`Harden V2 security privacy and data integrity`).
+- Fresh dry run proposed only `20261211090000_harden_browser_role_defaults.sql`; applied successfully to linked staging `refqjrqxtgwfgxdbbcgw`. All seven ledger entries match; linked lint reports no schema errors.
+- Schema-only inspection confirms RLS on profiles/targets/logs/private throttle, retained authenticated SELECT/food DELETE/explicit application RPC grants, and removal of browser defaults on future public objects.
+- Full schema-only dump also confirms the global postgres default PUBLIC function EXECUTE revoke. One unauthenticated POST to the hosted function returned HTTP 401; this checks the gateway only, not authenticated deletion/CAPTCHA.
+- `delete-account` deployment is ACTIVE version 4, `verify_jwt: true`, bundle SHA-256 `6807ab09ea01e082311e6be625b639f06b21965801264f58c256a63bd6e88ea1`. SDK import pinned to `2.117.2`.
+- Preview `dpl_7stDgKgUje2jf5W583UUGm6jv9wc` reached Ready for the implementation; authenticated preview smoke returned HTTP 200, expected CSP/HSTS/frame/MIME/referrer headers and the privacy disclosure.
+- All five PR #14 checks passed for the implementation commit. No merge or production frontend deployment.
+- Post-deployment human browser acceptance below remains required. Provider-setting confirmation does not substitute for this new build's hosted acceptance.
 
 ### 2. Confirm provider-only settings; do not send secrets
 

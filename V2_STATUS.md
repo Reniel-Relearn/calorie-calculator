@@ -4,7 +4,7 @@
 
 **Current Program:** V2-P10 - Security, Privacy, Data Integrity, and RLS QA
 
-**Current Status:** BLOCKED - USER ACTION REQUIRED: P10 HOSTED ACCEPTANCE AFTER AUTHORIZED STAGING APPLICATION. User approved commit/push and staging application and reconfirmed provider settings on 2026-12-11 (human-reported). D6 staging passed per user confirmation on 2026-12-11 (`6610cee`). P10 local work is verified; new privilege-default migration and pinned deletion function are not applied remotely. See `V2_P10_SECURITY_VERIFICATION.md`.
+**Current Status:** BLOCKED - USER ACTION REQUIRED: P10 HOSTED ACCEPTANCE. Reviewed implementation committed/pushed as `b9bc5b2`; approved staging migration applied, seven ledgers match, lint clean, pinned delete-account ACTIVE v4 with JWT enabled, five PR checks passed and Ready preview smoke passed on 2026-12-11. Existing provider settings reconfirmed by user (human-reported). No merge or production rollout. See `V2_P10_SECURITY_VERIFICATION.md`.
 **Next Phase after P10 closure:** V2-P11 - Responsive, Accessibility, and Cross-Browser QA (not started)
 
 ## Completed Baseline
@@ -71,11 +71,10 @@ Verified on 2026-11-23:
 
 ## Current Blockers / Human Actions
 
-1. Review `V2_P10_SECURITY_VERIFICATION.md` and `20261211090000_harden_browser_role_defaults.sql`. The migration removes unsafe defaults for future objects; existing private tables were already protected. Future postgres-created functions require explicit EXECUTE grants. Applied/tested locally only.
-2. Commit/push, the reviewed staging migration and pinned delete-account deployment were explicitly authorized on 2026-12-11. Record technical application evidence; no production deployment or merge.
-3. User reconfirmed existing staging email/CAPTCHA/password/rate-limit/URL settings, JWT/origin restrictions, SSL, unused Storage/providers and test-only data on 2026-12-11 (human-reported). Exact beginner steps are in the report. Do not send keys, passwords or personal rows.
-4. After authorized deployment, review the stable preview on phone/desktop, including privacy, logout and disposable-account deletion. P10 remains open until staged verification/provider confirmation pass; P11 has not started.
-5. Reference PDFs remain untouched/untracked. Local dumps/status/credentials/captures stay excluded; temporary local credential/status files are removed after tests. Free-tier backup/availability limits remain explicit; no paid service or production personal-data launch is authorized.
+1. Review the new P10 build at the stable preview on phone and desktop: login/CAPTCHA, profile load, Analyze/save, Today/Week, Settings save, readable public privacy disclosure, logout and signed-out refresh.
+2. With a disposable staging account only, verify wrong-password deletion, bounded throttle/Retry-After guidance and successful deletion with private rows removed. Do not delete a real account or flood Auth endpoints. Report sanitized pass/fail.
+3. User approved staging application and reconfirmed existing provider settings on 2026-12-11. Agent applied the reviewed migration and deployed the function; technical checks passed. Hosted P10 acceptance remains outstanding; P11 has not started.
+4. Reference PDFs remain untouched/untracked. Local dumps/status/credentials/captures stay excluded. No production personal-data launch, merge or paid service authorized.
 
 ## V2-P10 Local Evidence
 
@@ -85,7 +84,7 @@ Verified on 2026-11-23:
 - Full real local browser auth-to-delete journey passed, including private name/form clearing on logout and all existing goals/logging/settings/history flows.
 - Fixed stale completions across Auth/onboarding/Settings/log mutation lifecycle resets; private hidden form/summary remnants cleared. Six new regression cases; Settings browser waits now require completed profile reload instead of stale hidden text.
 - Pinned Edge SDK to the audited frontend version; added truthful provider/session/retention/deletion/privacy notice. No food or target formula change.
-- Read-only staging: six existing migration ledgers match, schema lint clean, RLS/owner/RPC grants inspected, Ready D6 preview HTTP 200/security headers. New seventh migration dry run reviewed; remote application and P10 code/function verification still pending.
+- Read-only staging: six existing migration ledgers match, schema lint clean, RLS/owner/RPC grants inspected, Ready D6 preview HTTP 200/security headers. Seventh migration subsequently applied after approval; ledgers match, lint and schema-only grant inspection passed. Function ACTIVE v4/JWT enabled, five PR checks and Ready P10 preview HTTP/security/privacy smoke passed. Hosted acceptance remains pending.
 - See `V2_P10_SECURITY_VERIFICATION.md` for trust model, findings, changes, methodology, residual risks and exact human steps. No compliance/pentest/absolute-security claim.
 
 ## V2-D6 Evidence
