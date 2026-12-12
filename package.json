@@ -12,6 +12,9 @@
     "preview": "vite preview",
     "test": "node --test",
     "test:auth:local": "node tests/integration/auth-local.mjs",
+    "test:security:local": "node tests/integration/security-local.mjs",
+    "test:migrations:local": "node tests/integration/migrations-local.mjs",
+    "test:design:local": "node tests/integration/design-foundations.mjs",
     "test:db": "supabase test db",
     "security:scan": "node scripts/security-scan.mjs",
     "check:security": "npm audit --audit-level=high && npm run security:scan",
@@ -20,12 +23,15 @@
     "supabase:start": "supabase start",
     "supabase:db:reset": "supabase db reset",
     "supabase:stop": "supabase stop",
-    "supabase:status": "supabase status"
+    "supabase:status": "supabase status",
+    "test:p11:local": "node tests/integration/p11-browser-local.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.117.2"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.0",
     "supabase": "2.118.0",
     "vite": "8.3.4"
   }

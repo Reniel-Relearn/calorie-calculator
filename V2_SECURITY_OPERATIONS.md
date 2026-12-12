@@ -125,3 +125,10 @@ Investigate elevated 401/403/429 responses, recovery-email spikes, deletion-func
 The current setup has no promised uptime, point-in-time recovery, managed OWASP coverage, advanced WAF rate limiting, extended log retention, or guaranteed email delivery. Keep staging data synthetic.
 
 Reconsider a paid plan only after separate approval if public traffic becomes sustained, real personal data is planned, reliable recovery/backups become mandatory, free quotas repeatedly interrupt testing, or a required security control has no adequate free alternative. No trial or billing change is authorized by V2-S0.
+
+
+## P10 revalidation - 2026-12-11
+
+Earlier H1-H6 instructions above describe the original S0 rollout. The active P10 review/application/provider checklist is now `V2_P10_SECURITY_VERIFICATION.md`. D6 staging has passed. After explicit user approval, the additive default-privilege migration was applied to staging and the pinned delete-account SDK deployed as ACTIVE version 4 with JWT verification enabled. Seven migration ledgers match, linked lint is clean and the Ready preview/PR checks pass. Existing provider settings were reconfirmed by the user; hosted P10 browser acceptance was reported passed by the user on 2026-12-11 for `a6a5bb5`. Subsequent Turnstile/Today UI chores also passed staging per user confirmation on 2026-12-11 (`be1522d`). P11 local QA has subsequently passed; hosted/assistive acceptance remains in `V2_P11_ACCESSIBILITY_VERIFICATION.md`. No production rollout or merge. The migration's global routine default applies to future postgres-created functions, which require explicit EXECUTE grants; existing RPC grants remain intact.
+
+Application rows remain until user deletion; no automatic profile/log expiry is implemented. Hard deletion cascades active rows but does not promise provider-log/backup erasure or instant revocation of already-issued JWTs. Keep staging synthetic. Before P12 accepts real data, define secure off-repository exports and test hosted recovery under the approved plan. Local schema replay is not evidence of a usable hosted backup. Existing no-SLA/free-email/availability limitations remain.

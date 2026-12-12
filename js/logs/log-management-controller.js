@@ -10,8 +10,9 @@ export function createLogManagementController({
 }) {
   let selectedLog = null;
   let pending = false;
+  let generation = 0;
 
-  function edit(log) {
+  function edit(log, trigger) {
     if (pending) return;
     const localFields = getFoodLogLocalFields(log);
     if (!localFields) {
@@ -19,7 +20,7 @@ export function createLogManagementController({
       return;
     }
     selectedLog = log;
-    view.openEdit(log, localFields);
+    view.openEdit(log, localFields, trigger);
   }
 
   async function submitEdit(values) {
@@ -31,10 +32,12 @@ export function createLogManagementController({
       return;
     }
 
+    const token = generation;
     pending = true;
     view.setEditBusy(true);
     try {
       const result = await service.update(mapped.command);
+      if (token !== generation) return;
       if (!result.ok) {
         view.showEditError(
           result.code === "SESSION_REQUIRED"
@@ -54,23 +57,27 @@ export function createLogManagementController({
         previousLocalDate,
       });
     } finally {
-      pending = false;
-      view.setEditBusy(false);
+      if (token === generation) {
+        pending = false;
+        view.setEditBusy(false);
+      }
     }
   }
 
-  function requestDelete(log) {
+  function requestDelete(log, trigger) {
     if (pending) return;
     selectedLog = log;
-    view.openDelete(log);
+    view.openDelete(log, trigger);
   }
 
   async function confirmDelete() {
     if (!selectedLog || pending) return;
+    const token = generation;
     pending = true;
     view.setDeleteBusy(true);
     try {
       const result = await service.delete(selectedLog.id);
+      if (token !== generation) return;
       if (!result.ok) {
         view.showDeleteError(
           result.code === "SESSION_REQUIRED"
@@ -86,8 +93,10 @@ export function createLogManagementController({
       view.showPageMessage("Food entry deleted.");
       onChanged({ type: "deleted", localDate, previousLocalDate: localDate });
     } finally {
-      pending = false;
-      view.setDeleteBusy(false);
+      if (token === generation) {
+        pending = false;
+        view.setDeleteBusy(false);
+      }
     }
   }
 
@@ -106,6 +115,9 @@ export function createLogManagementController({
     edit,
     requestDelete,
     reset() {
+      generation += 1;
+      view.setEditBusy(false);
+      view.setDeleteBusy(false);
       selectedLog = null;
       pending = false;
       view.reset();

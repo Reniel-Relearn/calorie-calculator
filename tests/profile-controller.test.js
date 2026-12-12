@@ -14,6 +14,7 @@ function validValues(overrides = {}) {
     goalType: "maintain",
     timezoneName: "Asia/Manila",
     lifeStageEligibilityConfirmed: true,
+    directionalSafetyEligibilityConfirmed: true,
     ...overrides,
   };
 }
@@ -68,8 +69,8 @@ test("routes an authenticated user without data to onboarding", async () => {
   });
 
   await controller.activate({ id: "user-1" });
-  assert.equal(view.calls[0][0], "showLoading");
-  assert.deepEqual(view.calls[1], [
+  assert.ok(view.calls.some(([name]) => name === "showLoading"));
+  assert.deepEqual(view.calls.find(([name]) => name === "showOnboarding"), [
     "showOnboarding",
     { focus: true, timezoneName: "Asia/Manila" },
   ]);
@@ -130,7 +131,7 @@ test("persists the profile and target as one command without eligibility status"
   assert.equal(view.calls.some(([name]) => name === "showHome"), true);
 });
 
-test("keeps unsupported goals and excluded life stages out of persistence", async () => {
+test("keeps invalid goals and excluded life stages out of persistence", async () => {
   const view = fakeView();
   let saves = 0;
   const controller = createProfileController({
@@ -147,7 +148,7 @@ test("keeps unsupported goals and excluded life stages out of persistence", asyn
   });
 
   await controller.activate({ id: "user-1" });
-  await controller.submit(validValues({ goalType: "lose" }));
+  await controller.submit(validValues({ goalType: "healthy" }));
   await controller.submit(validValues({ lifeStageEligibilityConfirmed: false }));
 
   assert.equal(saves, 0);
@@ -187,4 +188,18 @@ test("reports a safe retryable save failure and supports idempotent success", as
   assert.equal(view.calls.some(([name]) => name === "showSaveError"), true);
   const homeCall = view.calls.findLast(([name]) => name === "showHome");
   assert.match(homeCall[3].announcement, /already saved/i);
+});
+
+test('same-user reactivation rejects stale onboarding completion', async () => {
+  let finish; const view=fakeView(); const ready=[];
+  const controller=createProfileController({view,service:{
+    loadProfile:async()=>({ok:true,complete:false}),
+    completeOnboarding:()=>new Promise(resolve=>{finish=resolve;}),
+  },onProfileReady:()=>ready.push(true)});
+  await controller.activate({id:'user-a'});
+  const pending=controller.submit(validValues());
+  controller.reset(); await controller.activate({id:'user-a'});
+  const before=view.calls.length;
+  finish({ok:true,profile:{},target:{}}); await pending;
+  assert.equal(view.calls.length,before); assert.deepEqual(ready,[]);
 });

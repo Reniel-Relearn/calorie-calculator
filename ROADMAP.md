@@ -193,7 +193,13 @@ The authoritative scope and implementation sequence are maintained in:
 - `V2_DECISIONS.md`
 - `V2_RESEARCH.md`
 
-V2-P9 and V2-S0 Public Exposure Security Hardening are complete and verified on staging. The interface revision is now stopped at V2-D0 until the user supplies and approves the written design plan, mobile mockups, representative non-happy states, and responsive direction. After V2-D0 approval, the interface revision proceeds through V2-D1 to V2-D6. V2-P10 remains the complete post-design security regression and may not begin until the design program is complete and approved on staging.
+V2-P9 and V2-S0 Public Exposure Security Hardening are complete and verified. V2-D0 closed with explicit visual approval on 2026-11-03; optional behavioral reference research is deferred. V2-G0 approved the adult NASEM directional Lose/Gain starting method and safeguards. G1 through G3 pass local calculation, migration, database/RLS, schema-lint, browser, build, and security verification. The reviewed staging migration is applied, and the G3 staging checklist passed per user confirmation on 2026-11-23. V2-D1 traceability is user-approved and pushed as `5ee3340`. V2-D2 visual foundations passed local/staging user review on 2026-11-23 (`4f9d708`). V2-D3 navigation passed staging per user confirmation on 2026-12-01 (`26e5d7d`). V2-D4 primary flows passed staging per user confirmation on 2026-12-03 (`b77b3a3`). V2-D5 Week/Settings/data controls passed staging per user confirmation on 2026-12-05 (`d9f020d`). V2-D6 final staging passed per user confirmation on 2026-12-11 (`6610cee`). P10 is DONE: approved staging application and technical checks passed, and the user reported hosted staging acceptance on 2026-12-11 (`a6a5bb5`); see `V2_P10_SECURITY_VERIFICATION.md`. Both Turnstile/Today chores passed staging per user confirmation on 2026-12-11 (`be1522d`). P11 was authorized on 2026-12-11 and passes local automated QA; hosted/assistive acceptance remains required. See `V2_P11_ACCESSIBILITY_VERIFICATION.md`. P12-P14 remain unstarted.
+
+---
+
+## Approved release and catalog sequence (2026-12-12)
+
+Finish P11 acceptance; handle the main production domain in P12 with its dependent Vercel, Supabase Auth, Turnstile and actual origin/DNS/documentation settings; complete P13 audit and P14 freeze. The hostname remains undecided. Resume the separate Filipino catalog branch after freeze, synchronize it with the release baseline, reconcile F1 permission/source evidence, then authorize F2-F5 toward 60-100 total sourced records. Do not expand the catalog between P12 and P13. This is a curated local catalog update, separate from the future live nutrition-search milestone below. See `V2_PLAN.md` for service details and phase gates.
 
 ---
 

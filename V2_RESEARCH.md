@@ -606,7 +606,7 @@ Use `update_profile_settings` for atomic canonical profile and target-history ch
 
 ## R-027 — V2-S0 public-exposure security recheck
 
-**Status:** COMPLETE — repository research recorded 2026-10-19; dashboard evidence pending human review
+**Status:** COMPLETE - research snapshot recorded 2026-10-19; its dashboard gates subsequently passed in S0. Provider settings and hosted acceptance were reconfirmed during P10 on 2026-12-11; see `V2_P10_SECURITY_VERIFICATION.md`. Historical source findings below are retained.
 
 **Official sources**
 
@@ -629,6 +629,60 @@ Use `update_profile_settings` for atomic canonical profile and target-history ch
 
 V2-S0 adds enforced response headers and CSP, Turnstile-aware Auth requests, a fail-closed remote configuration, exact-origin and bounded account deletion, a five-attempt/15-minute migration-backed throttle, bounded dashboard retrieval, automated audit/secret/security tests, Dependabot, CodeQL, private vulnerability reporting, and provider/incident runbooks. Human dashboard actions and controlled staging checks remain completion blockers.
 
+## R-028 — V2-G0 Lose/Gain methodology recheck
+
+**Status:** SUPERSEDED BY R-029 AND V2-ADR-032 ON 2026-11-03
+
+**Authoritative and primary sources**
+
+- National Academies, [Dietary Reference Intakes for Energy, Chapter 5](https://www.nationalacademies.org/read/26818/chapter/7).
+- CDC, [Adult BMI Categories](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html), [BMI FAQ](https://www.cdc.gov/bmi/faq/), and [Steps for Losing Weight](https://www.cdc.gov/healthy-weight-growth/losing-weight/).
+- NIDDK, [Research Behind the Body Weight Planner](https://www.niddk.nih.gov/research-funding/at-niddk/labs-branches/laboratory-biological-modeling/integrative-physiology-section/research/body-weight-planner), [Dynamic Mathematical Model appendix](https://www.niddk.nih.gov/-/media/Files/BWP/Hall_Lancet_Web_Appendix.pdf), and [Body Weight Simulator licensing record](https://www.niddk.nih.gov/research-funding/technology-advancement-transfer/research-materials-licensing/body-weight-simulator-java-applet).
+- Hall et al., [Quantification of the effect of energy imbalance on bodyweight](https://pmc.ncbi.nlm.nih.gov/articles/PMC3880593/) (2011).
+- NHS, [Healthy ways to gain weight](https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/healthy-ways-to-gain-weight/) (supporting consumer guidance, not a model specification).
+
+**Finding**
+
+- Keep the verified National Academies EER as the explicit maintenance baseline.
+- BMI is a screening calculation and may provide neutral current/goal context; it is not a calorie-target equation or diagnosis.
+- General gradual-loss and gradual-gain guidance can inform warnings, but fixed deficit/surplus rules do not model changing energy expenditure and are insufficient as CalorieCheck's personalized engine.
+- The published Hall adult model is the strongest current Lose candidate because it models dynamic adaptation and supports goal/timeframe planning.
+- NIDDK limits its planner information to adults and excludes pregnancy and breastfeeding. CalorieCheck must retain those eligibility boundaries unless a different approved source expands them.
+- The official simulator has a technology-transfer/licensing record. An implementation must be original, must not copy the NIDDK application, and requires a documented licensing position plus independently reproduced outputs.
+- Positive energy imbalance exists in the published dynamics, but reviewed official validation and consumer guidance do not yet provide enough independent Gain acceptance vectors. Gain needs its own gate and may remain unavailable even if Lose proceeds.
+- The Filipino-first audience creates a BMI-display policy question because some Asian-risk guidance uses additional/lower action points. The application must not infer ethnicity or silently present a population-specific threshold as a diagnosis.
+
+**Implementation consequence**
+
+This was the earlier research position before the two repository reports under `assets/reference/v2-goal-methodology/` identified the explicit NASEM Chapter 7 adult directional method. The Hall-model and licensing analysis remains useful history, but it is no longer the selected V2 implementation path. Prototype sample values remain prohibited as test or production evidence.
+
+## R-029 — NASEM adult directional targets and safety contract
+
+**Status:** REVIEWED — PRODUCT METHOD AUTHORIZED 2026-11-03; PROFESSIONAL REVIEW OUTSTANDING
+
+**Primary evidence**
+
+- National Academies of Sciences, Engineering, and Medicine, *Dietary Reference Intakes for Energy* (2023), Chapter 7, “Individuals Seeking to Lose or Gain Weight,” and Table 5-8. DOI: `10.17226/26818`.
+- `assets/reference/v2-goal-methodology/CALORIECHECK_WEIGHT_CHANGE_METHOD_RESEARCH.md`.
+- `assets/reference/v2-goal-methodology/CALORIECHECK_DIRECTIONAL_TARGET_SAFETY_RESEARCH.md`.
+- NIDDK Diabetes Prevention Program low-intake guidance, NICE weight-management and nutrition-support guidance, and CDC adult BMI screening context as registered in the source reports.
+
+**Finding**
+
+- NASEM explicitly uses `EER − 1.96 × SEPV` and `EER + 1.96 × SEPV` as adult starting intakes for people seeking weight loss or gain.
+- Adult SEPV is `342 kcal/day` for the male equation and `241 kcal/day` for the female equation, producing displacements of `670.32` and `472.36 kcal/day`.
+- These are directional starting estimates, not predictions of a change rate, goal date, or body composition.
+- Version 2 can use the existing EER inputs and does not need goal weight, goal date, desired rate, Hall-model simulation, or copied NIDDK implementation code.
+- Age 18–18.99 remains Maintain-only; directional goals start at age 19.
+- BMI is a safety screen only. Lose is unavailable below BMI `18.5`; both directional goals are unavailable below BMI `16` or when known risk circumstances are reported.
+- A calculated Lose target below `1,200 kcal/day` is unavailable and is never clamped. This is a conservative CalorieCheck product policy, not a NASEM formula requirement or universal biological floor.
+- The application cannot medically screen users. Non-persistent confirmations and referral language distinguish known inputs from unscreened circumstances.
+- Raw calculation precision is retained internally and presentation rounding remains a UI concern.
+
+**Governance consequence**
+
+The product owner explicitly authorized implementation without treating licensed-professional signoff as a release gate. Professional review remains recommended and outstanding. No clinical validation or professional endorsement is claimed. V2-ADR-032 and `V2_LOSE_GAIN_TARGET_PLAN.md` are the controlling decision and execution artifacts.
+
 ## Research Gates by Phase
 
 | Phase | Required recheck |
@@ -643,4 +697,36 @@ V2-S0 adds enforced response headers and CSP, Turnstile-aware Auth requests, a f
 | V2-P8 | Inclusive date-range querying, fixed Monday/Sunday boundaries, average denominator policy, and a complete accessible weekly representation |
 | V2-P9 | Current reauthentication and admin deletion guidance |
 | V2-S0 | Auth/CAPTCHA rate controls, Edge Function CORS and throttling, Vercel/GitHub free security controls, CSP, dependency and secret scanning |
+| V2-G0 | NASEM Chapter 7 directional method, adult SEPV constants, BMI/referral policy, low-intake boundary, raw precision, non-forecasting scope, and professional-review status |
 | V2-P12 | Current provider plan limits, production SMTP, domain/DNS/HTTPS, exact redirects, backup/operational settings |
+
+
+## R-030 - P10 integrated security recheck (2026-12-11)
+
+Primary references reviewed:
+
+- [Supabase secure data](https://supabase.com/docs/guides/database/secure-data) and [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security): publishable configuration is public; grants/RLS and validated bearer identity protect data; privileged keys stay server-side.
+- [Supabase production security checklist](https://supabase.com/docs/guides/security/production-checklist), [Auth rate limits](https://supabase.com/docs/guides/auth/rate-limits) and [password security](https://supabase.com/docs/guides/auth/password-security): recheck provider settings rather than assuming source files enforce hosted email, CAPTCHA, password or rate limits. Preserve free-tier scope; no paid leaked-password feature required.
+- [Supabase backups](https://supabase.com/docs/guides/platform/backups) and [production checklist](https://supabase.com/docs/guides/deployment/going-into-prod): Free does not promise downloadable managed backups/PITR; logical export and tested restore are separate operations. A clean application-schema replay is not hosted data recovery.
+- [Vercel deployment protection](https://vercel.com/docs/deployment-protection) and [security](https://vercel.com/security): provider/plan controls and application data-plane controls differ. Vercel protects frontend delivery, not direct Supabase Auth/REST traffic.
+- [PostgreSQL default privileges](https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html): per-schema defaults add to global defaults; they cannot revoke implicit global PUBLIC function EXECUTE. P10 therefore removes that global default for future postgres-created routines while preserving existing explicit function grants.
+
+Repository application: generation guards for stale private completions, explicit cleanup of private DOM fields, SDK version pin, accurate privacy notice, future-object ACL migration and direct local REST/replay checks. No scientific change. npm audit reported zero vulnerabilities at verification; this is time-specific, not an assurance about future advisories. See `V2_P10_SECURITY_VERIFICATION.md` for limits and completed gates: technical staging application passed and the user confirmed provider settings and hosted P10 acceptance on 2026-12-11. P11 and production-release gates remain separate.
+
+
+## R-031 - Supported Turnstile layout options (2026-12-11)
+
+[Cloudflare widget configuration](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/widget-configurations/) documents flexible sizing at 100% width with a 300px minimum and 65px height, and compact sizing at 150px by 140px. Use supported render options and surrounding CSS rather than scaling/clipping the provider iframe or restyling its internals. Keep visible verification, existing keys/server validation and error/expiry behavior. Container resizing may replace the widget only across the size threshold; remove the old widget, invalidate its token and ignore obsolete callbacks. Hidden forms do not trigger replacement. No provider/dashboard change required.
+
+Local layout checks use provider-size fixtures; they are not evidence of successful hosted CAPTCHA. Hosted review of these changes is separate from P10; the user subsequently reported both chores passed staging on 2026-12-11 (`be1522d`). This is human-reported acceptance, not agent-run live CAPTCHA certification.
+
+
+## R-032 - P11 accessibility and browser verification (2026-12-11)
+
+- [W3C Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow): preserve content/functionality at a 320 CSS-pixel equivalent; root-font scaling and layout resizing are distinct from native browser zoom.
+- [W3C Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum): focused controls must not be entirely hidden by sticky/fixed application content. Native keyboard/modal and navigation checks supplement geometric tests.
+- [W3C Target Size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum): WCAG 2.2 AA defines a 24 CSS-pixel minimum with specified exceptions. CalorieCheck retains its more generous existing 44px control target; do not describe 44px as the AA minimum.
+- [Playwright browsers](https://playwright.dev/docs/browsers): installed Chrome/Edge channels and managed Firefox/WebKit provide distinct automation targets. Managed WebKit is not a real iPhone/Safari device, and browser versions must be recorded from execution rather than assumed current.
+- [W3C Text Spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing): test user overrides for line height, paragraph, letter and word spacing without lost content/functionality.
+
+Implementation: pinned test-only Playwright/axe adapter reuses the local auth/data journey, synthetic conditional views and existing keyboard/reflow checks. No runtime framework or source-data/scientific change. Findings and exact verified/remaining coverage are recorded in `V2_P11_ACCESSIBILITY_VERIFICATION.md`; automated axe/accessibility-tree checks do not replace human screen-reader or real-device review.

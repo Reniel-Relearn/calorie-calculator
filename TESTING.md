@@ -482,3 +482,107 @@ V2-S0 adds these mandatory checks before its security pull request may merge:
 - Controlled staging verifies real CAPTCHA behavior, exact deployed headers, bounded 429 behavior, owner isolation, all existing product journeys, provider logs, and rollback without attack-volume load testing.
 
 Provider dashboard settings, local Docker/database checks, remote migration/function application, and staging results must remain marked pending until actually verified.
+
+## V2 Directional Target Verification
+
+The V2-G1 through V2-G3 target work requires these checks in addition to the maintained regression suite:
+
+- Maintain remains unchanged and succeeds from age 18.
+- Lose/Gain fail closed below age 19 and succeed for eligible users from age 19.
+- Female and male directional results use `241` and `342 kcal/day` SEPV with multiplier `1.96` against raw EER.
+- Missing or negative non-persistent safety confirmations produce structured non-success outcomes and never enter persisted snapshots.
+- Lose is unavailable below BMI `18.5`; both directional goals are unavailable below BMI `16`.
+- A Lose result below the CalorieCheck `1,200 kcal/day` boundary is unavailable and is not clamped.
+- Goal weight, goal date, desired rate, and forecast fields are absent.
+- Calculation inputs are not mutated, results are deterministic, and rounding remains in the display layer.
+- Onboarding and Settings produce the correct method/version and append effective target history without rewriting prior rows.
+- Trusted RPCs reject wrong goal/age combinations, unsupported method versions, malformed snapshots, incorrect SEPV metadata, forged arithmetic, unsafe BMI inputs, and low Lose results.
+- Owner/anonymous/cross-user RLS and rollback behavior remain unchanged.
+- Today and Week select the correct historical target regardless of goal type.
+- The exact calorie-estimate disclaimer is the bottommost Settings section on mobile and desktop.
+
+Local JavaScript and build checks do not substitute for a clean Supabase reset, pgTAP, browser integration, or staging verification. Record each external gate only after it actually passes.
+
+## V2 Visual Foundations Checks
+
+Run Vite locally, then `npm.cmd run test:design:local`. The local-only browser suite opens the D2 component specimen in an isolated Chrome/Chromium profile. Set `DESIGN_TEST_CHROME_PATH` if Chrome is outside the supported discovery paths; set `DESIGN_TEST_APP_URL` to a local build-preview URL to test the compiled artifact instead of development assets.
+
+Required D2 checks cover the maintained viewport matrix plus short height; no page overflow; important enabled controls at least 44 px; labels/names/unique IDs; local SVG resolution without external requests; normal-text contrast ≥4.5:1 and control/focus contrast ≥3:1 for the documented shared-token pairs; keyboard disclosure/dialog/focus return; field feedback and amount-control examples; reduced motion; and text scaling/reflow. Screenshots/results go under ignored `.vercel/design-review/`.
+
+This suite passed against development and production-build preview on 2026-11-23. Native browser zoom, real-device touch/keyboard, other browser engines, and dedicated assistive technology are not certified by these emulated checks. Human staging component approval remains required before D3. The existing 140-test suite and authenticated local browser integration also passed after the D2 shared CSS changes. Full evidence and review instructions are in `V2_VISUAL_FOUNDATIONS.md`.
+
+
+## V2-D3 Navigation Acceptance
+
+- User-requested onboarding submit guard: Save Profile and Calculate starts disabled, enables only for valid required data and applicable confirmations, disables again when a required value/confirmation is removed, and stays disabled during saving. Maintain does not require the directional confirmation; Lose/Gain do. Programmatic form submission must not bypass the view guard, and controller/server validation remains required.
+
+- Four labeled destinations in the approved order, one displayed main/destination, accurate `aria-current`, dynamic title and skip link, visible keyboard focus, at least 44px navigation targets, and phone/tablet/desktop reflow without page overflow.
+- Signed-out, session-checking, recovery, loading/error and incomplete-profile states must not expose private navigation or allow destination hints to bypass existing guards. Logout and identity changes clear private state.
+- Back/Forward, direct valid/invalid entry and refresh restore only an allowlisted destination; history contains destination only. Callback processing remains authoritative and no credentials, dates, food names or personal values are added to navigation state.
+- Switching destinations retains calculator results and selected date/week in memory. Hidden data completion must not steal focus. Settings Back returns to a safe prior destination; account controls remain reachable in Settings or the incomplete-profile shell.
+- Run `npm.cmd run check` and `npm.cmd run test:auth:local` against the local-only environment with local Supabase. The browser suite now navigates actual visible destinations and verifies the shell; human staging navigation approval remains required. See `V2_NAVIGATION_REVISION.md` for evidence and browser/device limitations.
+
+
+## V2-D4 Primary Flow Acceptance
+
+- Onboarding progresses through five stages with associated validation, Back/Continue/progress, truthful unsaved context, a real authoritative estimate review, disabled final Save until eligible/valid, and one atomic final save. No intermediate profile RPC, persistent draft or new forecasting fields. A failed save preserves answers and estimate for explicit retry.
+- Exercise the real auth/recovery and seven calculator states, preparation-specific matching, Advanced Input, sourced gram/cup/mL controls, invalid amount recovery, explicit logging failure/retry and confirmed View today's log navigation. Analysis alone must not write a log.
+- Today prioritizes consumed over its applicable estimated target, with neutral remaining/above text. Keep current-profile goal context distinct from historical daily targets. Verify empty/loading/error/retry and unavailable target, retained null/zero semantics, actual rows and immediate refresh after save/correction.
+- Check each onboarding stage and match/amount/result panels at 320/390/768/1280 CSS pixels and 200% root text scaling; verify consumed calories fit the small-phone first view above navigation. Retain D2 component gates and frozen domain tests. Hosted phone review, real-device behavior and full integrated accessibility/browser QA remain required in their assigned gates.
+- Commands, exact evidence, scope exclusions and the Windows alternate-port test configuration are documented in `V2_PRIMARY_FLOWS_REVISION.md`; no blanket certification or unperformed hosted test is implied.
+
+
+## V2-D5 History, Settings, and Data-Control Acceptance
+
+- Weekly bars must use the authoritative seven-day rows and one common scale, including above-target intake. Keep exact consumed/target/comparison text, elapsed zero-log days, upcoming labels without bars, and partial/unavailable target coverage. No information depends on color or the bars.
+- Target history is a bounded, stable ordered, owner-filtered read with explicit loading, empty, recoverable failure/retry and session-required states. Closing, a new request, identity/profile replacement and logout invalidate stale responses and clear rows. Dates show actual effective instants in the labeled profile timezone; missing targets remain unavailable.
+- Name-only Settings saves preserve target history; target-affecting saves append through the existing atomic contract. Required input and applicable confirmations gate Save. Failed saves retain entered values and report safe errors.
+- Edit/delete dialogs preserve captured serving/source/timezone context, cancel safely, reject Escape while pending, retain edits after errors, and refresh both affected dates/weeks. Focus returns to the invoker, or a durable visible Today heading if refresh removes it.
+- Account deletion opens a separate native confirmation dialog with a safe initial focus. Preserve exact DELETE, current password, real hosted CAPTCHA, server throttle and cascade requirements. Cancellation clears password/confirmation; pending cannot cancel; 429 guidance remains 15 minutes. Keep the exact estimate disclaimer as the bottommost Settings section.
+- Run `npm.cmd run check` and local authenticated integration. Optional development-only `AUTH_TEST_RENDER_FIXTURES=1` exercises the real rendering adapters with clearly synthetic dense/partial/long-content fixtures and never persists them. Built-artifact verification runs without this source-module fixture flag. Check phone/tablet/desktop reflow and modal content overflow, not only page width. D6/P11 retain integrated zoom/browser/assistive-device gates.
+
+
+## V2-D6 Integrated Design Verification
+
+Run `npm.cmd run check`, the existing local pgTAP suite, and `npm.cmd run test:design:local`. With the local-only app and Supabase running, opt into the integrated audit in PowerShell:
+
+```powershell
+$env:AUTH_TEST_DESIGN_AUDIT = '1'
+$env:AUTH_TEST_RENDER_FIXTURES = '1'
+$env:AUTH_TEST_MAILPIT_URL = 'http://127.0.0.1:56324'
+npm.cmd run test:auth:local
+```
+
+The mail port above applies to the documented preserved alternate-port stack; use the actual local port for another setup. Do not target hosted infrastructure with this disposable-account suite. For compiled-artifact verification, build against the local API, serve the build on the allowlisted local origin, and remove `AUTH_TEST_RENDER_FIXTURES` because source-module imports are development-only. Remove both opt-in flags after the run.
+
+The audit covers 16 layouts per captured checkpoint, including 320/360/390/430 phone widths, maintained tablet/desktop sizes, 200%/400% root text and short reflow equivalents; page/modal overflow, enabled control targets, semantic references, measured solid-background text contrast, reduced motion and native keyboard/modal focus. It records only checkpoint labels, element IDs and test results in ignored `.vercel/d6-design-review/checks.json`. Contrast on gradients/images and native browser zoom need visual review; these automated checks are not full accessibility/browser certification.
+
+Conditional render fixtures use real view modules and no persistence handlers after the real journey. They cannot substitute for service or hosted CAPTCHA tests. Native modal keyboard tests allow browser chrome while proving the application background inert. Real keyboard activation is used when testing native cancellation; synthetic DOM clicks do not establish browser user activation. See `V2_DESIGN_VERIFICATION.md` for the complete state/artifact matrix, limitations and final human staging gate.
+
+
+### D6 review follow-up acceptance (2026-12-07)
+
+Verify Today document order and the corrected house outline, and an Analyze another food action in both empty and populated logs. Historical-day views must clearly state new entries are logged to today. After a confirmed save, assert blank IDLE and appropriate visible input focus, persistent independent success/View action, no duplicate save, and another food requiring a fresh explicit action/request. Pending/failed saves must not reset; retry retains the same request. Newer unsaved analyses and owner resets must reject stale UI effects. Switching destinations retains unsaved results; no timer or automatic page navigation. Run the logging lifecycle unit tests and the integrated local browser/design audit.
+
+
+## V2-P10 Security/Privacy Acceptance
+
+- Run `npm.cmd run check`, `npm.cmd run test:security:local`, `npm.cmd run test:migrations:local`, the local pgTAP suite and existing local browser auth journey. Local-only credential/config setup and exact safe commands are in `V2_P10_SECURITY_VERIFICATION.md`; never point disposable-account scripts at hosted data.
+- Reject stale Auth, same-user reactivated onboarding, Settings save/deletion and log edit/deletion responses after reset. A stale finalizer cannot unlock a new lifecycle. Logout clears private names/dialog form remnants as well as hiding private views.
+- Direct REST tests cover anonymous/owner/other-user reads and writes, ownership spoof/reassignment, invalid token, service-only throttle RPC, malformed/oversized/inconsistent snapshot input, replay and cascade. Test current/future table TRUNCATE denial, no future browser table/sequence/function access and no public schema CREATE. Temporary SQL test helpers must have explicit grants, never implicit PUBLIC EXECUTE.
+- Replay all application migrations against an isolated empty application schema with only a local schema-only Auth/extension baseline; verify the full pgTAP suite and remove the test database. Do not label this a hosted backup/restore drill or reset the developer database.
+- Verify constrained callbacks, CORS/auth/throttle/body limits, safe text rendering and logs, no privileged secrets in source/build, truthful privacy/deletion text and no dependency finding left unaddressed. Hosted Auth/settings, synthetic-data confirmation and reviewed remote application are separate closure gates; P10 is not done from local tests alone.
+
+
+### Post-P10 Turnstile and Today revisions
+
+- CAPTCHA remains centered/unclipped on narrow phones and desktop; use compact below 300px available width and flexible at/above 300px. Verify resize/reorientation, hidden forms, completion, error, expiry and replacement-token invalidation. Local provider-size fixtures do not certify hosted CAPTCHA.
+- Explicit Today-tab activation resets to the profile-timezone current date and refreshes, including a repeated tap and midnight rollover. Historical controls, Back/Forward, profile reactivation and stale/session/error boundaries remain valid.
+- Review login, signup, recovery and account deletion on the deployed preview after authorized push; no key or dashboard changes required.
+
+
+## V2-P11 Browser and Accessibility Gate
+
+`npm.cmd run test:p11:local` runs the existing complete local journey in installed Chrome/Edge and managed Firefox/WebKit with responsive, keyboard, contrast, semantic, reduced-motion, user text-spacing and axe tagged-rule checks. Use `-- chrome` / `-- edge` / `-- firefox` / `-- webkit` to select one engine. Browser binaries are installed into ignored `.vercel/p11-browsers`; no test dependency is bundled in the frontend. Exact setup and evidence boundaries are in [V2_P11_ACCESSIBILITY_VERIFICATION.md](V2_P11_ACCESSIBILITY_VERIFICATION.md).
+
+Pass callable functions plus data arguments; never build executable test code by interpolating user/selectors. Application and mail endpoints must be localhost/127.0.0.1. Run only against disposable local users. Source fixtures cannot run against compiled artifacts; set `AUTH_TEST_RENDER_FIXTURES=0` for compiled checks. Keep per-engine versions, layouts, axe incomplete checks and accessibility snapshots as ignored synthetic evidence. Native browser zoom, a real screen-reader listening check, hosted CAPTCHA and real-phone keyboards/rotation require explicit human acceptance; WebKit automation is not an iPhone certification.

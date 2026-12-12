@@ -20,6 +20,7 @@ export function createSettingsController({
   let profile = null;
   let target = null;
   let pending = false;
+  let generation = 0;
 
   async function submit(values) {
     if (!profile || pending) return;
@@ -39,7 +40,7 @@ export function createSettingsController({
       const targetResult = calculateTarget(validation.targetInput);
       if (targetResult.status !== ENERGY_TARGET_STATUSES.SUCCESS) {
         view.showProfileError(
-          targetResult.message ?? "A maintenance target could not be calculated.",
+          targetResult.message ?? "A calorie target could not be calculated.",
         );
         return;
       }
@@ -49,6 +50,7 @@ export function createSettingsController({
       ).target;
     }
 
+    const token = generation;
     pending = true;
     view.setProfileBusy(true);
     try {
@@ -56,6 +58,7 @@ export function createSettingsController({
         profile: validation.profile,
         target: nextTarget,
       });
+      if (token !== generation) return;
       if (!result.ok) {
         view.showProfileError(
           result.code === "SESSION_REQUIRED"
@@ -72,8 +75,10 @@ export function createSettingsController({
         targetChanged: result.targetChanged,
       });
     } finally {
-      pending = false;
-      view.setProfileBusy(false);
+      if (token === generation) {
+        pending = false;
+        view.setProfileBusy(false);
+      }
     }
   }
 
@@ -96,6 +101,7 @@ export function createSettingsController({
       return;
     }
 
+    const token = generation;
     pending = true;
     view.setDeleteBusy(true);
     try {
@@ -103,6 +109,7 @@ export function createSettingsController({
         ...values,
         captchaToken: captcha.token,
       });
+      if (token !== generation) return;
       if (!result.ok) {
         const message =
           result.code === "ACCOUNT_DELETE_RATE_LIMITED"
@@ -121,9 +128,11 @@ export function createSettingsController({
       view.reset();
       onAccountDeleted();
     } finally {
-      view.resetDeleteCaptcha();
-      pending = false;
-      view.setDeleteBusy(false);
+      if (token === generation) {
+        view.resetDeleteCaptcha();
+        pending = false;
+        view.setDeleteBusy(false);
+      }
     }
   }
 
@@ -141,6 +150,9 @@ export function createSettingsController({
       if (profile && !pending) view.open(profile, target);
     },
     reset() {
+      generation += 1;
+      view.setProfileBusy(false);
+      view.setDeleteBusy(false);
       profile = null;
       target = null;
       pending = false;
