@@ -6,7 +6,7 @@ This plan is executable without a new detailed prompt. After human review of a c
 
 - V2-P10 is DONE: local/technical staging verification passed; hosted checklist accepted by the user for `a6a5bb5`.
 - Post-P10 Turnstile layout and Today-navigation chores are DONE: user confirmed staging acceptance for `be1522d`. Implementation commits are `36c8b01` and `5c441ef`; all five PR checks and Ready preview smoke passed.
-- V2-P11 authorized on 2026-12-11; its implementation and evidence follow in a separate changeset. P12-P14 remain NOT STARTED; no merge, production release or V2 freeze is implied.
+- V2-P11 authorized on 2026-12-11: local automated QA passed; BLOCKED - USER ACTION REQUIRED for hosted/assistive acceptance. See [V2_P11_ACCESSIBILITY_VERIFICATION.md](V2_P11_ACCESSIBILITY_VERIFICATION.md). P12-P14 remain NOT STARTED; no merge, production release or V2 freeze is implied.
 - Operational evidence and residual limits: [V2_STATUS.md](V2_STATUS.md), [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md).
 
 ## Phase Execution Rules
@@ -245,7 +245,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 **Disposition:** The user visually approved the complete isolated prototype on 2026-11-03 and authorized a separate V2 Lose/Gain scientific/product phase. The screenshot-derived visual baseline may proceed without waiting for a hands-on Lose It! walkthrough; that behavioral research is deferred and cannot retroactively imply copied behavior. Production design integration remains sequenced after the active V2-G0 methodology gate and its approved implementation stages.
 
-**Sequence rule:** Goal/design, P10 and post-P10 chore staging gates have passed. P11 is the authorized next unfinished phase; its implementation and verification follow separately. Do not repeat completed P10 application or begin P12 early.
+**Sequence rule:** Goal/design, P10 and post-P10 chore staging gates have passed. P11 is the authorized unfinished phase; local QA passed and hosted/assistive review remains. Do not repeat completed P10 application or begin P12 early.
 
 **Purpose:** Revise the complete implemented V2 experience as one coherent mobile-first application after its principal screens and workflows exist, while leaving enough time for security, accessibility, browser, staging, and production verification against the settled interface.
 
@@ -570,7 +570,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ## V2-P11 — Responsive, Accessibility, and Cross-Browser QA
 
-**Status:** NOT STARTED - authorized 2026-12-11; implementation/evidence follows in a separate changeset.
+**Status:** BLOCKED - USER ACTION REQUIRED: local QA passed in four engines plus compiled Chrome; hosted phone/native zoom/screen-reader acceptance remains. Authorized 2026-12-11; see [V2_P11_ACCESSIBILITY_VERIFICATION.md](V2_P11_ACCESSIBILITY_VERIFICATION.md).
 **Objective:** Validate and fix the complete user experience across required devices, input modes, assistive semantics, and browsers without redesigning the product.  
 **Why this phase exists:** V2 adds several stateful flows that must preserve the V1 mobile-first and accessibility baseline.  
 **Dependencies:** V2-P10 secure integrated staging build.  
@@ -690,7 +690,7 @@ Then proceed by separately authorized phases: F2 catalog structure/validation; F
 21. V2-D5 - Weekly, Settings, and Data-Control Revision - **DONE - STAGING PASSED**
 22. V2-D6 — Integrated Design Verification and Approval — **DONE - STAGING PASSED 2026-12-11** (`6610cee`)
 23. V2-P10 — Security, Privacy, Data Integrity, and RLS QA — **DONE - STAGING PASSED 2026-12-11** (`a6a5bb5`)
-24. V2-P11 — Responsive, Accessibility, and Cross-Browser QA — **NOT STARTED - AUTHORIZED**
+24. V2-P11 — Responsive, Accessibility, and Cross-Browser QA — **BLOCKED - LOCAL QA PASSED; HOSTED/ASSISTIVE ACCEPTANCE REQUIRED**
 25. V2-P12 — Staging Release Verification and Production Deployment — **NOT STARTED**
 26. V2-P13 — Final Version 2 Audit — **NOT STARTED**
 27. V2-P14 — Version 2 Freeze — **NOT STARTED**

@@ -25,7 +25,7 @@ export async function auditConditionalDesignStates(page) {
         servingInput,conversion,nutritionCalculation:{...nutrition,nutrition:{...nutrition.nutrition,sugarG:null}}},
     };
     document.body.dataset.designFixture='true';
-  }.toString());
+  });
   for (const kind of ['session-checking','profile-loading','profile-error','target-ineligible','analyzing',
     'missing-result','log-pending','log-session-error','daily-loading','daily-at-target-partial',
     'daily-above-target','daily-session-error','weekly-loading','weekly-session-error']) {
@@ -75,7 +75,7 @@ export async function auditConditionalDesignStates(page) {
         if(kind==='weekly-loading') v.week.showLoading(week);
         else v.week.showError({...week,sessionExpired:true});
       }
-    }.toString(),[kind]);
+    },[kind]);
     await page.capture(`d6-fixture-${kind}`);
   }
 }

@@ -5,7 +5,7 @@
 **Decision date:** 2026-11-03
 **Status:** V2-G0–G3 COMPLETE FOR STAGING; G3 CHECKLIST PASSED, USER-CONFIRMED 2026-11-23
 
-**Current handoff (2026-12-11):** D1-D6, P10 and both post-P10 UI chores are staging-accepted. P11 is the authorized next phase; its implementation/evidence follows separately. This plan retains historical G-phase evidence; production release still requires separate gates. See [V2_STATUS.md](V2_STATUS.md).
+**Current handoff (2026-12-11):** D1-D6, P10 and both post-P10 UI chores are staging-accepted. P11 local QA has passed; hosted/assistive acceptance remains. See `V2_P11_ACCESSIBILITY_VERIFICATION.md`. This plan retains historical G-phase evidence; production release still requires separate gates. See [V2_STATUS.md](V2_STATUS.md).
 
 ## 1. Accepted product method
 

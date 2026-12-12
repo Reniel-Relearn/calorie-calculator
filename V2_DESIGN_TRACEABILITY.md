@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-23 (Asia/Manila)
 **Status:** APPROVED BY USER 2026-11-23 - D1 COMPLETE (historical phase record).
-**Current handoff (2026-12-11):** D1-D6, P10 and both post-P10 chores are staging-accepted. ADR-035 governs the Today-tab reset; P11 is the authorized next phase, with implementation/evidence in a separate changeset. Earlier D2/P10 authorization handoffs below are historical. See [V2_STATUS.md](V2_STATUS.md).
+**Current handoff (2026-12-11):** D1-D6, P10 and both post-P10 chores are staging-accepted. ADR-035 governs the Today-tab reset; P11 local QA has passed; hosted/assistive acceptance remains, tracked in `V2_P11_ACCESSIBILITY_VERIFICATION.md`. Earlier D2/P10 authorization handoffs below are historical. See [V2_STATUS.md](V2_STATUS.md).
 **Audited runtime:** `feature/v2-design-revision`, commit `71990c2` (G3 closeout); runtime implementation at `75f3b39`.
 **Prerequisite:** G3 staging checklist passed per user confirmation on 2026-11-23. This document is a source/contract audit, not a new browser or accessibility certification.
 

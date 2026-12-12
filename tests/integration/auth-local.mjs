@@ -6,11 +6,16 @@ import { join } from "node:path";
 import { auditDesignScreen, auditDialogKeyboard, auditNavigationKeyboard, finalizeDesignAudit } from "./integrated-design-audit.mjs";
 import { auditConditionalDesignStates } from "./design-state-fixtures.mjs";
 
+const P11_BROWSER = process.env.P11_BROWSER;
+
 const DESIGN_AUDIT = process.env.AUTH_TEST_DESIGN_AUDIT === "1";
 
 const APP_URL = process.env.AUTH_TEST_APP_URL ?? "http://127.0.0.1:5173/";
 const CDP_URL = process.env.AUTH_TEST_CDP_URL ?? "http://127.0.0.1:9223";
 const MAILPIT_URL = process.env.AUTH_TEST_MAILPIT_URL ?? "http://127.0.0.1:55324";
+for (const url of [APP_URL, MAILPIT_URL]) {
+  assert.ok(["127.0.0.1", "localhost"].includes(new URL(url).hostname), "Auth tests must target local infrastructure only.");
+}
 const PASSWORD = "Local-test-password-123";
 const UPDATED_PASSWORD = "Updated-local-password-456";
 const EMAIL = `auth-test-${Date.now()}@example.test`;
@@ -97,6 +102,18 @@ async function ensureTestBrowser() {
 }
 
 async function createPage() {
+  if (P11_BROWSER) {
+    const { createPlaywrightPage } = await import("../helpers/playwright-page.mjs");
+    return createPlaywrightPage({
+      browserName: P11_BROWSER, appUrl: APP_URL,
+      onCapture: async (page, name) => {
+        if (DESIGN_AUDIT) await auditDesignScreen(page, name);
+        if (DESIGN_AUDIT && !name.endsWith("failure") && await page.evaluate('Boolean(document.querySelector("dialog[open]"))')) {
+          await auditDialogKeyboard(page, name);
+        }
+      },
+    });
+  }
   const response = await fetch(
     `${CDP_URL}/json/new?${encodeURIComponent(APP_URL)}`,
     { method: "PUT" },
@@ -141,6 +158,7 @@ async function createPage() {
   }
 
   async function callFunction(functionDeclaration, args = []) {
+    assert.equal(typeof functionDeclaration, "function", "Pass a function and data arguments, not generated code.");
     const globalObject = await send("Runtime.evaluate", {
       expression: "globalThis",
     });
@@ -152,7 +170,7 @@ async function createPage() {
     try {
       const result = await send("Runtime.callFunctionOn", {
         objectId,
-        functionDeclaration,
+        functionDeclaration: String(functionDeclaration),
         arguments: args.map((value) => ({ value })),
         awaitPromise: true,
         returnByValue: true,
@@ -218,10 +236,10 @@ async function createPage() {
       if (DESIGN_AUDIT && !name.endsWith('failure') && await evaluate('Boolean(document.querySelector("dialog[open]"))')) {
         await auditDialogKeyboard(page, name);
       }
-      await callFunction(`async function () {
+      await callFunction(async function () {
         await Promise.all(document.getAnimations().filter(animation => animation.effect?.getTiming().iterations !== Infinity).map(animation => animation.finished.catch(() => {})));
         return true;
-      }`);
+      });
       await mkdir('.vercel/navigation-review', { recursive: true });
       const shot = await send('Page.captureScreenshot', { format: 'png' });
       await writeFile(`.vercel/navigation-review/${name}.png`, Buffer.from(shot.data, 'base64'));
@@ -282,7 +300,7 @@ async function createPage() {
 
 async function setForm(page, values) {
   await page.callFunction(
-    `function (values) {
+    function (values) {
     for (const [selector, value] of Object.entries(values)) {
       const field = document.querySelector(selector);
       if (!field) throw new Error('Missing field: ' + selector);
@@ -291,19 +309,19 @@ async function setForm(page, values) {
       field.dispatchEvent(new Event('change', { bubbles: true }));
     }
     return true;
-  }`,
+  },
     [values],
   );
 }
 
 async function click(page, selector) {
   const authView = await page.callFunction(
-    `function (selector) {
+    function (selector) {
     const element = document.querySelector(selector);
     if (!element) throw new Error('Missing element: ' + selector);
     element.click();
     return element.dataset.authView ?? null;
-  }`,
+  },
     [selector],
   );
   if(DESIGN_AUDIT && ['login','signup','forgot'].includes(authView)) {
@@ -313,10 +331,10 @@ async function click(page, selector) {
 
 async function waitForVisible(page, selector, timeout = 10_000) {
   await page.waitForFunction(
-    `function (selector) {
+    function (selector) {
       const element = document.querySelector(selector);
       return Boolean(element && !element.closest("[hidden]") && element.getClientRects().length);
-    }`,
+    },
     [selector],
     `Expected visible element: ${selector}`,
     timeout,
@@ -503,7 +521,9 @@ async function run() {
       }
       await page.setViewport(390, 844);
       await page.evaluate('document.documentElement.style.fontSize = "32px"; true');
-      assert.equal(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${name} overflow at 200% text scaling`);
+      await page.callFunction(async function () { await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame); });
+      const reflow = await page.evaluate('({width:innerWidth, scroll:document.documentElement.scrollWidth})');
+      assert.ok(reflow.scroll <= reflow.width, `${name} overflow at 200% text scaling: ${JSON.stringify(reflow)}`);
       await page.evaluate('document.documentElement.style.fontSize = ""; true');
     }
     await verifyPrimaryReflow('onboarding-1');
@@ -674,13 +694,13 @@ async function run() {
       await page.setViewport(width, height);
       for (const destination of ['today', 'analyze', 'week', 'settings']) {
         await click(page, `#primary-navigation [data-navigate="${destination}"]`);
-        await page.waitForFunction(`function (expected) {
+        await page.waitForFunction(function (expected) {
           return document.querySelector('#primary-navigation [aria-current="page"]').dataset.navigate === expected
             && !document.querySelector('#destination-' + expected).hidden;
-        }`, [destination], 'Navigation did not activate its destination.');
-        await page.waitForFunction(`function (expected) {
+        }, [destination], 'Navigation did not activate its destination.');
+        await page.waitForFunction(function (expected) {
           return document.activeElement.id === (expected === 'settings' ? 'settings-heading' : 'destination-title');
-        }`, [destination], 'Destination heading focus was not restored.');
+        }, [destination], 'Destination heading focus was not restored.');
         assert.equal(await page.evaluate('document.querySelectorAll("[data-destination]:not([hidden])").length'), 1);
         assert.equal(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'), true, `${destination} overflow at ${width}`);
         assert.equal(await page.evaluate('[...document.querySelectorAll("#primary-navigation a")].every(el => { const r = el.getBoundingClientRect(); return r.width >= 44 && r.height >= 44; })'), true);
@@ -1102,11 +1122,11 @@ async function run() {
 
     await click(page, "#daily-previous");
     await page.waitForFunction(
-      `function (expectedDate) {
+      function (expectedDate) {
         return document.querySelector('#daily-date').value === expectedDate
           && document.querySelectorAll('#daily-log-list > li').length === 1
           && document.querySelector('#daily-calories').textContent === '408 kcal';
-      }`,
+      },
       [previousDate],
       "Edited cup serving did not move to the previous day with recalculated nutrition.",
       15_000,
@@ -1142,10 +1162,10 @@ async function run() {
     );
     await click(page, '#primary-navigation [data-navigate="today"]');
     await page.waitForFunction(
-      `function (expectedDate) {
+      function (expectedDate) {
         return document.querySelector('#daily-date').value === expectedDate
           && !document.querySelector('#daily-empty').hidden;
-      }`,
+      },
       [todayDate],
       "Today navigation did not restore the current empty day.",
     );
@@ -1155,19 +1175,19 @@ async function run() {
     );
     await click(page, "#weekly-previous");
     await page.waitForFunction(
-      `function (expectedLabel) {
+      function (expectedLabel) {
         return document.querySelector('#weekly-range-label').textContent !== expectedLabel
           && !document.querySelector('#weekly-content').hidden;
-      }`,
+      },
       [currentWeekLabel],
       "Previous-week navigation did not load another Monday-through-Sunday range.",
     );
     await click(page, "#weekly-current");
     await page.waitForFunction(
-      `function (expectedLabel) {
+      function (expectedLabel) {
         return document.querySelector('#weekly-range-label').textContent === expectedLabel
           && document.querySelectorAll('#weekly-day-list > li').length === 7;
-      }`,
+      },
       [currentWeekLabel],
       "Current-week navigation did not restore the weekly history.",
     );
@@ -1448,7 +1468,7 @@ async function run() {
   }
 }
 
-const closeTestBrowser = await ensureTestBrowser();
+const closeTestBrowser = P11_BROWSER ? async () => {} : await ensureTestBrowser();
 try {
   await run();
 } finally {

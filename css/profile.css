@@ -43,6 +43,7 @@
 }
 
 .profile-form {
+  overflow-wrap: anywhere;
   display: grid;
   gap: var(--space-5);
 }
@@ -110,6 +111,9 @@
 }
 
 .profile-choice-group > legend {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   padding: 0;
   color: var(--color-label);
   font-weight: 700;

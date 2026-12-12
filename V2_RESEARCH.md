@@ -719,3 +719,14 @@ Repository application: generation guards for stale private completions, explici
 [Cloudflare widget configuration](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/widget-configurations/) documents flexible sizing at 100% width with a 300px minimum and 65px height, and compact sizing at 150px by 140px. Use supported render options and surrounding CSS rather than scaling/clipping the provider iframe or restyling its internals. Keep visible verification, existing keys/server validation and error/expiry behavior. Container resizing may replace the widget only across the size threshold; remove the old widget, invalidate its token and ignore obsolete callbacks. Hidden forms do not trigger replacement. No provider/dashboard change required.
 
 Local layout checks use provider-size fixtures; they are not evidence of successful hosted CAPTCHA. Hosted review of these changes is separate from P10; the user subsequently reported both chores passed staging on 2026-12-11 (`be1522d`). This is human-reported acceptance, not agent-run live CAPTCHA certification.
+
+
+## R-032 - P11 accessibility and browser verification (2026-12-11)
+
+- [W3C Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow): preserve content/functionality at a 320 CSS-pixel equivalent; root-font scaling and layout resizing are distinct from native browser zoom.
+- [W3C Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum): focused controls must not be entirely hidden by sticky/fixed application content. Native keyboard/modal and navigation checks supplement geometric tests.
+- [W3C Target Size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum): WCAG 2.2 AA defines a 24 CSS-pixel minimum with specified exceptions. CalorieCheck retains its more generous existing 44px control target; do not describe 44px as the AA minimum.
+- [Playwright browsers](https://playwright.dev/docs/browsers): installed Chrome/Edge channels and managed Firefox/WebKit provide distinct automation targets. Managed WebKit is not a real iPhone/Safari device, and browser versions must be recorded from execution rather than assumed current.
+- [W3C Text Spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing): test user overrides for line height, paragraph, letter and word spacing without lost content/functionality.
+
+Implementation: pinned test-only Playwright/axe adapter reuses the local auth/data journey, synthetic conditional views and existing keyboard/reflow checks. No runtime framework or source-data/scientific change. Findings and exact verified/remaining coverage are recorded in `V2_P11_ACCESSIBILITY_VERIFICATION.md`; automated axe/accessibility-tree checks do not replace human screen-reader or real-device review.

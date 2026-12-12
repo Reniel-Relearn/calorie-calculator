@@ -24,7 +24,7 @@
 
     <header class="site-header">
       <div class="page-container site-header__content">
-        <p class="brand" aria-label="CalorieCheck">
+        <p class="brand">
           <span>Calorie</span><span class="brand__accent">Check</span>
         </p>
         <div class="account-controls" id="account-controls" hidden>
@@ -66,7 +66,7 @@
             <label for="login-password">Password</label>
             <input id="login-password" name="password" type="password" autocomplete="current-password" minlength="8" required aria-describedby="login-error">
           </div>
-          <div class="auth-captcha" id="login-captcha" aria-label="Security verification"></div>
+          <div class="auth-captcha" id="login-captcha" role="group" aria-label="Security verification"></div>
           <p class="form-error" id="login-error" role="alert" hidden></p>
           <button class="button button--primary" id="login-submit" type="submit">Log In</button>
         </form>
@@ -94,7 +94,7 @@
             <label for="signup-password-confirmation">Confirm password</label>
             <input id="signup-password-confirmation" name="passwordConfirmation" type="password" autocomplete="new-password" minlength="8" required aria-describedby="signup-error">
           </div>
-          <div class="auth-captcha" id="signup-captcha" aria-label="Security verification"></div>
+          <div class="auth-captcha" id="signup-captcha" role="group" aria-label="Security verification"></div>
           <p class="form-error" id="signup-error" role="alert" hidden></p>
           <button class="button button--primary" id="signup-submit" type="submit">Create Account</button>
         </form>
@@ -110,7 +110,7 @@
             <label for="forgot-email">Email</label>
             <input id="forgot-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="forgot-error">
           </div>
-          <div class="auth-captcha" id="forgot-captcha" aria-label="Security verification"></div>
+          <div class="auth-captcha" id="forgot-captcha" role="group" aria-label="Security verification"></div>
           <p class="form-error" id="forgot-error" role="alert" hidden></p>
           <button class="button button--primary" id="forgot-submit" type="submit">Send Reset Link</button>
         </form>
@@ -406,7 +406,7 @@
             <button class="button button--text" id="daily-today" type="button">Today</button>
           </header>
 
-          <div class="daily-date-controls" aria-label="Choose tracker date">
+          <div class="daily-date-controls" role="group" aria-label="Choose tracker date">
             <button class="button button--secondary daily-date-button" id="daily-previous" type="button" aria-label="View previous day">&larr;</button>
             <div class="form-field">
               <label for="daily-date">Date</label>
@@ -448,12 +448,12 @@
             <section class="daily-nutrients" aria-labelledby="daily-nutrients-heading">
               <h3 id="daily-nutrients-heading">Nutrition totals</h3>
               <dl class="daily-nutrient-grid">
-                <div><dt>Protein</dt><dd id="daily-proteinG">Not available</dd><small id="daily-proteinG-note" hidden></small></div>
-                <div><dt>Carbohydrates</dt><dd id="daily-carbohydratesG">Not available</dd><small id="daily-carbohydratesG-note" hidden></small></div>
-                <div><dt>Fat</dt><dd id="daily-fatG">Not available</dd><small id="daily-fatG-note" hidden></small></div>
-                <div><dt>Fiber</dt><dd id="daily-fiberG">Not available</dd><small id="daily-fiberG-note" hidden></small></div>
-                <div><dt>Sugar</dt><dd id="daily-sugarG">Not available</dd><small id="daily-sugarG-note" hidden></small></div>
-                <div><dt>Sodium</dt><dd id="daily-sodiumMg">Not available</dd><small id="daily-sodiumMg-note" hidden></small></div>
+                <div><dt>Protein</dt><dd id="daily-proteinG">Not available</dd><dd class="daily-nutrient-note" id="daily-proteinG-note" hidden></dd></div>
+                <div><dt>Carbohydrates</dt><dd id="daily-carbohydratesG">Not available</dd><dd class="daily-nutrient-note" id="daily-carbohydratesG-note" hidden></dd></div>
+                <div><dt>Fat</dt><dd id="daily-fatG">Not available</dd><dd class="daily-nutrient-note" id="daily-fatG-note" hidden></dd></div>
+                <div><dt>Fiber</dt><dd id="daily-fiberG">Not available</dd><dd class="daily-nutrient-note" id="daily-fiberG-note" hidden></dd></div>
+                <div><dt>Sugar</dt><dd id="daily-sugarG">Not available</dd><dd class="daily-nutrient-note" id="daily-sugarG-note" hidden></dd></div>
+                <div><dt>Sodium</dt><dd id="daily-sodiumMg">Not available</dd><dd class="daily-nutrient-note" id="daily-sodiumMg-note" hidden></dd></div>
               </dl>
             </section>
 
@@ -542,7 +542,7 @@
             <button class="button button--text" id="weekly-current" type="button">Current week</button>
           </header>
 
-          <div class="weekly-navigation" aria-label="Choose tracker week">
+          <div class="weekly-navigation" role="group" aria-label="Choose tracker week">
             <button class="button button--secondary" id="weekly-previous" type="button">&larr; Previous week</button>
             <button class="button button--secondary" id="weekly-next" type="button">Next week &rarr;</button>
           </div>
@@ -713,7 +713,7 @@
                 <label for="settings-delete-confirmation">Type DELETE to confirm</label>
                 <input id="settings-delete-confirmation" name="confirmation" type="text" autocomplete="off" required aria-describedby="settings-delete-error">
               </div>
-              <div class="auth-captcha" id="settings-delete-captcha" aria-label="Security verification"></div>
+              <div class="auth-captcha" id="settings-delete-captcha" role="group" aria-label="Security verification"></div>
               <div class="management-dialog__actions">
                 <button class="button button--secondary" id="settings-delete-cancel" type="button">Keep my account</button>
                 <button class="button settings-danger__button" id="settings-delete-submit" type="submit">Permanently Delete Account</button>
@@ -829,7 +829,7 @@
           <h2 id="ambiguous-heading">Which food did you mean?</h2>
           <p>Choose the closest match.</p>
         </div>
-        <div class="match-list" id="match-list" aria-label="Possible food matches"></div>
+        <div class="match-list" id="match-list" role="group" aria-label="Possible food matches"></div>
         <button class="button button--text button--back" id="edit-ambiguous-search" type="button">← Edit Search</button>
       </section>
 

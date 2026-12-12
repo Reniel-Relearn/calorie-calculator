@@ -4,8 +4,8 @@
 
 **Current Program:** V2-P11 - Responsive, Accessibility, and Cross-Browser QA
 
-**Current Status:** P10 and both post-P10 chores DONE - user-confirmed staging acceptance. P11 authorized on 2026-12-11; implementation/evidence follows in a separate changeset. No merge or production rollout.
-**Active Phase:** V2-P11 - authorized, implementation/evidence follows separately.
+**Current Status:** BLOCKED - USER ACTION REQUIRED: P11 HOSTED/ASSISTIVE ACCEPTANCE. Local automated work passed in Chrome, Edge, Firefox and WebKit; compiled Chrome regression passed. Commit/push for staging review authorized on 2026-12-12; complete real-phone, native zoom and screen-reader checks after the matching preview is Ready and PR checks pass. P10 and both chores remain DONE. See `V2_P11_ACCESSIBILITY_VERIFICATION.md`. No merge or production rollout.
+**Active Phase:** V2-P11 - authorized 2026-12-11; local work complete, human staging gate outstanding.
 **Next Phase after P11 acceptance:** V2-P12 - Staging Release Verification and Production Deployment (not started)
 
 ## Completed Baseline
@@ -72,9 +72,10 @@ Verified on 2026-11-23:
 
 ## Current Blockers / Human Actions
 
-1. P10 and both Turnstile/Today chores passed staging; no repeat provider application is needed.
-2. Execute the authorized P11 phase and publish its evidence separately for hosted/assistive review. Use the stable preview for phone review, not localhost.
-3. P12-P14 remain NOT STARTED. Reference PDFs/local captures/credentials remain excluded. No production launch, merge or paid service authorized.
+1. Commit/push authorization was received on 2026-12-12 for separate reconciliation and P11 commits. Verify the new head, all PR checks and matching Ready deployment before human review; `be1522d` is only the previous accepted baseline. Use the stable hosted preview, not localhost.
+2. After Ready preview and PR checks, perform the report's real-phone portrait/landscape/keyboard/text checks, desktop native 200%/400% zoom and keyboard/modal review, plus a Narrator/TalkBack/VoiceOver listening spot check. Report device/browser/reader and sanitized pass/fail. If no iPhone is available, say so; WebKit automation is not an iPhone test.
+3. Confirm hosted CAPTCHA remains usable. Use a disposable account only for deletion and avoid repeated email/throttle flooding. No new provider settings/keys are required.
+4. P12 remains NOT STARTED. Reference PDFs remain untouched/untracked; downloaded test browsers, screenshots, tree snapshots and local artifacts stay ignored. No production launch, merge or paid service authorized.
 
 ## Approved release and catalog order - 2026-12-12
 
@@ -84,6 +85,16 @@ Verified on 2026-11-23:
 4. Resume `feature/v2-filipino-catalog-expansion` after freeze, synchronize with the release baseline and reconcile F1 source/permission blockers using the FNRI reply and verified source records before F2-F5. Approved target: 60-100 total foods including the existing 11. No unsourced values or automatic expansion.
 
 The exact service checklist and catalog handoff are in `V2_PLAN.md`. Domain/provider changes and catalog implementation have not been performed. Future domain selection, provider access/ownership, production approval and source-matrix review are phase gates, not current P11 configuration chores.
+
+## V2-P11 Local Evidence
+
+- Reconciliation of 38 existing Markdown documents completed before P11; stale phase-list/current handoffs corrected, no missing local link targets. The new P11 report is additional documentation.
+- Full real local journey in Chrome 159.0.8154.58, Edge 158.0.4370.61, Firefox 162.0 and managed WebKit 27.2: 60 screen/state checkpoints, 1,080 responsive layout checks, 18 keyboard groups, 60 user text-spacing checks and 72 axe scans with zero violations per engine.
+- Final focus guard additionally verified by keyboard fixtures in Chrome/Edge at 390/320/1280px; included in full WebKit/Firefox journeys. Compiled artifact, no source fixtures: 42 checkpoints / 672 layout checks / 18 keyboard groups and real auth-to-delete journey passed using retained CDP adapter.
+- Fixed semantic group/definition-list errors, long-text and enlarged-header wrapping, WebKit fieldset layout and focused controls obscured by navigation. Existing data/science/services/provider contracts unchanged.
+- Pinned test-only Playwright/axe development tooling; no app-bundle dependency/framework. Opaque-background contrast minimum 4.839:1; gradients/images and axe incomplete checks not certified. Accessibility-tree snapshots inspected but not equivalent to screen-reader listening.
+- Completed test accounts deleted themselves. Nine remaining owned synthetic accounts from interrupted runs were cleaned using exact timestamp-verified identifiers on the preserved local stack; no unrelated/hosted account targeted. Compiled test complete and dev server restored.
+- Final test/build/audit/scan and exact changed-file inventory are in the P11 report. No database migration/reset, hosted database/provider mutation, merge or production deployment in P11. Separate reconciliation/P11 commits and a preview push were authorized on 2026-12-12.
 
 ## Approved post-P10 chores
 
@@ -183,11 +194,11 @@ See `V2_DESIGN_VERIFICATION.md` for mapped artifact/state groups, accepted D1/D5
 8. V2-D1 — **DONE — USER-APPROVED/PUSHED**; V2-D2 **DONE - STAGING PASSED**; V2-D3 **DONE - STAGING PASSED**; V2-D4 **DONE - STAGING PASSED**; V2-D5 **DONE - STAGING PASSED**; V2-D6 **DONE - STAGING PASSED 2026-12-11**
 9. V2-P10 - **DONE - STAGING PASSED 2026-12-11** (`a6a5bb5`)
 10. Post-P10 Turnstile/Today chores - **DONE - STAGING PASSED 2026-12-11** (`be1522d`)
-11. V2-P11 - **NOT STARTED - AUTHORIZED**
+11. V2-P11 - **BLOCKED - LOCAL QA PASSED; HOSTED/ASSISTIVE ACCEPTANCE REQUIRED**
 12. V2-P12 through V2-P14 - **NOT STARTED**
 
 ## Next Intended Action
 
-Execute the authorized P11 phase, record its evidence separately, and obtain hosted/assistive acceptance. Close P11 only after acceptance; do not begin P12 or merge/deploy production without separate authorization.
+Complete the P11 human checklist on the matching Ready stable preview after the authorized push and PR/deployment checks; report device/browser/reader and staging/assistive results. Close P11 only after acceptance; do not begin P12 or merge/deploy production without separate authorization.
 
-Documentation reconciliation (2026-12-11): all 38 pre-existing repository Markdown documents inspected; current plan/status/roadmap/security handoffs reconciled and historical evidence retained. P11 implementation/evidence follows separately.
+Documentation reconciliation (verified 2026-12-11; committed as `91e8492` on 2026-12-12): all 38 pre-existing repository Markdown documents inspected; current plan/status/roadmap/security handoffs reconciled and historical evidence retained. New P11 evidence is in [V2_P11_ACCESSIBILITY_VERIFICATION.md](V2_P11_ACCESSIBILITY_VERIFICATION.md).

@@ -579,3 +579,10 @@ Verify Today document order and the corrected house outline, and an Analyze anot
 - CAPTCHA remains centered/unclipped on narrow phones and desktop; use compact below 300px available width and flexible at/above 300px. Verify resize/reorientation, hidden forms, completion, error, expiry and replacement-token invalidation. Local provider-size fixtures do not certify hosted CAPTCHA.
 - Explicit Today-tab activation resets to the profile-timezone current date and refreshes, including a repeated tap and midnight rollover. Historical controls, Back/Forward, profile reactivation and stale/session/error boundaries remain valid.
 - Review login, signup, recovery and account deletion on the deployed preview after authorized push; no key or dashboard changes required.
+
+
+## V2-P11 Browser and Accessibility Gate
+
+`npm.cmd run test:p11:local` runs the existing complete local journey in installed Chrome/Edge and managed Firefox/WebKit with responsive, keyboard, contrast, semantic, reduced-motion, user text-spacing and axe tagged-rule checks. Use `-- chrome` / `-- edge` / `-- firefox` / `-- webkit` to select one engine. Browser binaries are installed into ignored `.vercel/p11-browsers`; no test dependency is bundled in the frontend. Exact setup and evidence boundaries are in [V2_P11_ACCESSIBILITY_VERIFICATION.md](V2_P11_ACCESSIBILITY_VERIFICATION.md).
+
+Pass callable functions plus data arguments; never build executable test code by interpolating user/selectors. Application and mail endpoints must be localhost/127.0.0.1. Run only against disposable local users. Source fixtures cannot run against compiled artifacts; set `AUTH_TEST_RENDER_FIXTURES=0` for compiled checks. Keep per-engine versions, layouts, axe incomplete checks and accessibility snapshots as ignored synthetic evidence. Native browser zoom, a real screen-reader listening check, hosted CAPTCHA and real-phone keyboards/rotation require explicit human acceptance; WebKit automation is not an iPhone certification.

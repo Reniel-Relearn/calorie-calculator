@@ -79,7 +79,6 @@ function createLogItem(log, handlers) {
   const calories = document.createElement("p");
   calories.className = "daily-log-item__calories";
   calories.textContent = `${rounded(log.caloriesKcal)} kcal`;
-  calories.setAttribute("aria-label", `${rounded(log.caloriesKcal)} kilocalories`);
 
   const actions = document.createElement("div");
   actions.className = "daily-log-item__actions";

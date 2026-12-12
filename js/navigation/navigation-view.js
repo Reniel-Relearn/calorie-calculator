@@ -17,6 +17,22 @@ export function createNavigationView({ onNavigate }) {
     onNavigate(link.dataset.navigate);
   });
 
+  // WebKit can focus a field behind the fixed bar without scrolling it clear.
+  document.addEventListener("focusin", ({ target }) => {
+    if (nav.hidden || nav.contains(target) || target.closest("dialog[open]")) return;
+    requestAnimationFrame(() => {
+      if (nav.hidden || document.activeElement !== target || !target.isConnected) return;
+      const rect = target.getBoundingClientRect();
+      const bar = nav.getBoundingClientRect();
+      const fixed = getComputedStyle(nav).position === "fixed";
+      const top = fixed ? 0 : Math.max(0, bar.bottom);
+      const bottom = fixed ? bar.top : window.innerHeight;
+      if (rect.top < top || rect.bottom > bottom) {
+        target.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+    });
+  });
+
   return Object.freeze({
     setReady(ready) {
       shell.hidden = !ready;
