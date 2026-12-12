@@ -14,7 +14,13 @@ http://127.0.0.1:55324/
 
 No provider configuration, migration, remote database write, production deployment, or new dependency is required by D3. The local browser integration creates disposable local accounts and removes its completed test account through the existing deletion flow. No database reset was performed.
 
-## Implemented behavior
+## Subsequent accepted navigation revision - 2026-12-11
+
+ADR-035 and commit `5c441ef` supersede only the Today range-retention behavior below: an explicit Today destination tap selects the current profile-timezone day and refreshes, including repeated taps. Back/Forward, passive reactivation and Week range retention remain supported. Both chores passed staging at `be1522d` per user confirmation. D3-era local-review instructions and evidence below are historical; use the stable preview for current phone review:
+
+https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
+
+## Implemented behavior (D3 baseline)
 
 - Four persistent primary destinations, in the approved order: Today, Analyze, Week, Settings. Mobile uses a bottom bar; from 48rem it becomes a sticky horizontal row. No sidebar or alternate desktop journey.
 - Text labels remain authoritative; original local SVG symbols supplement them. `aria-current="page"`, a colored surface, and an underline identify the active destination without relying only on color.

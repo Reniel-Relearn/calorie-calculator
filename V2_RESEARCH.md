@@ -606,7 +606,7 @@ Use `update_profile_settings` for atomic canonical profile and target-history ch
 
 ## R-027 — V2-S0 public-exposure security recheck
 
-**Status:** COMPLETE — repository research recorded 2026-10-19; dashboard evidence pending human review
+**Status:** COMPLETE - research snapshot recorded 2026-10-19; its dashboard gates subsequently passed in S0. Provider settings and hosted acceptance were reconfirmed during P10 on 2026-12-11; see `V2_P10_SECURITY_VERIFICATION.md`. Historical source findings below are retained.
 
 **Official sources**
 
@@ -711,11 +711,11 @@ Primary references reviewed:
 - [Vercel deployment protection](https://vercel.com/docs/deployment-protection) and [security](https://vercel.com/security): provider/plan controls and application data-plane controls differ. Vercel protects frontend delivery, not direct Supabase Auth/REST traffic.
 - [PostgreSQL default privileges](https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html): per-schema defaults add to global defaults; they cannot revoke implicit global PUBLIC function EXECUTE. P10 therefore removes that global default for future postgres-created routines while preserving existing explicit function grants.
 
-Repository application: generation guards for stale private completions, explicit cleanup of private DOM fields, SDK version pin, accurate privacy notice, future-object ACL migration and direct local REST/replay checks. No scientific change. npm audit reported zero vulnerabilities at verification; this is time-specific, not an assurance about future advisories. See `V2_P10_SECURITY_VERIFICATION.md` for limits and remaining provider/staging gates.
+Repository application: generation guards for stale private completions, explicit cleanup of private DOM fields, SDK version pin, accurate privacy notice, future-object ACL migration and direct local REST/replay checks. No scientific change. npm audit reported zero vulnerabilities at verification; this is time-specific, not an assurance about future advisories. See `V2_P10_SECURITY_VERIFICATION.md` for limits and completed gates: technical staging application passed and the user confirmed provider settings and hosted P10 acceptance on 2026-12-11. P11 and production-release gates remain separate.
 
 
 ## R-031 - Supported Turnstile layout options (2026-12-11)
 
 [Cloudflare widget configuration](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/widget-configurations/) documents flexible sizing at 100% width with a 300px minimum and 65px height, and compact sizing at 150px by 140px. Use supported render options and surrounding CSS rather than scaling/clipping the provider iframe or restyling its internals. Keep visible verification, existing keys/server validation and error/expiry behavior. Container resizing may replace the widget only across the size threshold; remove the old widget, invalidate its token and ignore obsolete callbacks. Hidden forms do not trigger replacement. No provider/dashboard change required.
 
-Local layout checks use provider-size fixtures; they are not evidence of successful hosted CAPTCHA. Hosted review of these post-P10 changes is separate from the accepted P10 build.
+Local layout checks use provider-size fixtures; they are not evidence of successful hosted CAPTCHA. Hosted review of these changes is separate from P10; the user subsequently reported both chores passed staging on 2026-12-11 (`be1522d`). This is human-reported acceptance, not agent-run live CAPTCHA certification.

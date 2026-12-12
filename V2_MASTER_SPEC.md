@@ -418,7 +418,7 @@ Version 2 is complete only when:
 - The source equations use male/female sex categories and do not provide other coefficients.
 - The 18-year-old branch differs from the 19+ adult equation and requires explicit boundary tests.
 - Pregnancy and breastfeeding targets are excluded.
-- Deployment of production `LOSE` and `GAIN` remains pending until the additive migration and application integration pass local database and staging verification.
+- `LOSE` and `GAIN` passed local database and staging verification in G1-G3; the user accepted G3 on 2026-11-23. A controlled production release remains gated by P11/P12 and explicit approval; staging completion does not authorize production deployment.
 - Licensed-professional review is outstanding and recommended but is not a product-owner release prerequisite. CalorieCheck claims neither clinical validation nor professional endorsement.
 - The app cannot decide which goal is appropriate for a user.
 - The nutrition catalog remains a small curated demo subset.

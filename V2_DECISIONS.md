@@ -279,7 +279,7 @@ Adopt fail-closed product safeguards: age 18–18.99 remains Maintain-only; Lose
 
 ## V2-ADR-035 - Today destination returns to the current day
 
-**Status:** ACCEPTED - user-approved 2026-12-11; local verification passed, staging review pending.
+**Status:** ACCEPTED - user-approved 2026-12-11; local verification passed and user confirmed staging acceptance for `be1522d`.
 
 **Decision:** Keep Today as the primary destination label. Explicit activation selects the current profile-timezone date and reloads its tracker, including when Today is already selected. Back/Forward and profile reactivation preserve the existing navigation contract; they do not trigger the explicit reset. Keep historical date controls and the upper Today shortcut.
 

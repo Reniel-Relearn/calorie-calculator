@@ -2,10 +2,11 @@
 
 **Current Version:** V2
 
-**Current Program:** Approved post-P10 Turnstile layout and Today-navigation chores
+**Current Program:** V2-P11 - Responsive, Accessibility, and Cross-Browser QA
 
-**Current Status:** P10 DONE - full staging checklist passed per user confirmation on 2026-12-11 for pushed `a6a5bb5`. This is human-reported hosted acceptance, in addition to agent-run local/technical staging evidence. Two subsequently approved UI chores passed local verification and are authorized for commit/push and hosted staging review; hosted acceptance remains pending. No merge or production rollout.
-**Next Phase:** V2-P11 - Responsive, Accessibility, and Cross-Browser QA (not started; requires authorization after chore review)
+**Current Status:** P10 and both post-P10 chores DONE - user-confirmed staging acceptance. P11 authorized on 2026-12-11; implementation/evidence follows in a separate changeset. No merge or production rollout.
+**Active Phase:** V2-P11 - authorized, implementation/evidence follows separately.
+**Next Phase after P11 acceptance:** V2-P12 - Staging Release Verification and Production Deployment (not started)
 
 ## Completed Baseline
 
@@ -71,17 +72,26 @@ Verified on 2026-11-23:
 
 ## Current Blockers / Human Actions
 
-1. Review the separately approved Turnstile layout and Today-navigation changes on the stable Vercel preview after deployment. P10's staging acceptance covers `a6a5bb5`, not these later changes.
-2. P11 has not started. No database/provider mutation is needed for these chores.
-3. Reference PDFs remain untouched/untracked. Local dumps/status/credentials/captures stay excluded. No production personal-data launch, merge or paid service authorized.
+1. P10 and both Turnstile/Today chores passed staging; no repeat provider application is needed.
+2. Execute the authorized P11 phase and publish its evidence separately for hosted/assistive review. Use the stable preview for phone review, not localhost.
+3. P12-P14 remain NOT STARTED. Reference PDFs/local captures/credentials remain excluded. No production launch, merge or paid service authorized.
+
+## Approved release and catalog order - 2026-12-12
+
+1. Finish P11 hosted/assistive acceptance.
+2. P12: select/verify the shorter main domain, configure Vercel/HTTPS, production Supabase Auth URLs, Turnstile hostname, any explicit application/function origin settings, DNS only for an owned custom domain, and canonical documentation links. Keep staging separate. No hostname has been chosen; no provider edit is required now.
+3. P13 final audit, then P14 V2 freeze, each after review/authorization.
+4. Resume `feature/v2-filipino-catalog-expansion` after freeze, synchronize with the release baseline and reconcile F1 source/permission blockers using the FNRI reply and verified source records before F2-F5. Approved target: 60-100 total foods including the existing 11. No unsourced values or automatic expansion.
+
+The exact service checklist and catalog handoff are in `V2_PLAN.md`. Domain/provider changes and catalog implementation have not been performed. Future domain selection, provider access/ownership, production approval and source-matrix review are phase gates, not current P11 configuration chores.
 
 ## Approved post-P10 chores
 
 - Center Turnstile, use flexible sizing with at least 300px available and compact sizing below that, adapt on container resize and remove clipping. Keep verification/token enforcement unchanged; a size replacement invalidates the old token.
 - An explicit Today destination tap resets to the current profile-timezone date and refreshes data, including repeated taps. History traversal, profile refresh and other destinations do not request that reset. Keep the upper Today shortcut and historical date controls.
 - Verification: 165 unit/regression tests, 113-module build, npm audit (0 vulnerabilities), and 197-file source/build security scan passed. Full real local auth-to-delete browser journey passed with Today-tab date reset. Its name-only Settings retry wait now requires the completed profile reload before reopening Settings.
-- Isolated real-browser layout fixture (local placeholder iframe, not Cloudflare verification): centered and unclipped at 320/390/768/1280px and a return to 320px. Compact 140px height on narrow containers; flexible 65px height where at least 300px fits. Actual hosted CAPTCHA rendering/verification still needs review after deployment.
-- User authorized commit/push for staging review. Use the existing stable preview URL; phone review does not require localhost. Separate implementation commits: `Refine responsive Turnstile placement`; `Reset Today destination to the current local day`; `Record P10 staging acceptance`.
+- Isolated real-browser layout fixture (local placeholder iframe, not Cloudflare verification): centered and unclipped at 320/390/768/1280px and a return to 320px. Compact 140px height on narrow containers; flexible 65px height where at least 300px fits. Hosted chore acceptance was subsequently reported passed by the user on 2026-12-11.
+- Pushed commits: `36c8b01` (Turnstile), `5c441ef` (Today) and `be1522d` (P10 acceptance/status). All five PR checks passed; preview `dpl_ADq8XjzUNkNFxo3Fa9ucpoYB531e` Ready with HTTP 200 and both chore changes confirmed in the hosted bundle. User subsequently confirmed both chores passed staging. PR #14 remains draft/open; no merge or production rollout.
 
 ## V2-P10 Local Evidence
 
@@ -171,8 +181,13 @@ See `V2_DESIGN_VERIFICATION.md` for mapped artifact/state groups, accepted D1/D5
 6. V2-G2 — **STAGING MIGRATION APPLIED; LOCAL/REMOTE LEDGERS MATCH; REMOTE LINT PASSED**
 7. V2-G3 — **DONE — STAGING CHECKLIST PASSED, USER-CONFIRMED 2026-11-23**
 8. V2-D1 — **DONE — USER-APPROVED/PUSHED**; V2-D2 **DONE - STAGING PASSED**; V2-D3 **DONE - STAGING PASSED**; V2-D4 **DONE - STAGING PASSED**; V2-D5 **DONE - STAGING PASSED**; V2-D6 **DONE - STAGING PASSED 2026-12-11**
-9. V2-P10 onward — **NOT STARTED**
+9. V2-P10 - **DONE - STAGING PASSED 2026-12-11** (`a6a5bb5`)
+10. Post-P10 Turnstile/Today chores - **DONE - STAGING PASSED 2026-12-11** (`be1522d`)
+11. V2-P11 - **NOT STARTED - AUTHORIZED**
+12. V2-P12 through V2-P14 - **NOT STARTED**
 
 ## Next Intended Action
 
-Obtain review/authorization for P10 commit/push and the reviewed staging migration/function application. Complete provider confirmation and staged acceptance before closing P10. Do not begin P11. See [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md).
+Execute the authorized P11 phase, record its evidence separately, and obtain hosted/assistive acceptance. Close P11 only after acceptance; do not begin P12 or merge/deploy production without separate authorization.
+
+Documentation reconciliation (2026-12-11): all 38 pre-existing repository Markdown documents inspected; current plan/status/roadmap/security handoffs reconciled and historical evidence retained. P11 implementation/evidence follows separately.

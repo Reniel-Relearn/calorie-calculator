@@ -2,6 +2,13 @@
 
 This plan is executable without a new detailed prompt. After human review of a completed phase, the instruction **“Proceed with the next V2 phase.”** authorizes Codex to read the control documents and execute only the next unfinished phase.
 
+## Current execution checkpoint - 2026-12-11
+
+- V2-P10 is DONE: local/technical staging verification passed; hosted checklist accepted by the user for `a6a5bb5`.
+- Post-P10 Turnstile layout and Today-navigation chores are DONE: user confirmed staging acceptance for `be1522d`. Implementation commits are `36c8b01` and `5c441ef`; all five PR checks and Ready preview smoke passed.
+- V2-P11 authorized on 2026-12-11; its implementation and evidence follow in a separate changeset. P12-P14 remain NOT STARTED; no merge, production release or V2 freeze is implied.
+- Operational evidence and residual limits: [V2_STATUS.md](V2_STATUS.md), [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md).
+
 ## Phase Execution Rules
 
 For every phase:
@@ -234,11 +241,11 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ---
 
-**Design program status:** V2-D1 through D6 DONE. Final D6 staging acceptance confirmed by the user on 2026-12-11 (`6610cee`); P10 is active, pending its external gates.
+**Design program status:** V2-D1 through D6 DONE. Final D6 staging acceptance confirmed by the user on 2026-12-11 (`6610cee`); P10 is DONE following technical verification and user-confirmed hosted acceptance on 2026-12-11.
 
 **Disposition:** The user visually approved the complete isolated prototype on 2026-11-03 and authorized a separate V2 Lose/Gain scientific/product phase. The screenshot-derived visual baseline may proceed without waiting for a hands-on Lose It! walkthrough; that behavioral research is deferred and cannot retroactively imply copied behavior. Production design integration remains sequenced after the active V2-G0 methodology gate and its approved implementation stages.
 
-**Sequence rule:** Goal/design staging gates have passed. The user authorized P10 on 2026-12-11. Execute P10 only; P11 waits for secure integrated staging verification and review.
+**Sequence rule:** Goal/design, P10 and post-P10 chore staging gates have passed. P11 is the authorized next unfinished phase; its implementation and verification follow separately. Do not repeat completed P10 application or begin P12 early.
 
 **Purpose:** Revise the complete implemented V2 experience as one coherent mobile-first application after its principal screens and workflows exist, while leaving enough time for security, accessibility, browser, staging, and production verification against the settled interface.
 
@@ -534,7 +541,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ## V2-P10 — Security, Privacy, Data Integrity, and RLS QA
 
-**Status:** DONE - staging passed per user confirmation on 2026-12-11 for `a6a5bb5`; see [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md). Subsequent approved Turnstile/Today chores are tracked separately in `V2_STATUS.md`; P11 is not started.
+**Status:** DONE - staging passed per user confirmation on 2026-12-11 for `a6a5bb5`; see [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md). Subsequent Turnstile/Today chores also passed staging per user confirmation for `be1522d`; see the completion record below. Current P11 verification is recorded below.
 **Objective:** Perform focused adversarial hardening of all implemented V2 trust boundaries before release QA.  
 **Why this phase exists:** Core controls are built earlier; this phase verifies the integrated system and closes gaps before production.  
 **Dependencies:** V2-P2 through V2-P9 and V2-D0 through V2-D6 complete on staging.
@@ -552,9 +559,18 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ---
 
+## Post-P10 completion record - Turnstile and Today
+
+**Status:** DONE - user confirmed both chores passed staging on 2026-12-11 for `be1522d`.
+
+- Turnstile: flexible sizing where at least 300px fits, centered compact fallback, unclipped spacing, resize/token lifecycle guards; unchanged keys and server validation.
+- Today: explicit destination taps select the current profile-timezone day and refresh, including repeated taps. Historical controls, Back/Forward and passive reactivation remain supported.
+- Verification: 165 tests, build, dependency audit/security scan and real local browser journey passed. Five PR checks and Ready hosted smoke passed; hosted acceptance is human-reported. No schema/provider/production change.
+- This completed follow-up does not create a numbered phase or authorize skipping P11.
+
 ## V2-P11 — Responsive, Accessibility, and Cross-Browser QA
 
-**Status:** NOT STARTED  
+**Status:** NOT STARTED - authorized 2026-12-11; implementation/evidence follows in a separate changeset.
 **Objective:** Validate and fix the complete user experience across required devices, input modes, assistive semantics, and browsers without redesigning the product.  
 **Why this phase exists:** V2 adds several stateful flows that must preserve the V1 mobile-first and accessibility baseline.  
 **Dependencies:** V2-P10 secure integrated staging build.  
@@ -587,6 +603,21 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 **External/user actions:** Create/authorize production provider projects, configure SMTP and DNS/domain ownership, enter public and server-only values in the correct dashboards, approve the production deployment. Codex supplies exact beginner-friendly steps and never asks for secrets in chat/source.  
 **Stop conditions:** Human production approval is absent; domain/SMTP/provider credentials unavailable; environment isolation fails; any release/security smoke test fails; plan/terms do not fit.  
 **Recommended commit message:** `Configure CalorieCheck V2 production release`
+
+### Main domain change - approved sequencing 2026-12-12
+
+The main production domain rename/shortening is pending P12, after P11 acceptance and explicit release authorization. The desired hostname has not been selected or verified available. Prefer an available free Vercel subdomain within the existing free-account constraint; a separately purchased domain requires separate approval. This is URL/configuration work, not a project/database rename.
+
+| Affected service or artifact | P12 action |
+| --- | --- |
+| Vercel | Configure the chosen production domain and HTTPS; decide whether the old address can be retained and redirected. Preserve the separate stable staging alias. |
+| Supabase Auth | Set the production Site URL and exact confirmation/recovery redirect URLs for the new origin. Preserve required staging entries in the staging project. |
+| Cloudflare Turnstile | Add the new production hostname to the appropriate widget before cutover; keep the staging hostname. Keys need not change solely because the website domain changes. |
+| DNS provider | Configure records only if using an owned custom domain; no external DNS record is needed for a provider-managed Vercel subdomain. |
+| Application/deployment configuration | Inspect explicit production origins, callback URLs, Edge Function origin allowlists, headers and environment values; update only actual old-domain dependencies and redeploy affected artifacts. |
+| Documentation and public links | Update the canonical public address and repeatable deployment/recovery instructions after verification. |
+
+The Supabase API project URL, database and publishable key do not change solely for a website domain change. Separate production/staging provisioning in P12 is its own requirement. Recheck current provider behavior before execution; do not assume old aliases or authentication tokens will transfer. Test confirmation, recovery, login, private views, CAPTCHA and deletion on the final origin, and retain a rollback path before removing old-domain configuration. No domain/provider changes are authorized by this planning update.
 
 ---
 
@@ -626,6 +657,14 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 **Stop conditions:** Audit approval is absent; production or tests regressed; documents disagree; any release blocker appears. Return to V2-P13 if code changes are required.  
 **Recommended commit message:** `Freeze CalorieCheck Version 2`
 
+## Post-freeze Filipino catalog handoff - approved 2026-12-12
+
+Complete P11 acceptance, P12 domain/release verification, P13 final audit and P14 freeze before resuming `feature/v2-filipino-catalog-expansion`. Do not insert catalog expansion between P12 and P13. The freeze establishes the release baseline; subsequent catalog updates remain possible through a separately reviewed change.
+
+The branch-owned `V2_FOOD_CATALOG_PLAN.md` and `V2_FOOD_SOURCE_MATRIX.md` remain the catalog control documents; they are not present on this design branch. Synchronize the catalog branch with the frozen baseline before implementation. Reconcile F1's permission/source status against the FNRI reply (non-commercial use with proper attribution), source availability and each candidate's actual provenance; permission alone does not verify nutrient values or authorize commercial use. Do not fabricate unavailable data.
+
+Then proceed by separately authorized phases: F2 catalog structure/validation; F3 sourced food batches; F4 matching/ambiguity/serving tests; F5 integrated/staging review. The approved goal is 60-100 total foods including the existing 11, not unlimited unsourced additions. Further growth requires its own reviewed scope. No food records, branch switch or catalog PR merge is authorized now.
+
 ## Phase Order
 
 1. V2-P0 — Master Planning and Architecture — **DONE**
@@ -649,9 +688,11 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 19. V2-D3 — Mobile App Shell and Navigation Revision — **DONE - STAGING PASSED**
 20. V2-D4 - Authentication, Onboarding, Calculator, and Today Revision - **DONE - STAGING PASSED 2026-12-03**
 21. V2-D5 - Weekly, Settings, and Data-Control Revision - **DONE - STAGING PASSED**
-22. V2-D6 — Integrated Design Verification and Approval
-23. V2-P10 — Security, Privacy, Data Integrity, and RLS QA
-24. V2-P11 — Responsive, Accessibility, and Cross-Browser QA
-25. V2-P12 — Staging Release Verification and Production Deployment
-26. V2-P13 — Final Version 2 Audit
-27. V2-P14 — Version 2 Freeze
+22. V2-D6 — Integrated Design Verification and Approval — **DONE - STAGING PASSED 2026-12-11** (`6610cee`)
+23. V2-P10 — Security, Privacy, Data Integrity, and RLS QA — **DONE - STAGING PASSED 2026-12-11** (`a6a5bb5`)
+24. V2-P11 — Responsive, Accessibility, and Cross-Browser QA — **NOT STARTED - AUTHORIZED**
+25. V2-P12 — Staging Release Verification and Production Deployment — **NOT STARTED**
+26. V2-P13 — Final Version 2 Audit — **NOT STARTED**
+27. V2-P14 — Version 2 Freeze — **NOT STARTED**
+
+Post-P10 Turnstile/Today follow-up chores: **DONE - STAGING PASSED 2026-12-11** (`be1522d`). These do not add a numbered phase or change the P11-P14 sequence.

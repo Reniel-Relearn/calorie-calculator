@@ -1,7 +1,7 @@
 # V2-P10 Security, Privacy, Data Integrity and RLS Verification
 
 **Date:** 2026-12-11 (Asia/Manila)
-**Status:** DONE - user reported the P10 staging checklist passed on 2026-12-11 for `a6a5bb5`. Hosted acceptance and provider settings are human-reported; technical local/staging checks are agent-run as described below. No production rollout or P11 work. Subsequent Turnstile-layout/Today-navigation chores require their own review.
+**Status:** DONE - user reported the P10 staging checklist passed on 2026-12-11 for `a6a5bb5`. Hosted acceptance and provider settings are human-reported; technical local/staging checks are agent-run as described below. No production rollout in this P10 closeout. Subsequent Turnstile-layout/Today-navigation chores separately passed staging per user confirmation on 2026-12-11 for `be1522d`. Current phase progress is tracked in `V2_STATUS.md`.
 **Prerequisite:** User confirmed D6 staging passed at `6610cee` and authorized P10 on 2026-12-11. D6 hosted acceptance is human-reported.
 
 ## Trust model and data flows
@@ -77,7 +77,7 @@ The REST suite reads `.vercel/p10-local-credentials.json` (or `SECURITY_TEST_CON
 
 The replay uses only `supabase_db_calorie-calculator`, a random disposable database, schema-only Auth/extension definitions and shared local database roles. It never resets the developer's database. It cleans up its own database in `finally`. The REST suite cleans up its two synthetic accounts.
 
-## Human actions and closure order
+## Completed closure checklist (retained for repeat verification)
 
 ### 1. Reviewed staging application completed
 
@@ -114,7 +114,7 @@ https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.ap
 
 Keep staging synthetic. No reliable hosted backup recovery, PITR, SLA, uninterrupted email delivery or paid WAF/password features are claimed. Before accepting real user data in a production launch, P12 must establish the approved environment, backup/export handling and recovery procedure. A schema replay alone does not meet that requirement. No paid upgrade is authorized here.
 
-Review/application/settings and staged acceptance gates passed; P10 closed after user confirmation on 2026-12-11. P11 remains not started. Suggested commit: `Harden V2 security privacy and data integrity`.
+Review/application/settings and staged acceptance gates passed; P10 closed after user confirmation on 2026-12-11. At that closeout P11 was not started; subsequent phase progress is tracked in `V2_STATUS.md`. Suggested commit: `Harden V2 security privacy and data integrity`.
 
 ## Changed files
 
