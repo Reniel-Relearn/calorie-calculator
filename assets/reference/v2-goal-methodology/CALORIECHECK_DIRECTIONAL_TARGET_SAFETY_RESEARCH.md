@@ -21,7 +21,7 @@ The resulting high-level policy is:
 | Lose result `<1,200 kcal/day` | **Fail closed** | No target returned | Medium |
 | Goal-weight/rate forecasting | **Do not implement** | Not required by this method | High |
 
-The complete Codex-ready Markdown deliverable is available here: [CALORIECHECK_DIRECTIONAL_TARGET_SAFETY_POLICY_RESEARCH.md](sandbox:/mnt/data/CALORIECHECK_DIRECTIONAL_TARGET_SAFETY_POLICY_RESEARCH.md).
+The original conversation referenced a separate Markdown export at `sandbox:/mnt/data/CALORIECHECK_DIRECTIONAL_TARGET_SAFETY_POLICY_RESEARCH.md`. Import note (2026-12-15 audit): this conversation-specific path is not a repository download. The research retained in this file and the root `V2_RESEARCH.md` R-029 / `V2_DECISIONS.md` ADR-032 records control the implemented method; the unavailable export link is not independently reproducible evidence.
 
 ## Equation evidence and supported domain
 

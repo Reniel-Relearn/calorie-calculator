@@ -7,7 +7,7 @@ This plan is executable without a new detailed prompt. After human review of a c
 - V2-P10 is DONE: local/technical staging verification passed; hosted checklist accepted by the user for `a6a5bb5`.
 - Post-P10 Turnstile layout and Today-navigation chores are DONE: user confirmed staging acceptance for `be1522d`. Implementation commits are `36c8b01` and `5c441ef`; all five PR checks and Ready preview smoke passed.
 - V2-P11 DONE: user accepted staging `dc191c8` on 2026-12-12; iPhone unavailable, no physical-device pass claimed. Acceptance documentation is committed as `2a05312`.
-- V2-P12 DONE - PRODUCTION ACCEPTED 2026-12-15. PR #14 merged as `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4` after five checks passed at approved head `dfbae29`; Ready Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` serves canonical `https://caloriecheck.vercel.app/` and the retained old address. Post-merge Security CI/CodeQL, production/backend/alias checks and bounded anonymous responsive checks passed. Fresh function v5/JWT/source equality supersedes earlier v4 labels; no release redeploy. The owner then reported `All final production checks passed` for the five-check final public-site checklist, completing H5 with human-reported email/CAPTCHA/signed-in/core/deletion acceptance and controlled cleanup. Separate staging remains a pending ADR-037 follow-up. P13-P14 remain NOT STARTED; P13 requires authorization. See [P12 release evidence](V2_P12_RELEASE_VERIFICATION.md).
+- V2-P12 DONE - PRODUCTION ACCEPTED 2026-12-15. PR #14 merged as `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4` after five checks passed at approved head `dfbae29`; Ready Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` serves canonical `https://caloriecheck.vercel.app/` and the retained old address. Post-merge Security CI/CodeQL, production/backend/alias checks and bounded anonymous responsive checks passed. Fresh function v5/JWT/source equality supersedes earlier v4 labels; no release redeploy. The owner then reported `All final production checks passed` for the five-check final public-site checklist, completing H5 with human-reported email/CAPTCHA/signed-in/core/deletion acceptance and controlled cleanup. Separate staging remains a pending ADR-037 follow-up. P13 initially passed after the transient hosted-maintenance gap cleared, then reopened for the supplemental security audit and phone feedback. Local constraints/UI fixes await review and approved hosted application; P14 remains NOT STARTED. See [P12 release evidence](V2_P12_RELEASE_VERIFICATION.md).
 - Operational evidence and residual limits: [V2_STATUS.md](V2_STATUS.md), [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md).
 
 ## Phase Execution Rules
@@ -246,7 +246,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 **Disposition:** The user visually approved the complete isolated prototype on 2026-11-03 and authorized a separate V2 Lose/Gain scientific/product phase. The screenshot-derived visual baseline may proceed without waiting for a hands-on Lose It! walkthrough; that behavioral research is deferred and cannot retroactively imply copied behavior. Production design integration remains sequenced after the active V2-G0 methodology gate and its approved implementation stages.
 
-**Sequence rule:** Goal/design, P10 and post-P10 chore staging gates passed. P11 staging review passed per user confirmation on 2026-12-12, with iPhone unavailable. P12 production release and final owner acceptance completed on 2026-12-15. P13 final audit is next after authorization; P14 freeze follows a passing audit and its separate authorization. Do not repeat completed provider applications.
+**Sequence rule:** Goal/design, P10 and post-P10 chore staging gates passed. P11 staging review passed per user confirmation on 2026-12-12, with iPhone unavailable. P12 production release and final owner acceptance completed on 2026-12-15. P13 is reopened for supplemental security and phone feedback; complete reviewed remediation and acceptance before seeking P14 authorization. Do not repeat completed provider applications.
 
 **Purpose:** Revise the complete implemented V2 experience as one coherent mobile-first application after its principal screens and workflows exist, while leaving enough time for security, accessibility, browser, staging, and production verification against the settled interface.
 
@@ -624,7 +624,7 @@ The Supabase API project URL, database and publishable key remain unchanged. ADR
 
 ## V2-P13 — Final Version 2 Audit
 
-**Status:** NOT STARTED  
+**Status:** REOPENED - USER REVIEW / HOSTED APPLICATION REQUIRED. The expanded security checklist found non-finite persisted input and unbounded target metadata; local fixes and tests pass, but migration `20261215090000` is not applied to the shared hosted backend. Authorized logo/post-save focus changes also await phone acceptance. See [SECURITY_AUDIT.md](SECURITY_AUDIT.md), [SECURITY_TEST_REPORT.md](SECURITY_TEST_REPORT.md) and the historical baseline in [V2_P13_FINAL_AUDIT.md](V2_P13_FINAL_AUDIT.md). P14 remains NOT STARTED.
 **Objective:** Audit the complete production candidate against the master specification and Definition of Done, fixing only release-blocking defects.  
 **Why this phase exists:** Freeze must be based on evidence across product, science, data, security, deployment, and documentation.  
 **Dependencies:** V2-P12 production deployment and completed release smoke tests.  
@@ -664,7 +664,7 @@ After V2 integration to main, review/create separate Supabase and Vercel staging
 
 ## Post-freeze Filipino catalog handoff - approved 2026-12-12
 
-P11 and P12 acceptance are complete. Finish the separately authorized P13 final audit and P14 freeze before resuming `feature/v2-filipino-catalog-expansion`. Do not insert catalog expansion before the audit/freeze. The freeze establishes the release baseline; subsequent catalog updates remain possible through a separately reviewed change.
+P11/P12 acceptance is complete. P13 is reopened for supplemental security and phone feedback. Finish the separately authorized P14 freeze before resuming `feature/v2-filipino-catalog-expansion`. Do not insert catalog expansion before the audit/freeze. The freeze establishes the release baseline; subsequent catalog updates remain possible through a separately reviewed change.
 
 The branch-owned `V2_FOOD_CATALOG_PLAN.md` and `V2_FOOD_SOURCE_MATRIX.md` remain the catalog control documents; they are not present on this design branch. Synchronize the catalog branch with the frozen baseline before implementation. Reconcile F1's permission/source status against the FNRI reply (non-commercial use with proper attribution), source availability and each candidate's actual provenance; permission alone does not verify nutrient values or authorize commercial use. Do not fabricate unavailable data.
 
@@ -697,7 +697,7 @@ Then proceed by separately authorized phases: F2 catalog structure/validation; F
 23. V2-P10 — Security, Privacy, Data Integrity, and RLS QA — **DONE - STAGING PASSED 2026-12-11** (`a6a5bb5`)
 24. V2-P11 — Responsive, Accessibility, and Cross-Browser QA — **DONE - STAGING ACCEPTED 2026-12-12; IPHONE UNAVAILABLE**
 25. V2-P12 — Staging Release Verification and Production Deployment — **DONE - PRODUCTION ACCEPTED, USER-CONFIRMED 2026-12-15**
-26. V2-P13 — Final Version 2 Audit — **NOT STARTED**
+26. V2-P13 - Final Version 2 Audit - **REOPENED - REVIEW / HOSTED APPLICATION REQUIRED**
 27. V2-P14 — Version 2 Freeze — **NOT STARTED**
 
 Post-P10 Turnstile/Today follow-up chores: **DONE - STAGING PASSED 2026-12-11** (`be1522d`). These do not add a numbered phase or change the P11-P14 sequence.

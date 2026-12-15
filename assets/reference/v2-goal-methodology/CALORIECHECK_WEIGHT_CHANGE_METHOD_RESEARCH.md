@@ -65,6 +65,6 @@ The research also recommends that `V2-ADR-011` **not be edited as if the previou
 
 External review remains advisable before production: a qualified registered dietitian/nutrition scientist should review the 19+ scope, age-18 disposition, low-intake fail-closed rule, and final user-facing limitations; legal/IP counsel is advisable for the exact NASEM-use boundary and especially before copying any Hall/NIDDK implementation material.
 
-The complete code-ready research report, including the exact EER equations, SEPV constants, Hall-model equations, authoritative and derived validation vectors, provenance fields, data-minimization matrix, licensing classification, architecture impact matrix, test plan, unresolved questions, and full URL source register is here:
+The imported summary originally referred to a separate complete code-ready report, including the exact EER equations, SEPV constants, Hall-model equations, validation vectors, provenance fields, data-minimization matrix, licensing classification, architecture impact matrix, test plan, unresolved questions, and source register, at `sandbox:/mnt/data/CALORIECHECK_WEIGHT_CHANGE_METHOD_RESEARCH.md`.
 
-[**CALORIECHECK_WEIGHT_CHANGE_METHOD_RESEARCH.md**](sandbox:/mnt/data/CALORIECHECK_WEIGHT_CHANGE_METHOD_RESEARCH.md)
+Import note (2026-12-15 audit): that conversation-specific export path is not a repository download. This file retains the imported summary; do not treat the unavailable export reference as independently reproducible evidence. The implemented method's controlling source/decision records are `V2_RESEARCH.md` R-029 and `V2_DECISIONS.md` ADR-032 at the repository root.

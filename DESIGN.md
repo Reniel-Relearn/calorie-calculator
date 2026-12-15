@@ -541,9 +541,9 @@ must still be implemented even if they are not shown in the approved reference i
 
 The existing visual references remain the approved source for the frozen Version 1 experience and the maintained baseline used while Version 2 features are being completed.
 
-After V2-P9 and before V2-P10, Version 2 must complete the dedicated V2-D0 through V2-D6 interface revision program in `V2_PLAN.md`.
+The dedicated V2-D0 through V2-D6 revision program was completed before V2-P10. D0 visual approval was recorded on 2026-11-03; final D6 staging acceptance was owner-confirmed on 2026-12-11. P12 public release acceptance followed on 2026-12-15. V2 uses the approved four-destination, mobile-first design; current implementation/audit evidence is linked from `V2_STATUS.md` and `V2_DESIGN_TRACEABILITY.md`.
 
-**Blocker: Requires user's plan and mockups for design.**
+**Historical D0 blocker - RESOLVED:** Requires user's plan and mockups for design. The owner supplied/approved that baseline; this is not a current release blocker.
 
 The required design input must define the intended mobile experience, information hierarchy, navigation, visual character, representative loading/empty/error states, and responsive direction. Approved mockups must cover the principal signed-out and authenticated journeys. Codex must not infer a full redesign from the phrase “mobile app” or silently invent missing screens.
 

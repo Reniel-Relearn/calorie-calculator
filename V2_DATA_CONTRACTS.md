@@ -26,6 +26,12 @@ The target snapshot includes canonical age, equation category, height, weight, a
 
 The trusted onboarding/settings RPC boundary validates the selected goal, age, method/version, canonical snapshot, SEPV metadata, displacement arithmetic, BMI policy, and Lose floor. RPC signatures, authenticated ownership, RLS, and historical target selection remain unchanged.
 
+### P13 supplemental validation — local candidate, hosted application pending
+
+The additive migration `20261215090000_bound_private_numeric_payloads.sql` rejects non-finite numeric measurements/energy/nutrition, non-finite profile birth dates and food consumption times/dates. Existing finite-value precision and lower bounds are unchanged. Unknown nutrients and unavailable targets remain nullable; known nutrient zero remains valid. The aggregate serialized `input_snapshot`, `assumptions` and `warnings` text is limited to 65,536 bytes per target. This is a storage/validation bound, not a scientific change or new API field/version. Existing food snapshot limits remain intact.
+
+Validated constraints deliberately stop application if existing rows violate them. No automatic repair, value clamp or history rewrite is authorized. Local replay and RPC tests pass; the shared hosted backend still has the seven released migrations until the owner reviews and explicitly approves this eighth migration. See [security audit](SECURITY_AUDIT.md).
+
 ## Food Log Contract — Version 1.0.0
 
 V2-P6 maps one immutable successful calculator result to one explicit food-log command. An analysis or recalculation does not write data. Persistence begins only when the user activates **Add to Today's Log**.

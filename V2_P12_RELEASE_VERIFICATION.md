@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-12 (Asia/Manila)
 **Readiness update:** 2026-12-15 - H1-H4 complete within their recorded limits. Explicit H5 approval received; PR #14 merged as `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4` and V2 is live on Ready Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY`. All five checks passed on approved head `dfbae29`; Security CI/CodeQL passed on main. Both public aliases, production artifact/headers/backend and bounded anonymous responsive checks passed; local main synchronized.
-**Status:** DONE - PRODUCTION ACCEPTED 2026-12-15. The owner reported `All final production checks passed` for the five final public-site checks, completing H5 within the limits below. Documentation-only phase closeout is prepared for publication through the PR workflow. P13/P14 have not begun.
+**Status:** DONE - PRODUCTION ACCEPTED 2026-12-15. The owner reported `All final production checks passed` for the five final public-site checks, completing H5 within the limits below. Documentation closeout subsequently merged through PR #42 as `63c0d41`; the owner authorized P13 on 2026-12-15. P14 has not begun. See `V2_P13_FINAL_AUDIT.md` for the current audit.
 **Current decision:** V2-ADR-037, user-approved 2026-12-12. Retain existing Supabase and Vercel projects for this V2 release. Separate hosted staging follows after integration to main, not before this release.
 **Authorization:** Standing phase commit/push authority governed H4 publication/configuration and this documentation closeout. The owner answered `Approve H5 merge and production release` on 2026-12-15; the exact approved head was checked and PR #14 merged/released without bypass or direct main push. The owner then reported all five final production checks passed. No existing-account deletion, data reset, purchase or P13 execution is authorized by that acceptance.
 
@@ -220,7 +220,7 @@ https://caloriecheck.vercel.app/
 4. Request one reset for that disposable account. Follow its real email link, choose a new password and verify login with it on the new public site. Observe the existing email cap/interval; do not repeatedly resend.
 5. Delete only that disposable account through Settings; confirm its former credentials no longer log in. Keep every pre-existing user/account intact.
 
-**Disposition:** All five checks are owner-accepted; P12 is DONE. Publish this documentation closeout through the existing feature branch/PR workflow, then request authorization for P13. P13/P14 and food expansion have not begun. Later regressions must be reported and investigated; acceptance is not a guarantee against future failures.
+**Disposition:** All five checks are owner-accepted; P12 is DONE. Documentation closeout merged through PR #42 as `63c0d41` after five checks passed and explicit merge approval. The owner then authorized P13; P14 and food expansion have not begun. Later regressions must be reported and investigated; acceptance is not a guarantee against future failures.
 
 ## 5. Deferred staging and release limitations
 
@@ -247,4 +247,4 @@ No application UI/calculation, nutrition dataset, SQL migration or function sour
 - [Supabase backups](https://supabase.com/docs/guides/platform/backups) and [CLI recovery](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore): Auth/data/provider recovery exclusions must be deliberate.
 - [Vercel environments](https://vercel.com/docs/deployments/environments), [Node selection](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions), [domains](https://vercel.com/docs/domains/working-with-domains), [Instant Rollback](https://vercel.com/docs/instant-rollback), and [Turnstile hostname format](https://developers.cloudflare.com/turnstile/additional-configuration/hostname-management/).
 
-P12 source preparation is committed as `8de95ad` (`Prepare V2 release on existing hosted projects`); pre-merge verification documentation as `dfbae29` (`Record V2 release candidate verification`). PR #14 is merged and V2 is live. Final owner acceptance closes P12 on 2026-12-15; publish this documentation-only closeout through a PR, never direct main push. Next phase is P13 after authorization; no P13/P14 work or separate staging provisioning has begun.
+P12 source preparation is committed as `8de95ad` (`Prepare V2 release on existing hosted projects`); pre-merge verification documentation as `dfbae29` (`Record V2 release candidate verification`). PR #14 is merged and V2 is live. Final owner acceptance closes P12 on 2026-12-15; this documentation-only closeout merged through PR #42 as `63c0d41`, without direct main push. P13 initially passed, then reopened for the supplemental security audit and phone feedback; P14 and separate staging provisioning have not begun.
