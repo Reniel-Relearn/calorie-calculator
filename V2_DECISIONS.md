@@ -31,14 +31,16 @@ Research support is recorded in [V2_RESEARCH.md](V2_RESEARCH.md).
 **Decision:** Use Vercel for frontend staging and production.  
 **Reason:** It has a direct Vite deployment path, Git/CLI previews, environment-scoped values, HTTPS, custom domains, and documented Supabase auth redirect patterns.  
 **Alternatives:** Netlify and Cloudflare Pages both meet the core static-hosting requirements.  
-**Consequences:** Use separate staging and production Vercel projects/configuration. Recheck plan terms and limits before production; Vercel Hobby is limited to appropriate personal/non-commercial use.
+**Consequences:** The original separate-project release arrangement is superseded for the initial V2 release by V2-ADR-037: retain the existing Vercel project with Production and Preview environments. Separate hosted staging is deferred until after V2 integration to main. Hobby remains personal/non-commercial; recheck terms/limits before release.
 
 ## V2-ADR-005 — Environment Separation
 
-**Status:** ACCEPTED  
+**Status:** SUPERSEDED FOR INITIAL V2 RELEASE BY V2-ADR-037 (user-approved 2026-12-12)
 **Decision:** Use local, staging, and production environments. Staging and production each use separate Supabase projects and separate Vercel configuration.  
 **Reason:** Auth redirects, users, personal data, migrations, and credentials must not cross release boundaries.  
 **Consequences:** Staging is created in V2-P1 with synthetic data. Production is created in V2-P12. The same versioned migrations are promoted after review.
+
+**Current disposition:** Local Docker remains isolated. Hosted Preview and Production intentionally share the existing Supabase backend for this release; do not claim preview-data isolation. Separate hosted staging follows after V2 integration to main. Preserve existing users and records.
 
 ## V2-ADR-006 — Authentication Scope
 
@@ -286,3 +288,27 @@ Adopt fail-closed product safeguards: age 18–18.99 remains Maintain-only; Lose
 **Reason:** Match the destination label to its action without resetting historical browsing unexpectedly during background/profile/history navigation.
 
 **Consequences:** Reuse the existing daily controller and its stale-load/error handling. No new date persistence, routes, schema, calculator or backend behavior.
+
+
+## V2-ADR-036 - Align release builds and CI on one Node major
+
+**Status:** IMPLEMENTED LOCALLY 2026-12-12 - phase publication authorized; matching hosted build verification remains P12. Saved Vercel Production/Preview environment targets corrected on 2026-12-15; existing artifacts are unchanged until rebuilt.
+
+**Decision:** Use Node 24.x for the project engine, root lockfile, .nvmrc and Security CI. Allow provider security patches within that major. Do not let an unbounded package engine advance the deployed major independently of CI and local checks.
+
+**Reason:** The accepted P11 deployment selected Node 26 from the old >=22.12.0 range, overriding its Vercel project's 24.x setting; local verification used 24.18.0 and CI used 22.12.0. P12 needs a consistent reviewed major before release.
+
+**Consequences:** README local prerequisites change to 24.x. No third-party dependency version or app/scientific behavior changes. New CI/preview evidence is required after authorized push; local tests/build pass. This decision does not provision or deploy production, or waive the current sender, recovery or domain gates. ADR-037 subsequently supersedes the separate-project requirement for the initial release.
+
+
+## V2-ADR-037 - Retain existing hosted projects for the initial V2 release
+
+**Status:** ACCEPTED - user-approved 2026-12-12; H4 preparation/configuration and phase publication proceed under the standing user-authorized workflow. Final hosted merge/cutover remains separately approved.
+
+**Decision:** Retain Supabase `calorie-calculator` (`refqjrqxtgwfgxdbbcgw`) and the existing Vercel project for this release. Treat the shared backend as production, preserving accounts/data. Continue branch/PR previews in that same Vercel project. Defer separate Supabase/Vercel staging projects until after V2 is integrated to main; record the follow-up instead of blocking P12 on provisioning.
+
+**Reason:** The owner prefers the existing free resources and account continuity. The owner reports four accounts (two theirs and two others), with limited stored data; this is not permission to reset/delete them. Creating a new frontend domain does not invalidate backend identities or passwords; browser sessions may require login again.
+
+**Consequences:** Supersedes the initial-release separate-project clauses in ADR-004/005, master-spec deployment requirements and P12/DoD isolation gate. Docker-only database/security/destructive test suites remain local. Hosted previews are not isolated staging: they share users, RLS policies, Auth/email quotas, functions and schema. Only explicitly controlled disposable-account smoke checks run remotely, never wholesale destructive suites. Require protected backup/recovery handling, reviewed compatible migrations, exact existing backend configuration, provider controls and explicit production cutover approval. Frontend rollback does not revert shared schema or data.
+
+**Follow-up:** Establish separate staging after V2 integration to main, with owner approval and before subsequent high-impact remote schema/security experiments. This is pending operational work, not DONE or a new feature/version. Food expansion remains sequenced after freeze and its source gates. All accounts/data remain unchanged in this documentation decision.

@@ -333,7 +333,7 @@ All V2-S0 third-party controls default to free plans. An essential paid-only con
 - Input is validated both in application code and with database constraints.
 - Schema and policy changes are versioned migrations, not undocumented dashboard edits.
 - Auth redirects use explicit allow lists; production uses exact URLs.
-- Staging and production use separate Supabase projects and separate hosting configuration.
+- Initial V2 release exception (V2-ADR-037, user-approved 2026-12-12): retain the existing Supabase/Vercel projects. Production and branch previews share the backend; they are not data-isolated. Run destructive/database/security suites only against local Docker. Separate hosted staging is deferred until after integration to main; preserve existing accounts and require backup, controlled smoke checks and reviewed release changes.
 - No sensitive profile/log values are sent to analytics or logs.
 - Error messages do not include access tokens, credentials, stack traces, or another user's data.
 - Account deletion uses a server-side Supabase Edge Function or equivalent protected server boundary.
@@ -362,7 +362,7 @@ Full offline synchronization is excluded. If connectivity is unavailable:
 
 Version 2 remains vanilla JavaScript and adopts Vite as a lightweight build and development tool. Vite provides deterministic builds, `import.meta.env`, dependency management for the Supabase client, and a production `dist` artifact without introducing a UI framework.
 
-Vercel is the selected frontend host. V2-P1 creates an early staging deployment backed only by a staging Supabase project and synthetic test data. Production uses a separate Vercel project/environment and separate Supabase project created near release. Preview and callback URLs are explicitly allow-listed; production uses exact callback URLs. Plan limits and commercial-use terms must be rechecked before launch.
+Vercel is the selected frontend host. V2-P1 initially established the early staging deployment. The owner now reports four accounts on that existing backend, which must be treated as live records. Under V2-ADR-037, the initial V2 release instead retains the existing Vercel project and Supabase backend, preserving current users. Separate Vercel Preview/Production environment settings do not isolate the shared database. Separate hosted staging is a pending follow-up after V2 integration to main, not a P12 provisioning gate. Preview and callback URLs are explicitly allow-listed; production uses exact callback URLs. Plan limits and commercial-use terms must be rechecked before launch.
 
 ## 22. Accessibility and Responsive Requirements
 
@@ -407,8 +407,8 @@ Version 2 is complete only when:
 22. Approved Lose/Gain behavior passes V2-G0 through V2-G3, and the implemented interface passes V2-D1 through V2-D6 traceability and staging approval before security hardening begins.
 23. Primary flows work on supported phone, tablet, and desktop sizes and by keyboard.
 24. Auth, profile, target, logging, dashboard, error, empty, responsive, accessibility, and cross-browser acceptance checks pass.
-25. Staging uses non-production infrastructure and passes release verification.
-26. Production uses separate environment values, exact auth redirects, HTTPS, and the approved release artifact.
+25. Local isolated release tests pass. Under the approved V2-ADR-037 exception, controlled hosted preview checks may use the existing shared backend; the lack of hosted data isolation and deferred separate staging are explicitly recorded, never marked as isolation PASS.
+26. Production uses the reviewed existing-backend public configuration, exact auth redirects, HTTPS and approved release artifact; Preview/Production settings are deliberate even while the backend is shared. Backup/recovery and provider/email gates pass before cutover.
 27. The final V2 audit finds no unresolved release blocker and the documentation is frozen consistently.
 
 ## 24. Known Scientific and Product Limitations
