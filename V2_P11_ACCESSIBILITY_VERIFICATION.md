@@ -1,7 +1,7 @@
 # V2-P11 Responsive, Accessibility, and Cross-Browser Verification
 
 **Date:** 2026-12-11 (Asia/Manila)
-**Status:** BLOCKED - USER ACTION REQUIRED. Local four-engine and compiled-artifact QA passed; hosted real-phone, native browser zoom and screen-reader acceptance remain. Not DONE. Separate reconciliation/P11 commits and preview push authorized on 2026-12-12; matching deployment/check verification precedes human review. No merge, P12 execution or production release authorized.
+**Status:** DONE - user reported all staging checks passed on 2026-12-12 except iPhone/Safari, which was unavailable. Local automated evidence remains as recorded below; no real-iPhone pass is claimed. No merge or production rollout in this closeout.
 **Prerequisite:** P10 accepted at `a6a5bb5`; both post-P10 chores accepted at `be1522d` (user-reported hosted acceptance). Documentation reconciliation completed before P11 began.
 
 ## Scope and implementation
@@ -72,7 +72,7 @@ The Vite application must be configured for the actual local Supabase API and ru
 - Documentation: `README.md`, `ROADMAP.md`, `TESTING.md`, `V2_DECISIONS.md`, `V2_DESIGN_TRACEABILITY.md`, `V2_LOSE_GAIN_TARGET_PLAN.md`, `V2_MASTER_SPEC.md`, `V2_NAVIGATION_REVISION.md`, `V2_P10_SECURITY_VERIFICATION.md`, `V2_PLAN.md`, `V2_RESEARCH.md`, `V2_SECURITY_OPERATIONS.md`, `V2_SECURITY_THREAT_MODEL.md`, `V2_STATUS.md`, and this new report. Frozen V1 historical documents/reference assets remain unchanged. Two pre-existing untracked research PDFs remain untouched/excluded.
 - Suggested P11 commit after review: `Improve V2 accessibility and verify browser compatibility`. Reconciliation documentation can be committed separately as `Reconcile V2 documentation after P10 staging acceptance`. Do not use `git add .` with the untracked reference PDFs.
 
-## Human staging review still required
+## Human staging checklist - accepted 2026-12-12 (retained for regression)
 
 After an explicitly authorized commit/push and Ready preview, use the existing stable link on a real phone and desktop:
 
@@ -85,11 +85,11 @@ https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.ap
 5. Verify real hosted CAPTCHA remains usable on login/recovery/deletion. Use a disposable account for deletion; do not repeatedly request email or flood authentication.
 6. If an iPhone/Safari device is available, repeat the primary auth-to-log journey there. If unavailable, report that explicitly; automated WebKit coverage must not be described as an iPhone test.
 
-No need for the user to review localhost. No claim of full WCAG conformance, professional accessibility certification or exhaustive browser support. P11 remains open until required review is accepted. P12 requires its own authorization and release gates.
+No need for the user to review localhost. No claim of full WCAG conformance, professional accessibility certification or exhaustive browser support. The user subsequently accepted all available checks on 2026-12-12. iPhone/Safari remains an explicit coverage limitation. P12 has separate release gates.
 
 ## Release sequencing confirmation - 2026-12-12
 
-P11 remains the current human-review gate. Domain shortening belongs to P12; audit/freeze follow in P13/P14. The separate Filipino catalog program resumes after freeze and source-matrix reconciliation. See `V2_PLAN.md` and `V2_STATUS.md`. No domain/provider edits or food additions are required for this P11 review.
+P11 human review was subsequently accepted on 2026-12-12. Domain shortening belongs to P12; audit/freeze follow in P13/P14. The separate Filipino catalog program resumes after freeze and source-matrix reconciliation. See `V2_PLAN.md` and `V2_STATUS.md`. No domain/provider edits or food additions are required for this P11 review.
 
 ## Authorized staging handoff - 2026-12-12
 
@@ -98,3 +98,9 @@ P11 remains the current human-review gate. Domain shortening belongs to P12; aud
 - Final pre-push `npm.cmd run check` rerun: 165 tests passed, 113-module build passed, dependency audit 0 vulnerabilities, source/build scan passed for 200 files. The initial sandbox attempt could not spawn Node test processes (`EPERM`); the permitted rerun outside that restriction passed. The four-engine evidence above was inspected again; no source changes required another full browser run.
 - Compare PR head and Vercel source commit before accepting the preview; hosting readiness/checks do not substitute for the six human checks above. The agent reports those live results in the staging handoff.
 - Reference PDFs and local browser/evidence artifacts remain excluded. No new Supabase/Cloudflare settings are required for P11.
+
+## User acceptance and handoff - 2026-12-12
+
+The user reported all staging review items passed except iPhone, unavailable at the time, and authorized the next phase. Acceptance applies to staging commit `dc191c8`, deployment `dpl_9pMcMNuYLwPi5p4VdCDPeHAmZqBG`; all five PR checks and HTTP/module/header smoke passed before handoff. Reconciliation was separately pushed as `91e8492`.
+
+This is human-reported acceptance. Exact device/browser/screen-reader names were not supplied and are not invented. Managed WebKit remains automated coverage, not physical iPhone/Safari evidence. An iPhone regression check remains useful when a device becomes available, but availability was explicitly recorded rather than represented as a failure or a pass. P11 is DONE; P12 preparation is now active. See `V2_P12_RELEASE_VERIFICATION.md` for current blockers.
