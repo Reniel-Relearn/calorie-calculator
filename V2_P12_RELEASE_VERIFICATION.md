@@ -1,8 +1,8 @@
 # V2-P12 Existing-Project Release Verification
 
 **Date:** 2026-12-12 (Asia/Manila)
-**Readiness update:** 2026-12-15 - H2 DONE within its recorded scope; H3 confirmation and password-recovery flows accepted by explicit owner confirmation. Final local checks passed again: 165 tests, 113-module build, audit 0 vulnerabilities, 204-file scan. H4 execution has corrected Vercel environment targets, attached the approved free domain and updated function origins; publication/provider completion and H5 approved cutover remain.
-**Status:** H4 publication/candidate verification IN PROGRESS. H2/H3 accepted; the owner confirmed the new Turnstile hostname added on 2026-12-15. Final H5 review/merge/cutover and public-origin journeys remain. P12 is not DONE.
+**Readiness update:** 2026-12-15 - H1-H4 complete within their recorded evidence limits. H3 email flows and Turnstile hostname are owner-confirmed. Local 165 tests/build/audit/security scan passed; all five PR gates passed for source `8de95ad`. Node 24 Preview and a Production candidate passed compiled configuration/header/UI-shell checks; public domains remain on the prior artifact.
+**Status:** BLOCKED - USER ACTION REQUIRED: final H5 merge/public-cutover approval, followed by controlled final-origin journeys. P12 is not DONE; H4 verification documentation is published separately from source preparation.
 **Current decision:** V2-ADR-037, user-approved 2026-12-12. Retain existing Supabase and Vercel projects for this V2 release. Separate hosted staging follows after integration to main, not before this release.
 **Authorization:** The user's standing phase commit/push authority and 2026-12-15 instruction to proceed after H3 govern H4 publication/configuration. This report does not authorize main merge, promotion of the redesigned V2 candidate, existing-account removal, data reset or purchases. Final H5 approval remains separate.
 
@@ -146,13 +146,29 @@ Success: both external-recipient delivery flows work with required verification 
 - Cloudflare MCP is connected to an account containing only an unrelated widget, not CalorieCheck; the agent changed no Cloudflare resource. The owner subsequently confirmed `caloriecheck.vercel.app` was added/saved in the correct existing widget on 2026-12-15, retaining old public/preview hostnames. This is owner-reported configuration acceptance, not agent dashboard inspection or final-origin CAPTCHA journey evidence. No key rotation or secret sharing occurred.
 - Sanitized H4 evidence is ignored under `.vercel/p12-review/h4-*-20261215.json`. Production rebuild/candidate verification and remaining provider checks are still required.
 
+**H4 publication and candidate verification PASS, 2026-12-15:**
+
+| Item | Verified outcome |
+| --- | --- |
+| P11 acceptance publication | `2a05312` - `Record V2-P11 staging acceptance` |
+| P12 source/configuration publication | `8de95ad` - `Prepare V2 release on existing hosted projects`; pushed to the existing feature branch/PR #14 |
+| PR gates for that source | Five SUCCESS; MERGEABLE/CLEAN; PR remains draft until final release approval |
+| Source upload boundary | Detached clean source at `8de95ad`; dry run listed 191 tracked files, zero unsafe/untracked paths; no PDFs, private evidence, credentials or local environment files uploaded |
+| Ready Preview | `dpl_H5PFQ3LKSkFDQDP254Fd8VARwmXQ`; source `8de95ad`, Node 24.x, compiled application environment `staging` |
+| Ready staged Production | `dpl_8oMyvnmfwffy1VbyDnDzrqKq9de6`; same source, Node 24.x, compiled application environment `production`; created with `--prod --skip-domain`, without moving public traffic |
+| Artifact reads | Authenticated Vercel CLI GET of root/module on both artifacts: 200; redesigned navigation/private shell, CSP/HSTS, exact retained backend, public-key shape and configured public Turnstile key verified; no key/token value printed |
+| Public domains after staging | Both new/old aliases still map to rollback baseline `dpl_EirkaSeS6fxozXobKVKEscbxTNwv`; no redesigned V2 promotion |
+| Remaining boundary | No hosted app login, email delivery, CAPTCHA solve or deletion journey performed by agent; these remain H5 on the final public origin |
+
+The artifact verifier initially assumed ordinary quote delimiters; Vite emitted backtick literals. The corrected parser verified fresh module GETs successfully without changing a deployment. Sanitized results: ignored `.vercel/p12-review/candidate-verification-20261215.json`, `production-inputs-20261215.json`, and deployment metadata. Verification closeout is a documentation-only commit after `8de95ad`; it changes no application source, dependencies, runtime values or bundler configuration and must receive its own current PR checks before merge. Candidate source and final PR-head identity must not be conflated.
+
 Agent actions after the preceding gates/review:
 
-1. Publish reviewed phase commits to `feature/v2-design-revision` under the standing authorization, excluding reference PDFs/private evidence; verify all new PR checks and the matching Ready preview. No direct main push.
-2. Verify Vercel Production public values use `VITE_APP_ENV=production`, the retained Supabase URL/current publishable key and matching Turnstile site key. Preview remains remote/enforced and intentionally shares the backend; do not mark this isolated staging.
+1. DONE: reviewed phase commits pushed to `feature/v2-design-revision`, with five source gates passed and matching Ready Preview. Check the documentation closeout head separately before any final merge. No direct main push.
+2. DONE: compiled Production environment is `production`, Preview is `staging`; exact retained backend/public-key shape/site-key configuration verified. Preview intentionally shares the backend, not isolated staging.
 3. DONE: approved free domain attached/verified with old public alias preserved. No rename, force, purchase or V2 candidate promotion.
 4. Auth URL configuration DONE as recorded above; Turnstile hostname addition DONE, OWNER-CONFIRMED 2026-12-15. Old/preview coverage and stable preview remain. Actual CAPTCHA/auth journeys on the final origin remain H5.
-5. DONE: exact function origin union applied and preflights verified; JWT/throttle unchanged. Existing CSP stays narrow to `refqjrqxtgwfgxdbbcgw`; backend keys did not change. Production rebuild/verification remains necessary after the public environment correction.
+5. DONE: exact function origin union applied and preflights verified; JWT/throttle unchanged. Existing CSP stays narrow to `refqjrqxtgwfgxdbbcgw`; backend keys did not change. Staged Production rebuild/verification passed after the public environment correction; public promotion still requires H5 approval.
 6. Seven migration entries/function v4 already match. No pending migration/function source change requires application; do not redeploy solely for a checklist. Review any new difference separately because it affects live users immediately.
 
 Owner actions: enter any inaccessible dashboard-only values privately, verify available-domain choice and actual email/device flows. No custom domain purchase, paid service or public cutover without the applicable approval.
@@ -173,7 +189,7 @@ Rollback is frontend and backend aware: Vercel Hobby supports the immediately pr
 - Until then, previews and production share user data, schema, Auth/CAPTCHA/email quotas and functions. RLS isolates users; it does not isolate environments. Local suites remain local; real-user tables are not test fixtures.
 - Revisit isolated staging before subsequent high-impact remote schema/security experiments. Food expansion remains after P13/P14 freeze and source gates; this release does not add foods.
 - Physical iPhone/Safari review remains unavailable from P11. Local layout/email-template checks are not real email delivery or exhaustive email-client certification.
-- H2 recovery and H3 owner-confirmed email flows are closed within their evidence limits. H4 applied environment/domain/function-origin configuration as recorded above; remaining provider/candidate checks and H5 release are pending. Owner performed SMTP changes and controlled account tests. No agent authenticated user-data write/reset, existing-account deletion, purchase, main merge or redesigned V2 public promotion occurred.
+- H2 recovery, H3 owner-confirmed email flows and H4 configuration/source/candidate checks are complete within their evidence limits. Owner performed SMTP/Turnstile changes and controlled account tests. The agent created a staged Production deployment with promotion disabled, but no app-user authenticated write/reset, existing-account deletion, purchase, main merge or redesigned V2 public promotion occurred. H5 final approval and public-origin journeys remain.
 - Reference PDFs and local evidence remain excluded. Docker/local services started earlier remain available; stop them when no local work is needed.
 
 ## 6. Changed-file inventory

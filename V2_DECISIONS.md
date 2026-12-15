@@ -292,7 +292,7 @@ Adopt fail-closed product safeguards: age 18–18.99 remains Maintain-only; Lose
 
 ## V2-ADR-036 - Align release builds and CI on one Node major
 
-**Status:** IMPLEMENTED LOCALLY 2026-12-12 - phase publication authorized; matching hosted build verification remains P12. Saved Vercel Production/Preview environment targets corrected on 2026-12-15; existing artifacts are unchanged until rebuilt.
+**Status:** VERIFIED LOCALLY AND ON HOSTED CANDIDATES 2026-12-15. Source `8de95ad` has five passing PR checks; matching Ready Preview/staged Production use Node 24.x with compiled `staging`/`production` application environments. The staged Production build was not promoted; final public release remains H5.
 
 **Decision:** Use Node 24.x for the project engine, root lockfile, .nvmrc and Security CI. Allow provider security patches within that major. Do not let an unbounded package engine advance the deployed major independently of CI and local checks.
 
