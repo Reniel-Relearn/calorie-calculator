@@ -481,13 +481,22 @@ export function createApplicationController(
     ui.showState(APP_STATES.IDLE);
   }
 
-  function analyzeAnother() {
+  function analyzeAnother({ focus = true } = {}) {
     analysisToken += 1;
     analysisInProgress = false;
     ui.setAnalysisBusy(false);
     clearSession();
     ui.reset({ clearSearch: true });
-    ui.showState(APP_STATES.IDLE);
+    ui.showState(APP_STATES.IDLE, { focus, announceState: focus });
+  }
+
+  async function addCurrentResultToLog() {
+    const calculation = session.nutritionCalculation;
+    const outcome = await foodLogController?.save();
+    if (!outcome?.ok) return;
+    const ready = session.nutritionCalculation === calculation;
+    if (ready) analyzeAnother({ focus: false });
+    ui.showFoodLogSuccess(outcome.message, { saved: ready, ready });
   }
 
   function changeAmount() {
@@ -506,7 +515,7 @@ export function createApplicationController(
 
   return {
     activateFoodLogging: (profile) => foodLogController?.activate(profile),
-    addCurrentResultToLog: () => foodLogController?.save(),
+    addCurrentResultToLog,
     adjustServing,
     analyze,
     analyzeAdvanced,
@@ -530,11 +539,12 @@ export function createApplicationController(
   };
 }
 
-export function initializeApp({ foodLogService = null, onFoodLogSaved } = {}) {
+export function initializeApp({ foodLogService = null, onFoodLogSaved, onViewTodayLog } = {}) {
   let controller;
   let foodLogController = null;
   const ui = createUI({
     onAddToLog: () => controller.addCurrentResultToLog(),
+    onViewTodayLog,
     onAdjustServing: (direction) => controller.adjustServing(direction),
     onAdvancedAnalyze: (fields) => controller.analyzeAdvanced(fields),
     onAnalyze: (rawInput) => controller.analyze(rawInput),

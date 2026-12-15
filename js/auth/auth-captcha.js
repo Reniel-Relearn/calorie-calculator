@@ -80,22 +80,42 @@ export function createAuthCaptcha({
       const container = containerFor(operation);
       if (!container || widgetIds.has(operation)) return;
       container.textContent = "";
-      const widgetId = turnstile.render(container, {
-        sitekey: siteKey,
-        action: `auth_${operation}`,
-        size: "compact",
-        callback(token) {
-          tokens.set(operation, token);
-        },
-        "expired-callback"() {
-          tokens.delete(operation);
-        },
-        "error-callback"() {
-          tokens.delete(operation);
-        },
-        "response-field": false,
-      });
-      widgetIds.set(operation, widgetId);
+      let currentSize;
+      let generation = 0;
+      function renderWidget() {
+        const size = container.clientWidth >= 300 ? "flexible" : "compact";
+        if (size === currentSize) return;
+        const tokenGeneration = ++generation;
+        const previousId = widgetIds.get(operation);
+        if (previousId !== undefined) turnstile.remove(previousId);
+        tokens.delete(operation);
+        currentSize = size;
+        container.dataset.widgetSize = size;
+        const widgetId = turnstile.render(container, {
+          sitekey: siteKey,
+          action: `auth_${operation}`,
+          size,
+          callback(token) {
+            if (generation === tokenGeneration) tokens.set(operation, token);
+          },
+          "expired-callback"() {
+            if (generation === tokenGeneration) tokens.delete(operation);
+          },
+          "error-callback"() {
+            if (generation === tokenGeneration) tokens.delete(operation);
+          },
+          "response-field": false,
+        });
+        widgetIds.set(operation, widgetId);
+      }
+      renderWidget();
+      if (windowObject?.ResizeObserver) {
+        const observer = new windowObject.ResizeObserver(() => {
+          // Hidden forms have zero width; retain their current widget/token.
+          if (container.clientWidth > 0) renderWidget();
+        });
+        observer.observe(container);
+      }
     } catch {
       setStatus(operation, "Security verification could not load. Try again.");
     }

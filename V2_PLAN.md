@@ -2,6 +2,14 @@
 
 This plan is executable without a new detailed prompt. After human review of a completed phase, the instruction **“Proceed with the next V2 phase.”** authorizes Codex to read the control documents and execute only the next unfinished phase.
 
+## Current execution checkpoint - 2026-12-15
+
+- V2-P10 is DONE: local/technical staging verification passed; hosted checklist accepted by the user for `a6a5bb5`.
+- Post-P10 Turnstile layout and Today-navigation chores are DONE: user confirmed staging acceptance for `be1522d`. Implementation commits are `36c8b01` and `5c441ef`; all five PR checks and Ready preview smoke passed.
+- V2-P11 DONE: user accepted staging `dc191c8` on 2026-12-12; iPhone unavailable, no physical-device pass claimed. Acceptance documentation is committed as `2a05312`.
+- V2-P12 H2 protected recovery passed and H3 confirmation/recovery were owner-accepted within their evidence limits. H4 saved Production/Preview application values are split, `caloriecheck.vercel.app` is attached with the old public alias retained, and the deployed function origins pass bounded preflight checks. The earlier Production artifact still serves both public addresses. H4 phase commits/push and provider preparation continue under the standing workflow and latest proceed instruction. A sparse two-field Supabase CLI update applied the final Auth Site URL and three exact redirects, retaining all ten earlier entries (13 total). The owner confirmed the hostname addition to the correct Turnstile widget on 2026-12-15; no agent inspection is claimed. H4 is technically ready at source `8de95ad`: all five PR checks passed with MERGEABLE/CLEAN status; clean 191-file source with zero unsafe uploads produced READY Node 24 Production/Preview candidates, compiling `production`/`staging`, with bounded artifact checks passed. Public aliases still target the earlier deployment. Later documentation-only head checks and final H5 approval/public journeys remain pending. Final merge/public cutover requires separate approval. ADR-037 retains existing hosted projects; separate staging follows main integration. P13-P14 remain NOT STARTED. See [P12 release gate](V2_P12_RELEASE_VERIFICATION.md).
+- Operational evidence and residual limits: [V2_STATUS.md](V2_STATUS.md), [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md).
+
 ## Phase Execution Rules
 
 For every phase:
@@ -234,11 +242,11 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ---
 
-**Design program status:** BLOCKED — USER ACTION REQUIRED
+**Design program status:** V2-D1 through D6 DONE. Final D6 staging acceptance confirmed by the user on 2026-12-11 (`6610cee`); P10 is DONE following technical verification and user-confirmed hosted acceptance on 2026-12-11.
 
-**Blocker:** Requires user's plan and mockups for design.
+**Disposition:** The user visually approved the complete isolated prototype on 2026-11-03 and authorized a separate V2 Lose/Gain scientific/product phase. The screenshot-derived visual baseline may proceed without waiting for a hands-on Lose It! walkthrough; that behavioral research is deferred and cannot retroactively imply copied behavior. Production design integration remains sequenced after the active V2-G0 methodology gate and its approved implementation stages.
 
-**Sequence rule:** V2-P8 and V2-P9 may proceed in their documented order. After V2-P9 is complete, stop at V2-D0. Do not begin visual revision work or V2-P10 until V2-D0 is cleared and V2-D1 through V2-D6 are complete.
+**Sequence rule:** Goal/design, P10 and post-P10 chore staging gates have passed. P11 staging review passed per user confirmation on 2026-12-12, with iPhone unavailable. P12 preparation is now authorized; provider provisioning and production cutover remain subject to its explicit gates. Do not repeat P10 application or begin P13 early.
 
 **Purpose:** Revise the complete implemented V2 experience as one coherent mobile-first application after its principal screens and workflows exist, while leaving enough time for security, accessibility, browser, staging, and production verification against the settled interface.
 
@@ -246,7 +254,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ### V2-D0 — User Design Plan and Mockup Approval Gate
 
-**Status:** BLOCKED — USER ACTION REQUIRED
+**Status:** DONE — VISUALLY APPROVED 2026-11-03
 
 **Objective:** Establish the user-approved visual and interaction source of truth before any design revision code is written.
 
@@ -254,19 +262,21 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 **Dependencies:** V2-P9 and V2-S0 complete on staging; current signed-in flows and states available for review.
 
-**Required user inputs:** A written design plan covering goals, desired visual character, information hierarchy, navigation model, branding/assets, motion preferences, and required constraints; approved mobile mockups for authentication, onboarding, Today/home with calculator, successful result and save state, weekly history, settings, log editing/deletion, account deletion confirmation, and representative loading/empty/error states; and either larger-screen mockups or clear responsive notes for tablet and desktop.
+**Required user inputs:** Complete. The user supplied the architecture/design choices and reference batch, authorized the prototype-first review loop, visually approved the resulting complete prototype on 2026-11-03, deferred the optional hands-on behavioral walkthrough, and authorized planning for a separate V2 Lose/Gain scientific/product phase.
 
 **Exact review scope:** Inventory the supplied artifacts; map every mockup to an implemented route, state, or component; identify missing states, inaccessible interactions, behavior conflicts, and proposed scope additions; document the responsive interpretation and any approved departure from the existing V1 visual reference; return unresolved decisions to the user before implementation.
 
-**Explicit non-goals:** No HTML, CSS, JavaScript, database, or provider change; no inferred design direction where the supplied artifacts are silent; no approval of nonfunctional controls or future-version features shown incidentally in a mockup.
+**Prototype-first review gate:** Maintain an isolated static/sample-data prototype under `prototypes/v2-ui/`. Revise that same prototype through visual feedback until the user explicitly approves it. The prototype is presentation evidence only: production behavior, data, science, security, and calculations remain authoritative in the existing application. Production UI integration is prohibited until explicit prototype approval and D0 closeout.
+
+**Explicit non-goals:** No production runtime, database, provider, or target-method change; no inferred behavior where the supplied artifacts are silent; no approval of prototype sample values as authoritative calculation data.
 
 **Required tests:** Documentation completeness and traceability review; route/state coverage check; mobile-first, accessibility, scope, and technical-feasibility review; confirmation that mockups do not contradict security, privacy, scientific, nutrition, or data-history requirements.
 
-**Acceptance criteria:** The design plan and mockups are present; every current V2 journey has an approved direction or documented reuse rule; responsive intent is defined; conflicts and missing states are resolved; the user explicitly approves the reviewed design baseline.
+**Acceptance criteria:** The design plan and complete reference batch are present and interpreted; every current V2 journey has an approved direction or documented reuse rule; responsive intent is defined; goal-scope wording is consistent with the accepted product roadmap; conflicts and missing states are resolved; and the user explicitly approves the reviewed complete design baseline.
 
 **Documentation updates:** Record artifact locations, approval date, interpretation notes, resolved conflicts, exclusions, and the authorization for V2-D1.
 
-**External/user actions:** Supply the plan and mockups, answer identified design questions, and explicitly approve the resulting baseline. Do not share credentials, personal data, or production secrets in design artifacts.
+**External/user actions:** Complete on 2026-11-03 through explicit visual approval and authorization of V2-G0.
 
 **Stop conditions:** The plan or mockups are missing, incomplete, internally contradictory, inaccessible by design, outside V2 scope, or not explicitly approved.
 
@@ -274,15 +284,91 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ---
 
+### V2-G0 — Lose/Gain Scientific Methodology and Safety Gate
+
+**Status:** DONE — PRODUCT METHOD AUTHORIZED 2026-11-03
+
+**Objective:** Approve a scientifically defensible, legally implementable, testable adult Lose/Gain target method before any production target logic changes.
+
+**Dependencies:** V2-D0 complete; existing Maintain EER engine and target-history behavior remain authoritative.
+
+**Executable specification:** `V2_LOSE_GAIN_TARGET_PLAN.md`.
+
+**Exact scope:** Approve the NASEM Chapter 7 adult `EER ± 1.96 × SEPV` directional method, adult SEPV constants, age domain, BMI/referral policy, CalorieCheck low-intake boundary, raw precision, recalculation policy, unsupported circumstances, structured outcomes, and validation vectors.
+
+**Explicit non-goals:** No production code, migration, RPC, UI integration, copied NIDDK implementation, fixed deficit/surplus, or prototype constant promoted to production.
+
+**Acceptance criteria:** The product owner approves the method candidate and all blocking safety/input policies; the licensing boundary is documented; independent Lose vectors exist; Gain has separate approved vectors or remains explicitly unavailable; G1 receives an exact numerical specification.
+
+**External/user actions:** Complete. The product owner authorized the method and explicitly made licensed-professional review an outstanding recommendation rather than a release prerequisite.
+
+**Recommended commit message:** `Plan V2 Lose and Gain target methodology`
+
+---
+
+### V2-G1 — Pure Weight-Target Engine and Validation
+
+**Status:** DONE LOCALLY — AUTOMATED JAVASCRIPT TESTS PASS
+
+**Objective:** Implement and independently validate the approved pure numerical model while preserving the verified maintenance engine.
+
+**Dependencies:** V2-G0 methodology, input domains, safety thresholds, reference vectors, and licensing position approved.
+
+**Exact scope:** Implement the approved directional target calculation and BMI helper; add canonical validation, structured outcomes, reproducibility metadata, warnings, deterministic fixtures, and boundary comparisons. Keep unsupported goals/domains unavailable.
+
+**Explicit non-goals:** No DOM, Supabase, migration, persistence, UI redesign, network calculator, fixed adjustment, or automatic medical advice.
+
+**Acceptance criteria:** All independent vectors pass within documented tolerances; Maintain outputs remain unchanged; missing/unsafe/non-finite cases fail safely; Lose and Gain are accepted independently; no source input is mutated.
+
+**Recommended commit message:** `Add validated weight target calculations`
+
+---
+
+### V2-G2 — Weight-Goal Data Contracts and Private Migration
+
+**Status:** STAGING MIGRATION APPLIED — CLEAN RESET, 189 PGTAP TESTS, LOCAL/REMOTE LEDGER MATCH, AND REMOTE LINT PASS
+
+**Objective:** Extend private profile and effective target history for the approved goal inputs and method metadata without weakening ownership or historical integrity.
+
+**Dependencies:** V2-G1 complete and output contract frozen.
+
+**Exact scope:** Preserve the minimized profile without goal weight/date/rate fields; add the versioned directional snapshot, method allow-listing, raw target precision, atomic RPC validation, grants, RLS preservation, rollback, effective-history behavior, pgTAP coverage, reset, and schema lint. Stop for reviewed migration approval before applying remotely.
+
+**Explicit non-goals:** No remote migration without review, public write path, client-controlled owner, history rewrite, weigh-in feature, or production visual integration.
+
+**Acceptance criteria:** Local reset/lint/pgTAP pass; owner/anonymous/cross-user matrix passes; invalid method/snapshot/goal combinations fail; target history remains non-overlapping and reproducible.
+
+**Recommended commit message:** `Extend private target history for weight goals`
+
+---
+
+### V2-G3 — Weight-Goal Application Integration
+
+**Status:** DONE — STAGING CHECKLIST PASSED, USER-CONFIRMED 2026-11-23. Agent inspected ledger, lint, RLS/grants, Advisor findings, matching preview smoke, and PR checks; hosted browser acceptance was reported by the user. See [V2_G3_STAGING_VERIFICATION.md](V2_G3_STAGING_VERIFICATION.md).
+
+**Objective:** Connect approved goal calculations to profile/settings controllers and services while leaving visual redesign ownership to V2-D1 through V2-D6.
+
+**Dependencies:** Reviewed V2-G2 migration applied to staging; V2-G1 engine stable.
+
+**Exact scope:** Extend canonical validation, orchestration, commands, service mappings, atomic persistence, session restoration, target-history retrieval, and safe error/unavailable outcomes. Add unit, controller, service, browser, and staging verification without copying prototype values.
+
+**Explicit non-goals:** No unrelated visual redesign, automatic background recalculation, periodic weigh-ins, goal date/rate, forecasting, or nutrition-source change.
+
+**Acceptance criteria:** Approved goals calculate and persist atomically; unavailable goals remain explicit; retries and rollback are safe; historical Today/Week resolution remains correct; staging owner isolation passes.
+
+**Recommended commit message:** `Integrate weight goals with profile targets`
+
+---
+
 ### V2-D1 — Interface Audit and Design Traceability
 
-**Status:** NOT STARTED — BLOCKED BY V2-D0
+**Status:** DONE — AUDIT APPROVED BY USER 2026-11-23. Evidence: [V2_DESIGN_TRACEABILITY.md](V2_DESIGN_TRACEABILITY.md). No runtime changes in D1.
 
 **Objective:** Turn the approved design baseline into an implementation-ready inventory and gap map without changing runtime code.
 
 **Why this phase exists:** The application already contains mature V1 and V2 states; each must be preserved, revised, or deliberately reused rather than lost during visual work.
 
-**Dependencies:** V2-D0 approved.
+**Dependencies:** V2-D0 approved; V2-G0 through V2-G3 complete so the traceability audit maps the settled target contract rather than prototype sample behavior.
 
 **Files likely involved:** Design documentation, route/state inventories, component map, V2 status and decision notes.
 
@@ -306,7 +392,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ### V2-D2 — Visual Foundations and Shared Components
 
-**Status:** NOT STARTED — BLOCKED BY V2-D0
+**Status:** DONE - user approved locally and confirmed staging passed on 2026-11-23. Pushed as `4f9d708`; all five PR checks passed and component preview returned HTTP 200. See [V2_VISUAL_FOUNDATIONS.md](V2_VISUAL_FOUNDATIONS.md).
 
 **Objective:** Implement the approved visual foundations and reusable presentation primitives before revising full screens.
 
@@ -336,7 +422,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ### V2-D3 — Mobile App Shell and Navigation Revision
 
-**Status:** NOT STARTED — BLOCKED BY V2-D0
+**Status:** DONE - user confirmed staging acceptance on 2026-12-01. Pushed as `26e5d7d`; all five PR checks passed. See [V2_NAVIGATION_REVISION.md](V2_NAVIGATION_REVISION.md).
 
 **Objective:** Implement the approved mobile-first application shell and predictable navigation among existing V2 destinations.
 
@@ -366,7 +452,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ### V2-D4 — Authentication, Onboarding, Calculator, and Today Revision
 
-**Status:** NOT STARTED — BLOCKED BY V2-D0
+**Status:** DONE - staging passed per user confirmation on 2026-12-03. Pushed as `b77b3a3`; five PR checks and Ready preview smoke passed. See [V2_PRIMARY_FLOWS_REVISION.md](V2_PRIMARY_FLOWS_REVISION.md).
 
 **Objective:** Apply the approved interface to the primary acquisition and daily-use journeys.
 
@@ -396,7 +482,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ### V2-D5 — Weekly, Settings, and Data-Control Revision
 
-**Status:** NOT STARTED — BLOCKED BY V2-D0
+**Status:** DONE - staging passed per user confirmation on 2026-12-05 (`d9f020d`); see [V2_HISTORY_SETTINGS_REVISION.md](V2_HISTORY_SETTINGS_REVISION.md).
 
 **Objective:** Apply the approved interface to history, settings, correction, deletion, and account-control journeys.
 
@@ -426,7 +512,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ### V2-D6 — Integrated Design Verification and Approval
 
-**Status:** NOT STARTED — BLOCKED BY V2-D0
+**Status:** DONE - staging passed per user confirmation on 2026-12-11 at `6610cee`; P10 authorized. See [V2_DESIGN_VERIFICATION.md](V2_DESIGN_VERIFICATION.md).
 
 **Objective:** Verify the complete revision against the approved design baseline and obtain staging approval before security hardening begins.
 
@@ -456,7 +542,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ## V2-P10 — Security, Privacy, Data Integrity, and RLS QA
 
-**Status:** NOT STARTED  
+**Status:** DONE - staging passed per user confirmation on 2026-12-11 for `a6a5bb5`; see [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md). Subsequent Turnstile/Today chores also passed staging per user confirmation for `be1522d`; see the completion record below. Current P11 verification is recorded below.
 **Objective:** Perform focused adversarial hardening of all implemented V2 trust boundaries before release QA.  
 **Why this phase exists:** Core controls are built earlier; this phase verifies the integrated system and closes gaps before production.  
 **Dependencies:** V2-P2 through V2-P9 and V2-D0 through V2-D6 complete on staging.
@@ -474,9 +560,18 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ---
 
+## Post-P10 completion record - Turnstile and Today
+
+**Status:** DONE - user confirmed both chores passed staging on 2026-12-11 for `be1522d`.
+
+- Turnstile: flexible sizing where at least 300px fits, centered compact fallback, unclipped spacing, resize/token lifecycle guards; unchanged keys and server validation.
+- Today: explicit destination taps select the current profile-timezone day and refresh, including repeated taps. Historical controls, Back/Forward and passive reactivation remain supported.
+- Verification: 165 tests, build, dependency audit/security scan and real local browser journey passed. Five PR checks and Ready hosted smoke passed; hosted acceptance is human-reported. No schema/provider/production change.
+- This completed follow-up does not create a numbered phase or authorize skipping P11.
+
 ## V2-P11 — Responsive, Accessibility, and Cross-Browser QA
 
-**Status:** NOT STARTED  
+**Status:** DONE - user reported staging review passed on 2026-12-12 for `dc191c8`; iPhone/Safari unavailable, no physical-device pass claimed. See [V2_P11_ACCESSIBILITY_VERIFICATION.md](V2_P11_ACCESSIBILITY_VERIFICATION.md).
 **Objective:** Validate and fix the complete user experience across required devices, input modes, assistive semantics, and browsers without redesigning the product.  
 **Why this phase exists:** V2 adds several stateful flows that must preserve the V1 mobile-first and accessibility baseline.  
 **Dependencies:** V2-P10 secure integrated staging build.  
@@ -493,22 +588,37 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 
 ---
 
-## V2-P12 — Staging Release Verification and Production Deployment
+## V2-P12 - Staging Release Verification and Production Deployment
 
-**Status:** NOT STARTED  
-**Objective:** Promote the reviewed migration/build to isolated production services after a final staging release rehearsal.  
-**Why this phase exists:** Production credentials, redirects, email, domain, and database must be created late and verified from the same reproducible artifacts.  
-**Dependencies:** V2-P10 and V2-P11 pass; approved staging release candidate; human authorization for provider/domain actions.  
-**Files likely involved:** environment documentation, deployment config/headers, migration history, Edge Function config, README, V2 status/research if provider facts changed.  
-**Exact implementation scope:** Recheck provider pricing/terms/limits; freeze a staging candidate; rehearse clean migration/function/build deployment; create separate production Supabase and Vercel projects; configure production publishable values, exact Site/redirect URLs, email verification, custom SMTP, password/rate-limit settings, server-only function secrets, domain/DNS/HTTPS, and security headers; apply reviewed migrations/functions; build/deploy the exact release candidate; run production smoke tests with disposable accounts; verify account deletion; remove test accounts/data; document rollback and operational checks.  
-**Explicit non-goals:** No feature changes, production nutrition API, real-user data migration, analytics, or automatic commit/push/tag.  
-**Required research:** Current plan/usage terms, production SMTP, DNS/HTTPS, Supabase project/security/backup settings, Vercel deployment/promotion/rollback, and auth redirect requirements.  
-**Required tests:** Full staging smoke; migration dry-run and production history; production signup/verification/login/reset/session/logout; onboarding/target; calculate/log/daily/weekly/edit/delete; account deletion; RLS spot tests; exact redirects; HTTPS/domain/headers; mobile/keyboard smoke; secret/bundle scan; rollback procedure review.  
-**Acceptance criteria:** Production and staging are isolated; production uses only reviewed migrations/build/function; email and exact redirects work; HTTPS/domain work; core journey and deletion pass; no test data/secret remains; rollback and ownership are documented.  
-**Documentation updates:** README production status/setup, operational deployment record, `V2_STATUS.md`; provider research changes if any.  
-**External/user actions:** Create/authorize production provider projects, configure SMTP and DNS/domain ownership, enter public and server-only values in the correct dashboards, approve the production deployment. Codex supplies exact beginner-friendly steps and never asks for secrets in chat/source.  
-**Stop conditions:** Human production approval is absent; domain/SMTP/provider credentials unavailable; environment isolation fails; any release/security smoke test fails; plan/terms do not fit.  
-**Recommended commit message:** `Configure CalorieCheck V2 production release`
+**Status:** BLOCKED - USER ACTION REQUIRED: H2 protected backup/recovery and H3 owner-confirmed email flows are closed within their evidence limits. H4 saved application environments, extra domain, function origins and exact Supabase Auth URLs are applied; source `8de95ad` is published with all five PR checks passed and MERGEABLE/CLEAN status. H4 is technically ready: the staged Production and matching Preview are READY on Node 24 with correct compiled environments and bounded artifact checks passed. Later documentation-only head checks remain separate. The owner confirmed the correct-widget Turnstile hostname addition on 2026-12-15; this was not agent-inspected. H5 final acceptance/merge/public cutover remains separately gated. Existing hosted projects are retained under V2-ADR-037; no new project required now. See [V2_P12_RELEASE_VERIFICATION.md](V2_P12_RELEASE_VERIFICATION.md).
+**Objective:** Release the reviewed V2 artifact through the existing Supabase and Vercel projects, preserving the four user-reported accounts and stored data.
+**Why this phase exists:** The final origin, Auth email, backup/recovery and release artifact must be verified before public cutover. A provider's Production label alone is not release evidence.
+**Dependencies:** P10/P11 passed; reviewed candidate; ADR-037 accepted. Standing phase workflow and the latest proceed instruction authorize H4 preparation, phase commits/push and required provider configuration; final H5 merge/public cutover requires separate approval.
+**Files likely involved:** deployment/environment documentation, Node/CI configuration, Auth email templates, reviewed migration/function sources only if an actual delta exists, operational status/evidence.
+**Exact implementation scope:** Recheck free-plan terms/limits; retain `refqjrqxtgwfgxdbbcgw` and existing Vercel project; rehearse versioned migrations and isolation/security tests locally; preserve real records; establish protected exports and recovery ownership; configure/verify suitable SMTP, exact redirects/Turnstile/function origins, existing-backend CSP, final free domain/HTTPS and security headers; compare migration/function versions and apply only reviewed pending changes after approval; verify the exact production artifact with controlled disposable accounts; clean only those accounts; document rollback and post-main staging follow-up.
+**Explicit non-goals:** No new hosted project provisioning before this release, forced account recreation, data reset/migration, public nutrition API, new feature, paid service, or automatic Git/production mutation.
+**Required research:** Current SMTP/App Password support and limits, domain assignment, exact redirects/hostnames, free-plan recovery/export boundaries, deployment/promotion/rollback and existing-backend security settings.
+**Required tests:** Local unit/build/security suite and isolated migration/database/RLS checks; controlled hosted preview/final-origin smoke for confirmation/login/reset/onboarding/goals/history/analyze/log/Today/Week/edit/delete/deletion; exact domain/HTTPS/headers/backend reference; private-data isolation spot checks only with disposable accounts; protected recovery drill; source/bundle hygiene and rollback review. Do not run local destructive suites against the hosted backend.
+**Acceptance criteria:** Exact artifact/domain/provider/email/core journeys pass; accounts/data preserved; backups/recovery/rollback and ownership documented. Shared Preview/Production backend is an explicitly accepted ADR-037 limitation, not a passed isolation test. Separate hosted staging remains tracked after integration to main. No credentials or test-account remnants in release artifacts.
+**Documentation updates:** Master spec/ADR-004/005 disposition, ADR-037, README/status/roadmap, email/release evidence and precise deferred staging handoff. Historical staging evidence remains historical.
+**External/user actions:** H2 protected backup/recovery and H3 privately configured Gmail confirmation/recovery are accepted within their recorded scope. The owner confirmed `caloriecheck.vercel.app` was added to the correct existing Turnstile widget on 2026-12-15; the agent did not inspect that widget. Complete final-origin email/device checks and any inaccessible settings, then review/approve the final H5 merge/public cutover. H4 phase commits/push are already authorized. No new Supabase/Vercel project is required now.
+**Stop conditions:** Required final-origin email/CAPTCHA/core journey fails or lacks evidence; backup/recovery evidence becomes invalid; exact final-origin provider configuration remains incomplete; shared-user/data risk is unresolved; provider terms/cost do not fit; final H5 approval is absent. Initial hostname claimability and H2/H3 setup are already resolved within their recorded scope.
+**Recommended commit message:** `Prepare V2 release on existing hosted projects`
+
+### Main domain change - approved 2026-12-12; attachment applied 2026-12-15
+
+The preferred free hostname `https://caloriecheck.vercel.app/` was successfully attached and verified on the existing Vercel project on 2026-12-15. The old public alias and stable branch preview remain intact; both public addresses return HTTP 200 for the earlier Production artifact. No project/database rename or paid domain was needed. The canonical public address remains `https://calorie-calculator-gamma-ten.vercel.app/` until the approved V2 cutover. H4 technical verification is complete at source `8de95ad`; the staged Production candidate is READY without promotion, and the matching Preview passed artifact verification. Final H5 approval/public journeys and cutover remain pending.
+
+| Affected service or artifact | P12 action |
+| --- | --- |
+| Vercel | Extra hostname attached/verified; old public alias and stable branch preview retained. Saved Production=`production` and Preview=`staging` values are split; other variable metadata is unchanged. Source `8de95ad` has all five PR checks passed and MERGEABLE/CLEAN status. Staged Production `dpl_8oMyvnmfwffy1VbyDnDzrqKq9de6` and matching Preview `dpl_H5PFQ3LKSkFDQDP254Fd8VARwmXQ` are READY on Node 24; no public alias was promoted. |
+| Supabase Auth | Applied via a sparse two-field CLI update: Site URL `https://caloriecheck.vercel.app/`; all ten old redirects retained plus the new exact root, `/?auth=confirm` and `/?auth=recovery` (13 total, zero removals). Sparse verification reports zero pending fields. Unrelated remote fields were omitted; before/after value equality is unverified. |
+| Cloudflare Turnstile | DONE - owner-confirmed 2026-12-15: `caloriecheck.vercel.app` added to the correct existing widget. No agent inspection is claimed; no unrelated connected widget was changed. Verify final-origin CAPTCHA behavior in H5. |
+| DNS provider | Configure records only if using an owned custom domain; no external DNS record is needed for a provider-managed Vercel subdomain. |
+| Application/deployment configuration | Deployed function origins preserve all three defaults plus the new hostname and stable preview; five allowed preflights and unrelated-origin 403 passed. JWT verification/ACTIVE v4 remain unchanged, with no function redeployment. Production/Preview root/module HTTP 200, navigation/private shell, retained backend, public-key shape/configured sitekey and CSP/HSTS checks passed with compiled `production`/`staging` respectively. Public aliases still serve the earlier artifact; final-origin journeys remain H5. |
+| Documentation and public links | Keep the old canonical public address until H5 cutover, then update canonical links and verified deployment/recovery instructions. |
+
+The Supabase API project URL, database and publishable key remain unchanged. ADR-037 retains the existing hosted projects for this release; separate staging follows V2 integration to main. Existing accounts and records are preserved. Verify the applied Auth URLs and owner-confirmed Turnstile hostname through confirmation, recovery, login, private views, CAPTCHA and deletion on the final origin. Keep the old address/preview and a reviewed rollback path through validation. H4 provider preparation and phase publication are authorized under the standing workflow/latest proceed instruction; final H5 merge/public cutover requires separate approval.
 
 ---
 
@@ -519,7 +629,7 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 **Why this phase exists:** Freeze must be based on evidence across product, science, data, security, deployment, and documentation.  
 **Dependencies:** V2-P12 production deployment and completed release smoke tests.  
 **Files likely involved:** Any file requiring a narrowly scoped defect fix; all project/V2 documentation; audit evidence.  
-**Exact implementation scope:** Trace every Definition of Done item to evidence; rerun V1 and V2 test suites; verify scientific method/version and unsupported-goal behavior; inspect schema/migrations/RLS/constraints/deletion; verify auth/session/errors; verify snapshots/history/timezone/week; validate all UI states, mobile/accessibility/browser behavior; compare staging/production configuration without exposing values; inspect network/console/bundle/repository hygiene; reconcile docs with actual behavior; list known non-blocking limitations.  
+**Exact implementation scope:** Trace every Definition of Done item to evidence; rerun V1 and V2 test suites; verify scientific method/version and unsupported-goal behavior; inspect schema/migrations/RLS/constraints/deletion; verify auth/session/errors; verify snapshots/history/timezone/week; validate all UI states, mobile/accessibility/browser behavior; verify shared-backend Preview/Production configuration and ADR-037 limitations without exposing values; inspect network/console/bundle/repository hygiene; reconcile docs with actual behavior; list known non-blocking limitations.
 **Explicit non-goals:** No new feature, redesign, provider migration, catalog expansion, refactor without a release defect, commit/push/tag, or freeze declaration while blockers remain.  
 **Required research:** Only current-doc rechecks needed to validate changed provider/security behavior or a discovered scientific discrepancy.  
 **Required tests:** Complete automated suite, clean build, local database reset/RLS suite, staging and production core journeys, cross-user deny tests, accessibility/responsive/browser regression, credential scan, git diff/status, documentation link/status audit.  
@@ -548,6 +658,18 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 **Stop conditions:** Audit approval is absent; production or tests regressed; documents disagree; any release blocker appears. Return to V2-P13 if code changes are required.  
 **Recommended commit message:** `Freeze CalorieCheck Version 2`
 
+## Deferred hosted staging setup - accepted 2026-12-12
+
+After V2 integration to main, review/create separate Supabase and Vercel staging projects and migrate future test configuration there. This operational follow-up is PENDING, not a new version and not an initial P12 provisioning blocker. Until isolated staging is verified, branch previews share the live backend: local-only destructive/security/database suites and controlled disposable-account hosted smoke remain mandatory. Revisit staging before further high-impact remote schema/security experiments. No automatic project creation or branch change is authorized by this follow-up.
+
+## Post-freeze Filipino catalog handoff - approved 2026-12-12
+
+P11 acceptance is complete. Finish P12 domain/release verification, P13 final audit and P14 freeze before resuming `feature/v2-filipino-catalog-expansion`. Do not insert catalog expansion between P12 and P13. The freeze establishes the release baseline; subsequent catalog updates remain possible through a separately reviewed change.
+
+The branch-owned `V2_FOOD_CATALOG_PLAN.md` and `V2_FOOD_SOURCE_MATRIX.md` remain the catalog control documents; they are not present on this design branch. Synchronize the catalog branch with the frozen baseline before implementation. Reconcile F1's permission/source status against the FNRI reply (non-commercial use with proper attribution), source availability and each candidate's actual provenance; permission alone does not verify nutrient values or authorize commercial use. Do not fabricate unavailable data.
+
+Then proceed by separately authorized phases: F2 catalog structure/validation; F3 sourced food batches; F4 matching/ambiguity/serving tests; F5 integrated/staging review. The approved goal is 60-100 total foods including the existing 11, not unlimited unsourced additions. Further growth requires its own reviewed scope. No food records, branch switch or catalog PR merge is authorized now.
+
 ## Phase Order
 
 1. V2-P0 — Master Planning and Architecture — **DONE**
@@ -561,15 +683,21 @@ Completion evidence is recorded in `V2_STATUS.md`; ongoing monitoring and incide
 9. V2-P8 — Weekly Dashboard and History — **DONE**
 10. V2-P9 — Profile Settings, Goal Changes, Log Editing, and Account Deletion — **DONE**
 11. V2-S0 — Public Exposure Security Hardening — **DONE**
-12. V2-D0 — User Design Plan and Mockup Approval Gate — **BLOCKED — USER ACTION REQUIRED**
-13. V2-D1 — Interface Audit and Design Traceability
-14. V2-D2 — Visual Foundations and Shared Components
-15. V2-D3 — Mobile App Shell and Navigation Revision
-16. V2-D4 — Authentication, Onboarding, Calculator, and Today Revision
-17. V2-D5 — Weekly, Settings, and Data-Control Revision
-18. V2-D6 — Integrated Design Verification and Approval
-19. V2-P10 — Security, Privacy, Data Integrity, and RLS QA
-20. V2-P11 — Responsive, Accessibility, and Cross-Browser QA
-21. V2-P12 — Staging Release Verification and Production Deployment
-22. V2-P13 — Final Version 2 Audit
-23. V2-P14 — Version 2 Freeze
+12. V2-D0 — User Design Plan and Mockup Approval Gate — **DONE — APPROVED 2026-11-03**
+13. V2-G0 — Lose/Gain Scientific Methodology and Safety Gate — **DONE — APPROVED 2026-11-03**
+14. V2-G1 — Pure Weight-Target Engine and Validation — **DONE LOCALLY**
+15. V2-G2 — Weight-Goal Data Contracts and Private Migration — **STAGING MIGRATION APPLIED; REMOTE LEDGER/LINT VERIFIED**
+16. V2-G3 — Weight-Goal Application Integration — **DONE — STAGING CHECKLIST PASSED, USER-CONFIRMED 2026-11-23**
+17. V2-D1 — Interface Audit and Design Traceability — **DONE — USER-APPROVED 2026-11-23**
+18. V2-D2 — Visual Foundations and Shared Components — **DONE - STAGING PASSED**
+19. V2-D3 — Mobile App Shell and Navigation Revision — **DONE - STAGING PASSED**
+20. V2-D4 - Authentication, Onboarding, Calculator, and Today Revision - **DONE - STAGING PASSED 2026-12-03**
+21. V2-D5 - Weekly, Settings, and Data-Control Revision - **DONE - STAGING PASSED**
+22. V2-D6 — Integrated Design Verification and Approval — **DONE - STAGING PASSED 2026-12-11** (`6610cee`)
+23. V2-P10 — Security, Privacy, Data Integrity, and RLS QA — **DONE - STAGING PASSED 2026-12-11** (`a6a5bb5`)
+24. V2-P11 — Responsive, Accessibility, and Cross-Browser QA — **DONE - STAGING ACCEPTED 2026-12-12; IPHONE UNAVAILABLE**
+25. V2-P12 — Staging Release Verification and Production Deployment — **BLOCKED - PRODUCTION SETUP / RELEASE GATES**
+26. V2-P13 — Final Version 2 Audit — **NOT STARTED**
+27. V2-P14 — Version 2 Freeze — **NOT STARTED**
+
+Post-P10 Turnstile/Today follow-up chores: **DONE - STAGING PASSED 2026-12-11** (`be1522d`). These do not add a numbered phase or change the P11-P14 sequence.

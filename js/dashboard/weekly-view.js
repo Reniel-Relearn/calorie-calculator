@@ -44,7 +44,14 @@ function comparisonText(row) {
     : `${amount} kcal above target`;
 }
 
-function createDayItem(row) {
+export function weekBarModel(row, maximum) {
+  if (row.isFuture || !Number.isFinite(maximum) || maximum <= 0) return null;
+  const percent = (value) => Number.isFinite(value) && value >= 0
+    ? Math.min(100, Math.max(0, value / maximum * 100)) : null;
+  return { consumed: percent(row.totals.caloriesKcal), target: percent(row.targetKcal) };
+}
+
+function createDayItem(row, maximum) {
   const item = document.createElement("li");
   item.className = "weekly-day";
   if (row.isToday) item.classList.add("weekly-day--today");
@@ -84,6 +91,23 @@ function createDayItem(row) {
   comparison.className = "weekly-day__comparison";
   comparison.textContent = comparisonText(row);
   item.append(header, values, comparison);
+  const model = weekBarModel(row, maximum);
+  if (model) {
+    const bar = document.createElement("div");
+    bar.className = "weekly-bar";
+    bar.setAttribute("aria-hidden", "true");
+    const fill = document.createElement("span");
+    fill.className = "weekly-bar__fill";
+    fill.style.width = `${model.consumed ?? 0}%`;
+    bar.append(fill);
+    if (model.target !== null) {
+      const marker = document.createElement("span");
+      marker.className = "weekly-bar__target";
+      marker.style.left = `${model.target}%`;
+      bar.append(marker);
+    }
+    item.append(bar);
+  }
   return item;
 }
 
@@ -212,7 +236,9 @@ export function createWeeklyView(handlers) {
             : " Average target covers the same days.";
       elements.averageNote.textContent = `Average intake uses ${summary.elapsedDayCount} elapsed ${dayWord}, including zero-log days.${targetCoverage}`;
 
-      elements.list.replaceChildren(...summary.rows.map(createDayItem));
+      const maximum = Math.max(1, ...summary.rows.filter((row) => !row.isFuture)
+        .flatMap((row) => [row.totals.caloriesKcal, row.targetKcal ?? 0]));
+      elements.list.replaceChildren(...summary.rows.map((row) => createDayItem(row, maximum)));
       elements.empty.hidden = !summary.hasNoHistory;
       elements.content.hidden = false;
       elements.section.setAttribute("aria-busy", "false");

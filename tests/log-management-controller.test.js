@@ -115,3 +115,17 @@ test("delete cancellation performs no mutation", () => {
   controller.cancelDelete();
   assert.equal(deleted, false);
 });
+
+for (const operation of ['submitEdit','confirmDelete']) {
+  test(`late ${operation} is ignored after reset`, async () => {
+    let finish; const view=fakeView(); const changes=[];
+    const controller=createLogManagementController({view,service:{
+      update:()=>new Promise(resolve=>{finish=resolve;}),delete:()=>new Promise(resolve=>{finish=resolve;}),
+    },onChanged:change=>changes.push(change)});
+    if(operation==='submitEdit') controller.edit(LOG); else controller.requestDelete(LOG);
+    const pending=controller[operation]({quantity:'2',localDate:'2026-10-07',localTime:'12:00'});
+    controller.reset(); const before=view.calls.length;
+    finish({ok:true,log:LOG,localDate:LOG.localDate}); await pending;
+    assert.equal(view.calls.length,before); assert.deepEqual(changes,[]);
+  });
+}

@@ -14,6 +14,10 @@ import { createLogManagementView } from "./logs/log-management-view.js";
 import { createSettingsController } from "./settings/settings-controller.js";
 import { createSettingsService } from "./settings/settings-service.js";
 import { createSettingsView } from "./settings/settings-view.js";
+import { createTargetHistoryController } from "./settings/target-history-controller.js";
+import { createTargetHistoryView } from "./settings/target-history-view.js";
+import { createNavigationController } from "./navigation/navigation-controller.js";
+import { createNavigationView } from "./navigation/navigation-view.js";
 
 export function createPrivateApplication(client, options = {}) {
   let dailyController = null;
@@ -21,9 +25,23 @@ export function createPrivateApplication(client, options = {}) {
   let profileController = null;
   let settingsController = null;
   let weeklyController = null;
+  let navigation = null;
+  let lastSavedLog = null;
+  let targetHistory = null;
+  const settingsService = createSettingsService(client);
+  targetHistory = createTargetHistoryController({
+    service: settingsService,
+    view: createTargetHistoryView({
+      onLoad: () => targetHistory?.load(),
+      onClose: () => targetHistory?.close(),
+    }),
+  });
+  const navigationView = createNavigationView({
+    onNavigate: (destination) => navigation?.navigate(destination, { resetToday: destination === "today" }),
+  });
   const dailyView = createDailyView({
-    onDeleteLog: (log) => logManagementController?.requestDelete(log),
-    onEditLog: (log) => logManagementController?.edit(log),
+    onDeleteLog: (log, trigger) => logManagementController?.requestDelete(log, trigger),
+    onEditLog: (log, trigger) => logManagementController?.edit(log, trigger),
     onNext: () => dailyController?.next(),
     onPrevious: () => dailyController?.previous(),
     onRetry: () => dailyController?.retry(),
@@ -61,20 +79,33 @@ export function createPrivateApplication(client, options = {}) {
   const settingsView = createSettingsView({
     onClose: () => settingsController?.close(),
     onDeleteAccount: (values) => settingsController?.deleteAccount(values),
-    onOpen: () => settingsController?.open(),
+    onOpen: () => navigation?.navigate("settings"),
+    onClosed: () => navigation?.returnFromSettings(),
     onSubmit: (values) => settingsController?.submit(values),
   }, options.captcha);
   settingsController = createSettingsController({
-    service: createSettingsService(client),
+    service: settingsService,
     view: settingsView,
     onAccountDeleted: options.onAccountDeleted,
     onProfileSaved: (_profile, _target, result) =>
       profileController?.refresh({
         announcement: result.targetChanged
-          ? "Settings saved. A new maintenance target is now effective."
+          ? "Settings saved. A new calorie target is now effective."
           : "Display name updated.",
         focus: false,
       }),
+  });
+  navigation = createNavigationController({
+    view: navigationView,
+    onChange: (destination, { focus, resetToday }) => {
+      if (resetToday) dailyController.today();
+      if (destination === "settings") {
+        if (document.getElementById("settings-panel").hidden) settingsView.resume({ focus });
+      } else {
+        settingsView.hide();
+        targetHistory.close();
+      }
+    },
   });
 
   if (typeof document !== "undefined") {
@@ -86,7 +117,13 @@ export function createPrivateApplication(client, options = {}) {
 
   const calculator = initializeApp({
     foodLogService: createFoodLogService(client),
+    onViewTodayLog: async () => {
+      if (!navigation.navigate("today", { focus: false })) return;
+      await dailyController.today();
+      dailyView.focusSavedLog(lastSavedLog?.localDate);
+    },
     onFoodLogSaved: (log) => {
+      lastSavedLog = log;
       if (typeof document === "undefined" || typeof CustomEvent === "undefined") {
         return;
       }
@@ -98,6 +135,7 @@ export function createPrivateApplication(client, options = {}) {
     },
   });
   const profileView = createProfileView({
+    onHomeShown: (options) => navigation.activate(options),
     onRetry: () => profileController?.retry(),
     onSubmit: (values) => profileController?.submit(values),
   });
@@ -109,19 +147,24 @@ export function createPrivateApplication(client, options = {}) {
       dailyController.activate(profile);
       weeklyController.activate(profile);
       settingsController.activate(profile, target);
+      targetHistory.activate(profile);
     },
     onProfileUnavailable: () => {
+      lastSavedLog = null;
+      navigation.suspend();
       calculator.deactivateFoodLogging();
       dailyController.reset();
       weeklyController.reset();
       logManagementController.reset();
       settingsController.reset();
+      targetHistory.reset();
     },
   });
 
   return Object.freeze({
     activate: (user, options) => profileController.activate(user, options),
     initialize() {
+      navigation.reset();
       profileController.reset();
       logManagementController.reset();
       settingsController.reset();

@@ -150,9 +150,9 @@ The product labels the result **Estimated Daily Calorie Target**, **Estimated En
 
 ### Weight change
 
-No fixed `±500 kcal` rule is permitted. Goal-specific loss and gain targets require a coherent dynamic model, justified inputs, bounds, validation vectors, and user-facing limitations.
+No generic fixed `±500 kcal` rule is permitted. The NIH/NIDDK Body Weight Planner and Hall model remain excluded because their input, numerical, and licensing boundaries do not match Version 2.
 
-The NIH/NIDDK Body Weight Planner and its published Hall model were evaluated in V2-P4. The gate did not produce a supportable Version 2 implementation: required inputs and numerical behavior exceed the accepted profile model, the official implementation has a technology-transfer licensing path without a clearly identified reusable software license, and independent consumer target vectors were insufficient, particularly for intentional gain. The approved Version 2 scope therefore returns an explicit unavailable outcome for `LOSE` and `GAIN` and never fills the gap with an invented surplus or deficit.
+V2-ADR-032 instead adopts the explicit NASEM 2023 Chapter 7 adult directional starting method. Maintain uses the existing raw EER from age 18. From age 19, Lose uses raw `EER − 1.96 × adult SEPV` and Gain uses raw `EER + 1.96 × adult SEPV`, with SEPV `342 kcal/day` for the male equation and `241 kcal/day` for the female equation. These are starting estimates, not predictions. Version 2 collects no goal weight, goal date, desired rate, or forecast inputs.
 
 ### Eligibility and life stages
 
@@ -167,12 +167,12 @@ The NIH/NIDDK Body Weight Planner and its published Hall model were evaluated in
 The user chooses one of the product goal concepts:
 
 - `MAINTAIN`: the accepted maintenance estimate;
-- `LOSE`: recognized but unavailable in Version 2 because no goal-specific method passed the scientific and licensing gate;
-- `GAIN`: recognized but unavailable in Version 2 because no goal-specific method passed its separate evidence gate.
+- `LOSE`: age 19+ directional starting estimate using raw EER minus `1.96 × adult SEPV`, subject to safety gates;
+- `GAIN`: age 19+ directional starting estimate using raw EER plus `1.96 × adult SEPV`, subject to safety gates.
 
 “Healthy” or “general wellness” may appear as neutral context or guidance. It is not a fourth formula and does not alter the calorie result.
 
-Goal weight, target date, and target rate are not Version 2 inputs under the approved maintain-only scope. A later approved model must define them explicitly rather than infer a rate silently.
+Goal weight, goal date, and desired rate are excluded from the Version 2 production contract. No rate may be inferred silently. Targets recalculate only after the user explicitly saves a target-affecting profile change.
 
 ## 11. Calculator Integration
 
@@ -253,21 +253,21 @@ Mobile navigation must keep these destinations reachable with comfortable touch 
 
 V2-P8 and V2-P9 complete the remaining weekly, settings, editing, deletion, and account-control surfaces using the maintained mobile-first baseline. After V2-P9, the project must complete the V2-D0 through V2-D6 design revision program before beginning V2-P10 security hardening.
 
-The design program is currently blocked on this required external input:
-
-**Blocker: Requires user's plan and mockups for design.**
-
-The user-supplied baseline must include a written design plan, approved mobile mockups for the principal authenticated and signed-out journeys, representative non-happy states, and responsive direction for larger screens. No design revision code may be implemented by guessing missing visual direction. Mockups do not authorize controls, destinations, data, or features outside the approved Version 2 scope.
+The V2-D0 written design plan, architecture choices, ten-artifact visual-reference analysis, wireframes, and complete isolated prototype were visually approved on 2026-11-03. Screenshot-based D0-C ingestion is complete; optional hands-on behavioral research is deferred and no hidden interaction is inferred. Lose/Gain were assigned to the separate V2-G0 through V2-G3 program. Prototype sample calorie values do not authorize production logic.
 
 The executable sequence is defined in `V2_PLAN.md`:
 
-1. V2-D0 — approve the user plan and mockups;
-2. V2-D1 — audit existing states and create design traceability;
-3. V2-D2 — implement visual foundations and shared components;
-4. V2-D3 — revise the mobile app shell and navigation;
-5. V2-D4 — revise authentication, onboarding, calculator, logging, and Today;
-6. V2-D5 — revise weekly, settings, editing, deletion, and account controls;
-7. V2-D6 — verify the integrated design on staging and obtain user approval.
+1. V2-D0 — approve the user plan, wireframes, and prototype — complete;
+2. V2-G0 — approve Lose/Gain methodology and safety — complete;
+3. V2-G1 — implement and validate the pure weight-target engine — complete locally;
+4. V2-G2 — extend private data contracts and migration — staging migration/ledger/lint verified;
+5. V2-G3 — integrate calculations with application services and target history — complete for staging, checklist passed per user confirmation 2026-11-23;
+6. V2-D1 — audit existing states and create design traceability — audit delivered for document review in `V2_DESIGN_TRACEABILITY.md`;
+7. V2-D2 — implement visual foundations and shared components;
+8. V2-D3 — revise the mobile app shell and navigation;
+9. V2-D4 — revise authentication, onboarding, calculator, logging, Today, and approved goal presentation;
+10. V2-D5 — revise weekly, settings, editing, deletion, and account controls;
+11. V2-D6 — verify the integrated design on staging and obtain user approval.
 
 The program must preserve the frozen calculator, established V2 behavior, accessibility semantics, security boundaries, privacy rules, scientific language, demo-data disclosure, and vanilla JavaScript/custom CSS architecture. It does not authorize a framework migration, native application wrapper, PWA installation work, gamification, or future-version functionality.
 
@@ -333,7 +333,7 @@ All V2-S0 third-party controls default to free plans. An essential paid-only con
 - Input is validated both in application code and with database constraints.
 - Schema and policy changes are versioned migrations, not undocumented dashboard edits.
 - Auth redirects use explicit allow lists; production uses exact URLs.
-- Staging and production use separate Supabase projects and separate hosting configuration.
+- Initial V2 release exception (V2-ADR-037, user-approved 2026-12-12): retain the existing Supabase/Vercel projects. Production and branch previews share the backend; they are not data-isolated. Run destructive/database/security suites only against local Docker. Separate hosted staging is deferred until after integration to main; preserve existing accounts and require backup, controlled smoke checks and reviewed release changes.
 - No sensitive profile/log values are sent to analytics or logs.
 - Error messages do not include access tokens, credentials, stack traces, or another user's data.
 - Account deletion uses a server-side Supabase Edge Function or equivalent protected server boundary.
@@ -362,7 +362,7 @@ Full offline synchronization is excluded. If connectivity is unavailable:
 
 Version 2 remains vanilla JavaScript and adopts Vite as a lightweight build and development tool. Vite provides deterministic builds, `import.meta.env`, dependency management for the Supabase client, and a production `dist` artifact without introducing a UI framework.
 
-Vercel is the selected frontend host. V2-P1 creates an early staging deployment backed only by a staging Supabase project and synthetic test data. Production uses a separate Vercel project/environment and separate Supabase project created near release. Preview and callback URLs are explicitly allow-listed; production uses exact callback URLs. Plan limits and commercial-use terms must be rechecked before launch.
+Vercel is the selected frontend host. V2-P1 initially established the early staging deployment. The owner now reports four accounts on that existing backend, which must be treated as live records. Under V2-ADR-037, the initial V2 release instead retains the existing Vercel project and Supabase backend, preserving current users. Separate Vercel Preview/Production environment settings do not isolate the shared database. Separate hosted staging is a pending follow-up after V2 integration to main, not a P12 provisioning gate. Preview and callback URLs are explicitly allow-listed; production uses exact callback URLs. Plan limits and commercial-use terms must be rechecked before launch.
 
 ## 22. Accessibility and Responsive Requirements
 
@@ -404,11 +404,11 @@ Version 2 is complete only when:
 19. RLS allow and deny tests prove cross-user and unauthenticated isolation for every private table.
 20. Secrets are absent from frontend bundles, the repository, test output, and user-visible errors.
 21. The V2-D0 design gate has an approved user plan, mockups, responsive interpretation, and complete route/state coverage.
-22. The implemented interface passes V2-D1 through V2-D6 traceability and staging approval before security hardening begins.
+22. Approved Lose/Gain behavior passes V2-G0 through V2-G3, and the implemented interface passes V2-D1 through V2-D6 traceability and staging approval before security hardening begins.
 23. Primary flows work on supported phone, tablet, and desktop sizes and by keyboard.
 24. Auth, profile, target, logging, dashboard, error, empty, responsive, accessibility, and cross-browser acceptance checks pass.
-25. Staging uses non-production infrastructure and passes release verification.
-26. Production uses separate environment values, exact auth redirects, HTTPS, and the approved release artifact.
+25. Local isolated release tests pass. Under the approved V2-ADR-037 exception, controlled hosted preview checks may use the existing shared backend; the lack of hosted data isolation and deferred separate staging are explicitly recorded, never marked as isolation PASS.
+26. Production uses the reviewed existing-backend public configuration, exact auth redirects, HTTPS and approved release artifact; Preview/Production settings are deliberate even while the backend is shared. Backup/recovery and provider/email gates pass before cutover.
 27. The final V2 audit finds no unresolved release blocker and the documentation is frozen consistently.
 
 ## 24. Known Scientific and Product Limitations
@@ -418,8 +418,8 @@ Version 2 is complete only when:
 - The source equations use male/female sex categories and do not provide other coefficients.
 - The 18-year-old branch differs from the 19+ adult equation and requires explicit boundary tests.
 - Pregnancy and breastfeeding targets are excluded.
-- The V2-P4 review did not approve a weight-loss model; `LOSE` is unavailable under the approved maintain-only scope.
-- The V2-P4 review did not approve a weight-gain model; `GAIN` remains unavailable pending stronger evidence, licensing clarity, and validation.
+- `LOSE` and `GAIN` passed local database and staging verification in G1-G3; the user accepted G3 on 2026-11-23. A controlled production release remains gated by P11/P12 and explicit approval; staging completion does not authorize production deployment.
+- Licensed-professional review is outstanding and recommended but is not a product-owner release prerequisite. CalorieCheck claims neither clinical validation nor professional endorsement.
 - The app cannot decide which goal is appropriate for a user.
 - The nutrition catalog remains a small curated demo subset.
 - Logged totals are only as complete as the selected food and its reported nutrient fields.

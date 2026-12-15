@@ -89,6 +89,19 @@ function createController(service, ui = createFakeUI()) {
   return { controller, ui, privateApp };
 }
 
+test('signout invalidates a pending auth result', async () => {
+  let finish; let event;
+  const service=createFakeService({subscribe:handler=>{event=handler;return ()=>{};},
+    signIn:()=>new Promise(resolve=>{finish=resolve;})});
+  const {controller,ui}=createController(service);
+  await controller.initialize({}); controller.navigate('login');
+  const pending=controller.login({email:'synthetic@example.test',password:'password-123'});
+  event('SIGNED_OUT',null);
+  finish({ok:true,session:{user:{id:'stale-user'}}}); await pending;
+  assert.equal(ui.record.state,AUTH_STATES.SIGNED_OUT);
+  assert.equal(ui.record.authenticatedUser,null);
+});
+
 test("builds only fixed same-origin confirmation and recovery redirects", () => {
   assert.equal(
     createAuthRedirectUrl("https://calorie.example", "confirm"),

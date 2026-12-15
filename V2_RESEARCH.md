@@ -606,7 +606,7 @@ Use `update_profile_settings` for atomic canonical profile and target-history ch
 
 ## R-027 — V2-S0 public-exposure security recheck
 
-**Status:** COMPLETE — repository research recorded 2026-10-19; dashboard evidence pending human review
+**Status:** COMPLETE - research snapshot recorded 2026-10-19; its dashboard gates subsequently passed in S0. Provider settings and hosted acceptance were reconfirmed during P10 on 2026-12-11; see `V2_P10_SECURITY_VERIFICATION.md`. Historical source findings below are retained.
 
 **Official sources**
 
@@ -629,6 +629,60 @@ Use `update_profile_settings` for atomic canonical profile and target-history ch
 
 V2-S0 adds enforced response headers and CSP, Turnstile-aware Auth requests, a fail-closed remote configuration, exact-origin and bounded account deletion, a five-attempt/15-minute migration-backed throttle, bounded dashboard retrieval, automated audit/secret/security tests, Dependabot, CodeQL, private vulnerability reporting, and provider/incident runbooks. Human dashboard actions and controlled staging checks remain completion blockers.
 
+## R-028 — V2-G0 Lose/Gain methodology recheck
+
+**Status:** SUPERSEDED BY R-029 AND V2-ADR-032 ON 2026-11-03
+
+**Authoritative and primary sources**
+
+- National Academies, [Dietary Reference Intakes for Energy, Chapter 5](https://www.nationalacademies.org/read/26818/chapter/7).
+- CDC, [Adult BMI Categories](https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html), [BMI FAQ](https://www.cdc.gov/bmi/faq/), and [Steps for Losing Weight](https://www.cdc.gov/healthy-weight-growth/losing-weight/).
+- NIDDK, [Research Behind the Body Weight Planner](https://www.niddk.nih.gov/research-funding/at-niddk/labs-branches/laboratory-biological-modeling/integrative-physiology-section/research/body-weight-planner), [Dynamic Mathematical Model appendix](https://www.niddk.nih.gov/-/media/Files/BWP/Hall_Lancet_Web_Appendix.pdf), and [Body Weight Simulator licensing record](https://www.niddk.nih.gov/research-funding/technology-advancement-transfer/research-materials-licensing/body-weight-simulator-java-applet).
+- Hall et al., [Quantification of the effect of energy imbalance on bodyweight](https://pmc.ncbi.nlm.nih.gov/articles/PMC3880593/) (2011).
+- NHS, [Healthy ways to gain weight](https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/healthy-ways-to-gain-weight/) (supporting consumer guidance, not a model specification).
+
+**Finding**
+
+- Keep the verified National Academies EER as the explicit maintenance baseline.
+- BMI is a screening calculation and may provide neutral current/goal context; it is not a calorie-target equation or diagnosis.
+- General gradual-loss and gradual-gain guidance can inform warnings, but fixed deficit/surplus rules do not model changing energy expenditure and are insufficient as CalorieCheck's personalized engine.
+- The published Hall adult model is the strongest current Lose candidate because it models dynamic adaptation and supports goal/timeframe planning.
+- NIDDK limits its planner information to adults and excludes pregnancy and breastfeeding. CalorieCheck must retain those eligibility boundaries unless a different approved source expands them.
+- The official simulator has a technology-transfer/licensing record. An implementation must be original, must not copy the NIDDK application, and requires a documented licensing position plus independently reproduced outputs.
+- Positive energy imbalance exists in the published dynamics, but reviewed official validation and consumer guidance do not yet provide enough independent Gain acceptance vectors. Gain needs its own gate and may remain unavailable even if Lose proceeds.
+- The Filipino-first audience creates a BMI-display policy question because some Asian-risk guidance uses additional/lower action points. The application must not infer ethnicity or silently present a population-specific threshold as a diagnosis.
+
+**Implementation consequence**
+
+This was the earlier research position before the two repository reports under `assets/reference/v2-goal-methodology/` identified the explicit NASEM Chapter 7 adult directional method. The Hall-model and licensing analysis remains useful history, but it is no longer the selected V2 implementation path. Prototype sample values remain prohibited as test or production evidence.
+
+## R-029 — NASEM adult directional targets and safety contract
+
+**Status:** REVIEWED — PRODUCT METHOD AUTHORIZED 2026-11-03; PROFESSIONAL REVIEW OUTSTANDING
+
+**Primary evidence**
+
+- National Academies of Sciences, Engineering, and Medicine, *Dietary Reference Intakes for Energy* (2023), Chapter 7, “Individuals Seeking to Lose or Gain Weight,” and Table 5-8. DOI: `10.17226/26818`.
+- `assets/reference/v2-goal-methodology/CALORIECHECK_WEIGHT_CHANGE_METHOD_RESEARCH.md`.
+- `assets/reference/v2-goal-methodology/CALORIECHECK_DIRECTIONAL_TARGET_SAFETY_RESEARCH.md`.
+- NIDDK Diabetes Prevention Program low-intake guidance, NICE weight-management and nutrition-support guidance, and CDC adult BMI screening context as registered in the source reports.
+
+**Finding**
+
+- NASEM explicitly uses `EER − 1.96 × SEPV` and `EER + 1.96 × SEPV` as adult starting intakes for people seeking weight loss or gain.
+- Adult SEPV is `342 kcal/day` for the male equation and `241 kcal/day` for the female equation, producing displacements of `670.32` and `472.36 kcal/day`.
+- These are directional starting estimates, not predictions of a change rate, goal date, or body composition.
+- Version 2 can use the existing EER inputs and does not need goal weight, goal date, desired rate, Hall-model simulation, or copied NIDDK implementation code.
+- Age 18–18.99 remains Maintain-only; directional goals start at age 19.
+- BMI is a safety screen only. Lose is unavailable below BMI `18.5`; both directional goals are unavailable below BMI `16` or when known risk circumstances are reported.
+- A calculated Lose target below `1,200 kcal/day` is unavailable and is never clamped. This is a conservative CalorieCheck product policy, not a NASEM formula requirement or universal biological floor.
+- The application cannot medically screen users. Non-persistent confirmations and referral language distinguish known inputs from unscreened circumstances.
+- Raw calculation precision is retained internally and presentation rounding remains a UI concern.
+
+**Governance consequence**
+
+The product owner explicitly authorized implementation without treating licensed-professional signoff as a release gate. Professional review remains recommended and outstanding. No clinical validation or professional endorsement is claimed. V2-ADR-032 and `V2_LOSE_GAIN_TARGET_PLAN.md` are the controlling decision and execution artifacts.
+
 ## Research Gates by Phase
 
 | Phase | Required recheck |
@@ -643,4 +697,72 @@ V2-S0 adds enforced response headers and CSP, Turnstile-aware Auth requests, a f
 | V2-P8 | Inclusive date-range querying, fixed Monday/Sunday boundaries, average denominator policy, and a complete accessible weekly representation |
 | V2-P9 | Current reauthentication and admin deletion guidance |
 | V2-S0 | Auth/CAPTCHA rate controls, Edge Function CORS and throttling, Vercel/GitHub free security controls, CSP, dependency and secret scanning |
+| V2-G0 | NASEM Chapter 7 directional method, adult SEPV constants, BMI/referral policy, low-intake boundary, raw precision, non-forecasting scope, and professional-review status |
 | V2-P12 | Current provider plan limits, production SMTP, domain/DNS/HTTPS, exact redirects, backup/operational settings |
+
+
+## R-030 - P10 integrated security recheck (2026-12-11)
+
+Primary references reviewed:
+
+- [Supabase secure data](https://supabase.com/docs/guides/database/secure-data) and [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security): publishable configuration is public; grants/RLS and validated bearer identity protect data; privileged keys stay server-side.
+- [Supabase production security checklist](https://supabase.com/docs/guides/security/production-checklist), [Auth rate limits](https://supabase.com/docs/guides/auth/rate-limits) and [password security](https://supabase.com/docs/guides/auth/password-security): recheck provider settings rather than assuming source files enforce hosted email, CAPTCHA, password or rate limits. Preserve free-tier scope; no paid leaked-password feature required.
+- [Supabase backups](https://supabase.com/docs/guides/platform/backups) and [production checklist](https://supabase.com/docs/guides/deployment/going-into-prod): Free does not promise downloadable managed backups/PITR; logical export and tested restore are separate operations. A clean application-schema replay is not hosted data recovery.
+- [Vercel deployment protection](https://vercel.com/docs/deployment-protection) and [security](https://vercel.com/security): provider/plan controls and application data-plane controls differ. Vercel protects frontend delivery, not direct Supabase Auth/REST traffic.
+- [PostgreSQL default privileges](https://www.postgresql.org/docs/current/sql-alterdefaultprivileges.html): per-schema defaults add to global defaults; they cannot revoke implicit global PUBLIC function EXECUTE. P10 therefore removes that global default for future postgres-created routines while preserving existing explicit function grants.
+
+Repository application: generation guards for stale private completions, explicit cleanup of private DOM fields, SDK version pin, accurate privacy notice, future-object ACL migration and direct local REST/replay checks. No scientific change. npm audit reported zero vulnerabilities at verification; this is time-specific, not an assurance about future advisories. See `V2_P10_SECURITY_VERIFICATION.md` for limits and completed gates: technical staging application passed and the user confirmed provider settings and hosted P10 acceptance on 2026-12-11. P11 and production-release gates remain separate.
+
+
+## R-031 - Supported Turnstile layout options (2026-12-11)
+
+[Cloudflare widget configuration](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/widget-configurations/) documents flexible sizing at 100% width with a 300px minimum and 65px height, and compact sizing at 150px by 140px. Use supported render options and surrounding CSS rather than scaling/clipping the provider iframe or restyling its internals. Keep visible verification, existing keys/server validation and error/expiry behavior. Container resizing may replace the widget only across the size threshold; remove the old widget, invalidate its token and ignore obsolete callbacks. Hidden forms do not trigger replacement. No provider/dashboard change required.
+
+Local layout checks use provider-size fixtures; they are not evidence of successful hosted CAPTCHA. Hosted review of these changes is separate from P10; the user subsequently reported both chores passed staging on 2026-12-11 (`be1522d`). This is human-reported acceptance, not agent-run live CAPTCHA certification.
+
+
+## R-032 - P11 accessibility and browser verification (2026-12-11)
+
+- [W3C Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow): preserve content/functionality at a 320 CSS-pixel equivalent; root-font scaling and layout resizing are distinct from native browser zoom.
+- [W3C Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum): focused controls must not be entirely hidden by sticky/fixed application content. Native keyboard/modal and navigation checks supplement geometric tests.
+- [W3C Target Size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum): WCAG 2.2 AA defines a 24 CSS-pixel minimum with specified exceptions. CalorieCheck retains its more generous existing 44px control target; do not describe 44px as the AA minimum.
+- [Playwright browsers](https://playwright.dev/docs/browsers): installed Chrome/Edge channels and managed Firefox/WebKit provide distinct automation targets. Managed WebKit is not a real iPhone/Safari device, and browser versions must be recorded from execution rather than assumed current.
+- [W3C Text Spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing): test user overrides for line height, paragraph, letter and word spacing without lost content/functionality.
+
+Implementation: pinned test-only Playwright/axe adapter reuses the local auth/data journey, synthetic conditional views and existing keyboard/reflow checks. No runtime framework or source-data/scientific change. Findings and exact verified/remaining coverage are recorded in `V2_P11_ACCESSIBILITY_VERIFICATION.md`; automated axe/accessibility-tree checks do not replace human screen-reader or real-device review.
+
+
+## R-033 - P12 release, email and free-plan recheck (2026-12-12)
+
+**Historical proposal disposition:** Separate-production provisioning below was superseded by user-approved ADR-037 later on 2026-12-12. Current release retains existing hosted projects; R-034 and the P12 runbook control execution. Provider source findings are retained.
+
+- [Supabase SMTP](https://supabase.com/docs/guides/auth/auth-smtp): built-in email restricts recipients to project-team addresses, currently two emails/hour; custom SMTP is required for the planned public email/password signup. A passing owner-account staging flow is not evidence of arbitrary-recipient delivery. No provider selected or guaranteed free sender route yet.
+- [Supabase billing FAQ](https://supabase.com/docs/guides/platform/billing-faq): two active free projects, with owner/admin quota qualifications; paused projects do not count. Inventory identifies only the existing CalorieCheck staging backend; production provisioning remains pending, no upgrade authorized.
+- [Supabase backups](https://supabase.com/docs/guides/platform/backups), [CLI recovery](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore), and [CLI dump reference](https://supabase.com/docs/reference/cli/supabase-db-dump): Free requires owner-managed off-site exports; managed Auth schemas/provider configuration require deliberate recovery treatment. No hosted recovery pass inferred from schema replay.
+- [Vercel Node selection](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions): package engines override dashboard selection; an open-ended >= range can select a newer major. Align local, CI and deployment on 24.x after observed staging selected 26.
+- [Vercel terms](https://vercel.com/legal/terms): Hobby remains personal/non-commercial. [Instant Rollback](https://vercel.com/docs/instant-rollback): Hobby can return to the immediately preceding eligible production deployment; secrets, database writes and migrations do not roll back with a frontend artifact.
+- [Supabase exact redirects](https://supabase.com/docs/guides/auth/redirect-urls), [Turnstile hostnames](https://developers.cloudflare.com/turnstile/additional-configuration/hostname-management/) and [Vercel domains](https://vercel.com/docs/domains/working-with-domains): verify and configure the actual chosen hostname; an unserved HTTP hostname is not proof that it is claimable. Staging and production continue to use separate targets.
+- Free SMTP shortlist research only: [Brevo SMTP activation](https://help.brevo.com/hc/en-us/articles/115000188150-Troubleshooting-Issues-with-Brevo-SMTP), [sender replacement limitations](https://help.brevo.com/hc/en-us/articles/16045394674066-Troubleshooting-Domain-authentication), and [transactional free quota](https://www.brevo.com/products/transactional-email/) describe activation/domain requirements and limited free sending. These are not a selected provider, a promise of approved transactional access or proof that a sender without an owned domain will meet our release gate.
+
+Execution/evidence and exact H1-H5 user actions are in `V2_P12_RELEASE_VERIFICATION.md`. No provider purchase, production project, final-domain reservation, remote migration or production smoke result is claimed.
+
+
+## R-034 - Existing-project release and Gmail SMTP trial (2026-12-12)
+
+The user approved retention of the existing Supabase/Vercel projects for initial V2 integration to main, deferring separate hosted staging until afterward (ADR-037). Current hosted previews therefore share live users, schema and quotas; Vercel [Preview/Production settings](https://vercel.com/docs/deployments/environments) do not themselves isolate a reused backend. No new production project or broad CSP change is required when retaining the exact existing backend. The website hostname does not replace Auth identities; browser sessions may need login again.
+
+At the initial 2026-12-12 proposal, the user had no SMTP service/owned sender domain and had not created the proposed dedicated Gmail account. [Google App Passwords](https://support.google.com/accounts/answer/185833) require 2-Step Verification and may be unavailable under some account/security configurations. Google recommends modern sign-in where supported; Supabase's SMTP username/password path requires a supported credential, not enabling social Google login or using the ordinary account password. [Google SMTP settings](https://support.google.com/mail/answer/7104828) provide smtp.gmail.com / 587 STARTTLS. [Personal Gmail limits](https://support.google.com/mail/answer/22839) and anti-abuse restrictions prevent any delivery/capacity guarantee, especially for a new account. Trial this only for the approved low-volume hobby scope; retain CAPTCHA, rate caps and email confirmation.
+
+[Supabase SMTP](https://supabase.com/docs/guides/auth/auth-smtp) separates sender configuration from [email templates](https://supabase.com/docs/guides/auth/auth-email-templates). The native ConfirmationURL placeholder supports both existing signup and recovery flows without custom token handling. The [Free template policy](https://github.com/orgs/supabase/discussions/46599) requires custom SMTP for template customization on newer projects. Prepared local HTML is not installed or evidence of email-client rendering/delivery. Real external-recipient confirmation/recovery remains a user gate.
+
+The owner reports four existing accounts and limited data. Preserve them; no account recreation/reset is required for a new frontend hostname. Protected backup/recovery and exact provider/domain/release checks remain gates despite the deliberate lack of separate hosted staging. See `V2_P12_RELEASE_VERIFICATION.md` for owner/agent actions and evidence boundaries.
+
+**Execution update, 2026-12-15:** Protected export/local recovery passed on 2026-12-14 within the P12 report's exclusions; the owner confirmed archive encryption/test/off-device retention. The owner privately configured Gmail SMTP and subsequently accepted confirmation/recovery. The observed Gmail 535 rejection followed a generated Password Manager entry being used instead of a Google-issued App Password; no credential was received by the agent. Preview callbacks remain behind Vercel authentication, while final public callbacks must work without Vercel login.
+
+H4 also found `VITE_APP_ENV=staging` on a Vercel record covering both Production and Preview. [Vercel env update](https://vercel.com/docs/cli/env#updating-environment-variables) changes every environment covered by that record; the supported correction narrowed the old record to Preview and created a separate Production=`production` record. Both values and unchanged other-variable metadata were verified. [Environment changes](https://vercel.com/docs/environment-variables/managing-environment-variables) affect new builds, not existing artifacts. The approved free `caloriecheck.vercel.app` project domain was successfully added and verified while preserving the old alias; it currently serves the old Production artifact. Exact Supabase/Turnstile origins and final release remain separate checks, not inferred from HTTP 200. Function origin configuration now includes new/old/preview and the existing local defaults; five allowed and one rejected CORS preflight checks passed without authenticated writes. The connected Cloudflare account does not contain the CalorieCheck widget, so its hostname addition requires the owner in the correct account.
+
+The narrow Auth URL update used an isolated sparse CLI config, not the repository's full config or extracted management token. The [tagged CLI encoder](https://github.com/supabase/cli/blob/v2.118.0/apps/cli/src/commands/config/push/push.encoders.ts#L1150) and its [unit case](https://github.com/supabase/cli/blob/v2.118.0/apps/cli/src/commands/config/push/push.encoders.unit.test.ts#L485) verify declared URL-field mapping to the Management API. The guarded two-field application and independent read-back set the new Site URL and preserved all 10 existing redirects plus three exact new entries. Twenty-one unrelated remote-only properties were undeclared; no SMTP/CAPTCHA value was sent. Unrelated before/after value equality was not retained as evidence; no broader unchanged-settings claim is made. Final owner flows still verify actual behavior.
+
+The owner subsequently confirmed the new Turnstile hostname saved in the correct CalorieCheck widget on 2026-12-15. This closes that configuration action by human report, not by agent dashboard inspection. Final public-origin challenge and Auth flows remain required after the approved V2 cutover.
+
+H4 execution verified published source `8de95ad`: all five PR checks passed, and clean tracked-only upload produced a non-promoted Node 24 Production candidate with compiled `production`, alongside the matching Node 24 Preview with compiled `staging`. Protected root/module reads verified the redesigned shell, exact retained backend/public configuration and CSP/HSTS; no app-user journey was performed. Both new/old public aliases still point to the preceding deployment. H5 approval and final public-origin acceptance remain required; documentation closeout is reviewed separately from the candidate's source SHA.

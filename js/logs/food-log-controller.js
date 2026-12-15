@@ -59,6 +59,8 @@ export function createFoodLogController({
     }
 
     saving = true;
+    const savedResult = currentResult;
+    const owner = profile;
     view.setFoodLogBusy(true);
     try {
       let result;
@@ -68,25 +70,30 @@ export function createFoodLogController({
         result = { ok: false, code: "LOG_SAVE_FAILED" };
       }
 
+      if (profile !== owner) return;
       if (!result.ok) {
         const message =
           result.code === "SESSION_REQUIRED"
             ? "Your session has ended. Log in again before saving."
             : "We couldn't add this food. Check your connection and try again.";
-        view.showFoodLogError(message);
+        if (currentResult === savedResult) view.showFoodLogError(message);
         return;
       }
 
-      saved = true;
-      view.showFoodLogSuccess(
-        result.idempotent
+      const message = result.idempotent
           ? "This food was already added to today's log."
-          : "Added to today's log.",
-      );
+          : "Added to today's log.";
+      if (currentResult === savedResult) {
+        saved = true;
+        view.showFoodLogSuccess(message);
+      }
       onSaved(result.log);
+      return { ...result, message };
     } finally {
-      saving = false;
-      view.setFoodLogBusy(false, { saved });
+      if (currentResult === savedResult && profile === owner) {
+        saving = false;
+        view.setFoodLogBusy(false, { saved });
+      }
     }
   }
 

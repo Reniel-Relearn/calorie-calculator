@@ -101,3 +101,29 @@ test("reset prevents stale loads from rendering private data", async () => {
   assert.equal(view.calls.at(-1)[0], "reset");
   assert.equal(view.calls.some(([name]) => name === "showSummary"), false);
 });
+
+
+test("Today recomputes the profile-local day across midnight and preserves safe error handling", async () => {
+  let instant = new Date("2026-12-11T15:59:00Z");
+  const requests = [];
+  const view = fakeView();
+  let fail = false;
+  const controller = createDailyController({
+    service: { async loadDay(request) {
+      requests.push(request);
+      return fail ? { ok: false, code: "DAILY_LOAD_FAILED" } : { ok: true, logs: [], targets: [] };
+    } }, view, now: () => instant,
+  });
+  await controller.activate(PROFILE);
+  await controller.previous();
+  instant = new Date("2026-12-11T16:01:00Z");
+  await controller.today();
+  assert.deepEqual(requests.map(({ localDate }) => localDate), ["2026-12-11", "2026-12-10", "2026-12-12"]);
+  fail = true;
+  await controller.today();
+  assert.equal(view.calls.at(-1)[0], "showError");
+  assert.equal(view.calls.at(-1)[1].selectedDate, "2026-12-12");
+  controller.reset();
+  await controller.today();
+  assert.equal(requests.length, 4);
+});

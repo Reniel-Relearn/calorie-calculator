@@ -1,8 +1,8 @@
 # CalorieCheck V2 Security Operations
 
-**Status:** Implemented and verified 2026-10-21; ongoing monitoring and incident guide
+**Status:** S0 implemented and verified 2026-10-21; P11 owner-accepted 2026-12-12 with iPhone unavailable. P12 H2 recovery and H3 owner-reported email acceptance are complete within their recorded limits. H4 saved application environments, extra public domain, function origins and exact Auth URLs are applied; the correct-widget Turnstile hostname addition is owner-confirmed on 2026-12-15 without agent inspection. H4 is technically ready at source `8de95ad`, with all five PR checks passed, MERGEABLE/CLEAN status and READY Node 24 Production/Preview candidates verified. Final H5 approval/public journeys and later documentation-only head checks remain.
 
-**Reviewed:** 2026-10-19
+**Reviewed:** 2026-10-19; P12 operational state reconciled 2026-12-15 against `V2_P12_RELEASE_VERIFICATION.md` and `V2_STATUS.md`.
 
 **Cost constraint:** Supabase Free, Vercel Hobby, GitHub Free features, and Cloudflare Turnstile Free only
 
@@ -10,6 +10,7 @@
 
 ### Browser and Vercel
 
+- `VITE_APP_ENV` must be `production` for Vercel Production and `staging` for Preview; `local` is reserved for local development. A production build mode does not replace this application setting.
 - `VITE_SUPABASE_URL` is the public Supabase project URL.
 - `VITE_SUPABASE_PUBLISHABLE_KEY` is the public browser key.
 - `VITE_TURNSTILE_SITE_KEY` is the public Cloudflare Turnstile site key.
@@ -26,6 +27,20 @@ Authentication fails closed on staging and production when the Turnstile site ke
 - `http://localhost:5173`
 
 An `ALLOWED_ORIGINS` Edge Function secret may replace this comma-separated list when another stable origin is approved. Never use `*`. The managed Supabase URL and server credentials stay in the Edge Function environment.
+
+The deployed P12 override was updated on 2026-12-15 to retain all three defaults and add the final hostname and stable branch preview:
+
+- `https://calorie-calculator-gamma-ten.vercel.app`
+- `http://127.0.0.1:5173`
+- `http://localhost:5173`
+- `https://caloriecheck.vercel.app`
+- `https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app`
+
+All five exact-origin `OPTIONS` checks passed; an unrelated origin returned 403. These preflight checks do not exercise authenticated deletion. The function remains ACTIVE v4 with JWT verification enabled; no function source change or redeployment accompanied this secret update.
+
+## Historical S0 provider setup
+
+The H1-H6 instructions below record the original S0 rollout, including its then-current CLI access, SMTP and staging assumptions. They are not the P12 blocker list or authorization to reapply settings. Use the current P12 checkpoint below and `V2_P12_RELEASE_VERIFICATION.md` for active actions.
 
 ## Human blocker H1: Cloudflare Turnstile Free
 
@@ -122,6 +137,31 @@ Investigate elevated 401/403/429 responses, recovery-email spikes, deletion-func
 
 ## Free-tier limitations and upgrade trigger
 
-The current setup has no promised uptime, point-in-time recovery, managed OWASP coverage, advanced WAF rate limiting, extended log retention, or guaranteed email delivery. Keep staging data synthetic.
+The current setup has no promised uptime, point-in-time recovery, managed OWASP coverage, advanced WAF rate limiting, extended log retention, or guaranteed email delivery. Synthetic fixtures and destructive/security/database suites run only against local Docker. The retained hosted backend contains real accounts and is shared by Preview and Production; controlled disposable-account smoke is separately bounded.
 
 Reconsider a paid plan only after separate approval if public traffic becomes sustained, real personal data is planned, reliable recovery/backups become mandatory, free quotas repeatedly interrupt testing, or a required security control has no adequate free alternative. No trial or billing change is authorized by V2-S0.
+
+
+## P10 revalidation - 2026-12-11
+
+Earlier H1-H6 instructions above describe the original S0 rollout. The active P10 review/application/provider checklist is now `V2_P10_SECURITY_VERIFICATION.md`. D6 staging has passed. After explicit user approval, the additive default-privilege migration was applied to staging and the pinned delete-account SDK deployed as ACTIVE version 4 with JWT verification enabled. Seven migration ledgers match, linked lint is clean and the Ready preview/PR checks pass. Existing provider settings were reconfirmed by the user; hosted P10 browser acceptance was reported passed by the user on 2026-12-11 for `a6a5bb5`. Subsequent Turnstile/Today UI chores also passed staging per user confirmation on 2026-12-11 (`be1522d`). P11 subsequently passed staging per user confirmation on 2026-12-12, with iPhone unavailable. P12 production preparation remains blocked as recorded in `V2_P12_RELEASE_VERIFICATION.md`. No production rollout or merge. The migration's global routine default applies to future postgres-created functions, which require explicit EXECUTE grants; existing RPC grants remain intact.
+
+Application rows remain until user deletion; no automatic profile/log expiry is implemented. Hard deletion cascades active rows but does not promise provider-log/backup erasure or instant revocation of already-issued JWTs. The P12 H2 protected export and isolated restore passed within the limits recorded below; local schema replay alone is not a data-recovery test. Existing no-SLA/free-email/availability limitations remain.
+
+
+## Initial V2 release exception - ADR-037 (2026-12-12)
+
+The owner approved reuse of existing Supabase `refqjrqxtgwfgxdbbcgw` and Vercel `calorie-calculator` for the V2 release. Treat the backend as production, preserve all four user-reported accounts/records, and use exact existing-backend CSP/public configuration. Branch previews share live data, functions, schema and Auth/email quotas; do not certify environment isolation. Synthetic fixtures and destructive/security/database suites run only against local Docker. Hosted smoke uses controlled disposable accounts and cleans only those accounts after approval.
+
+Separate Supabase/Vercel staging is deferred until after V2 integration to main; revisit before further high-impact remote experiments. This supersedes earlier instructions to provision a second backend before this release. The current owner/agent action list is `V2_P12_RELEASE_VERIFICATION.md`; older S0/P10 dashboard instructions are historical and must not overwrite current URL/provider settings blindly.
+
+## P12 checkpoint - 2026-12-15
+
+- **H2 complete, 2026-12-14:** The agent performed a protected read-only export outside the repository and an isolated local restore. All 40 exported tables matched, and 11 suites / 211 pgTAP checks passed. Hosted records and the existing local application database were not modified. The owner confirmed actual archive encryption, a successful archive test and an encrypted off-device copy; encryption and retention are owner-confirmed, not agent-tested. SQL recovery does not clone provider Auth/SMTP/CAPTCHA settings, signing keys, function secrets or Storage bytes; cloned Auth login was not tested. No scheduled backup automation is claimed.
+- **H3 owner-accepted, 2026-12-15:** The dedicated Gmail sender/App Password were owner-prepared, SMTP was entered privately by the owner, and confirmation and password recovery were reported working. The agent received no credential and performed no hosted email/login journey or SMTP mutation. A protected preview may confirm email at Supabase before Vercel intercepts the app redirect; recovery still needs the callback session and password-update form. Final public-origin behavior, sender/body presentation and non-team-recipient evidence remain H5 checks.
+- **H4 saved environments applied, 2026-12-15:** Vercel now has separate `VITE_APP_ENV=production` for Production and `VITE_APP_ENV=staging` for Preview; other variable metadata is unchanged. The staged Production candidate at source `8de95ad` now compiles `production`; its matching Preview compiles `staging`. Both use Node 24. The earlier artifact still serves both public aliases because no promotion occurred.
+- **H4 extra domain and function origins applied, 2026-12-15:** `caloriecheck.vercel.app` was attached and verified on the existing Vercel project while preserving the old public alias and stable preview. Both public hostnames return HTTP 200 and still serve the earlier Production artifact; this assignment is not promotion of the V2 candidate. The deployed five-origin function override and bounded preflight evidence are recorded above. No SQL migration or function source/redeployment was required.
+- **H4 Auth URLs applied, 2026-12-15:** A sparse two-field Supabase CLI update set Site URL to `https://caloriecheck.vercel.app/` and expanded the redirect list from ten to thirteen entries, preserving all ten earlier entries and adding the exact new root, `/?auth=confirm` and `/?auth=recovery` URLs; zero entries were removed. Sparse verification reports zero pending fields. The update left 21 unrelated remote-only Auth fields undeclared, including SMTP/CAPTCHA fields. Their before/after value equality was not verified because the baseline was unavailable; omission from this update is the evidence boundary. Final-origin email/CAPTCHA/session behavior remains H5.
+- **H4 Turnstile hostname owner-confirmed, 2026-12-15:** The owner reported `caloriecheck.vercel.app` was added to the correct existing widget. The agent did not inspect that widget; the connected account exposed an unrelated widget, which was not changed. Final-origin CAPTCHA behavior remains H5.
+- **H4 technical candidate verified, 2026-12-15:** Source `8de95adca5280ee111c521e6eeedd984c76bd70f` has all five PR checks SUCCESS and MERGEABLE/CLEAN status. The clean source upload contained 191 tracked files and zero unsafe files. Staged Production `dpl_8oMyvnmfwffy1VbyDnDzrqKq9de6` is READY on Node 24 with compiled `production`; matching Preview `dpl_H5PFQ3LKSkFDQDP254Fd8VARwmXQ` is READY with compiled `staging`. Root/module HTTP 200, navigation/private shell, retained backend, public-key shape, configured sitekey and CSP/HSTS checks passed for both. Ignored evidence: `.vercel/p12-review/candidate-verification-20261215.json`. Both public aliases remain on `dpl_EirkaSeS6fxozXobKVKEscbxTNwv`; no candidate promotion occurred.
+- **Remaining H5 gates:** Final-origin email/CAPTCHA/core journeys, controlled test-account cleanup and separate final merge/cutover approval remain pending. A later documentation-only head requires its own CI recheck; the verified application/dependency/environment source remains `8de95ad`. P11 acceptance documentation is committed as `2a05312`; physical iPhone review remains unavailable. No V2 candidate promotion or main merge is claimed.
