@@ -292,7 +292,7 @@ Adopt fail-closed product safeguards: age 18–18.99 remains Maintain-only; Lose
 
 ## V2-ADR-036 - Align release builds and CI on one Node major
 
-**Status:** VERIFIED LOCALLY AND ON HOSTED CANDIDATES 2026-12-15. Source `8de95ad` has five passing PR checks; matching Ready Preview/staged Production use Node 24.x with compiled `staging`/`production` application environments. The staged Production build was not promoted; final public release remains H5.
+**Status:** VERIFIED LOCALLY, ON HOSTED CANDIDATES AND LIVE PRODUCTION 2026-12-15. PR #14 merged as `a04f601` after all five checks passed at approved head `dfbae29`. Ready Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` serves both public aliases on Node 24.x with compiled `production`; Preview uses `staging`. Security CI/CodeQL passed on the merge. The owner subsequently reported all five final production checks passed, completing H5/P12 within the report's evidence limits.
 
 **Decision:** Use Node 24.x for the project engine, root lockfile, .nvmrc and Security CI. Allow provider security patches within that major. Do not let an unbounded package engine advance the deployed major independently of CI and local checks.
 
@@ -303,7 +303,7 @@ Adopt fail-closed product safeguards: age 18–18.99 remains Maintain-only; Lose
 
 ## V2-ADR-037 - Retain existing hosted projects for the initial V2 release
 
-**Status:** ACCEPTED - user-approved 2026-12-12; H4 preparation/configuration and phase publication proceed under the standing user-authorized workflow. Final hosted merge/cutover remains separately approved.
+**Status:** ACCEPTED - user-approved 2026-12-12; separately approved H5 merge/public release applied 2026-12-15 as `a04f601`. Existing resources/accounts retained; final owner acceptance completed H5/P12 on 2026-12-15. Separate hosted staging remains pending.
 
 **Decision:** Retain Supabase `calorie-calculator` (`refqjrqxtgwfgxdbbcgw`) and the existing Vercel project for this release. Treat the shared backend as production, preserving accounts/data. Continue branch/PR previews in that same Vercel project. Defer separate Supabase/Vercel staging projects until after V2 is integrated to main; record the follow-up instead of blocking P12 on provisioning.
 

@@ -1,10 +1,10 @@
 # V2-P12 Existing-Project Release Verification
 
 **Date:** 2026-12-12 (Asia/Manila)
-**Readiness update:** 2026-12-15 - H1-H4 complete within their recorded evidence limits. H3 email flows and Turnstile hostname are owner-confirmed. Local 165 tests/build/audit/security scan passed; all five PR gates passed for source `8de95ad`. Node 24 Preview and a Production candidate passed compiled configuration/header/UI-shell checks; public domains remain on the prior artifact.
-**Status:** BLOCKED - USER ACTION REQUIRED: final H5 merge/public-cutover approval, followed by controlled final-origin journeys. P12 is not DONE; H4 verification documentation is published separately from source preparation.
+**Readiness update:** 2026-12-15 - H1-H4 complete within their recorded limits. Explicit H5 approval received; PR #14 merged as `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4` and V2 is live on Ready Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY`. All five checks passed on approved head `dfbae29`; Security CI/CodeQL passed on main. Both public aliases, production artifact/headers/backend and bounded anonymous responsive checks passed; local main synchronized.
+**Status:** DONE - PRODUCTION ACCEPTED 2026-12-15. The owner reported `All final production checks passed` for the five final public-site checks, completing H5 within the limits below. Documentation-only phase closeout is prepared for publication through the PR workflow. P13/P14 have not begun.
 **Current decision:** V2-ADR-037, user-approved 2026-12-12. Retain existing Supabase and Vercel projects for this V2 release. Separate hosted staging follows after integration to main, not before this release.
-**Authorization:** The user's standing phase commit/push authority and 2026-12-15 instruction to proceed after H3 govern H4 publication/configuration. This report does not authorize main merge, promotion of the redesigned V2 candidate, existing-account removal, data reset or purchases. Final H5 approval remains separate.
+**Authorization:** Standing phase commit/push authority governed H4 publication/configuration and this documentation closeout. The owner answered `Approve H5 merge and production release` on 2026-12-15; the exact approved head was checked and PR #14 merged/released without bypass or direct main push. The owner then reported all five final production checks passed. No existing-account deletion, data reset, purchase or P13 execution is authorized by that acceptance.
 
 ## 1. Retained resources and users
 
@@ -17,9 +17,9 @@
 
 The user reports four accounts: two theirs and two other people. This count/data description is human-reported, not a fresh agent query of personal data. Limited use does not authorize deleting any account or record. Existing credentials remain valid when the website hostname changes; browser sessions may require login again. Failed login should be diagnosed or recovered, not treated as a reason to duplicate signup with the same email.
 
-Accepted P11 code: `dc191c8`; reconciliation: `91e8492`; existing draft PR #14. P11 hosted review passed per user confirmation, except physical iPhone/Safari, unavailable. Exact device/browser/reader names were not supplied. Accepted preview deployment `dpl_9pMcMNuYLwPi5p4VdCDPeHAmZqBG` was Ready with all five checks and HTTP/module/header smoke passed. No merge/public release has occurred in this preparation.
+Accepted P11 code: `dc191c8`; reconciliation: `91e8492`. P11 hosted review passed per user confirmation, except physical iPhone/Safari, unavailable. Exact device/browser/reader names were not supplied. Accepted preview deployment `dpl_9pMcMNuYLwPi5p4VdCDPeHAmZqBG` was Ready with all five checks and HTTP/module/header smoke passed. PR #14 later included preparation `8de95ad` and documentation closeout `dfbae29`; H5 merge/release is recorded below.
 
-Existing public address (unchanged):
+Preserved old public address (now serves the same V2 release):
 
 https://calorie-calculator-gamma-ten.vercel.app/
 
@@ -27,18 +27,18 @@ Existing stable branch preview (unchanged; shares the live backend):
 
 https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
 
-New short project domain, successfully attached/verified on 2026-12-15:
+Canonical public address, live on the reviewed V2 merge on 2026-12-15:
 
 https://caloriecheck.vercel.app/
 
-It currently serves the existing Production artifact, not the reviewed redesigned V2 candidate. Both old/new public roots return HTTP 200 with CSP/HSTS. Do not announce the V2 launch until H5 passes.
+Both public addresses serve Ready Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY`, merge `a04f601`. Owner final production acceptance subsequently completed H5. Public routing/artifact evidence remains distinct from those human-reported signup/recovery/core journeys.
 
 ## 2. Preparation and boundaries
 
 - Reconciled the master spec, ADR-004/005, P12 and operational controls with ADR-037. Historical staging evidence remains historical, not proof of currently separate infrastructure.
 - Approved preferred hostname `caloriecheck.vercel.app` was successfully attached to the existing project and verified on 2026-12-15. Earlier read-only 404 probes were not availability evidence. The old public alias remains attached; no project rename, forced transfer, redirect or purchase occurred.
 - Existing CSP already restricts connections to the retained backend. A second-backend CSP generator/change is no longer required for this release. Do not broaden it or change project URL/keys merely because the frontend hostname changes.
-- Pending package/root-lockfile/.nvmrc/Security CI alignment uses Node 24.x after Vercel selected 26 from the old open-ended engine. Third-party dependency versions are unchanged; hosted Node verification awaits authorized push.
+- Package/root-lockfile/.nvmrc/Security CI alignment uses Node 24.x after Vercel selected 26 from the old open-ended engine. Third-party dependency versions are unchanged; Node 24 verification passed on matching candidates and the live H5 Production artifact.
 - Prepared reviewable `supabase/templates/confirmation.html` and `recovery.html`, retaining native `{{ .ConfirmationURL }}` placeholders. Hosted confirmation/recovery success was owner-confirmed on 2026-12-15; exact deployed HTML/source equality and sender presentation were not independently inspected. Local Auth configuration was not changed.
 - Sender account `support.caloriecheck@gmail.com`, name `Calorie Check Support`, was owner-reported on 2026-12-14. A Password Manager entry was initially mistaken for an App Password; Gmail rejected it with 535. After guidance to use Google's actual App Password feature, the owner confirmed both email flows working on 2026-12-15. No credential received/stored. Gmail remains an accepted low-volume hobby route with no delivery guarantee or paid service.
 - Approved backup destination: `C:\Users\galan\CalorieCheckBackups`, outside the repository. Read-only hosted logical export and isolated local restore passed. Actual archive encryption/test and off-device encrypted copy are owner-confirmed on 2026-12-14, along with C: encryption/recovery-key readiness; no independent agent archive decryption or remote-copy inspection claimed. No password/key or private records were printed or stored in this repository.
@@ -51,7 +51,7 @@ It currently serves the existing Production artifact, not the reviewed redesigne
 | `npm.cmd run check` | 165 tests, 113-module build, 0 dependency vulnerabilities, source/build scan passed for 201 files in the initial preparation run; final existing-project run passed for 204 files |
 | `npm.cmd run test:migrations:local` | 7 migrations replayed in a random disposable database; 11 suites / 211 pgTAP checks passed; temporary database removed |
 | `npm.cmd run test:security:local` | 12 grouped checks passed with two disposable local users; grants/RLS, spoofing, malformed input, replay, deletion/cascade checked; users cleaned up |
-| Read-only existing-backend baseline | All 7 local/remote migration entries match through `20261211090000`; linked schema lint clean; `delete-account` ACTIVE v4 with JWT verification enabled |
+| Historical preparation backend baseline | All 7 local/remote migration entries matched through `20261211090000`; linked schema lint clean; earlier evidence labeled `delete-account` ACTIVE v4/JWT. H5 fresh read-back below supersedes that version label with verified v5 and source equality. |
 
 Ignored evidence: `.vercel/p12-review/check.log`, `migration-replay.log`, `rest-security.log`, `staging-ledger.log`, `staging-lint.log`, `staging-functions.json`; project inventory under `.vercel/p11-review/p12-*.json`. Never commit credentials or raw provider dumps.
 
@@ -134,6 +134,8 @@ Success: both external-recipient delivery flows work with required verification 
 
 ### H4 - Reviewed code, domain and provider configuration
 
+The following readiness/execution/candidate observations are historical pre-merge checkpoints. Current release state is in H5 below; old-artifact, draft-PR and v4 statements here are superseded there.
+
 **Readiness recheck, 2026-12-15:** PR #14 remains draft/open, MERGEABLE/CLEAN at `dc191c8`, with all five existing checks passed; pending P12 changes are not yet in those checks. Final `npm.cmd run check` passed (165 tests, 113-module build, audit 0, 204-file scan), after rerunning outside the sandbox because sandbox child-process spawning was denied. All seven linked migration entries still match; `delete-account` remains ACTIVE v4/JWT verification enabled. No schema/function delta requires application. Vercel project is Vite/Node 24.x; existing public domain verified, protection is `all_except_custom_domains`, and four required public variables are configured for Preview/Production (metadata inspected, values not printed). Current production is Ready `dpl_EirkaSeS6fxozXobKVKEscbxTNwv`, commit `bb863dda0597ffa4cd1da0fe15213da5d19d9b39`; it is the rollback baseline, not the reviewed V2 candidate. Sanitized evidence is ignored under `.vercel/p12-review/*20261215*`.
 
 **H4 execution, 2026-12-15:**
@@ -169,7 +171,7 @@ Agent actions after the preceding gates/review:
 3. DONE: approved free domain attached/verified with old public alias preserved. No rename, force, purchase or V2 candidate promotion.
 4. Auth URL configuration DONE as recorded above; Turnstile hostname addition DONE, OWNER-CONFIRMED 2026-12-15. Old/preview coverage and stable preview remain. Actual CAPTCHA/auth journeys on the final origin remain H5.
 5. DONE: exact function origin union applied and preflights verified; JWT/throttle unchanged. Existing CSP stays narrow to `refqjrqxtgwfgxdbbcgw`; backend keys did not change. Staged Production rebuild/verification passed after the public environment correction; public promotion still requires H5 approval.
-6. Seven migration entries/function v4 already match. No pending migration/function source change requires application; do not redeploy solely for a checklist. Review any new difference separately because it affects live users immediately.
+6. Seven migration entries matched at preparation. H5 fresh read-back verifies live function v5/JWT/source equality; this corrects earlier v4 metadata labels without inferring a cause for the counter difference. No pending migration/function source change requires application; do not redeploy solely for a checklist. Review any new difference separately because it affects live users immediately.
 
 Owner actions: enter any inaccessible dashboard-only values privately, verify available-domain choice and actual email/device flows. No custom domain purchase, paid service or public cutover without the applicable approval.
 
@@ -183,13 +185,50 @@ Owner actions: enter any inaccessible dashboard-only values privately, verify av
 
 Rollback is frontend and backend aware: Vercel Hobby supports the immediately preceding eligible production artifact; it does not revert database writes, migrations, SMTP, secrets or URL settings. Verify a rollback artifact still has the correct retained backend/configuration. Never drop tables or overwrite live data as automatic rollback.
 
+### H5 execution - merge and production verification PASS, 2026-12-15
+
+| Item | Verified outcome |
+| --- | --- |
+| Explicit release approval | Owner answered `Approve H5 merge and production release`; no approval inferred from elapsed time or an earlier provider edit. |
+| Exact source gates | Approved head `dfbae290adbcb9c11f2c54f0d49eff48d461aa74`: all five checks SUCCESS, PR MERGEABLE/CLEAN. Marked ready, then guarded merge with matching head; no bypass. |
+| Merge | PR #14 MERGED at `2026-12-15T07:42:41Z` (15:42:41 Asia/Manila), merge `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4`. |
+| Main synchronization | Local `main` fast-forwarded to `origin/main`; both equal the merge SHA. No direct main push. |
+| Production deployment | Automatic Git build `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY`, READY, target production, source main/merge SHA, Node 24.x. No duplicate manual promotion/deployment. |
+| Domains | `caloriecheck.vercel.app` is canonical; it and preserved `calorie-calculator-gamma-ten.vercel.app` both map to that deployment. Stable branch preview retained. |
+| Public reads | New root, tokenless `/?auth=confirm`, tokenless `/?auth=recovery`, old root: HTTP 200 at the requested URL without Vercel login. These are entry-route checks, not real Auth-token acceptance. |
+| Actual public module | `/assets/app-COagssGQ.js` HTTP 200; compiled application environment `production`, exact retained backend `https://refqjrqxtgwfgxdbbcgw.supabase.co`, valid public-key shape and configured public Turnstile key, no privileged-key prefix found. No values printed. |
+| Security/display | Redesigned navigation/private shell and CSP/HSTS/nosniff/frame denial verified. No CSP broadening or backend switch. |
+| Post-merge gates | [Security CI](https://github.com/Reniel-Relearn/calorie-calculator/actions/runs/49490429560) and [CodeQL](https://github.com/Reniel-Relearn/calorie-calculator/actions/runs/49490429404) SUCCESS on exact main merge. |
+| Backend read-only | All seven migration pairs match; Site URL new root; all ten old redirects plus three exact new entries remain (13); sparse declared pending changes zero. Twenty-one unrelated remote-only settings undeclared; no SMTP/CAPTCHA before/after equality claim. |
+| Live function baseline correction | `delete-account` ACTIVE v5, JWT verification true. Provider `updated_at` is `2026-12-11T12:42:32.179Z`, before H4/merge. Read-only download into ignored isolated workdir found `index.ts` and `handler.js` byte-for-byte equal to reviewed main. Earlier v4 evidence is superseded; no reason for counter difference is inferred. No H5 function redeploy. |
+
+Sanitized ignored evidence: `.vercel/p12-review/h5-public-production-20261215.json` and `h5-backend-state-20261215.json`; live-function download is isolated under `.vercel/p12-h5-function-check`, never over the reviewed root source. No SQL application, account-row query, app-user mutation or hosted destructive suite was used.
+
+**Anonymous real-browser display check:** Chrome 159, fresh contexts at 320/390/768/1280px, landing/login/signup/recovery: 16/16 display states passed, 12/12 Turnstile frames present/unclipped, no page overflow, first-party asset failures or CSP violations. Labels/focus/44px important controls checked; representative captures inspected. Zero Supabase requests and no form submission, credential, email or challenge solving. Cloudflare auxiliary `brunhild.challenges.cloudflare.com` DNS failure/challenge navigation aborts occurred in the runner; successful CAPTCHA completion and clean third-party networking are not claimed. Evidence: ignored `.vercel/p12-review/public-anonymous-ui-20261215/checks.json` and 16 PNGs.
+
+### Final owner checklist - PASSED, OWNER-CONFIRMED 2026-12-15
+
+The owner answered `All final production checks passed` to the five-check final public-site question. This closes H5, including existing-account data, disposable signup/confirmation, onboarding/core flows, recovery/new-password login and disposable deletion/cleanup. The checklist below records the accepted scope, including CAPTCHA, external-recipient delivery and public callbacks without Vercel login. These are human-reported results; the agent did not access a mailbox, submit hosted credentials or inspect account rows. Exact recipient/device names, deployed template-source equality and exhaustive email-client/iPhone coverage are not inferred.
+
+Use the **new public address**, not the protected feature preview:
+
+https://caloriecheck.vercel.app/
+
+1. Log in with an existing account/original password. Confirm its profile, target history and recorded foods remain; log out. Do not recreate or delete it.
+2. Create one disposable account using a previously unused email address you control that is **not a Supabase project-team address**. Both confirmation and recovery must reach this external recipient. Complete Turnstile; inspect sender/subject/body and the confirmation email. Its link must return to the new public address without a Vercel login. Never share passwords or tokenized email links here.
+3. Complete onboarding and test eligible goals, Analyze/serving changes/logging, Today, Week, Settings, historical targets and food-log edit/delete. Confirm private data belong to that disposable account. Use only controlled test data.
+4. Request one reset for that disposable account. Follow its real email link, choose a new password and verify login with it on the new public site. Observe the existing email cap/interval; do not repeatedly resend.
+5. Delete only that disposable account through Settings; confirm its former credentials no longer log in. Keep every pre-existing user/account intact.
+
+**Disposition:** All five checks are owner-accepted; P12 is DONE. Publish this documentation closeout through the existing feature branch/PR workflow, then request authorization for P13. P13/P14 and food expansion have not begun. Later regressions must be reported and investigated; acceptance is not a guarantee against future failures.
+
 ## 5. Deferred staging and release limitations
 
 - After V2 integration to main, review/create separate Supabase/Vercel staging projects and point future test configuration there. This remains PENDING operational work, not a future-version feature or a provisioning blocker for initial P12.
 - Until then, previews and production share user data, schema, Auth/CAPTCHA/email quotas and functions. RLS isolates users; it does not isolate environments. Local suites remain local; real-user tables are not test fixtures.
 - Revisit isolated staging before subsequent high-impact remote schema/security experiments. Food expansion remains after P13/P14 freeze and source gates; this release does not add foods.
 - Physical iPhone/Safari review remains unavailable from P11. Local layout/email-template checks are not real email delivery or exhaustive email-client certification.
-- H2 recovery, H3 owner-confirmed email flows and H4 configuration/source/candidate checks are complete within their evidence limits. Owner performed SMTP/Turnstile changes and controlled account tests. The agent created a staged Production deployment with promotion disabled, but no app-user authenticated write/reset, existing-account deletion, purchase, main merge or redesigned V2 public promotion occurred. H5 final approval and public-origin journeys remain.
+- H2 recovery, H3 email flows, H4 configuration/source/candidate checks and H5 merge/public release/final owner acceptance are complete within their limits. The agent performed no app-user authenticated write/reset, existing-account deletion, purchase, remote SQL application or function redeploy during H5. Final public journeys and owned test-account cleanup are owner-reported; no agent-run hosted credential/CAPTCHA journey is claimed.
 - Reference PDFs and local evidence remain excluded. Docker/local services started earlier remain available; stop them when no local work is needed.
 
 ## 6. Changed-file inventory
@@ -208,4 +247,4 @@ No application UI/calculation, nutrition dataset, SQL migration or function sour
 - [Supabase backups](https://supabase.com/docs/guides/platform/backups) and [CLI recovery](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore): Auth/data/provider recovery exclusions must be deliberate.
 - [Vercel environments](https://vercel.com/docs/deployments/environments), [Node selection](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions), [domains](https://vercel.com/docs/domains/working-with-domains), [Instant Rollback](https://vercel.com/docs/instant-rollback), and [Turnstile hostname format](https://developers.cloudflare.com/turnstile/additional-configuration/hostname-management/).
 
-P12 preparation commit message: `Prepare V2 release on existing hosted projects`. H1 ready, H2/H3 DONE within their evidence limits; P12 remains blocked on remaining H4 provider checks and H5. No P13/P14 work or separate staging provisioning has begun.
+P12 source preparation is committed as `8de95ad` (`Prepare V2 release on existing hosted projects`); pre-merge verification documentation as `dfbae29` (`Record V2 release candidate verification`). PR #14 is merged and V2 is live. Final owner acceptance closes P12 on 2026-12-15; publish this documentation-only closeout through a PR, never direct main push. Next phase is P13 after authorization; no P13/P14 work or separate staging provisioning has begun.
