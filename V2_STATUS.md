@@ -4,9 +4,9 @@
 
 **Current Program:** V2-P12 - Staging Release Verification and Production Deployment
 
-**Current Status:** BLOCKED - USER ACTION REQUIRED: final H5 merge/public-cutover approval, then controlled final-origin journeys. H1-H4 complete within recorded evidence limits. P11 acceptance `2a05312` and P12 preparation `8de95ad` are pushed; source PR checks all five SUCCESS. Node 24 Preview and non-promoted Production candidate passed artifact checks. Provider settings are applied; Turnstile addition is owner-confirmed. Public domains still serve the prior artifact. No main merge or redesigned V2 public promotion. See `V2_P12_RELEASE_VERIFICATION.md`.
-**Active Phase:** V2-P12 - preparation authorized 2026-12-12; external production gates outstanding.
-**Next Phase after P12 acceptance:** V2-P13 - Final Version 2 Audit (not started)
+**Current Status:** V2-P12 DONE - PRODUCTION ACCEPTED 2026-12-15. The owner reported `All final production checks passed` for the five final public-site checks. PR #14 merged as `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4`; V2 is live at `https://caloriecheck.vercel.app/` with the old address retained. All five pre-merge checks, main Security CI/CodeQL, bounded production/backend/anonymous display checks and owner final acceptance pass within their recorded limits. Hosted signed-in/email/CAPTCHA/core/deletion acceptance is human-reported, not an agent-run journey. See `V2_P12_RELEASE_VERIFICATION.md`.
+**Active Phase:** V2-P12 complete; awaiting authorization for V2-P13. Version 2 is not frozen.
+**Next Phase:** V2-P13 - Final Version 2 Audit (not started)
 
 ## Completed Baseline
 
@@ -18,6 +18,7 @@
 - V2-G1 through V2-G3 are complete for staging; the user confirmed the full G3 staging checklist passed on 2026-11-23. Evidence and its attribution are in `V2_G3_STAGING_VERIFICATION.md`.
 
 - V2-P11 DONE: user confirmed all available staging checks passed at `dc191c8` on 2026-12-12. Physical iPhone/Safari unavailable; no device pass claimed.
+- V2-P12 DONE: reviewed release is live; owner confirmed all five final public-site checks passed on 2026-12-15. No physical iPhone pass or exhaustive email-client/device coverage is inferred.
 
 ## V2-G0 Decision
 
@@ -74,16 +75,28 @@ Verified on 2026-11-23:
 
 ## Current Blockers / Human Actions
 
-Follow [V2_P12_RELEASE_VERIFICATION.md](V2_P12_RELEASE_VERIFICATION.md), H1-H5. New Supabase/Vercel projects are not required for this release.
+P12 has no remaining human-action blocker. H1-H5 are complete within the evidence limits in [V2_P12_RELEASE_VERIFICATION.md](V2_P12_RELEASE_VERIFICATION.md). P13 requires the next phase authorization. New Supabase/Vercel projects are not required for this release.
 
 1. **H1 - Gmail sender READY:** `support.caloriecheck@gmail.com`, account/display name `Calorie Check Support`. Account readiness was owner-confirmed on 2026-12-14; actual SMTP entry and functional confirmation/recovery passed owner review on 2026-12-15 under H3. No credential was received/stored by the agent.
 2. **H2 - backup/recovery DONE (2026-12-14):** C: encryption On and Windows recovery key secured per owner; Docker disk files located under C:. Restricted read-only hosted export is under `C:\Users\galan\CalorieCheckBackups\p12-2026-12-14T04-32-52-933Z`. Corrected isolated restore passed all 40 exported table comparisons and 11 suites / 211 pgTAP checks; temporary databases removed. Global default ACL supplement is required alongside scoped schema/data. Owner confirmed actual archive encrypted, archive test passed and off-device encrypted copy saved; passphrase/location not collected or independently tested by agent. Provider settings/keys and cloned Auth login are outside the SQL drill; see the report. Existing hosted/local application records were not modified.
-3. **H3 - email flows DONE, OWNER ACCEPTED (2026-12-15):** Owner explicitly confirmed confirmation and password recovery working after SMTP credential correction and protected-preview callback guidance. This is hosted human acceptance, not an agent-run journey. Preview Vercel authentication remains enabled. Final public-origin flows must work without Vercel login; exact branding/non-team-recipient evidence and controlled test-account cleanup remain H5 checks. Owner entered SMTP credentials privately; none received by agent.
-4. **H4 DONE / H5 final release:** Phase commits are pushed and all five source PR gates passed. `caloriecheck.vercel.app` is attached/verified; old alias preserved. Saved and compiled Production/Preview environments are now verified as `production`/`staging` on Node 24. Function CORS allows exact new/old/preview/local origins and rejects unrelated origins. Auth Site URL uses the new root and all 10 prior callbacks remain plus three exact new entries (13 total); owner confirmed the Turnstile hostname added. Staged Production is Ready without public promotion. Remaining: current documentation-head PR checks, separate H5 merge/public-cutover approval and final public-origin journeys. Existing CSP/backend keys stay unchanged.
+3. **H3 - email flows DONE, OWNER ACCEPTED (2026-12-15):** Owner confirmed confirmation/recovery after private SMTP correction; H5 subsequently accepted the final public-origin email journeys. Hosted acceptance is human-reported, not an agent-run journey. Preview Vercel authentication remains enabled. No credential was received by the agent; exact deployed template-source equality and exhaustive mail-client presentation are not claimed.
+4. **H4/H5 DONE - final owner acceptance received:** PR #14 merged after five checks passed at approved head `dfbae29`. Ready Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` serves merge `a04f601` on both public addresses, Node 24/compiled `production`. Read-only backend checks passed. The owner reported all five final checks passed: existing-account data, disposable signup/confirmation, onboarding/core flows, recovery/new-password login and disposable deletion. This accepts the final checklist including CAPTCHA/public callbacks and owned test-account cleanup; no specific device/recipient identity or agent-hosted journey is inferred.
 5. **Deferred staging:** Separate hosted Supabase/Vercel staging is a post-main-integration follow-up, not a P12 blocker. Current previews share the live backend; destructive/database/security suites remain Docker-only. No real-user tables as test fixtures.
-6. P11/P12 source commits are pushed; verification closeout uses only documentation changes. Explicit allowlists exclude research PDFs/private evidence. H4 provider configuration and staged Production build are recorded; no main merge/push, purchase, remote SQL/function source deployment, hosted reset or existing-user deletion. Local Docker services remain running.
+6. PR #14 merged as `a04f601`; its release evidence and owner acceptance are being published as a documentation-only phase closeout through the existing feature branch/PR workflow. No direct main push. Research PDFs/private evidence remain excluded. The agent performed no H5 remote SQL/function redeployment, app-user mutation, purchase, hosted reset or existing-user deletion.
 
-## V2-P12 Preparation Evidence
+## V2-P12 H5 Release Evidence - 2026-12-15
+
+- Explicit owner H5 approval received. PR #14 marked ready and merged at `2026-12-15T07:42:41Z` after all five required checks passed on exact head `dfbae290adbcb9c11f2c54f0d49eff48d461aa74`. Merge/main: `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4`; no bypass or direct main push.
+- Automatic Ready Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` is source `main`/`a04f601`, Node 24.x. New canonical `https://caloriecheck.vercel.app/` and retained `https://calorie-calculator-gamma-ten.vercel.app/` both resolve to it. No duplicate manual deployment was needed. Security CI and CodeQL passed on that merge.
+- Public root, tokenless confirmation/recovery URLs and old root returned HTTP 200 without Vercel login; `/assets/app-COagssGQ.js` returned 200 with compiled `production`, exact retained backend and expected public configuration. Redesigned navigation/shell, CSP/HSTS/nosniff/frame denial passed. Tokenless URL checks do not prove a real email callback.
+- Anonymous Chrome 159 checks: landing/login/signup/recovery at 320/390/768/1280px, 16/16 display states and 12/12 visible/unclipped Turnstile frames passed; no overflow, first-party failures or CSP violations. No Supabase request, credential, submission or CAPTCHA solve. Cloudflare auxiliary DNS/challenge failures in the runner mean actual verification remains owner acceptance. Evidence: ignored `.vercel/p12-review/public-anonymous-ui-20261215/`.
+- Fresh backend read-back: all seven migration pairs match; Auth Site URL is the new root, all ten old redirects plus three exact new callbacks remain, sparse declared pending changes zero. Twenty-one unrelated remote-only settings were undeclared; no SMTP/CAPTCHA value-equality claim.
+- Baseline correction: fresh live `delete-account` is ACTIVE **v5**, JWT verification enabled; downloaded `index.ts`/`handler.js` are byte-for-byte equal to reviewed main. Provider update timestamp is `2026-12-11T12:42:32.179Z`, before H4/merge. This supersedes earlier P12 v4 labels below; no cause for the counter difference is inferred, and H5 did not redeploy it. Sanitized metadata/source comparisons: ignored `.vercel/p12-review/h5-backend-state-20261215.json`.
+- Artifact/alias evidence: ignored `.vercel/p12-review/h5-public-production-20261215.json`. The owner subsequently answered `All final production checks passed` on 2026-12-15, accepting the five-check final public-site checklist and controlled cleanup. P12 is DONE based on combined agent technical evidence and human-reported journeys. No extra device coverage or exact recipient identity is inferred. P13/P14 have not started.
+
+## V2-P12 Preparation Evidence - Historical H4 Checkpoints
+
+These dated preparation/candidate observations precede the H5 release above. Earlier v4 metadata labels and old public artifact/draft PR statements are superseded by fresh H5 read-back and release evidence.
 
 - Read-only provider inventory: retained CalorieCheck backend ACTIVE_HEALTHY; originally labeled staging, now treated as the shared production backend under ADR-037. All seven local/remote migration entries match through `20261211090000`, linked lint clean; `delete-account` ACTIVE v4/JWT enabled. No provider mutations.
 - P11 preview `dc191c8` Ready at `dpl_9pMcMNuYLwPi5p4VdCDPeHAmZqBG`; all five checks and hosted HTTP/module/header smoke passed before user acceptance. Physical iPhone unavailable; exact manual device/browser/reader names not supplied.
@@ -100,11 +113,11 @@ Follow [V2_P12_RELEASE_VERIFICATION.md](V2_P12_RELEASE_VERIFICATION.md), H1-H5. 
 ## Approved release and catalog order - 2026-12-12
 
 1. P11 hosted/assistive acceptance DONE 2026-12-12; physical iPhone unavailable.
-2. P12: select/verify the shorter main domain, configure Vercel/HTTPS, production Supabase Auth URLs, Turnstile hostname, any explicit application/function origin settings, DNS only for an owned custom domain, and canonical documentation links. Keep the approved preview working, acknowledging its shared backend under ADR-037. Preferred hostname is `caloriecheck.vercel.app` if claimable; no hostname is reserved. Follow P12 gates before provider edits.
+2. P12 DONE: domain/provider configuration, authorized merge/release and owner final public-origin acceptance completed at `https://caloriecheck.vercel.app/`; old address and preview remain. Preview shares the live backend under ADR-037.
 3. P13 final audit, then P14 V2 freeze, each after review/authorization.
 4. Resume `feature/v2-filipino-catalog-expansion` after freeze, synchronize with the release baseline and reconcile F1 source/permission blockers using the FNRI reply and verified source records before F2-F5. Approved target: 60-100 total foods including the existing 11. No unsourced values or automatic expansion.
 
-The exact service checklist and catalog handoff are in `V2_PLAN.md`. The new domain has been assigned; final-origin provider/candidate verification and release approval remain P12 gates. H2 recovery and H3 email flows passed within their recorded scope. Food catalog implementation has not begun; source-matrix review remains a separate post-freeze handoff.
+The exact service checklist and catalog handoff are in `V2_PLAN.md`. The new domain is live on the reviewed V2 merge; H1-H5 passed within their recorded scope, including owner final acceptance. Food catalog implementation has not begun; source-matrix review remains a separate post-freeze handoff.
 
 ## V2-P11 Local Evidence
 
@@ -122,7 +135,7 @@ The exact service checklist and catalog handoff are in `V2_PLAN.md`. The new dom
 - An explicit Today destination tap resets to the current profile-timezone date and refreshes data, including repeated taps. History traversal, profile refresh and other destinations do not request that reset. Keep the upper Today shortcut and historical date controls.
 - Verification: 165 unit/regression tests, 113-module build, npm audit (0 vulnerabilities), and 197-file source/build security scan passed. Full real local auth-to-delete browser journey passed with Today-tab date reset. Its name-only Settings retry wait now requires the completed profile reload before reopening Settings.
 - Isolated real-browser layout fixture (local placeholder iframe, not Cloudflare verification): centered and unclipped at 320/390/768/1280px and a return to 320px. Compact 140px height on narrow containers; flexible 65px height where at least 300px fits. Hosted chore acceptance was subsequently reported passed by the user on 2026-12-11.
-- Pushed commits: `36c8b01` (Turnstile), `5c441ef` (Today) and `be1522d` (P10 acceptance/status). All five PR checks passed; preview `dpl_ADq8XjzUNkNFxo3Fa9ucpoYB531e` Ready with HTTP 200 and both chore changes confirmed in the hosted bundle. User subsequently confirmed both chores passed staging. PR #14 remains draft/open; no merge or production rollout.
+- Pushed commits: `36c8b01` (Turnstile), `5c441ef` (Today) and `be1522d` (P10 acceptance/status). All five PR checks passed; preview `dpl_ADq8XjzUNkNFxo3Fa9ucpoYB531e` Ready with HTTP 200 and both chore changes confirmed in the hosted bundle. User subsequently confirmed both chores passed staging. PR #14 was draft/open at that historical checkpoint; H5 above records the later merge/release.
 
 ## V2-P10 Local Evidence
 
@@ -215,11 +228,11 @@ See `V2_DESIGN_VERIFICATION.md` for mapped artifact/state groups, accepted D1/D5
 9. V2-P10 - **DONE - STAGING PASSED 2026-12-11** (`a6a5bb5`)
 10. Post-P10 Turnstile/Today chores - **DONE - STAGING PASSED 2026-12-11** (`be1522d`)
 11. V2-P11 - **DONE - STAGING ACCEPTED 2026-12-12; IPHONE UNAVAILABLE**
-12. V2-P12 - **BLOCKED - FINAL H5 APPROVAL/JOURNEYS; H1-H4 VERIFIED WITH RECORDED LIMITS**
+12. V2-P12 - **DONE - PRODUCTION ACCEPTED, USER-CONFIRMED 2026-12-15**
 13. V2-P13 through V2-P14 - **NOT STARTED**
 
 ## Next Intended Action
 
-Obtain explicit H5 approval to mark PR #14 ready, verify every check on its current reviewed head, merge and release the redesigned V2 build to `https://caloriecheck.vercel.app/` while retaining the old address and preserving users/data. Recheck exact commit/domain/HTTPS/headers/environment/backend/function versions after cutover. Then complete controlled final public-origin confirmation/recovery/login/core journeys and cleanup only owned release-test accounts. The candidate and provider configuration are ready; no new database project, backup detour or migration is pending. P12 closes only after H5 acceptance. P13/P14 and post-freeze catalog retain their ordered gates.
+Publish this documentation-only P12 acceptance closeout through the existing feature branch/PR workflow under standing phase commit/push authority. Then await authorization for V2-P13: trace the Definition of Done, validate existing scientific/data/security/UI evidence, run required local regression checks, inspect bounded production health and reconcile final limitations. Fix only audit blockers; no new feature, redesign, catalog expansion or provider migration. P14 freeze requires a passing P13 audit and explicit authorization. No new database project, backup detour, migration or function redeploy is pending for P12.
 
 Documentation reconciliation (verified 2026-12-11; committed as `91e8492` on 2026-12-12): all 38 pre-existing repository Markdown documents inspected; current plan/status/roadmap/security handoffs reconciled and historical evidence retained. New P11 evidence is in [V2_P11_ACCESSIBILITY_VERIFICATION.md](V2_P11_ACCESSIBILITY_VERIFICATION.md).
