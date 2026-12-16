@@ -11,6 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
+    "catalog:validate": "node scripts/validate-food-catalog.mjs",
     "test:auth:local": "node tests/integration/auth-local.mjs",
     "test:security:local": "node tests/integration/security-local.mjs",
     "test:security:supplement:local": "node tests/integration/security-supplement-local.mjs",
@@ -26,8 +27,7 @@
     "supabase:db:reset": "supabase db reset",
     "supabase:stop": "supabase stop",
     "supabase:status": "supabase status",
-    "test:p11:local": "node tests/integration/p11-browser-local.mjs",
-    "catalog:validate": "node scripts/validate-food-catalog.mjs"
+    "test:p11:local": "node tests/integration/p11-browser-local.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.117.2"
@@ -36,6 +36,6 @@
     "@axe-core/playwright": "4.14.1",
     "playwright": "1.66.0",
     "supabase": "2.118.0",
-    "vite": "8.3.4"
+    "vite": "8.3.7"
   }
 }
