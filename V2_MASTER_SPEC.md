@@ -1,6 +1,7 @@
 # CalorieCheck Version 2 — Master Product Specification
 
-Status: **READY FOR FREEZE - V2-P13 DONE; V2-P14 NOT STARTED**
+Status: **Version 2 COMPLETE / FROZEN - 2026-12-16; V2-P14 DONE**
+Freeze baseline and limits: [V2_P14_FREEZE.md](V2_P14_FREEZE.md).
 Baseline: Version 1 at commit `ee81f9d` is complete and frozen.  
 Operational plan: [V2_PLAN.md](V2_PLAN.md)  
 Current phase: [V2_STATUS.md](V2_STATUS.md)
@@ -418,7 +419,7 @@ Version 2 is complete only when:
 - The source equations use male/female sex categories and do not provide other coefficients.
 - The 18-year-old branch differs from the 19+ adult equation and requires explicit boundary tests.
 - Pregnancy and breastfeeding targets are excluded.
-- `LOSE` and `GAIN` passed local database and staging verification in G1-G3; the user accepted G3 on 2026-11-23. After P11 acceptance and explicit H5 approval, PR #14 merged as `a04f601` and V2 reached public Production on 2026-12-15. The owner subsequently reported all five final production checks passed, completing P12. Documentation-only PR #42 merged as `63c0d41`; P13 initially passed, then reopened for the expanded security checklist and phone feedback; the owner accepted logo/keyboard staging on 2026-12-16, and explicitly approved hosted application/technical verification passed later that day; the owner reported "Post-migration staging passed" on 2026-12-16; PR #43 then merged as `2832ba4` after all five exact-head gates passed; main Security CI/CodeQL and exact-source production verification passed. P13 is DONE / READY FOR FREEZE; see `V2_P13_CLOSEOUT.md`. P14 freeze has not begun; production acceptance does not imply professional endorsement or clinical validation.
+- `LOSE` and `GAIN` passed local database and staging verification in G1-G3; the user accepted G3 on 2026-11-23. After P11 acceptance and explicit H5 approval, PR #14 merged as `a04f601` and V2 reached public Production on 2026-12-15. The owner subsequently reported all five final production checks passed, completing P12. Documentation-only PR #42 merged as `63c0d41`; P13 initially passed, then reopened for the expanded security checklist and phone feedback; the owner accepted logo/keyboard staging on 2026-12-16, and explicitly approved hosted application/technical verification passed later that day; the owner reported "Post-migration staging passed" on 2026-12-16; PR #43 then merged as `2832ba4` after all five exact-head gates passed; main Security CI/CodeQL and exact-source production verification passed. P13 is DONE / READY FOR FREEZE; see `V2_P13_CLOSEOUT.md`. P14 freeze completed on 2026-12-16; see `V2_P14_FREEZE.md`. Production acceptance does not imply professional endorsement or clinical validation.
 - Licensed-professional review is outstanding and recommended but is not a product-owner release prerequisite. CalorieCheck claims neither clinical validation nor professional endorsement.
 - The app cannot decide which goal is appropriate for a user.
 - The nutrition catalog remains a small curated demo subset.

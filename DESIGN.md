@@ -1,5 +1,7 @@
 # Calorie Calculator — Design Specification
 
+Version 2 COMPLETE / FROZEN on 2026-12-16. The approved implemented UI and recorded verification limits are pinned in [V2_P14_FREEZE.md](V2_P14_FREEZE.md); no further redesign starts automatically.
+
 ## Design Philosophy
 
 The application is MOBILE-FIRST.

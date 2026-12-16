@@ -1,12 +1,12 @@
 # CalorieCheck Version 2 Status
 
-**Current Version:** V2
+**Current Version:** Version 2 COMPLETE / FROZEN (2026-12-16)
 
-**Current Program:** V2-P13 - Final Version 2 Audit
+**Current Program:** V2-P14 - Version 2 Freeze - DONE
 
-**Current Status:** READY FOR FREEZE - V2-P13 DONE, 2026-12-16. Approved hosted remediation, human-reported logo/keyboard and post-migration normal-write acceptance, all five PR #43 gates, authorized merge, main CI and exact-source production verification passed. P14 is NOT STARTED; Version 2 is not frozen. See `V2_P13_CLOSEOUT.md`.
-**Active Phase:** V2-P13 closeout complete. PR #43 merged at `2832ba460034d8d66fcb5b477e69fb9e85abcc8b`; READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` serves both public aliases at that exact source. Local main was fast-forwarded to origin/main. Final documentation publication uses the existing feature branch; its follow-up PR remains separate from the already merged release. Stop before P14.
-**Next Phase:** V2-P14 - Version 2 Freeze (not started; requires explicit approval)
+**Current Status:** FROZEN. Version 2 COMPLETE / FROZEN on 2026-12-16 after approved PR #44 merge and P14 verification. The owner approved freeze documentation publication through the checked PR workflow on 2026-12-16. No tag or further implementation is authorized. See `V2_P14_FREEZE.md`.
+**Active Phase:** None. P14 is complete for the verified release at `e18bb35902b40f7aac7c609939dffe6486c45816`, served by READY Production `dpl_GK5KWrLq7M37cwbh5GU4NiTxh8kd`. The documentation-only freeze publication preserves this runtime baseline; publication identity and merge verification are recorded by its GitHub PR and commit history.
+**Next Phase:** None assigned. Any later maintenance/catalog phase requires a new explicit authorization; no automatic next version.
 
 ## Completed Baseline
 
@@ -76,7 +76,7 @@ Verified on 2026-11-23:
 
 ## Current Blockers / Human Actions
 
-P12 and P13 are complete within their recorded scope. No current P13 technical/human release blocker remains. The owner approved and the agent completed PR #43 merge/production verification and synchronized main on 2026-12-16. Final evidence documentation is published separately for review; its PR is not implicitly approved to merge. P14 requires explicit approval and has not started. No new provider project, SMTP/CAPTCHA reset, backup detour or function redeployment is required. Existing capacity, isolated-staging, iPhone and professional-review limitations remain documented, without invented passes.
+P12, P13 and P14 are complete within their recorded scope. PR #44 merged after explicit approval; production and fresh local checks pass. No current release blocker remains. The owner explicitly approved freeze publication, all PR checks, conditional merge and main synchronization on 2026-12-16. No additional human setup is required for that operation. No additional provider setup, credential sharing, backup exercise, food records or branch switch is required. Frozen limitations and future scope gates remain in `V2_P14_FREEZE.md`.
 
 1. **H1 - Gmail sender READY:** `support.caloriecheck@gmail.com`, account/display name `Calorie Check Support`. Account readiness was owner-confirmed on 2026-12-14; actual SMTP entry and functional confirmation/recovery passed owner review on 2026-12-15 under H3. No credential was received/stored by the agent.
 2. **H2 - backup/recovery DONE (2026-12-14):** C: encryption On and Windows recovery key secured per owner; Docker disk files located under C:. Restricted read-only hosted export is under `C:\Users\galan\CalorieCheckBackups\p12-2026-12-14T04-32-52-933Z`. Corrected isolated restore passed all 40 exported table comparisons and 11 suites / 211 pgTAP checks; temporary databases removed. Global default ACL supplement is required alongside scoped schema/data. Owner confirmed actual archive encrypted, archive test passed and off-device encrypted copy saved; passphrase/location not collected or independently tested by agent. Provider settings/keys and cloned Auth login are outside the SQL drill; see the report. Existing hosted/local application records were not modified.
@@ -126,8 +126,8 @@ These dated preparation/candidate observations precede the H5 release above. Ear
 
 1. P11 hosted/assistive acceptance DONE 2026-12-12; physical iPhone unavailable.
 2. P12 DONE: domain/provider configuration, authorized merge/release and owner final public-origin acceptance completed at `https://caloriecheck.vercel.app/`; old address and preview remain. Preview shares the live backend under ADR-037.
-3. P13 final audit, then P14 V2 freeze, each after review/authorization.
-4. Resume `feature/v2-filipino-catalog-expansion` after freeze, synchronize with the release baseline and reconcile F1 source/permission blockers using the FNRI reply and verified source records before F2-F5. Approved target: 60-100 total foods including the existing 11. No unsourced values or automatic expansion.
+3. P13 final audit and P14 V2 freeze DONE on 2026-12-16; freeze documentation publication was explicitly approved.
+4. Only after separate authorization, resume `feature/v2-filipino-catalog-expansion`, synchronize with the release baseline and reconcile F1 source/permission blockers using the FNRI reply and verified source records before F2-F5. Approved target: 60-100 total foods including the existing 11. No unsourced values or automatic expansion.
 
 The exact service checklist and catalog handoff are in `V2_PLAN.md`. The new domain is live on the reviewed V2 merge; H1-H5 passed within their recorded scope, including owner final acceptance. Food catalog implementation has not begun; source-matrix review remains a separate post-freeze handoff.
 
@@ -242,11 +242,11 @@ See `V2_DESIGN_VERIFICATION.md` for mapped artifact/state groups, accepted D1/D5
 11. V2-P11 - **DONE - STAGING ACCEPTED 2026-12-12; IPHONE UNAVAILABLE**
 12. V2-P12 - **DONE - PRODUCTION ACCEPTED, USER-CONFIRMED 2026-12-15**
 13. V2-P13 - **DONE - READY FOR FREEZE**
-14. V2-P14 - **NOT STARTED**
+14. V2-P14 - **DONE - COMPLETE / FROZEN**
 
 ## Next Intended Action
 
-Review the final P13 documentation-only publication and authorize its merge if accepted. Then separately authorize V2-P14 freeze; do not start it from the P13 approval. Catalog expansion remains after freeze, with source/permission gates. Home-screen shortcut/PWA and separate hosted staging remain separate reviewed scopes. No automatic branch switch to catalog or new provider setup is authorized.
+Stop after the approved freeze publication and main synchronization. No next implementation phase, tag or further work is authorized; the publication PR/commit history records completion without changing the frozen runtime scope.
 
 ## P13 supplemental evidence - 2026-12-15
 
@@ -278,3 +278,7 @@ The owner explicitly approved committing/pushing the reviewed documentation, ver
 P13 closeout passed on 2026-12-16. PR #43 merged as `2832ba460034d8d66fcb5b477e69fb9e85abcc8b` after all five checks passed at `75dd52f` and no unresolved review threads remained. READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` serves both public aliases at that exact main source; post-merge Security CI/CodeQL and read-only production checks passed. The eight-migration hosted schema and owner-reported staging acceptance remain verified within their recorded scope. See [P13 closeout evidence](V2_P13_CLOSEOUT.md). P14 remains NOT STARTED; V2 is READY FOR FREEZE, not frozen.
 
 Earlier pending/authorization-only statements in the dated application notes above describe the sequence at that time; this completion record and `V2_P13_CLOSEOUT.md` control the current state. No new production database or provider change occurred during this closeout.
+
+## V2-P14 COMPLETE / FROZEN - 2026-12-16
+
+Version 2 COMPLETE / FROZEN on 2026-12-16. PR #44 merged as `e18bb35902b40f7aac7c609939dffe6486c45816` after five exact-head checks passed. That exact source is verified on READY Production `dpl_GK5KWrLq7M37cwbh5GU4NiTxh8kd` at both public addresses; main Security CI/CodeQL and fresh local checks pass. V2-P14 is DONE; the owner approved freeze documentation publication through the checked PR workflow on 2026-12-16. No tag or later implementation is authorized. See [freeze record](V2_P14_FREEZE.md). No next implementation phase is assigned. Fresh local check: 165/165 tests, zero failed/skipped; 113-module build; dependency audit zero vulnerabilities; credential-pattern scan 214 tracked/build files. Earlier dated statements that P14 was unstarted are historical. This record and `V2_P14_FREEZE.md` control the current status. No application code, dataset, provider or private data changed.

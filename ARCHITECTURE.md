@@ -2,6 +2,8 @@
 
 ## Version boundaries
 
+Version 2 COMPLETE / FROZEN on 2026-12-16. [Freeze record](V2_P14_FREEZE.md) pins the release source, methodology, dataset and operational limits; future changes require separate authorization.
+
 The Version 1 calculator architecture below is frozen. Implemented Version 2 retains that parser/matcher/converter/calculator separation and adds Vite, modular Auth/profile/log/dashboard/Settings controllers, views and Supabase services. Four same-document destinations use the History API. Browser publishable configuration is public; database grants/RLS and trusted RPCs protect private rows, and privileged account deletion stays in a server Edge Function. Versioned targets and captured food-log snapshots preserve history. The current contracts and phase state are in `V2_MASTER_SPEC.md`, `V2_DATA_CONTRACTS.md` and `V2_STATUS.md`.
 
 ## Architecture Goal

@@ -312,3 +312,13 @@ Adopt fail-closed product safeguards: age 18–18.99 remains Maintain-only; Lose
 **Consequences:** Supersedes the initial-release separate-project clauses in ADR-004/005, master-spec deployment requirements and P12/DoD isolation gate. Docker-only database/security/destructive test suites remain local. Hosted previews are not isolated staging: they share users, RLS policies, Auth/email quotas, functions and schema. Only explicitly controlled disposable-account smoke checks run remotely, never wholesale destructive suites. Require protected backup/recovery handling, reviewed compatible migrations, exact existing backend configuration, provider controls and explicit production cutover approval. Frontend rollback does not revert shared schema or data.
 
 **Follow-up:** Establish separate staging after V2 integration to main, with owner approval and before subsequent high-impact remote schema/security experiments. This is pending operational work, not DONE or a new feature/version. Food expansion remains sequenced after freeze and its source gates. All accounts/data remain unchanged in this documentation decision.
+
+## V2-ADR-038 - Freeze the verified Version 2 scope
+
+**Status:** ACCEPTED - owner authorized P14 on 2026-12-16; documentation-only verification complete; owner approved publication through the checked PR workflow.
+
+**Decision:** Version 2 COMPLETE / FROZEN at verified production/main source `e18bb35902b40f7aac7c609939dffe6486c45816`, following P13 closeout and approved PR #44 merge. Pin methodology `1.0.0`, safety policy `1.0.0`, demo dataset `v1-demo-2026-09-25` (11 foods), snapshot `1.0.0`, eight applied migrations and existing hosted resources. Full evidence/limits/ownership: [V2_P14_FREEZE.md](V2_P14_FREEZE.md).
+
+**Reason:** Establish a reproducible completed scope without turning deferred catalog, installation or infrastructure work into an automatic next phase.
+
+**Consequences:** Preserve V1/V2 behavior and historical snapshots. Require separately reviewed scope for maintenance, sourced food expansion or future features; separate staging remains pending before later high-impact remote work. Retain all security, science, data, provider and device verification limits. The owner separately approved committing/pushing and conditionally merging the freeze documentation after all checks pass. No code change, package release, automatic Version 3, tag or further implementation is authorized.
