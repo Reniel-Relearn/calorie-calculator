@@ -20,13 +20,14 @@
     "security:scan": "node scripts/security-scan.mjs",
     "security:history": "node scripts/security-history-scan.mjs",
     "check:security": "npm audit --audit-level=high && npm run security:scan",
-    "check": "npm run test && npm run build && npm run check:security",
+    "check": "npm run catalog:validate && npm run test && npm run build && npm run check:security",
     "supabase": "supabase",
     "supabase:start": "supabase start",
     "supabase:db:reset": "supabase db reset",
     "supabase:stop": "supabase stop",
     "supabase:status": "supabase status",
-    "test:p11:local": "node tests/integration/p11-browser-local.mjs"
+    "test:p11:local": "node tests/integration/p11-browser-local.mjs",
+    "catalog:validate": "node scripts/validate-food-catalog.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.117.2"

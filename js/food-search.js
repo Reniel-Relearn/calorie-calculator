@@ -1,5 +1,5 @@
 import { foods } from "../data/foods.js";
-import { normalizeInput } from "./input-parser.js";
+import { normalizeSearchPhrase } from "./search-normalization.js";
 import { APP_STATES } from "./state.js";
 
 export const FOOD_MATCH_STATUSES = Object.freeze({
@@ -12,26 +12,6 @@ const PREPARATION_MODIFIERS = Object.freeze({
   boiled: "hard",
   fried: "pan",
 });
-
-function singularizeToken(token) {
-  if (token.length <= 3 || !token.endsWith("s") || token.endsWith("ss")) {
-    return token;
-  }
-
-  if (token.endsWith("ies")) return `${token.slice(0, -3)}y`;
-  if (/(ches|shes|xes|zes|ses)$/.test(token)) return token.slice(0, -2);
-
-  return token.slice(0, -1);
-}
-
-function normalizeSearchPhrase(value) {
-  return normalizeInput(value)
-    .replace(/[.\-]+/g, " ")
-    .split(/\s+/)
-    .filter(Boolean)
-    .map(singularizeToken)
-    .join(" ");
-}
 
 function removePreparation(phrase, preparation) {
   const tokens = phrase.split(" ");
