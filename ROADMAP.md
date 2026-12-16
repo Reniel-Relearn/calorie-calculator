@@ -155,13 +155,13 @@ Pieces and size descriptors are optional. Existing reliable support may remain w
 
 Version 1 is complete and frozen for the validated demo scope. The full core flow works on mobile, tablet, and desktop using the 11-record local demo dataset, including verified mass, food-specific cup, and volume pathways. Prompts 1–12, R1–R2, and refinements 4.1–7.1 established and verified the release.
 
-The frozen release does not include later functionality. The active Version 2 roadmap begins below.
+The frozen release does not include later functionality. The completed/frozen Version 2 roadmap is recorded below.
 
 ---
 
 # Version 2 — Personalized Calorie Tracking
 
-STATUS: CURRENT / IN PROGRESS
+STATUS: Version 2 COMPLETE / FROZEN (2026-12-16)
 
 ## Goal
 
@@ -183,7 +183,7 @@ Committed Version 2 areas:
 - a user-directed mobile interface revision after the complete feature surface exists and before security/release QA
 - mobile-first responsive and accessibility QA
 
-The existing 11-food curated catalog remains the current Version 2 nutrition source and continues to be labeled **Demo nutrition dataset**. A bounded Filipino-first expansion to 60–100 total local records is proposed through V2-F0 to V2-F5 and must pass plan review, source-matrix review, implementation checks, and staging approval. Production-scale nutrition search remains deferred.
+The existing 11-food curated catalog remains the Version 2 nutrition source and continues to be labeled **Demo nutrition dataset**. Production-scale nutrition search is deferred.
 
 The authoritative scope and implementation sequence are maintained in:
 
@@ -192,9 +192,20 @@ The authoritative scope and implementation sequence are maintained in:
 - `V2_STATUS.md`
 - `V2_DECISIONS.md`
 - `V2_RESEARCH.md`
-- `V2_FOOD_CATALOG_PLAN.md`
 
-V2-P9 and V2-S0 Public Exposure Security Hardening are complete and verified on staging. V2-F0 and the V2-F1 source matrix are approved for planning. V2-F1 remains blocked on clarification of PhilFCT reuse permission; no new food records have been added. The interface revision remains blocked at V2-D0 until the catalog program is complete and the user supplies and approves the written design plan, mobile mockups, representative non-happy states, and responsive direction. V2-P10 remains the complete post-design security regression.
+V2-P9 and V2-S0 Public Exposure Security Hardening are complete and verified. V2-D0 closed with explicit visual approval on 2026-11-03; optional behavioral reference research is deferred. V2-G0 approved the adult NASEM directional Lose/Gain starting method and safeguards. G1 through G3 pass local calculation, migration, database/RLS, schema-lint, browser, build, and security verification. The reviewed staging migration is applied, and the G3 staging checklist passed per user confirmation on 2026-11-23. V2-D1 traceability is user-approved and pushed as `5ee3340`. V2-D2 visual foundations passed local/staging user review on 2026-11-23 (`4f9d708`). V2-D3 navigation passed staging per user confirmation on 2026-12-01 (`26e5d7d`). V2-D4 primary flows passed staging per user confirmation on 2026-12-03 (`b77b3a3`). V2-D5 Week/Settings/data controls passed staging per user confirmation on 2026-12-05 (`d9f020d`). V2-D6 final staging passed per user confirmation on 2026-12-11 (`6610cee`). P10 is DONE: approved staging application and technical checks passed, and the user reported hosted staging acceptance on 2026-12-11 (`a6a5bb5`); see `V2_P10_SECURITY_VERIFICATION.md`. Both Turnstile/Today chores passed staging per user confirmation on 2026-12-11 (`be1522d`). P11 is DONE: user-reported staging acceptance on 2026-12-12, with physical iPhone/Safari unavailable. See `V2_P11_ACCESSIBILITY_VERIFICATION.md`.
+
+P12 retains the existing hosted projects under ADR-037. H2 recovery, H3 owner-confirmed email flows and H4 configuration passed within their recorded limits. After final approval, PR #14 merged to `main` as `a04f6011` on 2026-12-15, and READY Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` now serves canonical `https://caloriecheck.vercel.app/` and the retained old public alias. Main Security CI/CodeQL, bounded production configuration/header checks and 16 anonymous UI checks passed. **P12 is DONE following the owner's 2026-12-15 report that all five final production checks passed.** Final public authenticated/email/CAPTCHA/core/deletion acceptance is human-reported, separate from the agent's anonymous checks; see `V2_P12_RELEASE_VERIFICATION.md`. Separate hosted staging remains a pending post-integration follow-up. P13 is DONE / READY FOR FREEZE following the approved PR #43 merge and production verification on 2026-12-16. P14 is DONE; Version 2 COMPLETE / FROZEN. See `V2_P14_FREEZE.md`.
+
+---
+
+## Approved release and catalog sequence (2026-12-12)
+
+P11 acceptance is complete. P12 protected recovery and owner-confirmed email flows passed within their recorded scope. H4 configured Production/Preview application values, the new domain, function origins and exact Auth URLs; all ten earlier callbacks remain (13 total). The correct-widget Turnstile hostname addition is owner-confirmed. The historical H4 source/candidate checks are retained in `V2_P12_RELEASE_VERIFICATION.md`.
+
+After final H5 approval, PR #14 merged on 2026-12-15 at 07:42:41 UTC as `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4`. Main Security CI and CodeQL passed. READY Node 24 Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` compiles `production`, uses the retained backend and serves both public aliases; **`https://caloriecheck.vercel.app/` is now canonical**. Local `main` was fast-forwarded to `origin/main`. Public root/auth-query entries returned HTTP 200 without Vercel login, and 16 anonymous Chrome display/focus/overflow checks passed. Cloudflare auxiliary DNS failures in the runner limit third-party challenge evidence; challenge completion and actual Auth/core/deletion journeys are not proven by this smoke. The owner subsequently answered **"All final production checks passed"** on 2026-12-15, accepting all five final checks and closing H5/P12. This human report covers existing-account preservation, external-recipient signup/confirmation and CAPTCHA, signed-in core flows, password recovery/new-password login, and disposable-account deletion. The documentation closeout is prepared for the phase PR workflow.
+
+PR #42 documentation closeout merged as `63c0d41`. P13 and P14 are DONE; Version 2 COMPLETE / FROZEN on 2026-12-16. See `V2_P14_FREEZE.md`. Resume the separate Filipino catalog branch only after separate authorization, synchronize it with the release baseline, reconcile F1 permission/source evidence, then authorize F2-F5 toward 60-100 total sourced records. Do not expand the catalog between P12 and P13. This is a curated local catalog update, separate from the future live nutrition-search milestone below. See `V2_PLAN.md` for service details and phase gates.
 
 ---
 
@@ -307,7 +318,7 @@ Potential features:
 - calorie target
 - macro target
 
-This historical milestone is preserved for context. Its account, target, history, and daily tracking scope has been deliberately moved into the active Version 2 roadmap and should not be implemented again as a separate Version 5.
+This historical milestone is preserved for context. Its account, target, history, and daily tracking scope has been deliberately moved into the completed Version 2 roadmap and should not be implemented again as a separate Version 5.
 
 ---
 

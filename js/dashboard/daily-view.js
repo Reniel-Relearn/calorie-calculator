@@ -79,7 +79,6 @@ function createLogItem(log, handlers) {
   const calories = document.createElement("p");
   calories.className = "daily-log-item__calories";
   calories.textContent = `${rounded(log.caloriesKcal)} kcal`;
-  calories.setAttribute("aria-label", `${rounded(log.caloriesKcal)} kilocalories`);
 
   const actions = document.createElement("div");
   actions.className = "daily-log-item__actions";
@@ -88,13 +87,13 @@ function createLogItem(log, handlers) {
   edit.type = "button";
   edit.textContent = "Edit";
   edit.setAttribute("aria-label", `Edit ${log.foodNameSnapshot}`);
-  edit.addEventListener("click", () => handlers.onEditLog(log));
+  edit.addEventListener("click", () => handlers.onEditLog(log, edit));
   const remove = document.createElement("button");
   remove.className = "button button--text daily-log-item__delete";
   remove.type = "button";
   remove.textContent = "Delete";
   remove.setAttribute("aria-label", `Delete ${log.foodNameSnapshot}`);
-  remove.addEventListener("click", () => handlers.onDeleteLog(log));
+  remove.addEventListener("click", () => handlers.onDeleteLog(log, remove));
   actions.append(edit, remove);
 
   item.append(details, calories, actions);
@@ -154,6 +153,9 @@ export function createDailyView(handlers) {
   }
 
   function hideStates() {
+    const savedContext = document.getElementById("daily-saved-context");
+    savedContext.hidden = true;
+    savedContext.textContent = "";
     elements.loading.hidden = true;
     elements.error.hidden = true;
     elements.content.hidden = true;
@@ -214,6 +216,14 @@ export function createDailyView(handlers) {
   );
 
   return Object.freeze({
+    focusSavedLog(savedDate) {
+      if (elements.section.closest("[hidden]")) return;
+      const context = document.getElementById("daily-saved-context");
+      context.hidden = !savedDate || savedDate === elements.date.value;
+      context.textContent = context.hidden ? "" : `The saved entry belongs to ${savedDate}. You are viewing ${elements.date.value}; use the date controls to review that entry.`;
+      if (!elements.error.hidden) elements.errorMessage.focus();
+      else if (!elements.content.hidden) elements.listHeading.focus();
+    },
     reset() {
       hideStates();
       elements.section.hidden = true;

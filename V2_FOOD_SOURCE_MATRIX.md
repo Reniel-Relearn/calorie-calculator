@@ -2,13 +2,15 @@
 
 **Phase:** V2-F1 — Candidate Inventory and Source Verification
 
-**Status:** APPROVED FOR PLANNING — SOURCE-USE PERMISSION REQUIRED
+**Status:** POST-FREEZE REVALIDATION REVIEW READY; proposed first-release pool/count and F1 acceptance await owner approval
 
 **Research date:** 2026-11-02
 
+**Planning reconciliation:** 2026-12-16. FNRI's owner-supplied reply allows non-commercial use with citation/attribution; the previous “no permission received” blocker is superseded within that scope. Subsequent authorized F1 revalidation is recorded in [V2_F1_SOURCE_REVALIDATION.md](V2_F1_SOURCE_REVALIDATION.md): indexed official evidence recovered, direct origin access unverified, five original candidates deferred and 76-total first release proposed.
+
 **Implementation authorization:** Not granted; this document contains research candidates only
 
-## 1. Result
+## 1. Original November Result - Preserved Inventory
 
 The proposed catalog contains exactly **80 total records**:
 
@@ -20,9 +22,9 @@ The proposed catalog contains exactly **80 total records**:
 - 15 fruit and vegetable records;
 - 13 breakfast, snack, dessert, and drink records.
 
-All 69 new candidates have a direct DOST-FNRI Philippine Food Composition Table (PhilFCT) record. No nutrition value, preparation equivalence, recipe calculation, or serving weight was generated or inferred.
+The 2026-11-02 research recorded direct DOST-FNRI Philippine Food Composition Table (PhilFCT) matches for all 69 proposed additions. That is dated identity/source research, not a new availability check or proof that 69 production-ready nutrient records have been added. No nutrition value, preparation equivalence, recipe calculation, or serving weight was generated or inferred.
 
-This matrix is not application food data. The user approved its proposed identity, provenance, limitations, and supplemental review table for planning on 2026-11-02. Source-use permission remains required before V2-F2 or V2-F3.
+This matrix is not application food data. The user approved its proposed identity, provenance, limitations, and supplemental review table for planning on 2026-11-02. Before F2/F3, synchronize the branch with frozen main, reconcile exact sources and nutrient availability, and review the updated matrix. All inventory, blocked-food and client-priority table rows below are preserved as the November research snapshot. Any row wording about permission being pending is historical and is superseded by the correspondence update below; other identity, preparation, branded-scope and serving limitations still apply.
 
 ## 2. Source and Reuse Finding
 
@@ -34,7 +36,9 @@ PhilFCT is the strongest direct source for the proposed Filipino-first records:
 
 Free access and printable reports do not by themselves establish permission to redistribute a large local subset in a public software repository. No public PhilFCT reuse license comparable to USDA's CC0 declaration was found during V2-F1.
 
-**Required clarification before new PhilFCT values are committed:** obtain written confirmation from DOST-FNRI that CalorieCheck may reproduce the selected nutrient values and metadata in an attributed, non-medical, open public demo repository and deployment. The official inquiry address shown by PhilFCT is `fqss.nfrdd@fnri.dost.gov.ph`. Do not send credentials, personal data, Supabase values, or other secrets.
+**Correspondence received — reconciled 2026-12-16:** the owner supplied the PhilFCT Team's reply dated 2026-11-04 and confirmed acknowledging it. The reply permits use of information available on the website for non-commercial purposes with proper citation/attribution, supplies a recommended citation, reports website downtime, and states that formal licensing agreements are unavailable at that time. No repeat acknowledgement email is required. The complete citation and scope boundaries are recorded in [V2_FOOD_CATALOG_PLAN.md](V2_FOOD_CATALOG_PLAN.md).
+
+Do not treat that reply as commercial-use permission, a blanket open-data license, a preparation match or nutrient-value verification. Keep source attribution/access dates for each retained record, verify actual availability and original evidence, and obtain separate review for use outside the confirmed scope. The authorized follow-up attempted direct origin access and rechecked indexed official evidence; see the F1 report for access limits and per-candidate findings. Keep private correspondence headers and personal details out of public commits.
 
 USDA FoodData Central remains an approved fallback because its [official API guide](https://fdc.nal.usda.gov/api-guide/) publishes its data under CC0 1.0 and requests source attribution. Its [data documentation](https://fdc.nal.usda.gov/data-documentation/) distinguishes Foundation Foods, FNDDS, SR Legacy, and branded data. No new USDA fallback was selected because every proposed new identity has a closer direct PhilFCT match; USDA may replace a candidate only after an exact preparation-level review.
 
@@ -256,7 +260,7 @@ On 2026-11-02, the user approved for planning:
 5. keeping popular unsourced dishes blocked rather than approximating them;
 6. the supplemental client-priority table as a source-and-scope review queue, without approving branded or restaurant application records.
 
-The remaining blocker is DOST-FNRI reuse clarification before PhilFCT nutrient values are committed, or a later decision to replace affected candidates with separately verified permissively licensed authoritative sources. No V2-F2 architecture change and no V2-F3 food record may begin until the source-use question is resolved.
+**Current next gate:** Review the new F1 report, proposed 76-total first pool, five deferrals, Lakatan addition and evidence limits. The frozen-main merge is prepared but not committed. Approve the reconciled matrix/count before F2 or food records. The original rows below remain historical research, not automatically eligible implementation records.
 
 ## 11. Client-Priority Foods Added for Source-Matrix Review
 
@@ -288,4 +292,22 @@ Before any supplemental candidate becomes application data:
 3. Obtain the exact product variant, package size, market, and clear current nutrition-label photographs for every approved packaged-food candidate.
 4. Keep restaurant, packaged, generic, and preparation-specific foods separate; do not substitute a foreign-market product or a related generic food.
 5. Keep direct household descriptions such as a quarter tail section as user context only unless a food-specific edible-weight conversion is sourced.
-6. Preserve the existing DOST-FNRI permission blocker for PhilFCT-derived records, including Banana Lakatan.
+6. Apply the received non-commercial attribution permission to PhilFCT-derived candidates, including Banana Lakatan, while retaining the separate evidence/identity/serving review gates. Historical permission wording in the preserved table is not a current instruction to resend the inquiry.
+
+## 12. Post-Freeze Revalidation Checklist
+
+- [x] Preserve the 80-record proposed inventory, blocked-food list and every client-priority row; add no application records.
+- [x] Record FNRI's owner-provided response and its non-commercial attribution boundary; acknowledgement is already complete.
+- [ ] Finalize synchronization: merge prepared, all conflicts resolved and runtime matches frozen main; merge commit requires separate authorization.
+- [x] Audit every proposed addition; record indexed official source facts/access limits and explicitly defer unsupported rows in V2_F1_SOURCE_REVALIDATION.md. No direct-origin/PDF-download success claimed.
+- [x] Reconcile every client request; retain generic/branded gaps and unsupported household descriptions; propose exact Lakatan only, with approval pending.
+- [ ] Review any changes to the proposed count/identities; remain within 60–100 total foods unless separately authorized.
+- [ ] Review/approve the reconciled matrix before F2 or adding food records.
+
+Permission reconciliation and the F1 evidence review are complete locally; owner source/count acceptance, Git publication and implementation are not. Later domain, request-intake and community-contribution work is tracked in [V2_FOOD_CATALOG_PLAN.md](V2_FOOD_CATALOG_PLAN.md) and [V2_STATUS.md](V2_STATUS.md).
+
+## 13. Current Revalidation Decision - 2026-12-16
+
+Read [V2_F1_SOURCE_REVALIDATION.md](V2_F1_SOURCE_REVALIDATION.md) before approving implementation. It supersedes old row eligibility/permission/preparation claims where identified, while preserving every original row. Proposed first release: **76 total = 11 existing + 64 original candidates + Banana Lakatan**. Defer G132, D074, F215, F245 and F257 for the documented evidence/preparation gaps. This is a proposed inventory revision, not an approved count or application data change. Five partial-nutrient additions remain in the proposed first pool; unavailable values stay null.
+
+The broad-query rule in section 8 is a review risk list, not permission to remove the existing exact generic Banana match or silently change the matcher. Existing exact-before-token precedence and qualified cultivar/preparation searches remain the F2/F4 contract. Owner matrix/count approval precedes F2, and no new records are added until a separately reviewed F3 batch.

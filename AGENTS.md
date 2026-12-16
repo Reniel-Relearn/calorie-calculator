@@ -26,11 +26,11 @@ Use UI_REFERENCE_PROMPT.md only for understanding how the approved visual refere
 
 ## Current Scope
 
-CURRENT VERSION: Version 2
+CURRENT VERSION: Version 2 COMPLETE / FROZEN (2026-12-16)
 
-Version 1 is complete and frozen. Version 2 is the active roadmap and must extend the frozen Version 1 baseline.
+Version 1 and Version 2 are complete and frozen within their recorded scopes. Read V2_P14_FREEZE.md for the verified release and deferred work. No later version starts automatically.
 
-Implement only the active Version 2 phase authorized through `V2_STATUS.md` and `V2_PLAN.md`. Do not implement later phases or post-Version-2 features early.
+No implementation phase is currently assigned. Implement only explicitly authorized maintenance or a separately approved post-freeze phase recorded in `V2_STATUS.md` and its applicable plan. Do not start catalog expansion, provider setup or a later version automatically.
 
 ## Primary User
 

@@ -495,3 +495,7 @@ The release matrix passed in Google Chrome and Microsoft Edge. Firefox, Safari, 
 ## Consequence
 
 Version 1 is complete and frozen for its validated demo scope. Changes beyond release documentation or clearly justified maintenance require a new approved scope and must not silently expand Version 1.
+
+## Version 2 release boundary
+
+Version 2 COMPLETE / FROZEN on 2026-12-16 is recorded in [V2-ADR-038](V2_DECISIONS.md#v2-adr-038---freeze-the-verified-version-2-scope) and [V2_P14_FREEZE.md](V2_P14_FREEZE.md). Version 1 decisions above remain historical and unchanged. No next implementation phase or automatic later version is assigned.

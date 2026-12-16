@@ -26,8 +26,10 @@ export function createAuthController({
   let privateApp = null;
   let recoveryMode = false;
   let unsubscribe = null;
+  let lifecycle = 0;
 
   function clearPrivateState() {
+    lifecycle += 1;
     currentSession = null;
     currentUserId = null;
     recoveryMode = false;
@@ -125,9 +127,11 @@ export function createAuthController({
     if (pendingOperation) return null;
     pendingOperation = operation;
     ui.setBusy(operation, true);
+    const token = lifecycle;
 
     try {
-      return await action();
+      const result = await action();
+      return token === lifecycle ? result : null;
     } finally {
       ui.setBusy(operation, false);
       pendingOperation = null;

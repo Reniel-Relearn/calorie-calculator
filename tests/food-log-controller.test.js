@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculateFoodInput } from "../js/app.js";
+import { calculateFoodInput, createApplicationController } from "../js/app.js";
 import { createFoodLogController } from "../js/logs/food-log-controller.js";
 
 function resultFor(input = "100g banana") {
@@ -126,4 +126,71 @@ test("an expired session fails safely and keeps the result retryable", async () 
 
   assert.equal(calls, 2);
   assert.match(view.errors[0], /session has ended/i);
+});
+
+test("confirmed save prepares another analysis; failure preserves the result", async () => {
+  let writes = 0;
+  let request = 0;
+  const states = [];
+  const resets = [];
+  const receipts = [];
+  const ui = new Proxy({
+    showState: state => states.push(state),
+    reset: options => resets.push(options),
+    showFoodLogSuccess: (message, options) => receipts.push({message, options}),
+  }, {get: (target, key) => target[key] ?? (() => {})});
+  const logs = createFoodLogController({
+    view: ui, createRequestId: () => `71000000-0000-0000-0000-${String(++request).padStart(12,'0')}`,
+    service: {async create(command) {
+      writes++;
+      return writes === 1 ? {ok:false,code:'LOG_SAVE_FAILED'} : {ok:true,log:{id:command.requestId}};
+    }},
+  });
+  const app = createApplicationController(ui, undefined, {foodLogController:logs});
+  logs.activate({timezoneName:'Asia/Manila'});
+  app.analyze('100g banana');
+  const before = resets.length;
+  await app.addCurrentResultToLog();
+  assert.equal(resets.length, before, 'failed save must not reset');
+  await app.addCurrentResultToLog();
+  assert.equal(states.at(-1),'IDLE');
+  assert.equal(resets.at(-1).clearSearch,true);
+  assert.equal(receipts.at(-1).options.ready,true);
+  await app.addCurrentResultToLog();
+  assert.equal(writes,2,'empty calculator cannot write twice');
+  app.analyze('100g banana');
+  await app.addCurrentResultToLog();
+  assert.equal(writes,3,'next food requires a new explicit save');
+  assert.equal(request,2,'retry reuses the first request, next food gets a new one');
+});
+
+test("a late save cannot update UI or publish data after owner reset", async () => {
+  let finish;
+  const {controller,view,saved} = createController({create:()=>new Promise(resolve=>{finish=resolve;})});
+  controller.setResult(resultFor());
+  const pending=controller.save();
+  controller.reset();
+  finish({ok:true,log:{id:'old-owner'}});
+  assert.equal(await pending,undefined);
+  assert.equal(saved.length,0);
+  assert.equal(view.successes.length,0);
+});
+
+test("a late successful save does not discard a newer unsaved analysis", async () => {
+  let finish;
+  const resets=[];
+  const receipts=[];
+  const ui=new Proxy({reset:()=>resets.push(true),showFoodLogSuccess:(message,options)=>receipts.push(options)},
+    {get:(target,key)=>target[key] ?? (()=>{})});
+  const logs=createFoodLogController({view:ui,service:{create:()=>new Promise(resolve=>{finish=resolve;})}});
+  logs.activate({timezoneName:'Asia/Manila'});
+  const app=createApplicationController(ui,undefined,{foodLogController:logs});
+  app.analyze('100g banana');
+  const pending=app.addCurrentResultToLog();
+  app.analyze('150g cooked white rice');
+  const count=resets.length;
+  finish({ok:true,log:{id:'saved-banana'}});
+  await pending;
+  assert.equal(resets.length,count);
+  assert.deepEqual(receipts.at(-1),{saved:false,ready:false});
 });
