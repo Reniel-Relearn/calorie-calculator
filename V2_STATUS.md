@@ -4,8 +4,8 @@
 
 **Current Program:** V2-P13 - Final Version 2 Audit
 
-**Current Status:** IN PROGRESS - AUTHORIZED PR / PRODUCTION CLOSEOUT. P13 remains open. The approved eighth migration `20261215090000` was applied on 2026-12-16 after zero-violation compatibility checks and an exact single-migration dry run. All six constraints are validated, eight migration pairs match and technical read-back passes. The owner reported "Post-migration staging passed" on 2026-12-16 for the requested normal save/edit/delete checklist. The owner confirmed "Logo and keyboard staging passed" on 2026-12-16; this is human-reported acceptance of the requested preview checks, not an agent-run phone test. P14 remains NOT STARTED. See `SECURITY_AUDIT.md` and `SECURITY_TEST_REPORT.md`.
-**Active Phase:** V2-P13 supplemental security and phone-feedback closeout. The public frontend remains `63c0d41`; candidate code, tests, asset and documentation are approved for separate security/UI commits and branch-preview publication on 2026-12-15. Commits `02e2a38` (security) and `449c6f5` (UI) were pushed; draft PR #43 has five passing exact-head checks. Stable Preview was verified READY at `449c6f5`. Owner staging acceptance was received 2026-12-16. Hosted application of only `20261215090000` was separately approved and completed 2026-12-16. PR #43 remains OPEN/DRAFT/unmerged at `449c6f5`; the owner approved documentation publication, exact-head PR checks, merge if all gates pass, production verification and main synchronization on 2026-12-16. P14 remains excluded.
+**Current Status:** READY FOR FREEZE - V2-P13 DONE, 2026-12-16. Approved hosted remediation, human-reported logo/keyboard and post-migration normal-write acceptance, all five PR #43 gates, authorized merge, main CI and exact-source production verification passed. P14 is NOT STARTED; Version 2 is not frozen. See `V2_P13_CLOSEOUT.md`.
+**Active Phase:** V2-P13 closeout complete. PR #43 merged at `2832ba460034d8d66fcb5b477e69fb9e85abcc8b`; READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` serves both public aliases at that exact source. Local main was fast-forwarded to origin/main. Final documentation publication uses the existing feature branch; its follow-up PR remains separate from the already merged release. Stop before P14.
 **Next Phase:** V2-P14 - Version 2 Freeze (not started; requires explicit approval)
 
 ## Completed Baseline
@@ -19,7 +19,7 @@
 
 - V2-P11 DONE: user confirmed all available staging checks passed at `dc191c8` on 2026-12-12. Physical iPhone/Safari unavailable; no device pass claimed.
 - V2-P12 DONE: reviewed release is live; owner confirmed all five final public-site checks passed on 2026-12-15. No physical iPhone pass or exhaustive email-client/device coverage is inferred.
-- V2-P13 initial audit passed 2026-12-15, then REOPENED for the expanded security checklist and phone feedback. Historical checks remain evidence, not unconditional acceptance of the current candidate.
+- V2-P13 initial audit passed 2026-12-15, reopened for supplemental security/phone feedback, then completed after approved remediation, staging acceptance and PR #43 production closeout on 2026-12-16. See `V2_P13_CLOSEOUT.md`.
 
 ## V2-G0 Decision
 
@@ -76,7 +76,7 @@ Verified on 2026-11-23:
 
 ## Current Blockers / Human Actions
 
-P12 is complete; P13 is reopened. The reviewed security migration was explicitly approved and applied on 2026-12-16 after its compatibility and dry-run gates passed. No further application approval is needed for this completed operation. The owner reported "Post-migration staging passed" on 2026-12-16 for the requested legitimate signed-in save/edit/delete of only a newly added test food using the stable preview. This closes that human review gate; it is not an agent-run signed-in test. The owner approved documentation publication, exact-head checks, conditional merge, production verification and main synchronization on 2026-12-16; execution is in progress. P14 is excluded. No credentials should be shared and no production adversarial suite should be run. The owner reported logo/keyboard staging PASS on 2026-12-16, closing the requested phone-review gate (previously identified device/browser: Realme C12 / Bing Android; no exact browser version or independent device execution is inferred). No new Supabase project, SMTP/CAPTCHA reset, backup detour or delete-account redeploy is required. Completed P12 gates below remain historical evidence.
+P12 and P13 are complete within their recorded scope. No current P13 technical/human release blocker remains. The owner approved and the agent completed PR #43 merge/production verification and synchronized main on 2026-12-16. Final evidence documentation is published separately for review; its PR is not implicitly approved to merge. P14 requires explicit approval and has not started. No new provider project, SMTP/CAPTCHA reset, backup detour or function redeployment is required. Existing capacity, isolated-staging, iPhone and professional-review limitations remain documented, without invented passes.
 
 1. **H1 - Gmail sender READY:** `support.caloriecheck@gmail.com`, account/display name `Calorie Check Support`. Account readiness was owner-confirmed on 2026-12-14; actual SMTP entry and functional confirmation/recovery passed owner review on 2026-12-15 under H3. No credential was received/stored by the agent.
 2. **H2 - backup/recovery DONE (2026-12-14):** C: encryption On and Windows recovery key secured per owner; Docker disk files located under C:. Restricted read-only hosted export is under `C:\Users\galan\CalorieCheckBackups\p12-2026-12-14T04-32-52-933Z`. Corrected isolated restore passed all 40 exported table comparisons and 11 suites / 211 pgTAP checks; temporary databases removed. Global default ACL supplement is required alongside scoped schema/data. Owner confirmed actual archive encrypted, archive test passed and off-device encrypted copy saved; passphrase/location not collected or independently tested by agent. Provider settings/keys and cloned Auth login are outside the SQL drill; see the report. Existing hosted/local application records were not modified.
@@ -241,12 +241,12 @@ See `V2_DESIGN_VERIFICATION.md` for mapped artifact/state groups, accepted D1/D5
 10. Post-P10 Turnstile/Today chores - **DONE - STAGING PASSED 2026-12-11** (`be1522d`)
 11. V2-P11 - **DONE - STAGING ACCEPTED 2026-12-12; IPHONE UNAVAILABLE**
 12. V2-P12 - **DONE - PRODUCTION ACCEPTED, USER-CONFIRMED 2026-12-15**
-13. V2-P13 - **IN PROGRESS - AUTHORIZED PR / PRODUCTION CLOSEOUT**
+13. V2-P13 - **DONE - READY FOR FREEZE**
 14. V2-P14 - **NOT STARTED**
 
 ## Next Intended Action
 
-Branch-preview publication and owner logo/keyboard staging acceptance are complete. Approved migration application and technical verification are complete. The owner reported "Post-migration staging passed" on 2026-12-16, accepting the requested normal food save/edit/delete checklist. Publish the reviewed acceptance documentation, verify every exact-head PR #43 gate, merge only if all gates pass, verify production and synchronize main under the 2026-12-16 closeout approval. Stop before P14; no freeze is authorized. Catalog expansion remains after freeze; a home-screen shortcut/PWA is separately scoped, not silently added. Separate hosted staging remains the approved operational follow-up. Published commits: `02e2a38` (`Harden persisted V2 payload validation and security audit coverage`) and `449c6f5` (`Add supplied brand logo and preserve keyboard-free log feedback`).
+Review the final P13 documentation-only publication and authorize its merge if accepted. Then separately authorize V2-P14 freeze; do not start it from the P13 approval. Catalog expansion remains after freeze, with source/permission gates. Home-screen shortcut/PWA and separate hosted staging remain separate reviewed scopes. No automatic branch switch to catalog or new provider setup is authorized.
 
 ## P13 supplemental evidence - 2026-12-15
 
@@ -254,7 +254,7 @@ Branch-preview publication and owner logo/keyboard staging acceptance are comple
 - Existing direct API suite: twelve groups passed; supplemental suite: seven groups passed, including bounded concurrency, owner collision, fake role metadata and hardened RPC inputs. Disposable users cleaned.
 - History scan: 847 reachable text blobs, four nontext blobs excluded, no pattern findings; six public sensitive-path GETs all 404. Baseline 165 Node tests/build/dependency audit passed; no dependency upgrade.
 - Supplied logo moved unchanged to `assets/brand/caloriecheck-logo.png`. Successful logging resets the query and focuses View today's log instead of requesting input focus. Chrome final UI journey passed sixty checkpoints / 1,080 layouts / eighteen keyboard groups; owner-reported logo/keyboard staging acceptance received 2026-12-16. Earlier four-engine evidence is retained as baseline, not relabeled a retest of these later edits.
-- New constraints were initially verified locally, then explicitly approved and applied to the shared hosted backend on 2026-12-16. All eight ledger pairs match; six constraints are validated. S13-01/02 technical remediation is complete; owner post-migration normal-write acceptance was received on 2026-12-16; PR/production closeout remains open. Logo/keyboard staging acceptance is complete.
+- New constraints were initially verified locally, then explicitly approved and applied to the shared hosted backend on 2026-12-16. All eight ledger pairs match; six constraints are validated. S13-01/02 technical remediation is complete; owner post-migration normal-write acceptance was received on 2026-12-16; PR/production closeout subsequently passed. Logo/keyboard staging acceptance is complete.
 - Final candidate: 165/165 Node tests, 113-module build, npm audit zero vulnerabilities, source/build scan 213 paths; 43 Markdown files / 128 local links / zero missing and whitespace check pass. Final Chrome includes 72 axe scans with zero violations. Owner authorized separate security/UI commits and branch-preview publication, then only the reviewed hosted SQL migration. Production frontend closeout was subsequently approved on 2026-12-16, conditional on all PR gates passing. P14 remains excluded. Two pre-existing reference PDFs remain excluded.
 
 ## Hosted security application - 2026-12-16
@@ -272,3 +272,9 @@ Documentation reconciliation (verified 2026-12-11; committed as `91e8492` on 202
 ## P13 closeout authorization - 2026-12-16
 
 The owner explicitly approved committing/pushing the reviewed documentation, verifying every PR #43 check at the new head, merging only if all gates pass, verifying production and synchronizing main. This supersedes the earlier migration-only prohibition on merging PR #43. Execution remains pending at this record; do not declare P13 DONE until production verification passes. Stop before V2-P14; no freeze, catalog expansion, new staging project or PWA is authorized.
+
+## P13 production closeout COMPLETE - 2026-12-16
+
+P13 closeout passed on 2026-12-16. PR #43 merged as `2832ba460034d8d66fcb5b477e69fb9e85abcc8b` after all five checks passed at `75dd52f` and no unresolved review threads remained. READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` serves both public aliases at that exact main source; post-merge Security CI/CodeQL and read-only production checks passed. The eight-migration hosted schema and owner-reported staging acceptance remain verified within their recorded scope. See [P13 closeout evidence](V2_P13_CLOSEOUT.md). P14 remains NOT STARTED; V2 is READY FOR FREEZE, not frozen.
+
+Earlier pending/authorization-only statements in the dated application notes above describe the sequence at that time; this completion record and `V2_P13_CLOSEOUT.md` control the current state. No new production database or provider change occurred during this closeout.
