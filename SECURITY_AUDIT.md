@@ -2,7 +2,7 @@
 
 ## A. Executive summary
 
-**Verdict: CONDITIONAL PASS — technical remediation is verified locally and on the shared hosted backend; the owner reported post-migration normal-write PASS on 2026-12-16; PR/production closeout remains pending.** The owner explicitly approved migration `20261215090000`, which was applied and read back on 2026-12-16 after compatibility/dry-run gates passed. The public frontend remains `63c0d41`; Preview is `449c6f5`. PR #43 remains OPEN/DRAFT/unmerged. P14 is not started.
+**Verdict: PASS — security release criteria verified within the audited scope.** Approved hosted remediation and owner-reported logo/keyboard and post-migration normal-write acceptance were followed by the authorized PR #43 closeout on 2026-12-16. All five checks passed at `75dd52f`; merge `2832ba4` is served by READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` on both public aliases. Main Security CI/CodeQL and read-only production checks pass. See [closeout evidence](V2_P13_CLOSEOUT.md). P14 remains NOT STARTED. This verdict does not remove the category-specific verification limits below.
 
 The earlier P13 audit supplied substantial evidence, but the expanded checklist found two additional server-side validation weaknesses. PostgreSQL special numeric/date values could bypass ordinary positive-value checks, and target JSON metadata had no aggregate size limit. Local rollback probes reproduced both. Additive constraints now reject these cases without changing formulas, normal serving limits, grants, ownership or missing-nutrient semantics. Fresh clean replay passes eight migrations and twelve suites / 234 pgTAP checks.
 
@@ -68,9 +68,9 @@ These labels apply only to the stated evidence and component. A category marked 
 - New additive migration and [finite-input pgTAP suite](supabase/tests/database/finite_payloads.test.sql): database validation and atomic rollback regressions.
 - [Local supplemental API suite](tests/integration/security-supplement-local.mjs): concurrent onboarding/log/settings/throttle and forged-metadata privilege tests; explicit localhost guard and disposable cleanup.
 - [History scanner](scripts/security-history-scan.mjs) and `package.json`: reproducible masked read-only reachable-history audit and local test commands; no dependency changes.
-- `SECURITY.md`, this report, [test report](SECURITY_TEST_REPORT.md), `TESTING.md`, `V2_DATA_CONTRACTS.md`, operational trackers and prior P13 report: scope/evidence/pending deployment/limitations reconciled.
+- `SECURITY.md`, this report, [test report](SECURITY_TEST_REPORT.md), `TESTING.md`, `V2_DATA_CONTRACTS.md`, operational trackers and prior P13 report: scope/evidence/release/limitations reconciled.
 - `index.html`, `css/main.css`, `js/ui.js`, existing local browser assertion and the supplied brand asset: separately authorized UI fixes, not represented as security remediation.
-- Earlier P13 documentation is preserved in the reviewed candidate. Unsafe reference PDFs and ignored credentials/captures remain excluded. The owner authorized branch/Preview publication, then explicitly authorized and completed application of only `20261215090000`. No production frontend merge/deployment is authorized.
+- Earlier P13 documentation is preserved as dated evidence. Unsafe reference PDFs and ignored credentials/captures remain excluded. The owner authorized branch/Preview publication, application of only `20261215090000`, and then PR #43 production closeout; each completed within its approved scope. P14 remains unapproved and unstarted.
 
 ## F. Test results
 
@@ -84,7 +84,7 @@ Clean replay and preserved local suites now pass 234/234 in twelve files. Existi
 2. **Hosted migration COMPLETE, 2026-12-16:** the owner explicitly approved preflight, dry run and application of only `20261215090000`. Zero compatibility violations; dry run listed only that file; source equality/hash guard passed. Applied using `db push --linked --skip-vault --yes` without roles/seeds/config changes. No data repair, clamp or history rewrite occurred.
 3. **Technical verification COMPLETE:** eight ledger pairs match; all six constraint names/definitions are present and validated; aggregate row counts and RLS/grant/policy/RPC fingerprints are unchanged. `delete-account` stays ACTIVE v5 with JWT enabled and its reviewed archive unchanged. Public root/module and anonymous Auth health returned 200. This is not a signed-in user journey or byte-for-byte row-content comparison.
 4. **Owner normal-write smoke COMPLETE, human-reported 2026-12-16:** the owner replied "Post-migration staging passed" to the requested stable-preview checklist: add an ordinary test food, use View today's log, edit only that new entry, delete it and confirm refreshed totals. This accepts the bounded normal-write journey; it is not an agent-run authenticated test or an adversarial hosted test. No credentials were collected.
-5. **PR/production closeout:** PR #43 remains OPEN/DRAFT/unmerged, as instructed. The owner reported post-migration staging PASS on 2026-12-16. Review the reconciled evidence and separately authorize documentation publication and the desired PR/production action. Do not infer permission to merge from migration approval. P14 freeze, food expansion and PWA remain separate phases/scopes.
+5. **PR/production closeout COMPLETE, 2026-12-16:** the owner explicitly approved documentation publication, all exact-head PR checks, conditional merge, production verification and main synchronization. PR #43 merged without admin bypass after all five gates passed and no unresolved review threads remained. Main checks and exact-source public deployment checks passed. Final evidence is recorded in [V2_P13_CLOSEOUT.md](V2_P13_CLOSEOUT.md); P14 freeze, food expansion and PWA remain separate scopes.
 
 ### Hosted application evidence — 2026-12-16
 
@@ -113,4 +113,4 @@ No credential rotation is currently indicated by a confirmed exposure in this au
 
 ## H. Production readiness verdict
 
-**CONDITIONAL PASS — S13-01/02 are technically remediated and verified on the shared hosted schema.** Human logo/keyboard staging review passed; the owner reported post-migration normal-write PASS on 2026-12-16. Separately approved PR/production closeout remains pending. PR #43 has not been merged. No confirmed cross-user access or critical/high finding was established in this scope. Finite free-plan capacity, incomplete provider-internal visibility and bounded automated coverage remain explicit limitations.
+**PASS — security release criteria verified within the audited scope.** S13-01/02 are remediated on the shared hosted schema. Human logo/keyboard and post-migration normal-write review passed; approved PR #43 merge, main checks and production verification completed. No confirmed cross-user access or critical/high finding was established in this scope. Finite free-plan capacity, incomplete provider-internal visibility and bounded automated coverage remain explicit limitations. The NEEDS VERIFICATION category labels retain those specific limits; no hostile production test or exhaustive certification is implied.
