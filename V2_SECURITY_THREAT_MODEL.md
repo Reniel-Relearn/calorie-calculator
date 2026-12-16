@@ -46,9 +46,9 @@ No custom endpoint accepts a caller-supplied owner ID for an owner-derived mutat
 
 ## Residual risks
 
-### P13 supplemental findings — local fixes, hosted application pending
+### P13 supplemental findings — hosted remediation verified 2026-12-16
 
-The expanded 2026-12-15 audit reproduced authenticated non-finite input persistence and unbounded target JSON metadata (S13-01/02). Additive finite numeric/date constraints and a 65,536-byte aggregate target-metadata bound pass local replay/RPC tests; they are not yet applied to the shared hosted backend. Review/application and the authorized phone UI follow-up keep P13 reopened and P14 unstarted. Bounded concurrent log/settings/throttle and fake-role metadata tests passed. See [SECURITY_AUDIT.md](SECURITY_AUDIT.md) and [SECURITY_TEST_REPORT.md](SECURITY_TEST_REPORT.md) for exact findings, limits and human actions. Existing distinct authenticated writes remain unmetered per user; UI pagination is not a server write quota.
+The expanded 2026-12-15 audit reproduced authenticated non-finite input persistence and unbounded target JSON metadata (S13-01/02). Additive finite numeric/date constraints and a 65,536-byte aggregate target-metadata bound pass local replay/RPC tests. After explicit approval, migration `20261215090000` was applied to the shared hosted backend on 2026-12-16 following a zero-violation compatibility check and a single-file dry run. Eight migration pairs match; six constraints are validated; aggregate row counts and RLS/grant/policy/RPC fingerprints are unchanged; linked schema lint passes. The owner accepted logo/keyboard staging. The owner reported post-migration normal-write PASS on 2026-12-16. Separately authorized PR/production closeout keeps P13 open and P14 unstarted. No adversarial production payload was sent. See [SECURITY_AUDIT.md](SECURITY_AUDIT.md) and [SECURITY_TEST_REPORT.md](SECURITY_TEST_REPORT.md) for exact evidence and limits. Existing distinct authenticated writes remain unmetered per user; UI pagination is not a server write quota.
 
 - A public application can still receive malicious traffic; free plans do not provide service-level availability guarantees.
 - Vercel controls do not protect direct Supabase endpoints.
