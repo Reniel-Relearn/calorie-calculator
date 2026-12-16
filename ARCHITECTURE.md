@@ -121,6 +121,8 @@ The UI determines what is shown to the user.
 
 Keep demo nutrition data separate from application logic.
 
+Post-freeze F2 retains `data/foods.js` as the public facade. The original 11 records live unchanged in `data/foods/legacy-v1.js`; schema/version constants, structural validation and recursive freezing are separate modules there. Matching and exact-alias collision checks share `js/search-normalization.js`. F3 category modules append approved records after the legacy records, with a new dataset version and explicit provenance. F2 is accepted. F3 now exports 76 records from five category modules; philfct-record.js centralizes provenance, and food-families.js stores banana variety/query metadata without modifying original records. The approved banana family intercepts its parent queries; source-specific search-rules.js separately guards the A020 preparation alias, R077 ingredient context and unsupported generic munggo queries. Existing exact/token ranking applies to eligible candidates; no new food family or general cooking equivalence. Existing source snapshots use compact attributed references within the hosted 240-character limit; full citation remains in catalog/docs. No DB/snapshot-schema change. See [accepted F3 implementation](V2_F3_CATALOG_REVIEW.md) and [F4 matching/serving verification](V2_F4_MATCHING_SERVING_VERIFICATION.md).
+
 Each food should contain enough metadata to perform calculations.
 
 Example conceptual structure:
@@ -429,7 +431,7 @@ The nine original foods remain the solid-food baseline. Prompt 4.1 added sourced
 
 ## Future External Nutrition-Search Architecture - Version Unassigned
 
-This deferred nutrition-provider path is not the implemented Version 2 private-tracker architecture. It requires its own approved future scope. The current app retains the 11-food local demo catalog. External nutrition search may later evolve toward:
+This deferred nutrition-provider path is not the implemented Version 2 private-tracker architecture. It requires its own approved future scope. The frozen release retains 11 foods; local F3 expands the curated demo subset to 76 without a remote nutrition provider. External nutrition search may later evolve toward:
 
 Browser
 

@@ -1,7 +1,7 @@
 # V2-F1 Post-Freeze Source Revalidation and Review
 
 **Date:** 2026-12-16 (Asia/Manila).
-**Status:** REVALIDATION REVIEW READY; proposed first implementation pool requires owner approval. No food records or production logic changed.
+**Status:** OWNER-APPROVED 2026-12-16: 76-total first pool, five deferrals, Lakatan and indexed-evidence limits. This preserves F1 evidence; F2 is accepted and F3 now implements the 65 additions locally. See [F3 implementation/review](V2_F3_CATALOG_REVIEW.md).
 **Baseline:** frozen main f6292f1; current catalog branch has its merge prepared with no merge commit or push.
 
 ## 1. What was completed
@@ -113,7 +113,9 @@ Evidence access: report links mean indexed official report text; category/search
 | 80 | `polvoron` | [M040](https://i.fnri.dost.gov.ph/fct/library/report/4311) - Polvoron | 469 | 6.8 | 73.6 | 16.4 | 1.2 | 46.2 | 194 | ELIGIBLE FOR REVIEW; no record added |
 | Client | `banana-lakatan` | [E011](https://i.fnri.dost.gov.ph/fct/library/food_content/E) - Banana, lacatan | 126 | 1.4 | 29.6 | 0.2 | 3.3 | 15.6 | 2 | PROPOSE: client-priority addition; count approval required |
 
-## 5. Matching, preparation and serving decisions
+## 5. Matching, preparation and serving decisions at F1 acceptance
+
+The first bullet below preserves the earlier F1 matching contract. It was explicitly superseded for broad banana queries by the owner's F3 approval and ADR-040; the original food objects remain unchanged. Current implementation and review: [V2_F3_CATALOG_REVIEW.md](V2_F3_CATALOG_REVIEW.md).
 
 - Retain the existing deterministic exact-before-token behavior. The original generic Banana record intentionally matches `banana` exactly; its existing regression test must remain valid when Lakatan is added. `lakatan` and `saging lakatan` must select only E011. Do not promise every broad term becomes ambiguous: exact supported matches retain precedence.
 - Multi-preparation inputs such as beef, pork, chicken, bangus, noodles and rice must be checked against the actual expanded pool. Intentional ambiguous exact aliases require a reviewed allowlist; accidental normalized collisions fail validation. Reuse the matcher's normalization rules rather than inventing a different collision model.
@@ -140,7 +142,9 @@ Evidence access: report links mean indexed official report text; category/search
 | San Marino Corned Tuna | Same branded/variant/label gate; no averaging flavors |
 | Argentina Corned Beef | Same branded/formulation/label gate; no reseller substitution |
 
-## 7. Next implementation phase, after source review
+## 7. Historical F1 handoff, now advanced through local F3
+
+Current gate: F3 human review before F4/F5; no Git publication. The following records the original sequence.
 
 1. Approve the proposed 76-record pool, five deferrals, grams-only scope, five partial entries, indexed-evidence limits and matching contract.
 2. Separately authorize committing the prepared synchronization/reconciliation when ready; do not run another merge while this prepared merge is pending. No push/PR update/deployment has occurred.

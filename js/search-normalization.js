@@ -20,4 +20,3 @@ export function normalizeSearchPhrase(value) {
     .map(singularizeToken)
     .join(" ");
 }
-

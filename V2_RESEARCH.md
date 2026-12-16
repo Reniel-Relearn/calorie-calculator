@@ -773,7 +773,7 @@ Fresh read-only backend evidence matches all seven migration pairs and all 13 in
 
 ## R-035 - Post-freeze Filipino catalog source revalidation (2026-12-16)
 
-**Status:** RESEARCH REVIEW READY; inventory/count acceptance pending. The owner authorized synchronization and F1 revalidation only. No application food added.
+**Status:** OWNER-APPROVED 2026-12-16; 76-total pool, deferrals and indexed-evidence limits accepted before F2 implementation. F3 subsequently implements the 65 additions locally; see V2_F3_CATALOG_REVIEW.md.
 
 The preserved November inventory and client requests are in [V2_FOOD_SOURCE_MATRIX.md](V2_FOOD_SOURCE_MATRIX.md). [V2_F1_SOURCE_REVALIDATION.md](V2_F1_SOURCE_REVALIDATION.md) contains the per-candidate factual observations, exact official URLs, missing values, preparation limits and review recommendation. Direct-origin reads failed in this environment; this research used indexed official text, not freshly downloaded/hash-verified source PDFs. The official report extracts identify PhilFCT release 1 December 2019. A search access date does not establish source-update recency.
 
@@ -781,6 +781,14 @@ Sources include the official [fried-rice report A021](https://i.fnri.dost.gov.ph
 
 The owner-provided FNRI reply permits non-commercial attributed website-information use; the owner already acknowledged it. This resolves the former missing-reply status within that scope, not commercial rights or nutrient/preparation evidence. Preserve its recommended citation and the access qualifications without publishing private email headers.
 
-The proposed first release is 76 total: 11 original + 64 eligible original candidates + Lakatan. Defer G132/D074 for evidence gaps and F215/F245/F257 for preparation/cooking-state review; preserve all historical rows. Five retained partial entries require null rather than zero. New servings use grams of edible food only. The existing exact generic Banana match remains a tested contract; additional cultivars do not justify silently changing exact-before-token precedence.
+The proposed first release is 76 total: 11 original + 64 eligible original candidates + Lakatan. Defer G132/D074 for evidence gaps and F215/F245/F257 for preparation/cooking-state review; preserve all historical rows. Five retained partial entries require null rather than zero. New servings use grams of edible food only. The earlier exact generic Banana contract was explicitly superseded by owner-approved ADR-040 during F3: broad banana/saging offers raw generic, Saba and Lakatan choices; qualified searches remain exact and Turon stays separate.
 
-**Next research/implementation gate:** Owner review of count, deferrals and evidence limits, followed by F2 structure/validation with only 11 application foods. Before each approved F3 batch, reproduce its evidence/transcription or defer the affected rows. No production migration, new API, unsupported recipe or branded-scope amendment is implied.
+**Current research/implementation gate:** Owner accepted F1/F2 and authorized F3. All 65 indexed source observations were reproduced and transcriptions compared before category insertion. F3 is owner-approved; F4 is owner-approved; F5 local verification passed, with 76 unchanged foods and five deferrals; staging-only publication approved and human staging acceptance pending. No direct-origin/PDF success, live API or medical/rights guarantee is inferred. F4/F5 and publication remain separate gates. See [F3 implementation/review](V2_F3_CATALOG_REVIEW.md).
+
+## R-036 - F4 repository verification, 2026-12-16
+
+No new nutrition research/source values were required. Reproduced parser/matcher defects against preserved pre-F4 modules: the A020 source/alias preparation mismatch, generic mung bean soup matching R077, and unparsed added preparation words. Applied source-specific constraints and bounded dictionary parsing; full source rows/values remain unchanged. Verified aliases, ordered candidates, food-specific quantities/conversions, nullable summaries/corrections and actual local calculator controls. This is code/test evidence, not new source-origin, authenticated hosted or physical-device research. See [F4 matching/serving verification](V2_F4_MATCHING_SERVING_VERIFICATION.md).
+
+## R-037 - F5 build-tool advisory verification, 2026-12-17
+
+The fresh dependency audit flagged Vite 8.3.4 under [official GitHub advisory GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7). The 8.3 line is affected below 8.3.7; pinned the patched 8.3.7 release and its locked Rolldown 1.2.19 dependency. Node engine requirements match the existing Node 24 setup. Fresh audit reports zero vulnerabilities. The advisory applies to network-exposed development servers; tests bind to loopback and this finding does not establish compromise of the static public deployment. No nutrition methodology, data values or target contract changed. F5 verification uses actual local database/services and disposable browser accounts; hosted/device acceptance remains separate. See [F5 report](V2_F5_STAGING_VERIFICATION.md).

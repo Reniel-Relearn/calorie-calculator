@@ -2,13 +2,13 @@
 
 **Phase:** V2-F1 — Candidate Inventory and Source Verification
 
-**Status:** POST-FREEZE REVALIDATION REVIEW READY; proposed first-release pool/count and F1 acceptance await owner approval
+**Status:** F1-F4 OWNER-APPROVED; F5 LOCAL PASS / PUBLICATION AND STAGING PENDING; 76 LOCAL RECORDS, NOT DEPLOYED
 
 **Research date:** 2026-11-02
 
 **Planning reconciliation:** 2026-12-16. FNRI's owner-supplied reply allows non-commercial use with citation/attribution; the previous “no permission received” blocker is superseded within that scope. Subsequent authorized F1 revalidation is recorded in [V2_F1_SOURCE_REVALIDATION.md](V2_F1_SOURCE_REVALIDATION.md): indexed official evidence recovered, direct origin access unverified, five original candidates deferred and 76-total first release proposed.
 
-**Implementation authorization:** Not granted; this document contains research candidates only
+**Implementation authorization:** F3 approved for the 65-entry first pool plus banana choices; F4 accepted and F5 integrated verification authorized on 2026-12-17. See [F5 verification](V2_F5_STAGING_VERIFICATION.md). [F3 implementation/review](V2_F3_CATALOG_REVIEW.md) controls current implementation; numbered inventory/client tables below remain preserved historical research, including later-deferred rows.
 
 ## 1. Original November Result - Preserved Inventory
 
@@ -260,7 +260,7 @@ On 2026-11-02, the user approved for planning:
 5. keeping popular unsourced dishes blocked rather than approximating them;
 6. the supplemental client-priority table as a source-and-scope review queue, without approving branded or restaurant application records.
 
-**Current next gate:** Review the new F1 report, proposed 76-total first pool, five deferrals, Lakatan addition and evidence limits. The frozen-main merge is prepared but not committed. Approve the reconciled matrix/count before F2 or food records. The original rows below remain historical research, not automatically eligible implementation records.
+**Current next gate:** F4 accepted on 2026-12-17; F5 local integrated verification passed. All 76 food records remain unchanged. See [F5 local evidence, publication gate and staging checklist](V2_F5_STAGING_VERIFICATION.md). Staging-only phase commits/push were owner-approved on 2026-12-17; Preview verification and human staging acceptance remain pending.
 
 ## 11. Client-Priority Foods Added for Source-Matrix Review
 
@@ -296,18 +296,20 @@ Before any supplemental candidate becomes application data:
 
 ## 12. Post-Freeze Revalidation Checklist
 
-- [x] Preserve the 80-record proposed inventory, blocked-food list and every client-priority row; add no application records.
+- [x] Preserve the 80-record proposed inventory, blocked-food list and every client-priority row; no records were added during F1. F3's later 65 additions are documented separately.
 - [x] Record FNRI's owner-provided response and its non-commercial attribution boundary; acknowledgement is already complete.
-- [ ] Finalize synchronization: merge prepared, all conflicts resolved and runtime matches frozen main; merge commit requires separate authorization.
+- [ ] Finalize synchronization: frozen-main merge prepared, conflicts resolved, F2 now layered on top; merge commit requires separate authorization.
 - [x] Audit every proposed addition; record indexed official source facts/access limits and explicitly defer unsupported rows in V2_F1_SOURCE_REVALIDATION.md. No direct-origin/PDF-download success claimed.
-- [x] Reconcile every client request; retain generic/branded gaps and unsupported household descriptions; propose exact Lakatan only, with approval pending.
-- [ ] Review any changes to the proposed count/identities; remain within 60–100 total foods unless separately authorized.
-- [ ] Review/approve the reconciled matrix before F2 or adding food records.
+- [x] Reconcile every client request; retain generic/branded gaps and unsupported household descriptions; exact Lakatan is owner-approved for the first pool; no branded/generic substitute approved.
+- [x] Owner approved the revised 76-total first pool and five deferrals within the 60–100 range.
+- [x] Owner approved the reconciled F1 matrix before F2; F2 is now accepted; F3 records are implemented locally and require their own review.
 
-Permission reconciliation and the F1 evidence review are complete locally; owner source/count acceptance, Git publication and implementation are not. Later domain, request-intake and community-contribution work is tracked in [V2_FOOD_CATALOG_PLAN.md](V2_FOOD_CATALOG_PLAN.md) and [V2_STATUS.md](V2_STATUS.md).
+Permission reconciliation and the F1 evidence review are complete locally; owner source/count acceptance is complete; F3 food insertion is complete locally; F3 human acceptance and Git publication are pending. Later domain, request-intake and community-contribution work is tracked in [V2_FOOD_CATALOG_PLAN.md](V2_FOOD_CATALOG_PLAN.md) and [V2_STATUS.md](V2_STATUS.md).
 
 ## 13. Current Revalidation Decision - 2026-12-16
 
-Read [V2_F1_SOURCE_REVALIDATION.md](V2_F1_SOURCE_REVALIDATION.md) before approving implementation. It supersedes old row eligibility/permission/preparation claims where identified, while preserving every original row. Proposed first release: **76 total = 11 existing + 64 original candidates + Banana Lakatan**. Defer G132, D074, F215, F245 and F257 for the documented evidence/preparation gaps. This is a proposed inventory revision, not an approved count or application data change. Five partial-nutrient additions remain in the proposed first pool; unavailable values stay null.
+Read [V2_F1_SOURCE_REVALIDATION.md](V2_F1_SOURCE_REVALIDATION.md) before approving implementation. It supersedes old row eligibility/permission/preparation claims where identified, while preserving every original row. Approved first-release pool: **76 total = 11 existing + 64 original candidates + Banana Lakatan**. Defer G132, D074, F215, F245 and F257 for the documented evidence/preparation gaps. The owner approved this inventory revision on 2026-12-16; F3 now implements its 65 additions locally, with no deployment. Five partial-nutrient additions remain in the proposed first pool; unavailable values stay null.
 
-The broad-query rule in section 8 is a review risk list, not permission to remove the existing exact generic Banana match or silently change the matcher. Existing exact-before-token precedence and qualified cultivar/preparation searches remain the F2/F4 contract. Owner matrix/count approval precedes F2, and no new records are added until a separately reviewed F3 batch.
+The broad-query rule in section 8 remains historical risk research. The owner subsequently approved ADR-040: broad banana/saging requires a choice of raw generic/unspecified, Saba or Lakatan; Turon is excluded from that family and is not plain fried banana. This explicitly supersedes the earlier generic exact-match restriction. Qualified supported searches remain exact, other matching rules remain for F4, and original food objects/values are unchanged. F3 is implemented locally; review [F3 implementation/review](V2_F3_CATALOG_REVIEW.md) before F4/F5.
+
+F4 clarification (2026-12-16): section 8 remains the historical risk list. Exact named Bibingka/Lugaw matches are retained under the accepted F1 exact-first contract; Banana alone has the approved family exception. A020's existing boiled alias now works without changing its record, while generic munggo cannot substitute shrimp soup or a filled bun. This changes no historical table row or nutrient fact. See [F4 matching/serving verification](V2_F4_MATCHING_SERVING_VERIFICATION.md).

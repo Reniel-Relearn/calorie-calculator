@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { auditDesignScreen, auditDialogKeyboard, auditNavigationKeyboard, finalizeDesignAudit } from "./integrated-design-audit.mjs";
 import { auditConditionalDesignStates } from "./design-state-fixtures.mjs";
+import { auditCatalogJourney } from "./catalog-authenticated-journey.mjs";
 
 const P11_BROWSER = process.env.P11_BROWSER;
 
@@ -1273,6 +1274,9 @@ async function run() {
     await waitForVisible(page, "#protected-app", 15_000);
     await waitForVisible(page, "#profile-home", 15_000);
 
+    if (process.env.AUTH_TEST_CATALOG_AUDIT === "1") {
+      await auditCatalogJourney(page, { click, setForm, waitForVisible });
+    }
     await click(page, '#primary-navigation [data-navigate="settings"]');
     await waitForVisible(page, "#settings-panel");
     await click(page, "#logout-button");

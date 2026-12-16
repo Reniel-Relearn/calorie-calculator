@@ -1,7 +1,7 @@
 # V2-F3 - Reviewed Filipino Food Additions and Banana Choices
 
 **Date:** 2026-12-16 (Asia/Manila).
-**Status:** OWNER-APPROVED 2026-12-16. This report preserves F3 evidence; F4 results/review are in [V2_F4_MATCHING_SERVING_VERIFICATION.md](V2_F4_MATCHING_SERVING_VERIFICATION.md). F5 NOT STARTED.
+**Status:** OWNER-APPROVED 2026-12-16. This report preserves F3 evidence; F4 results/review are in [V2_F4_MATCHING_SERVING_VERIFICATION.md](V2_F4_MATCHING_SERVING_VERIFICATION.md). F4 is now owner-approved and F5 local verification passed; current publication/acceptance is tracked in [F5](V2_F5_STAGING_VERIFICATION.md).
 **Authority:** Owner approved F2, all 65 additions and the revised F3 banana-family scope; no commit, push or deployment.
 
 ## 1. What changed

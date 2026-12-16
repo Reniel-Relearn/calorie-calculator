@@ -81,7 +81,7 @@ No hosted signup/email/CAPTCHA test, database reset, hosted mutation, fresh sour
 
 ## 4. Historical F2 review handoff - now accepted
 
-The owner completed this approval and authorized F3. The sequence below records that checkpoint; the current review gate is [F3](V2_F3_CATALOG_REVIEW.md), before F4/F5. No publication is authorized.
+The owner completed this approval and authorized F3. The sequence below records that checkpoint; F3/F4 were subsequently accepted and local F5 passed. Current staging-only publication authorization and remaining human acceptance are tracked in [F5](V2_F5_STAGING_VERIFICATION.md).
 
 1. Review this report, facade/schema/validator and regression evidence. There is no new visual layout or expanded food list to test on a phone yet.
 2. If accepted, say **Approve F2. Proceed with V2-F3 reviewed food batches.** This approves the foundation and permits the 65 accepted additions in three tested batches: 25 staples/proteins, 29 prepared foods/produce (including Lakatan), and 11 breakfast/snack/dessert foods. Stop for F3 review before F4.

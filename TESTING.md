@@ -18,7 +18,25 @@ Blocking Version 1 measurement coverage is:
 
 Piece counts, servings, and size descriptors are secondary tests. Preserve and test reliable existing support, but their absence does not fail the revised client measurement acceptance criteria.
 
+## Post-freeze F2 catalog foundation gate - accepted checkpoint
+
+Run `npm.cmd run catalog:validate` and `npm.cmd run check`. The Node suite includes `tests/food-catalog.test.js`: pinned original-record/calculator fingerprints, stable ordering, recursive immutability, strict nullable nutrients, finite quantities, compatible source-backed servings, source/provenance/version checks, shared normalization and explicit collision allowances. Malformed catalogs must return errors without modifying input. The actual catalog must validate; missing fields are never converted to zero. A new record requires a changed dataset version, while the legacy fixture/version and original records remain unchanged.
+
+Only the existing 11 foods are present at F2 acceptance. F3 adds category records only from the approved F1 pool, reproduces each source transcription and passes the catalog/calculation/matching/nonmutation gates after each batch. F4 covers full token/preparation ambiguity beyond the validator's exact-phrase collision check; F5 covers snapshots, local database/browser integration and controlled preview phone review. No new source-origin, remote database, hosted email/CAPTCHA or physical-device pass is inferred from these unit/build checks. See [F2 evidence and review](V2_F2_CATALOG_FOUNDATION.md).
+
 # Functional Tests
+
+## Post-freeze F3 source/batch/banana gate
+
+Run npm.cmd run check and node tests/integration/catalog-f3-review.mjs. The latter uses an isolated synthetic localhost shell, blocks external requests and does not test authentication. tests/filipino-catalog.test.js checks the exact 65-row approved pool, all seven source/F1 values, 25/100/150/10,000 g scaling, five partial entries, grams-only units, unchanged log-command mapping and nonmutation; it replays cumulative 36/65/76 catalogs and each new displayed name. The validator rejects source references over the existing hosted 240-character limit.
+
+ADR-040 intentionally changes unqualified banana to a three-member raw choice; assert preserved input/quantity/descriptor, specific variety exact matches, missing amount, unsupported Saba/Lakatan sizes, and no plain-fried-to-Turon substitution. Preserve all original record hashes and the old eight-outcome fixture; assert seven unchanged outcomes plus the explicitly superseded generic-medium query. Existing log tests use regular banana for their original explicit-food intent. Integration script query updates are not evidence that those suites ran. Full alias/preparation ambiguity and authenticated/database/phone acceptance remain F4/F5. See [F3 report](V2_F3_CATALOG_REVIEW.md).
+
+## Post-freeze F4 matching and serving gate
+
+Run npm.cmd run check and node tests/integration/catalog-f4-review.mjs. tests/catalog-matching-serving.test.js verifies all 254 unique per-record names/aliases, the 55-case explicit fixture matrix, deterministic ordering, source-specific rice/munggo constraints, bounded preparations and Advanced Input, quantities/mass-volume separation, sourced cups/pieces/descriptors, no new household conversions, null/zero aggregation and captured correction, controller amount recovery/adjustment and no automatic save. All 76 catalog records must match the pre-F4 fingerprints; keep the original legacy fixture intact.
+
+The browser check uses actual calculator form/button handlers in a synthetic localhost shell with external requests blocked. Check natural/Advanced forms, keyboard selection with amount retention, Change Measurement, missing amount without a default, decrement protection, partial nutrient text, expanded source details and no horizontal overflow. Retain axe incomplete contrast findings at small widths; do not claim full accessibility, Auth/RLS, physical-device, hosted or F5 acceptance from this run. F5's isolated database/authenticated integration and controlled preview review remain separate. See [F4 matching/serving verification](V2_F4_MATCHING_SERVING_VERIFICATION.md).
 
 ## Basic Search
 
@@ -612,3 +630,11 @@ Fresh production artifact/alias/header checks and hosted metadata read-back are 
 ## Version 2 COMPLETE / FROZEN - P14 verification, 2026-12-16
 
 Fresh local check passed: 165/165 tests, zero failed/skipped; 113-module build; dependency audit zero vulnerabilities; tracked/build credential-pattern scan 214 files. All five PR #44 gates and main Security CI/CodeQL passed. Read-only public artifact/health checks verified the exact `e18bb35` deployment. No production login, email, CAPTCHA, private-data mutation or new physical-device check was performed; earlier acceptance remains human-reported where identified. P14 is DONE; no next implementation phase is assigned. See [release facts and limitations](V2_P14_FREEZE.md). No acceptance criterion was weakened.
+
+## V2-F5 integrated catalog acceptance - 2026-12-17
+
+Run the full project check, isolated migration replay and preserved-stack rollback suites, plus the existing local direct/supplemental API security suites. Use the actual running localhost API and local publishable key in the review server process environment; do not repoint or reset hosted infrastructure. The preserved alternate stack uses API 56321 and Mailpit 56324; an old .env.local may refer to a stopped stack. Do not expose credentials in command output.
+
+With SECURITY_TEST_CONFIG pointing to an ignored localhost credentials JSON, run node tests/integration/catalog-persistence-local.mjs. It creates and cleans one disposable local account, checks all 76 create/reload/replay/edit/delete paths, 11 synthetic old-version and 65 current snapshots, nullable nutrients, immutable source records and unchanged target history. Never target the shared hosted backend.
+
+Set AUTH_TEST_CATALOG_AUDIT=1 and an ignored P11_REPORT_ROOT, then run npm.cmd run test:p11:local against the local app/Mailpit. The existing Auth/onboarding/settings/recovery/deletion journey includes partial-food save/correction/Today/Week/delete and banana choice/save/delete, plus responsive/axe checks. Remove the opt-in flag afterward. Full evidence and limitations, publication gate and the exact phone/desktop staging checklist are in [V2_F5_STAGING_VERIFICATION.md](V2_F5_STAGING_VERIFICATION.md). F5 is not complete from local checks alone.

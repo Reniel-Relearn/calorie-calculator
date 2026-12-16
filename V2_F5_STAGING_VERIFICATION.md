@@ -1,0 +1,90 @@
+# V2-F5 - Integrated Catalog Verification and Staging Review
+
+**Date:** 2026-12-17 (Asia/Manila).
+**Status:** LOCAL VERIFICATION PASS / APPROVED PREVIEW PUBLICATION IN PROGRESS. Human staging acceptance remains pending; F5 is not DONE.
+**Authority:** Owner accepted F4 and authorized the separate phase commits, staging-only push and Preview/check verification on 2026-12-17. This supersedes the prior no-publication restriction for Preview only. No production release or hosted database changes are authorized.
+**Candidate:** 76 foods = 11 unchanged original records + 65 approved additions; dataset `v2-filipino-demo-2026-12-16`. [Complete catalog](FOOD_CATALOG.md), [accepted F4 evidence](V2_F4_MATCHING_SERVING_VERIFICATION.md), [plan](V2_FOOD_CATALOG_PLAN.md).
+
+## Local verification
+
+| Gate | Actual result |
+| --- | --- |
+| Project check | 499 Node tests passed; zero failed/skipped; 76-food catalog validation passed |
+| Production build | Vite 8.3.7; 126 modules; main application JS 389.56 kB / 102.68 kB gzip |
+| Dependency / credential checks | Zero dependency vulnerabilities; credential-pattern scan passed for 247 source/build paths; Git history scan covered 964 text blobs in a non-shallow checkout, zero masked-pattern findings; neither scan guarantees exhaustive secret detection |
+| Fresh migration replay | Eight migrations, 12 pgTAP suites, 234 assertions passed in a disposable local database; database removed afterward |
+| Preserved local database | Same 12 suites / 234 assertions passed inside rollback-only test transactions; developer database not reset |
+| Direct API authorization | 12 grouped checks passed using two disposable local users, including anonymous/owner/other-user access, spoofing, direct writes, invalid JWT, server-only throttle, payload rejection, replay and cascade |
+| Supplemental API/security | Seven grouped checks passed, including concurrent onboarding/log/settings/throttle, cross-owner request-ID collision, untrusted metadata and non-finite/oversized payload rejection |
+| Full catalog persistence | All 76 foods passed authenticated create, reload, idempotent replay, captured-snapshot quantity edit and delete; five partial records retained missing nutrients; target history and source catalog unchanged |
+| Authenticated browsers | Chrome, Edge, Firefox and WebKit passed the full local journey including the added catalog flow; 63 checkpoints / 1,134 layouts / 18 keyboard checks per engine |
+| Final hygiene | 16 current documents / 171 local links / zero missing; final PLAN/STATUS checklists identical; all 76 food fingerprints and 125 historical source-matrix lines preserved; excluded PDFs unchanged; no unresolved merge entries; whitespace clean against origin/main |
+
+Database/API tests targeted only loopback Docker infrastructure. They did not touch the hosted shared backend or real accounts. The all-food round trip used one disposable account, 11 synthetic legacy-version snapshots and 65 current-version snapshots. This establishes version preservation in controlled fixtures; it does not claim to have inspected or rewritten existing hosted history. Test users are deleted in cleanup.
+
+### Dependency repair required by the current check
+
+The first F5 check found the newly published critical Vite advisory [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7). The installed 8.3.4 release was affected. Updated the exact development dependency to patched **8.3.7**, with its locked build-tool dependencies, and reran the project check. No force-fix or framework change was used. The advisory concerns network-exposed development servers; local review servers bind to `127.0.0.1`. This finding alone does not establish compromise of the static production deployment.
+
+### Reproducible integration additions
+
+- [All-food local persistence test](tests/integration/catalog-persistence-local.mjs): actual profile/log services and RPCs, local-only URL guard, explicit captured-version assertions, source/null preservation, owner cleanup and target-history comparison.
+- [Authenticated catalog journey](tests/integration/catalog-authenticated-journey.mjs), enabled in [existing Auth harness](tests/integration/auth-local.mjs) only with `AUTH_TEST_CATALOG_AUDIT=1`: Pork Siopao missing-nutrient result, save, 150 g correction, Today/Week update and delete; Banana family selection, retained 100 g, Lakatan save and delete. Ordinary Auth flows remain in the same run.
+- Ignored evidence: `.vercel/catalog-f5-review/`; terminal logs are temporary. Credentials, synthetic account details, screenshots and raw local reports are not publication artifacts.
+
+Initial browser attempts failed before catalog interaction because the preserved stack runs on port 56321 while `.env.local` referenced 55321; an intermediate launch also supplied a legacy anonymous key where this application requires its publishable key. The final server uses the running local stack's API URL and publishable key through process environment overrides. No environment file, hosted provider setting or application security control was changed to bypass the failures.
+
+### Authenticated browser evidence
+
+| Engine | Actual version | Result |
+| --- | --- | --- |
+| Chrome | 159.0.8154.60 | PASS |
+| Edge | 159.0.4402.55 | PASS |
+| Firefox | 162.0 | PASS |
+| WebKit | 27.2 | PASS |
+
+Each engine passed 63 screen checkpoints, 1,134 responsive/reflow layout checks and 18 keyboard checks. The run includes ordinary signup/local confirmation, login/session restoration, five-stage atomic onboarding, Maintain/Lose/Gain settings, target-history/retry behavior, seven calculator states, explicit logging, Today/Week refresh, captured correction/deletion, navigation/Back/Forward/refresh, recovery, invalid links and protected account deletion, followed by controlled presentation-state fixtures. The added catalog journey uses actual services, not those presentation fixtures.
+
+Each engine recorded 75 axe scans with zero reported violations. Color-contrast checks include incomplete results; native browser zoom, real screen-reader listening, phone keyboard/rotation, hosted Turnstile and real SMTP delivery are not certified by these runs. WebKit on Windows is not physical iPhone/Safari acceptance. Local CAPTCHA uses the application's existing explicit local-development mode, not a production bypass.
+
+## Files changed during F5
+
+| Files | Purpose |
+| --- | --- |
+| `tests/integration/catalog-persistence-local.mjs` | All-food local RPC and captured-version/null/history verification |
+| `tests/integration/catalog-authenticated-journey.mjs`, `tests/integration/auth-local.mjs` | Opt-in new-food journey inside the existing authenticated browser suite |
+| `package.json`, `package-lock.json` | Exact patched Vite pin and locked build dependencies |
+| `V2_F5_STAGING_VERIFICATION.md` | Results, limitations, publication gate and human staging checklist |
+| `V2_F4_MATCHING_SERVING_VERIFICATION.md`, `V2_FOOD_CATALOG_PLAN.md`, `V2_FOOD_SOURCE_MATRIX.md`, `V2_PLAN.md`, `V2_STATUS.md` | Record F4 acceptance and the actual F5 handoff; preserve source rows and final tracker checklists |
+| `V2_MASTER_SPEC.md`, `V2_RESEARCH.md`, `TESTING.md`, `README.md` | Current scope, advisory evidence, reproducible integration commands and truthful unpublished-candidate status |
+
+The large synchronization diff imports the pre-existing frozen-main release. F2-F4 and the dependency repair were committed separately before this F5 integration/documentation commit. It is not a new F5 redesign. A redundant trailing blank line in js/search-normalization.js was removed during publication hygiene; no runtime behavior changed. No food record, production calculation, target module, migration or function changed during F5.
+
+## Publication gate
+
+Frozen-main synchronization is committed as 3327915; separate F2, three F3 batch, F4 and Vite repair commits follow. Their exact staged trees passed checks before each commit. F5 integration/documentation publication is now authorized. Preserve the safety stash and backups; exclude ignored reference screenshots and both untracked research PDFs. Compare the intended change against `origin/main`, not the old catalog branch HEAD.
+
+All local gates passed, and the owner explicitly approved the planned phase commits and catalog-branch push for **Preview only** on 2026-12-17. Keep draft PR #12 open/draft and inspect every check plus the exact Preview source. Do not merge, change production aliases, apply migrations or modify provider keys. No catalog database migration is required.
+
+The existing stable design-branch Preview must not silently switch to an unrelated branch. Before review, confirm the actual catalog deployment URL, redirect allowlist and Turnstile hostname. If the catalog hostname is not already supported, provide the exact non-secret hostname and required dashboard steps, or propose a reviewed temporary alias to the catalog Preview. Never claim the old design Preview contains these unpushed foods. The Preview shares the production backend: use only your controlled account and test logs. Read-only preflight confirmed PR #12 remains OPEN/draft on the expected catalog branch, and hosted main still matches the prepared f6292f1 baseline. Exact new-head PR/Preview checks are required after the approved push; old-head checks are not reused.
+
+## Human staging checklist - after approved publication
+
+1. Open the verified catalog Preview on your Realme C12 / Bing browser and a desktop browser. Log in with an existing account; confirm prior profile, target and historical logs remain intact. Do not recreate an account merely because the website origin changed.
+2. Analyze `100g banana`: choose among generic/unspecified, Saba and Lakatan. Choose Lakatan; retain 100 g and expect 126 kcal. Confirm variety/preparation wording is clear. Unsupported varieties or fried/dried banana must not silently substitute.
+3. Analyze `100g pork siopao`: expect 294 kcal and unavailable fiber, sugar and sodium. Change to 150 g: expect 441 kcal. Missing values must remain unavailable, not zero.
+4. Save explicitly, use View today's log, verify Today and Week, edit the saved quantity, refresh and verify persistence. Delete only the test entry. Check that the phone keyboard does not reopen after saving and the query resets ready for another explicit analysis.
+5. Try `100g noodles`, inspect and keyboard/touch-select a preparation-specific choice; retain the amount. Try `1 cup fried rice`: reject the unsourced cup. Try `1 cup boiled white rice`: use the existing sourced 158 g conversion. Try `100g mung bean soup`: no shrimp-containing substitute; search explicitly for the supported shrimp/munggo dish instead.
+6. Check small-screen choice scrolling, source details and missing-value text with no page-level horizontal overflow; confirm desktop remains usable. Report device/browser coverage honestly; unavailable iPhone/Safari is not a pass.
+7. Confirm ordinary login/logout still works. If testing confirmation/recovery, use your controlled email account and the verified Preview URL; do not run local security/reset scripts against the hosted project.
+8. Report **F5 staging passed**, or list the failing query, expected/actual result and device/browser. Share no password, token, email link or unredacted request payload.
+
+F5 remains open until this acceptance. Production release, domain presentation, request intake and community contribution work remain separate approved steps in the overall tracker.
+
+## Approved publication checkpoint - 2026-12-17
+
+Owner approved phase commits and staging-only push. Synchronization: 3327915; F2: ae0dafd; staples/proteins: 7b68057; prepared foods/produce: 56cc1ef; snacks/banana choices: 4d7ebc7; F4: d1ddcbf; Vite repair: a44d878. Exact staged-tree replays passed 208 tests at the foundation/36-food/65-food checkpoints, 282 at complete F3, and 499 at F4/Vite. The historical F2 report retains its original 207-test run; the reconstructed checkpoint includes the later source-reference validation case.
+
+The existing stable review hostname was read back as a READY Preview, not a production alias. Reuse is limited to that review hostname after the exact catalog Preview is verified; public domains must retain their prior production deployment. Final Preview/check evidence and the human staging gate will be recorded after the approved push.
+
+Pre-push publication check passed again: 499 tests, zero failed/skipped; 76-food validation; 126-module build with unchanged application artifact; zero dependency findings; credential-pattern scan 247 paths.

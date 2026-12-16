@@ -82,6 +82,8 @@ Nine records use mass references in grams. Whole Milk and Orange Juice use volum
 
 Nutrition values are stored locally with provenance from sources including USDA FoodData Central and the DOST-FNRI Philippine Food Composition Table. The interface identifies the catalog as a **Demo nutrition dataset** because it is a curated local subset rather than a live production nutrition service.
 
+On the catalog development branch, owner-approved F3 now adds 65 sourced Filipino-first foods locally: **76 total**, version v2-filipino-demo-2026-12-16. This is **not deployed**. F1-F4 are owner-approved; F5 local integrated verification passed, with staging-only publication approved and human staging acceptance pending. See [F5 verification](V2_F5_STAGING_VERIFICATION.md). See the [complete food list, values and search examples](FOOD_CATALOG.md), [F3 evidence/limits](V2_F3_CATALOG_REVIEW.md) and [current progress](V2_STATUS.md). All additions are grams-only; five partial entries retain null nutrients. Broad banana/saging now asks for raw generic, Saba or Lakatan selection; Turon remains separate. FNRI-derived data use is non-commercial with attribution, with indexed-source access limits. [F4 verification](V2_F4_MATCHING_SERVING_VERIFICATION.md) covers aliases, source-specific preparation/context fixes and serving checks; Advanced Input now includes Baked/Steamed/Smoked/Barbecued. Generic munggo soup is unsupported; specify the sourced munggo-with-shrimp dish rather than assuming a recipe match.
+
 ## Run Locally
 
 The supported Version 2 development workflow requires Node.js 24.x and npm. The release build and Security CI use the same Node major; minor/patch security updates remain permitted. The interface remains vanilla HTML, CSS, and JavaScript; Vite supplies the development server and static production build.
@@ -177,7 +179,9 @@ Supabase supplies the function's project URL and privileged server credential in
 
 ## Architecture
 
-- `data/foods.js` — demo food data, serving metadata, and provenance
+- `data/foods.js` — stable catalog facade and public validation entry point
+- `data/foods/` — unchanged legacy records, five sourced categories, schema/provenance, banana-family metadata, validation and recursive immutability
+- `js/search-normalization.js` — shared phrase normalization for matching and catalog collision checks
 - `js/input-parser.js` — deterministic input parsing
 - `js/food-search.js` — food matching
 - `js/serving-converter.js` — measurement validation and normalization
@@ -238,7 +242,7 @@ The released canonical site passed 16 anonymous Chrome checks covering landing, 
 
 ## Known Limitations
 
-- The catalog contains only 11 curated demo foods.
+- The frozen public release has 11 curated demo foods; the local F3 branch has 76 pending F5 staging and release approval. Neither is an exhaustive/live food database.
 - Matching is deterministic and limited to supported names, aliases, and preparations.
 - Optional piece and descriptor metadata varies by food.
 - Generic `2 fried eggs` is unsupported because the record requires the sourced `large` descriptor for piece-based conversion.

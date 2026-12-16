@@ -1,18 +1,18 @@
 # CalorieCheck V2 Filipino-First Food Catalog Expansion Plan
 
-**Status:** V2-F1 REVALIDATION REVIEW READY; proposed 76-total first pool requires owner approval; V2-F2-F5 NOT STARTED
+**Status:** F1-F4 OWNER-APPROVED; F5 LOCAL PASS / STAGING-ONLY PUBLICATION APPROVED; HUMAN ACCEPTANCE PENDING
 
 **Created:** 2026-11-02
 
 **Planning update:** 2026-12-16 — food expansion first, followed by domain correction before community sharing, request intake, and documented community contributions
 
-**Release baseline:** Version 2 remains frozen on main at f6292f1. Its merge is prepared on this catalog branch, conflicts resolved and runtime identical, but no merge commit/push has occurred.
+**Release baseline:** Version 2 remains frozen on main at f6292f1 with 11 foods. Its reviewed import is committed as 3327915; phase commits preserve the approved catalog work. Staging-only push is authorized; production remains unchanged.
 
 **Planning authorization:** Approved 2026-11-02
 
 **V2-F1 research authorization:** Approved 2026-11-02
 
-**Current authorization:** Owner approved branch synchronization and V2-F1 revalidation on 2026-12-16. Preparation and source review are complete locally. Stop for matrix/count approval before F2 or records; commit/push remain separately authorized actions.
+**Current authorization:** Owner accepted F4 and authorized F5 integrated verification through staging-review preparation on 2026-12-17. Catalog unchanged at 76. Owner approved separate phase commits and staging-only push/verification on 2026-12-17; no production release or hosted provider/database change. See [F5 verification and staging gate](V2_F5_STAGING_VERIFICATION.md).
 
 **Branch:** `feature/v2-filipino-catalog-expansion`
 
@@ -26,7 +26,7 @@ Expand the local CalorieCheck catalog from 11 records to a Filipino-first catalo
 - **target:** 80 total records;
 - **maximum:** 100 total records.
 
-The initial target remains 80; the 2026-12-16 source review recommends a first pool of 76 (11 existing + 65 additions) pending owner approval. Five original candidates are deferred and client-requested Lakatan is proposed; no inventory table is deleted. See the F1 report.
+The historical target was 80; the owner approved the revised first pool of 76 (11 existing + 65 additions) on 2026-12-16. Five original candidates are deferred and client-requested Lakatan is included locally; no inventory table is deleted. See the F1 report.
 
 These totals include the existing 11 records. The expansion is intended to make the released calculator useful for a wider set of common Filipino food searches. The existing inventory proposes 69 additions for 80 total foods; it is a candidate inventory, not 69 new production records. Grow toward 100 only with verified sources and reviewed inventory changes. Expansion beyond 100 requires a separately reviewed scope.
 
@@ -135,9 +135,9 @@ Aliases must not create an undocumented exact collision. When common language le
 
 ## 7. Planned Data Architecture
 
-The existing import contract remains stable: application modules continue importing catalog exports from `data/foods.js`.
+The existing import contract remains stable: application modules continue importing catalog exports from `data/foods.js`. F2 now stores the original 11 unchanged records in `data/foods/legacy-v1.js`, with separate schema, validator and recursive-freeze helpers. Shared exact-phrase normalization lives in `js/search-normalization.js`. F3 category modules now contain their real approved records; no empty scaffolding. See [F2 foundation](V2_F2_CATALOG_FOUNDATION.md).
 
-V2-F2 may turn `data/foods.js` into a compatibility facade and split records into category modules:
+F2 retains the facade; F3 now appends reviewed records from these category modules:
 
 ```text
 data/
@@ -145,9 +145,9 @@ data/
 `- foods/
    |- staples.js
    |- proteins.js
-   |- filipino-dishes.js
-   |- fruits-vegetables.js
-   `- snacks-drinks.js
+   |- prepared-foods.js
+   |- produce.js
+   `- snacks.js
 ```
 
 The facade remains responsible for the authoritative combined export, nutrient-field constants, dataset version, and public validation entry point. Shared schema helpers may be extracted only when they reduce duplication without changing runtime behavior.
@@ -166,7 +166,7 @@ Acceptance requires explicit user approval of the total-count interpretation, so
 
 ### V2-F1 - Candidate Inventory and Source Verification
 
-**Current status:** REVALIDATION REVIEW READY; F1 acceptance and revised first-pool approval pending. See [V2_F1_SOURCE_REVALIDATION.md](V2_F1_SOURCE_REVALIDATION.md).
+**Current status:** DONE - OWNER-APPROVED 2026-12-16; revised first pool is 76 total with five deferrals and indexed-evidence limits. See [V2_F1_SOURCE_REVALIDATION.md](V2_F1_SOURCE_REVALIDATION.md).
 
 Build the exact proposed food inventory and a source matrix. Research current authoritative sources and usage terms. Record exact IDs, descriptions, reference bases, nutrient availability, preparation matches, conversion evidence, and blocked candidates.
 
@@ -176,25 +176,33 @@ No candidate becomes application data until its source row passes review. Preser
 
 ### V2-F2 - Catalog Architecture and Validation Foundation
 
+**Current status:** DONE / OWNER-APPROVED 2026-12-16. [F2 checkpoint evidence](V2_F2_CATALOG_FOUNDATION.md); F3 now supplies the separately authorized records.
+
 Modularize the catalog while preserving `data/foods.js` exports and existing behavior. Strengthen invariant checks for unique IDs, aliases, measurement bases, references, nutrients, units, conversions, source metadata, and dataset versioning.
 
 The catalog must still contain only the original 11 records at the start of this phase's behavioral comparison. Existing V1 and V2 tests must pass before new records are introduced.
 
 ### V2-F3 - Curated Food Batches
 
-Add only V2-F1-approved records in reviewable category batches:
+**Current status:** DONE / OWNER-APPROVED 2026-12-16. [F3 checkpoint](V2_F3_CATALOG_REVIEW.md); [complete 76-food list](FOOD_CATALOG.md).
 
-1. staples and proteins;
-2. prepared dishes and produce;
-3. breakfast foods, snacks, desserts, and drinks.
+Added only the 65 V2-F1-approved records in reviewable category batches:
 
-Every batch must pass dataset, calculation, conversion, matching, nonmutation, and source-traceability checks before the next batch begins.
+1. staples and proteins: 25 additions, 36 cumulative;
+2. prepared dishes and produce including Lakatan: 29 additions, 65 cumulative;
+3. snacks and desserts: 11 additions, 76 cumulative.
+
+Every batch requires dataset, calculation, conversion, matching, nonmutation and source traceability gates. Source transcriptions and catalog validation were checked at batch insertion; final regression replays all three cumulative catalogs and each new display-name calculation. No later-phase acceptance is inferred. The owner explicitly added the narrow banana-family choice exception to F3 (ADR-040); F4 is now owner-approved and F5 integrated/staging acceptance remains pending. Full recommended citation remains in catalog/docs; existing saved logs retain an attributed compact reference within their unchanged 240-character limit.
 
 ### V2-F4 - Matching, Ambiguity, and Serving Verification
+
+**Current status:** DONE / OWNER-APPROVED 2026-12-17. [F4 matching/serving verification](V2_F4_MATCHING_SERVING_VERIFICATION.md). All 76 records unchanged; source-specific preparation/context fixes, 254 name/alias checks, 55 query expectations, serving/null/snapshot checks and bounded local Chrome controls verified. F5 integrated verification is authorized; staging acceptance remains pending.
 
 Verify Filipino and English aliases, preparation-specific matches, legitimate ambiguous queries, unsupported descriptors, grams/milliliters, and sourced household conversions. Add no AI parsing, multiple-food parsing, fuzzy production search, meal building, or automatic logging.
 
 ### V2-F5 - Integrated Verification and Staging Approval
+
+**Current status:** LOCAL PASS / APPROVED STAGING PUBLICATION IN PROGRESS. Local regression/build/security, database/API, all-food persistence and all four authenticated browser engines passed. Preview publication is owner-approved; exact-head verification and human staging acceptance remain open. See [F5 report](V2_F5_STAGING_VERIFICATION.md).
 
 Run the full regression suite, database authorization suite, authenticated browser flow, production build, security checks, responsive smoke tests, and representative staging searches. Verify that logged snapshots preserve the new dataset version without changing older history.
 
@@ -242,7 +250,7 @@ Planned commits:
 
 The existing draft catalog PR is #12. Preserve it and the completed F0/F1 documentation commits. Synchronize the existing branch with frozen main only after authorization, preserving both catalog documents and all released safeguards. Stop on conflicting or untracked assets; never stage reference screenshots/PDFs through a blanket add.
 
-Use separate reviewable commits for synchronization/planning reconciliation, F2, each F3 category batch, F4, and F5. Do not combine the program into one “add more food” commit. Each commit/push/merge requires explicit authorization. PR #12 remains draft until F5 and owner staging acceptance pass; merge only after all required checks and release approval. The domain, request-intake and community-contribution work below uses separate reviewed changes after the catalog release.
+Use separate reviewable commits for synchronization/planning reconciliation, F2, each F3 category batch, F4, and F5. F5 also requires a separate security-maintenance commit for the fresh Vite advisory repair (exact 8.3.7 pin and lockfile); the full local regression must pass before publication. Do not combine the program into one “add more food” commit. Each commit/push/merge requires explicit authorization. PR #12 remains draft until F5 and owner staging acceptance pass; merge only after all required checks and release approval. The domain, request-intake and community-contribution work below uses separate reviewed changes after the catalog release.
 
 ## 11. Explicit Non-Goals
 
@@ -286,7 +294,7 @@ The V2-F0 checklist below was approved on 2026-11-02:
 
 Current next approval after the completed preparation:
 
-> **Approve the reconciled V2-F1 matrix and proposed 76-total first pool, including Lakatan, five deferrals and indexed-evidence limits. Proceed with V2-F2 structure/validation only; keep the original 11 application records and stop before F3 additions. Do not commit or push yet.**
+> **Approve phase commits and push for staging review only. Do not merge or deploy production.**
 
 The current review decisions and remaining source/identity questions are maintained in [V2_FOOD_SOURCE_MATRIX.md](V2_FOOD_SOURCE_MATRIX.md). Current authorization and progress are in [V2_STATUS.md](V2_STATUS.md).
 
@@ -296,9 +304,9 @@ This is an execution plan, not approval to implement the later features. Version
 
 | Order | Work | Current status | Completion / review gate |
 | --- | --- | --- | --- |
-| 0 | Synchronize the existing catalog branch with frozen main | MERGE PREPARED; COMMIT/PUSH NOT AUTHORIZED | Preserve catalog plans/client requests, retain all released behavior, resolve documentation conflicts and check asset hygiene; no auto commit |
-| 1 | F1 reconciliation and source revalidation | REVIEW REPORT PREPARED; SOURCE/COUNT APPROVAL PENDING | Non-commercial FNRI permission recorded; actual source/nutrient/preparation evidence rechecked and matrix reviewed |
-| 2 | F2 structure, F3 verified batches, F4 matching/servings, F5 integrated/staging review | NOT STARTED | First release remains 60–100 total foods, target 80; no invented values; snapshots and regression checks pass; owner accepts before release |
+| 0 | Synchronize the existing catalog branch with frozen main | SYNCHRONIZED IN 3327915; STAGING-ONLY PUSH APPROVED | Preserve catalog plans/client requests, retain all released behavior, resolve documentation conflicts and check asset hygiene; no auto commit |
+| 1 | F1 reconciliation and source revalidation | DONE; OWNER-APPROVED 76-TOTAL POOL | Non-commercial FNRI permission recorded; actual source/nutrient/preparation evidence rechecked and matrix reviewed |
+| 2 | F2 structure, F3 verified batches, F4 matching/servings, F5 integrated/staging review | F1-F4 ACCEPTED; F5 LOCAL PASS / PUBLICATION APPROVED; STAGING ACCEPTANCE PENDING | Approved first release is 76 total foods; no invented values; snapshots and regression checks pass; owner accepts before release |
 | 3 | Correct the public domain presentation before community sharing | NOT STARTED | GitHub Website link uses the short address; reviewed old-domain redirect and canonical metadata; current and previously issued Auth links tested |
 | 4 | Request button, support email draft and GitHub issue forms | PROPOSED; IMPLEMENTATION NOT STARTED | Accessible flow and intake/privacy rules approved; no automatic food insertion or false delivery confirmation |
 | 5 | Documented community PR contributions | PROPOSED; IMPLEMENTATION NOT STARTED | Stable catalog schema, contribution instructions, source evidence and validation/review gates; no direct repository write access required |
@@ -322,14 +330,14 @@ After the food release and before community sharing, re-read settings, correct t
 
 Contributors fork the public repository and propose a PR; the maintainer does not open a shared editable PR or grant direct write access. Standard PRs do not restrict a fork to one editable file. Document permitted data paths, require source/citation and preparation evidence, validate schema and protected original-food behavior, inspect unrelated changes and require maintainer approval before merge. Final submission format and any additional CI gate are reviewed after F2 establishes the catalog schema. Do not introduce unsafe CI execution with production secrets or auto-merge external nutrition.
 
-### Planned file manifest — not implemented
+### File manifest - F2 accepted, F3 implemented locally, later features planned
 
-These paths identify the expected edit surface. New paths are proposals, not existing files; each phase confirms its actual diff before implementation. Changes to matching/calculation modules require a demonstrated catalog issue, not an automatic refactor.
+These paths identify the edit surface. F2/F3 files are listed in their reports; intake/contribution paths remain proposals. Each phase confirms its actual diff before implementation. Changes to matching/calculation modules require a demonstrated catalog issue, not an automatic refactor.
 
 | Work | Existing files / provider settings | Proposed new files |
 | --- | --- | --- |
 | Planning and F1 | `V2_FOOD_CATALOG_PLAN.md`, `V2_FOOD_SOURCE_MATRIX.md`, `V2_PLAN.md`, `V2_STATUS.md`, `V2_RESEARCH.md`, `V2_MASTER_SPEC.md`; release/scope handoffs reconciled during branch synchronization | `V2_F1_SOURCE_REVALIDATION.md` (research/review only) |
-| F2/F3 catalog | `data/foods.js`; preserve its exports and existing 11-food behavior | `data/foods/staples.js`, `data/foods/proteins.js`, `data/foods/filipino-dishes.js`, `data/foods/fruits-vegetables.js`, `data/foods/snacks-drinks.js`; shared validation helper only if justified |
+| F2/F3 catalog | Implemented `data/foods.js`, `data/foods/legacy-v1.js`, `data/foods/catalog-schema.js`, `data/foods/catalog-validator.js`, `data/foods/freeze-catalog.js`, shared `js/search-normalization.js`; original 11 food objects preserved; generic-banana selection explicitly revised by ADR-040 | `data/foods/staples.js`, `data/foods/proteins.js`, `data/foods/prepared-foods.js`, `data/foods/produce.js`, `data/foods/snacks.js`; implemented shared philfct-record.js provenance helper and food-families.js sidecar |
 | F4/F5 verification | `js/food-search.js` only if needed; `tests/v1-regression.test.js`, `tests/food-log-mapper.test.js`, `tests/food-log-editor.test.js`, `tests/integration/auth-local.mjs`, `TESTING.md`, `README.md`, current catalog/phase documents | Catalog/alias/serving regression suites, with exact filenames finalized in F2 |
 | Domain | GitHub Website field; existing Vercel domain redirect; `index.html` for reviewed canonical metadata; `vercel.json` only if a repository rule is chosen; Auth/origin settings verified rather than blindly reset | None required |
 | Request UI and issue forms | `index.html`, `js/ui.js`, `js/app.js`, existing CSS as needed, `README.md`, `SECURITY.md` | Proposed `js/food-requests/request-links.js`, its tests, `.github/ISSUE_TEMPLATE/food_request.yml`, `.github/ISSUE_TEMPLATE/bug_report.yml`, `.github/ISSUE_TEMPLATE/config.yml` |
@@ -337,4 +345,10 @@ These paths identify the expected edit surface. New paths are proposals, not exi
 
 ### Scope boundaries and owner actions
 
-Review [V2_F1_SOURCE_REVALIDATION.md](V2_F1_SOURCE_REVALIDATION.md), including its proposed 76-total pool and five deferrals, then approve F2 structure/validation if accepted. The original 80-row proposal remains preserved. Branch synchronization is prepared but uncommitted; no new food record was added. Existing email acknowledgement is complete. Only unresolved product identities, unavailable source evidence, branded-scope changes and phase acceptance require further owner decisions. No new provider account, password, paid service, public attack campaign or unrestricted production testing is needed for the catalog plan.
+Review [F5 integrated verification and staging gate](V2_F5_STAGING_VERIFICATION.md); publication was owner-approved on 2026-12-17; human staging acceptance follows exact Preview verification. The complete food list is unchanged. The 76-total F1 pool and five deferrals are owner-approved. The original 80-row proposal remains preserved. Branch synchronization and phase commits are approved; 65 food records were added, with staging-only publication in progress. Existing email acknowledgement is complete. Only unresolved product identities, unavailable source evidence, branded-scope changes and phase acceptance require further owner decisions. No new provider account, password, paid service, public attack campaign or unrestricted production testing is needed for the catalog plan.
+
+## F3 scope amendment - owner-approved 2026-12-16
+
+F2 is accepted. Implement the 65 approved additions (76 total) and the narrowly scoped banana-family choice flow, then stop for F3 review before F4/F5. No commit, push or deployment is authorized. Banana is the parent family; Saba/Lakatan are supported varieties; raw/boiled/fried/dried are preparations, not varieties. Family metadata stays separate from the unchanged legacy records. Generic banana/saging searches offer only supported raw generic/unspecified, Saba and Lakatan records, preserving the entered quantity. Qualified searches retain exact-match behavior. Unsupported varieties/preparations stay unavailable; Turon is not a substitute for plain fried banana. Use the existing accessible choice list and show variety/preparation detail.
+
+This explicitly supersedes the earlier generic-banana exact-match exception: unqualified banana now requires selection. Preserve all 11 original food objects/nutrient values and saved snapshots. Amend regression expectations only for this approved generic query change; retain frozen-record fingerprints and the old baseline evidence. Source/data/transcription checks run after each of the three batches. F3 and F4 were subsequently owner-approved; F5 local verification passed; Preview verification and human staging acceptance remain pending. See V2_F4_MATCHING_SERVING_VERIFICATION.md.
