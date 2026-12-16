@@ -2,7 +2,7 @@
 
 ## A. Executive summary
 
-**Verdict: PASS — security release criteria verified within the audited scope.** Approved hosted remediation and owner-reported logo/keyboard and post-migration normal-write acceptance were followed by the authorized PR #43 closeout on 2026-12-16. All five checks passed at `75dd52f`; merge `2832ba4` is served by READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` on both public aliases. Main Security CI/CodeQL and read-only production checks pass. See [closeout evidence](V2_P13_CLOSEOUT.md). P14 remains NOT STARTED. This verdict does not remove the category-specific verification limits below.
+**Verdict: PASS — security release criteria verified within the audited scope.** Approved hosted remediation and owner-reported logo/keyboard and post-migration normal-write acceptance were followed by the authorized PR #43 closeout on 2026-12-16. All five checks passed at `75dd52f`; merge `2832ba4` is served by READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` on both public aliases. Main Security CI/CodeQL and read-only production checks pass. See [closeout evidence](V2_P13_CLOSEOUT.md). P14 subsequently completed on 2026-12-16; Version 2 COMPLETE / FROZEN is recorded in [V2_P14_FREEZE.md](V2_P14_FREEZE.md). This verdict does not remove the category-specific verification limits below.
 
 The earlier P13 audit supplied substantial evidence, but the expanded checklist found two additional server-side validation weaknesses. PostgreSQL special numeric/date values could bypass ordinary positive-value checks, and target JSON metadata had no aggregate size limit. Local rollback probes reproduced both. Additive constraints now reject these cases without changing formulas, normal serving limits, grants, ownership or missing-nutrient semantics. Fresh clean replay passes eight migrations and twelve suites / 234 pgTAP checks.
 
@@ -70,7 +70,7 @@ These labels apply only to the stated evidence and component. A category marked 
 - [History scanner](scripts/security-history-scan.mjs) and `package.json`: reproducible masked read-only reachable-history audit and local test commands; no dependency changes.
 - `SECURITY.md`, this report, [test report](SECURITY_TEST_REPORT.md), `TESTING.md`, `V2_DATA_CONTRACTS.md`, operational trackers and prior P13 report: scope/evidence/release/limitations reconciled.
 - `index.html`, `css/main.css`, `js/ui.js`, existing local browser assertion and the supplied brand asset: separately authorized UI fixes, not represented as security remediation.
-- Earlier P13 documentation is preserved as dated evidence. Unsafe reference PDFs and ignored credentials/captures remain excluded. The owner authorized branch/Preview publication, application of only `20261215090000`, and then PR #43 production closeout; each completed within its approved scope. P14 remains unapproved and unstarted.
+- Earlier P13 documentation is preserved as dated evidence. Unsafe reference PDFs and ignored credentials/captures remain excluded. The owner authorized branch/Preview publication, application of only `20261215090000`, and then PR #43 production closeout; each completed within its approved scope. P14 was subsequently approved and completed as a documentation-only freeze; see `V2_P14_FREEZE.md`.
 
 ## F. Test results
 

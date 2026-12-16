@@ -2,7 +2,7 @@
 
 ## Supported release
 
-CalorieCheck Version 2 is publicly deployed. Security fixes apply to the current `main` branch and reviewed release candidates. Preview and Production share a live backend under ADR-037; neither is an isolated penetration-test environment. P13 passed within its documented scope on 2026-12-16 after approved hosted remediation, owner-reported staging acceptance, PR #43 merge and exact-source production verification. Version 2 is READY FOR FREEZE; P14 is not started. See [P13 closeout](V2_P13_CLOSEOUT.md).
+CalorieCheck Version 2 is publicly deployed. Security fixes apply to the current `main` branch and reviewed release candidates. Preview and Production share a live backend under ADR-037; neither is an isolated penetration-test environment. P13 passed within its documented scope on 2026-12-16 after approved hosted remediation, owner-reported staging acceptance, PR #43 merge and exact-source production verification. Version 2 COMPLETE / FROZEN on 2026-12-16; see [freeze record](V2_P14_FREEZE.md) and [P13 closeout](V2_P13_CLOSEOUT.md).
 
 ## Architecture and authorization
 

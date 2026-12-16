@@ -1,7 +1,7 @@
 # V2-P13 - Final Version 2 Audit
 
 **Date:** 2026-12-15 (Asia/Manila).
-**Status:** DONE - READY FOR FREEZE, 2026-12-16. The initial baseline below is historical evidence. Supplemental fixes, approved hosted remediation, owner-reported UI/normal-write acceptance and authorized PR #43 production closeout passed. Current release evidence: [V2_P13_CLOSEOUT.md](V2_P13_CLOSEOUT.md), [SECURITY_AUDIT.md](SECURITY_AUDIT.md) and [SECURITY_TEST_REPORT.md](SECURITY_TEST_REPORT.md). P14 is NOT STARTED; V2 is not frozen.
+**Status:** DONE - READY FOR FREEZE, 2026-12-16. The initial baseline below is historical evidence. Supplemental fixes, approved hosted remediation, owner-reported UI/normal-write acceptance and authorized PR #43 production closeout passed. Current release evidence: [V2_P13_CLOSEOUT.md](V2_P13_CLOSEOUT.md), [SECURITY_AUDIT.md](SECURITY_AUDIT.md) and [SECURITY_TEST_REPORT.md](SECURITY_TEST_REPORT.md). P14 subsequently completed on 2026-12-16; the current Version 2 COMPLETE / FROZEN baseline is `V2_P14_FREEZE.md`.
 **Authorization:** Owner explicitly approved PR #42 merge and V2-P13. P14 is not authorized or started.
 **Initial baseline audited source:** `63c0d413df4adc3f410d8ac72abd166ac5277bb1`, the guarded PR #42 merge. Five checks passed on its exact approved head `2242f6e8bb998d15714275a03121adfabe1d83b9`. Local main and the existing feature branch were fast-forwarded to the merge; no direct main push or new branch.
 
@@ -125,4 +125,4 @@ Documentation only:
 
 No P13 commit/push/tag or new PR was created. Two pre-existing untracked PDFs and ignored credentials/evidence remain excluded. PR #42 is the already-approved P12 closeout merged at audit start. Suggested P13 commit after review: `Complete CalorieCheck V2 final audit`.
 
-**Current handoff:** P13 closeout is complete at production source `2832ba4`; see `V2_P13_CLOSEOUT.md`. Stop before P14 and request explicit approval for freeze. No catalog expansion, PWA or separate staging provisioning is part of this closeout.
+**Current handoff:** P13 closeout is complete at production source `2832ba4`; see `V2_P13_CLOSEOUT.md`. The owner subsequently approved P14, now complete; see `V2_P14_FREEZE.md` for the reviewed release baseline and publication handoff. No catalog expansion, PWA or separate staging provisioning is part of this closeout.

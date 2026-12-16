@@ -7,8 +7,12 @@ This plan is executable without a new detailed prompt. After human review of a c
 - V2-P10 is DONE: local/technical staging verification passed; hosted checklist accepted by the user for `a6a5bb5`.
 - Post-P10 Turnstile layout and Today-navigation chores are DONE: user confirmed staging acceptance for `be1522d`. Implementation commits are `36c8b01` and `5c441ef`; all five PR checks and Ready preview smoke passed.
 - V2-P11 DONE: user accepted staging `dc191c8` on 2026-12-12; iPhone unavailable, no physical-device pass claimed. Acceptance documentation is committed as `2a05312`.
-- V2-P12 DONE - PRODUCTION ACCEPTED 2026-12-15. PR #14 merged as `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4` after five checks passed at approved head `dfbae29`; Ready Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` serves canonical `https://caloriecheck.vercel.app/` and the retained old address. Post-merge Security CI/CodeQL, production/backend/alias checks and bounded anonymous responsive checks passed. Fresh function v5/JWT/source equality supersedes earlier v4 labels; no release redeploy. The owner then reported `All final production checks passed` for the five-check final public-site checklist, completing H5 with human-reported email/CAPTCHA/signed-in/core/deletion acceptance and controlled cleanup. Separate staging remains a pending ADR-037 follow-up. P13 initially passed after the transient hosted-maintenance gap cleared, then reopened for the supplemental security audit and phone feedback. UI staging acceptance, approved hosted constraint application and owner-reported post-migration acceptance passed. PR #43 merged as `2832ba4`; exact-source production verification and main Security CI/CodeQL passed on 2026-12-16. P13 is DONE / READY FOR FREEZE; see `V2_P13_CLOSEOUT.md`. P14 remains NOT STARTED. See [P12 release evidence](V2_P12_RELEASE_VERIFICATION.md).
+- V2-P12 DONE - PRODUCTION ACCEPTED 2026-12-15. PR #14 merged as `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4` after five checks passed at approved head `dfbae29`; Ready Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` serves canonical `https://caloriecheck.vercel.app/` and the retained old address. Post-merge Security CI/CodeQL, production/backend/alias checks and bounded anonymous responsive checks passed. Fresh function v5/JWT/source equality supersedes earlier v4 labels; no release redeploy. The owner then reported `All final production checks passed` for the five-check final public-site checklist, completing H5 with human-reported email/CAPTCHA/signed-in/core/deletion acceptance and controlled cleanup. Separate staging remains a pending ADR-037 follow-up. P13 initially passed after the transient hosted-maintenance gap cleared, then reopened for the supplemental security audit and phone feedback. UI staging acceptance, approved hosted constraint application and owner-reported post-migration acceptance passed. PR #43 merged as `2832ba4`; exact-source production verification and main Security CI/CodeQL passed on 2026-12-16. P13 is DONE / READY FOR FREEZE; see `V2_P13_CLOSEOUT.md`. P14 is DONE; Version 2 COMPLETE / FROZEN, with no next implementation phase. See `V2_P14_FREEZE.md` and [P12 release evidence](V2_P12_RELEASE_VERIFICATION.md).
 - Operational evidence and residual limits: [V2_STATUS.md](V2_STATUS.md), [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md).
+
+## Frozen program - 2026-12-16
+
+Version 2 COMPLETE / FROZEN on 2026-12-16. PR #44 merged as `e18bb35902b40f7aac7c609939dffe6486c45816` after five exact-head checks passed. That exact source is verified on READY Production `dpl_GK5KWrLq7M37cwbh5GU4NiTxh8kd` at both public addresses; main Security CI/CodeQL and fresh local checks pass. V2-P14 is DONE; the owner approved freeze documentation publication through the checked PR workflow on 2026-12-16. No tag or later implementation is authorized. See [freeze record](V2_P14_FREEZE.md). No next implementation phase is assigned.
 
 ## Phase Execution Rules
 
@@ -624,7 +628,7 @@ The Supabase API project URL, database and publishable key remain unchanged. ADR
 
 ## V2-P13 — Final Version 2 Audit
 
-**Status:** DONE - READY FOR FREEZE, 2026-12-16. P13 closeout passed on 2026-12-16. PR #43 merged as `2832ba460034d8d66fcb5b477e69fb9e85abcc8b` after all five checks passed at `75dd52f` and no unresolved review threads remained. READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` serves both public aliases at that exact main source; post-merge Security CI/CodeQL and read-only production checks passed. The eight-migration hosted schema and owner-reported staging acceptance remain verified within their recorded scope. See [P13 closeout evidence](V2_P13_CLOSEOUT.md). P14 remains NOT STARTED; V2 is READY FOR FREEZE, not frozen.
+**Status:** DONE - READY FOR FREEZE, 2026-12-16. P13 closeout passed on 2026-12-16. PR #43 merged as `2832ba460034d8d66fcb5b477e69fb9e85abcc8b` after all five checks passed at `75dd52f` and no unresolved review threads remained. READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` serves both public aliases at that exact main source; post-merge Security CI/CodeQL and read-only production checks passed. The eight-migration hosted schema and owner-reported staging acceptance remain verified within their recorded scope. See [P13 closeout evidence](V2_P13_CLOSEOUT.md). P14 subsequently completed on 2026-12-16; Version 2 COMPLETE / FROZEN is recorded in `V2_P14_FREEZE.md`.
 **Objective:** Audit the complete production candidate against the master specification and Definition of Done, fixing only release-blocking defects.  
 **Why this phase exists:** Freeze must be based on evidence across product, science, data, security, deployment, and documentation.  
 **Dependencies:** V2-P12 production deployment and completed release smoke tests.  
@@ -643,7 +647,7 @@ The Supabase API project URL, database and publishable key remain unchanged. ADR
 
 ## V2-P14 — Version 2 Freeze
 
-**Status:** NOT STARTED  
+**Status:** DONE - Version 2 COMPLETE / FROZEN, 2026-12-16. Verified release baseline, methods/data versions, fresh checks, limitations and ownership are in [V2_P14_FREEZE.md](V2_P14_FREEZE.md). Freeze changes are documentation only; the owner reviewed and approved publication on 2026-12-16. No tag or later phase is authorized.
 **Objective:** Record the verified Version 2 release as frozen and hand off a stable baseline for future work.  
 **Why this phase exists:** A release needs one consistent documented boundary and must not silently flow into later features.  
 **Dependencies:** V2-P13 passes and the user explicitly proceeds with the freeze phase.  
@@ -664,7 +668,7 @@ After V2 integration to main, review/create separate Supabase and Vercel staging
 
 ## Post-freeze Filipino catalog handoff - approved 2026-12-12
 
-P11/P12 acceptance is complete. P13 is DONE / READY FOR FREEZE following the approved supplemental closeout. Finish the separately authorized P14 freeze before resuming `feature/v2-filipino-catalog-expansion`. Do not insert catalog expansion before the audit/freeze. The freeze establishes the release baseline; subsequent catalog updates remain possible through a separately reviewed change.
+P11/P12 acceptance is complete. P13 is DONE / READY FOR FREEZE following the approved supplemental closeout. P14 freeze is complete on 2026-12-16; its reviewed documentation is approved for publication; separately authorize any resumption of `feature/v2-filipino-catalog-expansion`. Do not insert catalog expansion before the audit/freeze. The freeze establishes the release baseline; subsequent catalog updates remain possible through a separately reviewed change.
 
 The branch-owned `V2_FOOD_CATALOG_PLAN.md` and `V2_FOOD_SOURCE_MATRIX.md` remain the catalog control documents; they are not present on this design branch. Synchronize the catalog branch with the frozen baseline before implementation. Reconcile F1's permission/source status against the FNRI reply (non-commercial use with proper attribution), source availability and each candidate's actual provenance; permission alone does not verify nutrient values or authorize commercial use. Do not fabricate unavailable data.
 
@@ -698,6 +702,6 @@ Then proceed by separately authorized phases: F2 catalog structure/validation; F
 24. V2-P11 — Responsive, Accessibility, and Cross-Browser QA — **DONE - STAGING ACCEPTED 2026-12-12; IPHONE UNAVAILABLE**
 25. V2-P12 — Staging Release Verification and Production Deployment — **DONE - PRODUCTION ACCEPTED, USER-CONFIRMED 2026-12-15**
 26. V2-P13 - Final Version 2 Audit - **DONE - READY FOR FREEZE**
-27. V2-P14 — Version 2 Freeze — **NOT STARTED**
+27. V2-P14 — Version 2 Freeze — **DONE - COMPLETE / FROZEN**
 
 Post-P10 Turnstile/Today follow-up chores: **DONE - STAGING PASSED 2026-12-11** (`be1522d`). These do not add a numbered phase or change the P11-P14 sequence.

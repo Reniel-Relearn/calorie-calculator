@@ -1,7 +1,7 @@
 # V2-P13 production closeout
 
 **Date:** 2026-12-16 (Asia/Manila).  
-**Status:** DONE / READY FOR FREEZE. Version 2 is not frozen; V2-P14 is NOT STARTED.  
+**Status at P13 closeout:** DONE / READY FOR FREEZE. P14 subsequently completed on 2026-12-16; the current Version 2 COMPLETE / FROZEN baseline is [V2_P14_FREEZE.md](V2_P14_FREEZE.md).
 **Security verdict:** PASS within the audited scope and recorded verification limits.
 
 ## Authorization and release
@@ -60,8 +60,8 @@ No new critical/high release blocker was established. Retained limitations inclu
 
 ## Documentation and next action
 
-Local `main` was fast-forwarded to `origin/main` at the verified merge. Final evidence necessarily follows the merge; it is published as a documentation-only follow-up on the existing feature branch for review, without another production merge. The two pre-existing untracked research PDFs and ignored captures/credentials remain excluded.
+Local `main` was fast-forwarded to `origin/main` at the verified merge. Final evidence followed the release in documentation-only PR #44, subsequently approved and merged as `e18bb35`. Its production verification and later P14 freeze are recorded in `V2_P14_FREEZE.md`. The two pre-existing untracked research PDFs and ignored captures/credentials remain excluded.
 
-Review that documentation PR, then explicitly authorize its merge and V2-P14 if desired. No freeze, tag, new feature, catalog branch switch or new provider setup is authorized by the P13 closeout.
+The owner subsequently approved that documentation PR (#44) and P14. PR #44 merged as `e18bb35`; the documentation-only freeze is recorded in `V2_P14_FREEZE.md`. No tag, new feature, catalog branch switch or provider setup follows automatically.
 
 Sanitized raw evidence remains ignored under `.vercel/p13-review/`: `pr43-merge.json`, `pr43-production.json`, `preview-publication.json` and earlier hosted-security read-back. Public documentation contains no credential values or private user rows.
