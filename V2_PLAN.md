@@ -4,9 +4,9 @@
 
 Version 2 remains COMPLETE / FROZEN on main at `f6292f1fa77358e9629def8309fa5644e428638c`. The catalog branch has imported frozen main with all conflicts resolved; F2/F3 add the catalog foundation and approved foods; F4 adds scoped matching verification/fixes on top. The synchronization merge is committed as 3327915; staging-only push is approved and underway. [Freeze evidence](V2_P14_FREEZE.md) remains authoritative for the released scope. [F1 source revalidation](V2_F1_SOURCE_REVALIDATION.md) records the proposed catalog pool and evidence limits.
 
-**Current authority:** Owner accepted F4 and authorized F5 integrated verification through staging-review preparation on 2026-12-17. Catalog remains 76 with source records unchanged. Staging-only phase commits/push and Preview verification were explicitly approved on 2026-12-17. No production release or hosted provider/backend change. See [F5 verification and review gate](V2_F5_STAGING_VERIFICATION.md).
+**Current authority:** Owner accepted F4 and authorized F5 integrated verification through staging-review preparation on 2026-12-17. Catalog remains 76 with source records unchanged. Staging-only phase commits/push and Preview verification were explicitly approved on 2026-12-17. No production release or hosted backend/key change. See [F5 verification and review gate](V2_F5_STAGING_VERIFICATION.md).
 
-**Execution order:** F5 local verification passed -> approved commit/push and exact Preview verification -> human staging acceptance -> approved catalog release -> domain correction -> request/email/issue intake -> community contributions -> public tester preparation/sharing and triage.
+**Execution order:** F5 local verification passed -> approved commit/push and Preview verification passed -> human staging acceptance -> approved catalog release -> domain correction -> request/email/issue intake -> community contributions -> public tester preparation/sharing and triage.
 
 The executable catalog details, delivery gates and planned file manifest are in [V2_FOOD_CATALOG_PLAN.md](V2_FOOD_CATALOG_PLAN.md). The source inventory/correspondence is in [V2_FOOD_SOURCE_MATRIX.md](V2_FOOD_SOURCE_MATRIX.md); actual progress and next authorization are in [V2_STATUS.md](V2_STATUS.md).
 
@@ -14,7 +14,7 @@ The executable catalog details, delivery gates and planned file manifest are in 
 | --- | --- |
 | Catalog planning reconciliation | APPROVED; all candidates/client requests preserved; current source/method review recorded |
 | Branch synchronization and F1 evidence refresh | SYNCHRONIZED IN 3327915; no unresolved conflicts. F1 76-total pool, five deferrals and evidence limits OWNER-APPROVED; direct origin access remains unverified |
-| F2-F5 first catalog release | F1-F4 OWNER-APPROVED. 76 local records; F5 LOCAL PASS; staging-only publication APPROVED; exact Preview verification and human acceptance pending; not deployed |
+| F2-F5 first catalog release | F1-F4 OWNER-APPROVED. 76 local records; F5 LOCAL PASS; READY PREVIEW / HUMAN STAGING ACCEPTANCE PENDING; production still 11 foods |
 | Domain correction | NOT STARTED; GitHub Website still used old address and both verified domains had no redirect at inspection; test Auth/legacy links before enforcing the short address |
 | Request intake and issues | PROPOSED; accessible Request this food plus reviewed email draft/GitHub forms, privacy/spam guidance and separate bug reports; direct backend submission deferred |
 | Community PR contributions | PROPOSED; stable data schema, contribution documentation, source evidence, validation and maintainer review; no single-file native PR permission or automatic merge |
@@ -692,9 +692,9 @@ After V2 integration to main, review/create separate Supabase and Vercel staging
 
 P14 remains DONE / FROZEN. The owner approved catalog branch synchronization and F1 source revalidation on 2026-12-16. Frozen main is imported into the working tree with its merge prepared and conflicts resolved; Git ancestry remains unchanged until a separately authorized merge commit. Both branch-owned catalog documents are present locally. Do not run another merge or pop the safety stash over these reconciled documents.
 
-[V2_F1_SOURCE_REVALIDATION.md](V2_F1_SOURCE_REVALIDATION.md) records indexed official evidence, live-access limits, five deferrals and the proposed first pool of 76 total foods (11 existing + 65 additions including Lakatan). The owner accepted F1 and F2, then authorized F3 and the banana choice exception. F3 now implements the approved 65 additions locally: 76 total records. F3 and F4 are owner-approved; F5 local verification passed; Preview verification and human staging acceptance remain pending. No publication. See [F3 implementation/review](V2_F3_CATALOG_REVIEW.md). The November 80-record inventory and all 12 client requests remain preserved in [V2_FOOD_SOURCE_MATRIX.md](V2_FOOD_SOURCE_MATRIX.md). FNRI permission is limited to the supplied non-commercial attributed use.
+[V2_F1_SOURCE_REVALIDATION.md](V2_F1_SOURCE_REVALIDATION.md) records indexed official evidence, live-access limits, five deferrals and the proposed first pool of 76 total foods (11 existing + 65 additions including Lakatan). The owner accepted F1 and F2, then authorized F3 and the banana choice exception. F3 now implements the approved 65 additions locally: 76 total records. F3 and F4 are owner-approved; F5 local verification passed; Preview verified; human staging acceptance remains pending. No publication. See [F3 implementation/review](V2_F3_CATALOG_REVIEW.md). The November 80-record inventory and all 12 client requests remain preserved in [V2_FOOD_SOURCE_MATRIX.md](V2_FOOD_SOURCE_MATRIX.md). FNRI permission is limited to the supplied non-commercial attributed use.
 
-Next: local F5 verification passed; finish the approved staging publication/verification and complete human staging acceptance; catalog release follows separately. See [F5 verification](V2_F5_STAGING_VERIFICATION.md). Commit/push remain explicit gates.
+Next: local F5 and technical Preview verification passed; complete human staging acceptance; catalog release follows separately. See [F5 verification](V2_F5_STAGING_VERIFICATION.md). Commit/push remain explicit gates.
 
 ## Phase Order
 
@@ -744,7 +744,7 @@ Updated 2026-12-16 (Asia/Manila). This is the current checklist; completed relea
 - [x] V2-F0 plan approved (historical target 80 within 60-100); revised F1 first-release pool of 76 total is now owner-approved.
 - [x] Initial V2-F1 candidate inventory/source-matrix planning reviewed; all candidates and 12 client requests preserved.
 - [x] FNRI non-commercial-use/attribution reply received and acknowledged; indexed official evidence revalidated with explicit live-access and row-level limits.
-- [x] Follow-up planning and F1 source/count review approved; F2 foundation accepted; F3's 65 additions and banana-family choices owner-approved; F4 owner-approved 2026-12-17; F5 local verification passed. No additional foods published.
+- [x] Follow-up planning and F1 source/count review approved; F2 foundation accepted; F3's 65 additions and banana-family choices owner-approved; F4 owner-approved 2026-12-17; F5 local verification passed. No additional foods released to production.
 
 ### Execute in this order
 
@@ -753,9 +753,9 @@ Updated 2026-12-16 (Asia/Manila). This is the current checklist; completed relea
 - [x] 3. V2-F1 source/preparation/serving review completed with explicit indexed-evidence limits and deferrals; all historical rows retained.
 - [x] 4. Owner approved the 76-total first pool, Lakatan, five deferrals, grams-only additions, five partial entries, matching contract and indexed-evidence limits before F2.
 - [x] 5. V2-F2 OWNER-APPROVED: facade/legacy/schema/validator, immutable data, shared normalization and CLI; F2 checkpoint passed 207 tests. F3 preserves its original-record fingerprints.
-- [x] 6. V2-F3 OWNER-APPROVED: 65 additions in 25/29/11 batches, 76 total foods, grams-only new data and banana choices; F3 checkpoint passed 282 tests. No publication.
-- [x] 7. V2-F4 OWNER-APPROVED 2026-12-17: 254 names/aliases, 55-case query matrix, quantities/units/conversions/null handling, source-specific matching fixes and local browser controls. See V2_F4_MATCHING_SERVING_VERIFICATION.md. No commit/push/deployment.
-- [ ] 8. V2-F5 LOCAL PASS / BLOCKED - USER ACTION REQUIRED: 499 tests, build/security, fresh/rollback database suites, direct API checks, all-76 persistence and four-browser journeys passed. Staging-only publication was owner-approved on 2026-12-17; exact-head Preview verification and human mobile/desktop staging acceptance remain pending. See V2_F5_STAGING_VERIFICATION.md.
+- [x] 6. V2-F3 OWNER-APPROVED: 65 additions in 25/29/11 batches, 76 total foods, grams-only new data and banana choices; F3 checkpoint passed 282 tests. Production release pending.
+- [x] 7. V2-F4 OWNER-APPROVED 2026-12-17: 254 names/aliases, 55-case query matrix, quantities/units/conversions/null handling, source-specific matching fixes and local browser controls. See V2_F4_MATCHING_SERVING_VERIFICATION.md. Source records unchanged.
+- [ ] 8. V2-F5 LOCAL PASS / BLOCKED - USER ACTION REQUIRED: 499 tests, build/security, fresh/rollback database suites, direct API checks, all-76 persistence and four-browser journeys passed. Staging-only publication approved and verified on 2026-12-17: all five PR checks passed at implementation dfc0187, Ready catalog Preview and stable review alias verified. Human mobile/desktop staging acceptance remains pending. See V2_F5_STAGING_VERIFICATION.md.
 - [ ] 9. With release approval, finish PR #12 checks, merge/deploy the catalog, verify production and synchronize main. Commit/push only when explicitly authorized.
 - [ ] 10. Correct domain presentation before community sharing: GitHub Website and reviewed canonical/old-domain redirect behavior; preserve preview access, existing accounts and current/previously issued confirmation/recovery links.
 - [ ] 11. Review, implement and test Request this food with an email-draft/GitHub alternative plus food-request and bug-report issue forms; include privacy, spam and honest delivery states. Publish only after review/approval.
@@ -767,4 +767,4 @@ Updated 2026-12-16 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Finish the approved phase commits/push, verify PR #12 and the exact Preview, then follow V2_F5_STAGING_VERIFICATION.md for phone/desktop acceptance. Human staging acceptance and production release are separate gates.
+**Next action:** Open the existing stable Preview at https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ and follow V2_F5_STAGING_VERIFICATION.md for phone/desktop review. Sign into Vercel first if its existing protection prompts, then use your original CalorieCheck account. Reply "F5 staging passed" or report defects. Production release requires separate approval.

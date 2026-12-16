@@ -1,7 +1,7 @@
 # V2-F5 - Integrated Catalog Verification and Staging Review
 
 **Date:** 2026-12-17 (Asia/Manila).
-**Status:** LOCAL VERIFICATION PASS / APPROVED PREVIEW PUBLICATION IN PROGRESS. Human staging acceptance remains pending; F5 is not DONE.
+**Status:** READY FOR HUMAN STAGING REVIEW / BLOCKED - USER ACTION REQUIRED. Approved catalog implementation pushed; all five exact-head checks passed, Preview Ready, stable review alias verified. F5 remains open for owner acceptance.
 **Authority:** Owner accepted F4 and authorized the separate phase commits, staging-only push and Preview/check verification on 2026-12-17. This supersedes the prior no-publication restriction for Preview only. No production release or hosted database changes are authorized.
 **Candidate:** 76 foods = 11 unchanged original records + 65 approved additions; dataset `v2-filipino-demo-2026-12-16`. [Complete catalog](FOOD_CATALOG.md), [accepted F4 evidence](V2_F4_MATCHING_SERVING_VERIFICATION.md), [plan](V2_FOOD_CATALOG_PLAN.md).
 
@@ -11,14 +11,14 @@
 | --- | --- |
 | Project check | 499 Node tests passed; zero failed/skipped; 76-food catalog validation passed |
 | Production build | Vite 8.3.7; 126 modules; main application JS 389.56 kB / 102.68 kB gzip |
-| Dependency / credential checks | Zero dependency vulnerabilities; credential-pattern scan passed for 247 source/build paths; Git history scan covered 964 text blobs in a non-shallow checkout, zero masked-pattern findings; neither scan guarantees exhaustive secret detection |
+| Dependency / credential checks | Zero dependency vulnerabilities; credential-pattern scan passed for 247 source/build paths; Git history scan covered 995 text blobs in a non-shallow checkout, zero masked-pattern findings; neither scan guarantees exhaustive secret detection |
 | Fresh migration replay | Eight migrations, 12 pgTAP suites, 234 assertions passed in a disposable local database; database removed afterward |
 | Preserved local database | Same 12 suites / 234 assertions passed inside rollback-only test transactions; developer database not reset |
 | Direct API authorization | 12 grouped checks passed using two disposable local users, including anonymous/owner/other-user access, spoofing, direct writes, invalid JWT, server-only throttle, payload rejection, replay and cascade |
 | Supplemental API/security | Seven grouped checks passed, including concurrent onboarding/log/settings/throttle, cross-owner request-ID collision, untrusted metadata and non-finite/oversized payload rejection |
 | Full catalog persistence | All 76 foods passed authenticated create, reload, idempotent replay, captured-snapshot quantity edit and delete; five partial records retained missing nutrients; target history and source catalog unchanged |
 | Authenticated browsers | Chrome, Edge, Firefox and WebKit passed the full local journey including the added catalog flow; 63 checkpoints / 1,134 layouts / 18 keyboard checks per engine |
-| Final hygiene | 16 current documents / 171 local links / zero missing; final PLAN/STATUS checklists identical; all 76 food fingerprints and 125 historical source-matrix lines preserved; excluded PDFs unchanged; no unresolved merge entries; whitespace clean against origin/main |
+| Final hygiene | 16 current documents / 172 local links / zero missing; final PLAN/STATUS checklists identical; all 76 food fingerprints and 125 historical source-matrix lines preserved; excluded PDFs unchanged; no unresolved merge entries; whitespace clean against origin/main |
 
 Database/API tests targeted only loopback Docker infrastructure. They did not touch the hosted shared backend or real accounts. The all-food round trip used one disposable account, 11 synthetic legacy-version snapshots and 65 current-version snapshots. This establishes version preservation in controlled fixtures; it does not claim to have inspected or rewritten existing hosted history. Test users are deleted in cleanup.
 
@@ -62,15 +62,15 @@ The large synchronization diff imports the pre-existing frozen-main release. F2-
 
 ## Publication gate
 
-Frozen-main synchronization is committed as 3327915; separate F2, three F3 batch, F4 and Vite repair commits follow. Their exact staged trees passed checks before each commit. F5 integration/documentation publication is now authorized. Preserve the safety stash and backups; exclude ignored reference screenshots and both untracked research PDFs. Compare the intended change against `origin/main`, not the old catalog branch HEAD.
+Frozen-main synchronization is committed as 3327915; separate F2, three F3 batch, F4 and Vite repair commits follow. Their exact staged trees passed checks before each commit. F5 implementation/evidence was pushed as dfc0187 after publication approval. Preserve the safety stash and backups; exclude ignored reference screenshots and both untracked research PDFs. Compare the intended change against `origin/main`, not the old catalog branch HEAD.
 
 All local gates passed, and the owner explicitly approved the planned phase commits and catalog-branch push for **Preview only** on 2026-12-17. Keep draft PR #12 open/draft and inspect every check plus the exact Preview source. Do not merge, change production aliases, apply migrations or modify provider keys. No catalog database migration is required.
 
-The existing stable design-branch Preview must not silently switch to an unrelated branch. Before review, confirm the actual catalog deployment URL, redirect allowlist and Turnstile hostname. If the catalog hostname is not already supported, provide the exact non-secret hostname and required dashboard steps, or propose a reviewed temporary alias to the catalog Preview. Never claim the old design Preview contains these unpushed foods. The Preview shares the production backend: use only your controlled account and test logs. Read-only preflight confirmed PR #12 remains OPEN/draft on the expected catalog branch, and hosted main still matches the prepared f6292f1 baseline. Exact new-head PR/Preview checks are required after the approved push; old-head checks are not reused.
+The existing stable design-review alias was deliberately reassigned to the verified catalog Preview for this F5 review, after announcing the reuse. It now contains the expanded foods. The previously configured Auth/Turnstile hostname is reused; no provider key or allowlist change was made. Future design-branch pushes may reassign their generated alias, so verify the actual target at each future publication. The Preview shares the production backend: use only your controlled account and test logs. Read-only preflight confirmed PR #12 remains OPEN/draft on the expected catalog branch, and hosted main still matches the prepared f6292f1 baseline. All five checks passed at the pushed dfc0187 implementation head. The documentation-only handoff is subsequently verified at its exact PR head; old-head CI results are not used as a pass for a newer head.
 
 ## Human staging checklist - after approved publication
 
-1. Open the verified catalog Preview on your Realme C12 / Bing browser and a desktop browser. Log in with an existing account; confirm prior profile, target and historical logs remain intact. Do not recreate an account merely because the website origin changed.
+1. Open https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ on your Realme C12 / Bing browser and a desktop browser. If Vercel asks, sign into your Vercel account first: this existing Preview protection was preserved. It is separate from your CalorieCheck login. Log in with an existing account; confirm prior profile, target and historical logs remain intact. Do not recreate an account merely because the website origin changed.
 2. Analyze `100g banana`: choose among generic/unspecified, Saba and Lakatan. Choose Lakatan; retain 100 g and expect 126 kcal. Confirm variety/preparation wording is clear. Unsupported varieties or fried/dried banana must not silently substitute.
 3. Analyze `100g pork siopao`: expect 294 kcal and unavailable fiber, sugar and sodium. Change to 150 g: expect 441 kcal. Missing values must remain unavailable, not zero.
 4. Save explicitly, use View today's log, verify Today and Week, edit the saved quantity, refresh and verify persistence. Delete only the test entry. Check that the phone keyboard does not reopen after saving and the query resets ready for another explicit analysis.
@@ -85,6 +85,12 @@ F5 remains open until this acceptance. Production release, domain presentation, 
 
 Owner approved phase commits and staging-only push. Synchronization: 3327915; F2: ae0dafd; staples/proteins: 7b68057; prepared foods/produce: 56cc1ef; snacks/banana choices: 4d7ebc7; F4: d1ddcbf; Vite repair: a44d878. Exact staged-tree replays passed 208 tests at the foundation/36-food/65-food checkpoints, 282 at complete F3, and 499 at F4/Vite. The historical F2 report retains its original 207-test run; the reconstructed checkpoint includes the later source-reference validation case.
 
-The existing stable review hostname was read back as a READY Preview, not a production alias. Reuse is limited to that review hostname after the exact catalog Preview is verified; public domains must retain their prior production deployment. Final Preview/check evidence and the human staging gate will be recorded after the approved push.
+Implementation publication: dfc01877e6cb04fda57d151db038f9c8e888f521. All five checks passed: verify, Analyze JavaScript and TypeScript, CodeQL, Vercel and Vercel Preview Comments. Ready Preview dpl_4ySN6YYjxGQb4sYJbSHwEa6ac5bq matched that exact SHA/project/feature branch, and the existing stable review alias was assigned/read back to it. PR #12 remains OPEN/draft; no ready/merge/tag action occurred.
+
+Review URL: https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
+
+The authenticated CLI fetched protected static HTML/JS without changing Preview protection. The shipped JS contains all 76 approved food IDs and the current dataset version, uses the expected hosted backend, and has no detected privileged-key/JWT pattern; this is bounded artifact evidence, not an exhaustive security guarantee. Application artifact SHA-256: 8d60dd695657b14f25f8e22051c958a68debf04df12a1deff6d0979ab1853389. Both public aliases remained on their pre-publication production dpl_7JTXSMpszDKBHH1jpYT3Rd4xbvnZ / f6292f1. Existing review-origin delete-account OPTIONS returned 204 with the exact allowed origin; no authenticated hosted request, account write or email was sent.
+
+Vercel login protection remains enabled; anonymous requests redirect to Vercel login, not an application failure. The owner must sign into Vercel to perform this private staging review. Use only controlled test entries because the backend is shared with production. The final documentation-only handoff is checked against the PR current head and the same runtime artifact; raw metadata, credential-bearing headers and authenticated CLI diagnostics remain ignored.
 
 Pre-push publication check passed again: 499 tests, zero failed/skipped; 76-food validation; 126-module build with unchanged application artifact; zero dependency findings; credential-pattern scan 247 paths.

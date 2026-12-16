@@ -2,7 +2,7 @@
 
 **Phase:** V2-F1 — Candidate Inventory and Source Verification
 
-**Status:** F1-F4 OWNER-APPROVED; F5 LOCAL PASS / PUBLICATION AND STAGING PENDING; 76 LOCAL RECORDS, NOT DEPLOYED
+**Status:** F1-F4 OWNER-APPROVED; F5 LOCAL PASS / PUBLICATION AND STAGING PENDING; 76 PREVIEW RECORDS, NOT RELEASED TO PRODUCTION
 
 **Research date:** 2026-11-02
 
@@ -260,7 +260,7 @@ On 2026-11-02, the user approved for planning:
 5. keeping popular unsourced dishes blocked rather than approximating them;
 6. the supplemental client-priority table as a source-and-scope review queue, without approving branded or restaurant application records.
 
-**Current next gate:** F4 accepted on 2026-12-17; F5 local integrated verification passed. All 76 food records remain unchanged. See [F5 local evidence, publication gate and staging checklist](V2_F5_STAGING_VERIFICATION.md). Staging-only phase commits/push were owner-approved on 2026-12-17; Preview verification and human staging acceptance remain pending.
+**Current next gate:** F4 accepted on 2026-12-17; F5 local integrated verification passed. All 76 food records remain unchanged. See [F5 local evidence, publication gate and staging checklist](V2_F5_STAGING_VERIFICATION.md). Staging-only phase commits/push were owner-approved on 2026-12-17; Preview verified; human staging acceptance remains pending.
 
 ## 11. Client-Priority Foods Added for Source-Matrix Review
 

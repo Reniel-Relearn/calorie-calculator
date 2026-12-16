@@ -3,10 +3,10 @@
 **Updated:** 2026-12-17 (Asia/Manila).
 **Released Version 2:** COMPLETE / FROZEN on main at f6292f1fa77358e9629def8309fa5644e428638c.
 **Current authorized phase:** V2-F5 integrated verification through staging-review preparation; F4 owner-approved on 2026-12-17.
-**Current status:** F5 LOCAL VERIFICATION PASS / APPROVED PREVIEW PUBLICATION IN PROGRESS. Owner authorized phase commits and staging-only push on 2026-12-17. Human staging acceptance remains pending; F5 is not DONE.
+**Current status:** F5 READY FOR HUMAN STAGING REVIEW / BLOCKED - USER ACTION REQUIRED. Approved phase commits pushed; implementation dfc0187 passed all five PR checks and Ready Preview verification. F5 is not DONE until owner acceptance.
 **Accepted catalog scope:** 76 total = 11 original + 65 additions; five deferrals, grams-only additions, five partial entries and indexed/non-commercial source limits unchanged.
-**Application catalog now:** 76 local records, dataset v2-filipino-demo-2026-12-16; complete food fingerprints unchanged from the accepted pre-F4 checkpoint. Released main still has 11.
-**Next action:** Push the approved candidate, verify exact-head PR checks and Preview, then complete human staging acceptance. F5 is not DONE; release/domain/intake/community phases have not started.
+**Application catalog now:** 76 records on the reviewed catalog Preview, dataset v2-filipino-demo-2026-12-16; complete food fingerprints unchanged from the accepted pre-F4 checkpoint. Released main still has 11.
+**Next action:** Complete the phone/desktop checklist at the existing stable Preview, then report F5 staging passed or defects. Production release/domain/intake/community phases have not started.
 **Authorization limit:** Separate phase commits, catalog-branch push and Preview verification are authorized. No production merge/release, migration or hosted provider-key change.
 
 ## Review Files
@@ -18,7 +18,7 @@
 
 ## Branch and Git State
 
-Working branch: feature/v2-filipino-catalog-expansion. Approved frozen-main synchronization committed as 3327915, followed by separate F2, three F3 batch, F4 and Vite repair commits. The complete reviewed working candidate was preserved before publication. Exact staged intermediate trees passed their Node tests/catalog validation: 208 tests at F2/36-food/65-food checkpoints, 282 at completed F3, 499 at F4 and the Vite repair. The earlier F2 report retains its original 207-test historical run; the reconstructed publication checkpoint also includes the later source-reference validation case. PR #12 stays OPEN/draft. Retain safety stash/backups; both reference PDFs and third-party screenshots remain excluded. F5 documentation/integration commit and approved push are next.
+Working branch: feature/v2-filipino-catalog-expansion. Approved frozen-main synchronization committed as 3327915, followed by separate F2, three F3 batch, F4 and Vite repair commits. The complete reviewed working candidate was preserved before publication. Exact staged intermediate trees passed their Node tests/catalog validation: 208 tests at F2/36-food/65-food checkpoints, 282 at completed F3, 499 at F4 and the Vite repair. The earlier F2 report retains its original 207-test historical run; the reconstructed publication checkpoint also includes the later source-reference validation case. PR #12 stays OPEN/draft. Retain safety stash/backups; both reference PDFs and third-party screenshots remain excluded. F5 implementation/evidence committed and pushed as dfc0187; all five checks passed and deployment dpl_4ySN6YYjxGQb4sYJbSHwEa6ac5bq was Ready at that source. The stable review alias now serves the catalog candidate. This documentation-only handoff is published afterward; its exact PR head/Preview is verified through provider metadata and the unchanged runtime artifact. No merge into main or production release.
 
 ## Completed This Phase
 
@@ -29,17 +29,17 @@ Working branch: feature/v2-filipino-catalog-expansion. Approved frozen-main sync
 
 ## Verification
 
-Fresh project check: 499 tests passed, zero failed/skipped; 76-food validation; 126-module build; zero dependency vulnerabilities; credential-pattern scan 247 source/build paths. History scan: non-shallow, 964 text blobs, zero selected-pattern findings, with binary/unreachable/unknown-format limits.
+Fresh project check: 499 tests passed, zero failed/skipped; 76-food validation; 126-module build; zero dependency vulnerabilities; credential-pattern scan 247 source/build paths. History scan: non-shallow, 995 text blobs, zero selected-pattern findings, with binary/unreachable/unknown-format limits.
 
 Chrome 159.0.8154.60, Edge 159.0.4402.55, Firefox 162.0 and WebKit 27.2 all passed the complete local authenticated journey plus catalog save/edit/Week/delete and banana selection/save/delete. Each: 63 screen checkpoints, 1,134 layouts, 18 keyboard checks and 75 axe scans with zero reported violations. Color-contrast incomplete results remain. Do not infer hosted, physical-phone or iPhone/Safari acceptance. Earlier F4 presentation-only evidence remains in its accepted report; F5 uses real local Auth, Mailpit and Supabase services. No real email or hosted account test was sent.
 
-Final hygiene: 16 documents / 171 local links / zero missing; identical final PLAN/STATUS checklists; all 76 food fingerprints and 125 historical source-matrix lines preserved; excluded PDFs unchanged; no unresolved merge entries and whitespace clean against origin/main.
+Final hygiene: 16 documents / 172 local links / zero missing; identical final PLAN/STATUS checklists; all 76 food fingerprints and 125 historical source-matrix lines preserved; excluded PDFs unchanged; no unresolved merge entries and whitespace clean against origin/main.
 
 ## Exact Next Human Action
 
-The owner approved phase commits/push for staging only on 2026-12-17. After exact-head Preview/check verification, review the listed phone/desktop searches and save/edit/history flows in [F5 verification](V2_F5_STAGING_VERIFICATION.md). No new provider account or migration is needed for the catalog. A hostname allowlist action may be needed once the actual Preview address is known.
+Review the phone/desktop checklist in [F5 verification](V2_F5_STAGING_VERIFICATION.md) at https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ . Existing Vercel Preview protection remains enabled: sign into your Vercel account if prompted, then log into CalorieCheck with your original account. No new hostname, provider account, key or migration is needed because the existing configured review hostname is reused. Reply **F5 staging passed** or list defects; no production release is authorized.
 
-Recommended future F5 commit: **Verify integrated Filipino catalog persistence and review readiness**. Keep the Vite security repair a separate reviewable commit.
+F5 implementation/evidence commit: **dfc0187 - Verify integrated Filipino catalog persistence and staging readiness**. Vite repair remains separate at a44d878.
 
 ## Frozen Release Status Record
 
@@ -343,7 +343,7 @@ Updated 2026-12-16 (Asia/Manila). This is the current checklist; completed relea
 - [x] V2-F0 plan approved (historical target 80 within 60-100); revised F1 first-release pool of 76 total is now owner-approved.
 - [x] Initial V2-F1 candidate inventory/source-matrix planning reviewed; all candidates and 12 client requests preserved.
 - [x] FNRI non-commercial-use/attribution reply received and acknowledged; indexed official evidence revalidated with explicit live-access and row-level limits.
-- [x] Follow-up planning and F1 source/count review approved; F2 foundation accepted; F3's 65 additions and banana-family choices owner-approved; F4 owner-approved 2026-12-17; F5 local verification passed. No additional foods published.
+- [x] Follow-up planning and F1 source/count review approved; F2 foundation accepted; F3's 65 additions and banana-family choices owner-approved; F4 owner-approved 2026-12-17; F5 local verification passed. No additional foods released to production.
 
 ### Execute in this order
 
@@ -352,9 +352,9 @@ Updated 2026-12-16 (Asia/Manila). This is the current checklist; completed relea
 - [x] 3. V2-F1 source/preparation/serving review completed with explicit indexed-evidence limits and deferrals; all historical rows retained.
 - [x] 4. Owner approved the 76-total first pool, Lakatan, five deferrals, grams-only additions, five partial entries, matching contract and indexed-evidence limits before F2.
 - [x] 5. V2-F2 OWNER-APPROVED: facade/legacy/schema/validator, immutable data, shared normalization and CLI; F2 checkpoint passed 207 tests. F3 preserves its original-record fingerprints.
-- [x] 6. V2-F3 OWNER-APPROVED: 65 additions in 25/29/11 batches, 76 total foods, grams-only new data and banana choices; F3 checkpoint passed 282 tests. No publication.
-- [x] 7. V2-F4 OWNER-APPROVED 2026-12-17: 254 names/aliases, 55-case query matrix, quantities/units/conversions/null handling, source-specific matching fixes and local browser controls. See V2_F4_MATCHING_SERVING_VERIFICATION.md. No commit/push/deployment.
-- [ ] 8. V2-F5 LOCAL PASS / BLOCKED - USER ACTION REQUIRED: 499 tests, build/security, fresh/rollback database suites, direct API checks, all-76 persistence and four-browser journeys passed. Staging-only publication was owner-approved on 2026-12-17; exact-head Preview verification and human mobile/desktop staging acceptance remain pending. See V2_F5_STAGING_VERIFICATION.md.
+- [x] 6. V2-F3 OWNER-APPROVED: 65 additions in 25/29/11 batches, 76 total foods, grams-only new data and banana choices; F3 checkpoint passed 282 tests. Production release pending.
+- [x] 7. V2-F4 OWNER-APPROVED 2026-12-17: 254 names/aliases, 55-case query matrix, quantities/units/conversions/null handling, source-specific matching fixes and local browser controls. See V2_F4_MATCHING_SERVING_VERIFICATION.md. Source records unchanged.
+- [ ] 8. V2-F5 LOCAL PASS / BLOCKED - USER ACTION REQUIRED: 499 tests, build/security, fresh/rollback database suites, direct API checks, all-76 persistence and four-browser journeys passed. Staging-only publication approved and verified on 2026-12-17: all five PR checks passed at implementation dfc0187, Ready catalog Preview and stable review alias verified. Human mobile/desktop staging acceptance remains pending. See V2_F5_STAGING_VERIFICATION.md.
 - [ ] 9. With release approval, finish PR #12 checks, merge/deploy the catalog, verify production and synchronize main. Commit/push only when explicitly authorized.
 - [ ] 10. Correct domain presentation before community sharing: GitHub Website and reviewed canonical/old-domain redirect behavior; preserve preview access, existing accounts and current/previously issued confirmation/recovery links.
 - [ ] 11. Review, implement and test Request this food with an email-draft/GitHub alternative plus food-request and bug-report issue forms; include privacy, spam and honest delivery states. Publish only after review/approval.
@@ -366,4 +366,4 @@ Updated 2026-12-16 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Finish the approved phase commits/push, verify PR #12 and the exact Preview, then follow V2_F5_STAGING_VERIFICATION.md for phone/desktop acceptance. Human staging acceptance and production release are separate gates.
+**Next action:** Open the existing stable Preview at https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ and follow V2_F5_STAGING_VERIFICATION.md for phone/desktop review. Sign into Vercel first if its existing protection prompts, then use your original CalorieCheck account. Reply "F5 staging passed" or report defects. Production release requires separate approval.
