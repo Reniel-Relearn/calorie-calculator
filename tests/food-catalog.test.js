@@ -45,8 +45,17 @@ test("catalog facade preserves frozen records/order and versions content changes
   assert.deepEqual(validateFoodDataset(), { ok: true, errors: [] });
 });
 
-test("preserves all eight original calculator outcomes", () => {
+test("preserves seven baseline outcomes; generic banana changes under approved ADR-040", () => {
   for (const [query, expected] of Object.entries(baseline.calculationHashes)) {
+    // Keep the original fixture intact as evidence of the explicitly superseded behavior.
+    if (query === "1 medium banana") {
+      const result = calculateFoodInput(query, foods.slice(0, 11));
+      assert.equal(result.status, "AMBIGUOUS");
+      assert.deepEqual(result.matches.map(({ id }) => id), ["banana", "saba-banana"]);
+      assert.equal(result.parsedInput.quantity, 1);
+      assert.equal(result.parsedInput.servingDescriptor, "medium");
+      continue;
+    }
     assert.equal(digest(calculateFoodInput(query, foods.slice(0, 11))), expected, query);
   }
 });

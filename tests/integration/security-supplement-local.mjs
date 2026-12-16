@@ -52,7 +52,7 @@ try {
   assert.equal(initialTargets.error, null); assert.equal(initialTargets.data.length, 1);
   checks.push("concurrent onboarding preserves exactly one profile and target; conflict may safely require retry");
 
-  const calculated = calculateFoodInput("100g banana");
+  const calculated = calculateFoodInput("100g regular banana");
   const mapped = createFoodLogCommand({ requestId: randomUUID(), profile,
     result: { food: calculated.matches[0], servingInput: { quantity: 100, unit: "grams", servingDescriptor: null },
       conversion: calculated.conversion, nutritionCalculation: calculated.nutritionCalculation }, consumedAt: new Date() });

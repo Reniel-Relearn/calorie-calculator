@@ -1,4 +1,5 @@
 import { foods } from "../data/foods.js";
+import { foodFamilies } from "../data/foods/food-families.js";
 import { normalizeSearchPhrase } from "./search-normalization.js";
 import { APP_STATES } from "./state.js";
 
@@ -54,6 +55,22 @@ export function searchFoods(parsedInput, catalog = foods) {
 
   if (!queryText || parsedInput?.isValid === false) {
     return createResult(FOOD_MATCH_STATUSES.NOT_FOUND, [], query);
+  }
+
+  // An umbrella name asks the user to choose a supported variety/preparation.
+  // A qualified member can never fall through to a different banana dish.
+  for (const family of foodFamilies) {
+    const isParent = family.parentQueries.some((phrase) => normalizeSearchPhrase(phrase) === queryText);
+    const member = family.members.find((entry) =>
+      entry.queries.some((phrase) => normalizeSearchPhrase(phrase) === queryText));
+    if (!isParent && !member) continue;
+    const ids = new Set(isParent ? family.members.map((entry) => entry.foodId) : [member.foodId]);
+    const matches = catalog.filter((food) => ids.has(food.id) && (!preparation || food.preparation === preparation));
+    return createResult(
+      matches.length === 0 ? FOOD_MATCH_STATUSES.NOT_FOUND :
+        matches.length === 1 ? FOOD_MATCH_STATUSES.MATCH : FOOD_MATCH_STATUSES.AMBIGUOUS,
+      matches.map((food) => ({ food })), query, isParent ? "family" : "exact",
+    );
   }
 
   const candidates = catalog

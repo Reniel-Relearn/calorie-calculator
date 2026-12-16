@@ -1030,13 +1030,13 @@ async function run() {
       ['daily-summary','daily-nutrients','daily-foods','goal-context']);
     await click(page, '#daily-analyze-another');
     await waitForVisible(page, '#state-idle');
-    await setForm(page, { '#food-query': '100g banana' });
+    await setForm(page, { '#food-query': '100g regular banana' });
     await click(page, '#analyze-food-button');
     await waitForVisible(page, '#state-success');
     await click(page, '#primary-navigation [data-navigate="week"]');
     await click(page, '#primary-navigation [data-navigate="analyze"]');
     assert.equal(await page.evaluate('document.querySelector("#app").dataset.appState'), 'SUCCESS');
-    assert.equal(await page.evaluate('document.querySelector("#food-query").value'), '100g banana');
+    assert.equal(await page.evaluate('document.querySelector("#food-query").value'), '100g regular banana');
     await click(page, '#primary-navigation [data-navigate="today"]');
     assert.equal(
       await page.evaluate("document.querySelector('#daily-calories').textContent"),

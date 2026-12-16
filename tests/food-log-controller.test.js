@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { calculateFoodInput, createApplicationController } from "../js/app.js";
 import { createFoodLogController } from "../js/logs/food-log-controller.js";
 
-function resultFor(input = "100g banana") {
+function resultFor(input = "100g regular banana") {
   const calculation = calculateFoodInput(input);
   return {
     food: calculation.matches[0],
@@ -148,7 +148,7 @@ test("confirmed save prepares another analysis; failure preserves the result", a
   });
   const app = createApplicationController(ui, undefined, {foodLogController:logs});
   logs.activate({timezoneName:'Asia/Manila'});
-  app.analyze('100g banana');
+  app.analyze('100g regular banana');
   const before = resets.length;
   await app.addCurrentResultToLog();
   assert.equal(resets.length, before, 'failed save must not reset');
@@ -158,7 +158,7 @@ test("confirmed save prepares another analysis; failure preserves the result", a
   assert.equal(receipts.at(-1).options.ready,true);
   await app.addCurrentResultToLog();
   assert.equal(writes,2,'empty calculator cannot write twice');
-  app.analyze('100g banana');
+  app.analyze('100g regular banana');
   await app.addCurrentResultToLog();
   assert.equal(writes,3,'next food requires a new explicit save');
   assert.equal(request,2,'retry reuses the first request, next food gets a new one');
@@ -185,7 +185,7 @@ test("a late successful save does not discard a newer unsaved analysis", async (
   const logs=createFoodLogController({view:ui,service:{create:()=>new Promise(resolve=>{finish=resolve;})}});
   logs.activate({timezoneName:'Asia/Manila'});
   const app=createApplicationController(ui,undefined,{foodLogController:logs});
-  app.analyze('100g banana');
+  app.analyze('100g regular banana');
   const pending=app.addCurrentResultToLog();
   app.analyze('150g cooked white rice');
   const count=resets.length;

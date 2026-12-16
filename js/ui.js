@@ -1,4 +1,5 @@
 import { APP_STATES } from "./state.js";
+import { getFoodVariety } from "../data/foods/food-families.js";
 
 const MISSING_VALUE = "—";
 
@@ -282,7 +283,7 @@ export function createUI(handlers) {
       name.textContent = food.name;
 
       const description = document.createElement("span");
-      description.textContent = titleCase(food.preparation);
+      description.textContent = [getFoodVariety(food.id), titleCase(food.preparation)].filter(Boolean).join(" · ");
 
       const arrow = document.createElement("span");
       arrow.className = "match-card__arrow";
