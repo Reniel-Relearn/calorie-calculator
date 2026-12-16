@@ -1,5 +1,7 @@
 /** Stable public facade for the curated local demo catalog. */
 import { legacyFoods } from "./foods/legacy-v1.js";
+import { stapleFoods } from "./foods/staples.js";
+import { proteinFoods } from "./foods/proteins.js";
 import { validateCatalog } from "./foods/catalog-validator.js";
 
 export { NUTRIENT_FIELDS, NUTRITION_DATASET_VERSION } from "./foods/catalog-schema.js";
@@ -7,6 +9,8 @@ export { NUTRIENT_FIELDS, NUTRITION_DATASET_VERSION } from "./foods/catalog-sche
 // Preserve original IDs, objects and ordering; append reviewed category batches.
 export const foods = Object.freeze([
   ...legacyFoods,
+  ...stapleFoods,
+  ...proteinFoods,
 ]);
 
 export function validateFoodDataset(catalog = foods, options = {}) {
