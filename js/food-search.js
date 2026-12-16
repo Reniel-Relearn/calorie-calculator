@@ -1,5 +1,6 @@
 import { foods } from "../data/foods.js";
 import { foodFamilies } from "../data/foods/food-families.js";
+import { foodSearchRules, unsupportedGenericQueries } from "../data/foods/search-rules.js";
 import { normalizeSearchPhrase } from "./search-normalization.js";
 import { APP_STATES } from "./state.js";
 
@@ -52,8 +53,13 @@ export function searchFoods(parsedInput, catalog = foods) {
   const queryText = normalizeSearchPhrase(parsedInput?.foodText ?? "");
   const preparation = parsedInput?.preparation ?? null;
   const query = Object.freeze({ foodText: queryText, preparation });
+  const queryTokenSet = new Set(queryText.split(" "));
 
   if (!queryText || parsedInput?.isValid === false) {
+    return createResult(FOOD_MATCH_STATUSES.NOT_FOUND, [], query);
+  }
+
+  if (unsupportedGenericQueries.some((phrase) => normalizeSearchPhrase(phrase) === queryText)) {
     return createResult(FOOD_MATCH_STATUSES.NOT_FOUND, [], query);
   }
 
@@ -74,7 +80,14 @@ export function searchFoods(parsedInput, catalog = foods) {
   }
 
   const candidates = catalog
-    .filter((food) => !preparation || food.preparation === preparation)
+    .filter((food) => {
+      const rule = foodSearchRules[food.id];
+      const preparationMatches = !preparation || food.preparation === preparation ||
+        rule?.additionalPreparations?.includes(preparation);
+      const contextMatches = !rule?.requiredQueryTokenGroups ||
+        rule.requiredQueryTokenGroups.every((group) => group.some((token) => queryTokenSet.has(token)));
+      return preparationMatches && contextMatches;
+    })
     .map((food) => {
       const namePhrase = normalizeSearchPhrase(food.name);
       const phrases = getFoodPhrases(food);
