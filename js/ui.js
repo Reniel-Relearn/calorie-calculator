@@ -513,7 +513,11 @@ export function createUI(handlers) {
     elements.foodLogStatus.dataset.status = "success";
     elements.foodLogStatus.textContent = message;
     elements.foodLogStatus.hidden = false;
-    if (ready && !elements.app.closest("[hidden]")) elements.foodQuery.focus();
+    // The next query is ready, but focusing an editable field requests the
+    // phone keyboard. Keep focus on the useful, non-editable success action.
+    if (ready && !elements.app.closest("[hidden]")) {
+      elements.viewTodayLog.focus({ preventScroll: true });
+    }
   }
 
   function reset({ clearSearch = true } = {}) {

@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-23 (Asia/Manila)
 **Status:** APPROVED BY USER 2026-11-23 - D1 COMPLETE (historical phase record).
-**Current handoff (2026-12-12):** D1-D6, P10 and both post-P10 chores are staging-accepted. ADR-035 governs the Today-tab reset; P11 subsequently passed staging per user confirmation on 2026-12-12, with iPhone unavailable; P12 production preparation/release gates are tracked in `V2_P12_RELEASE_VERIFICATION.md`. Earlier D2/P10 authorization handoffs below are historical. See [V2_STATUS.md](V2_STATUS.md).
+**Historical handoff (2026-12-12; superseded by current `V2_STATUS.md`):** D1-D6, P10 and both post-P10 chores are staging-accepted. ADR-035 governs the Today-tab reset; P11 subsequently passed staging per user confirmation on 2026-12-12, with iPhone unavailable; P12 production preparation/release gates are tracked in `V2_P12_RELEASE_VERIFICATION.md`. Earlier D2/P10 authorization handoffs below are historical. See [V2_STATUS.md](V2_STATUS.md).
 **Audited runtime:** `feature/v2-design-revision`, commit `71990c2` (G3 closeout); runtime implementation at `75f3b39`.
 **Prerequisite:** G3 staging checklist passed per user confirmation on 2026-11-23. This document is a source/contract audit, not a new browser or accessibility certification.
 

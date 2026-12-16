@@ -1014,7 +1014,7 @@ async function run() {
     );
     assert.equal(await page.evaluate('document.querySelector("#app").dataset.appState'), 'IDLE');
     assert.equal(await page.evaluate('document.querySelector("#food-query").value'), '');
-    assert.equal(await page.evaluate('document.activeElement.id'), 'food-query');
+    assert.equal(await page.evaluate('document.activeElement.id'), 'view-today-log');
     await page.waitFor(
       "!document.querySelector('#daily-log-list').hidden && document.querySelectorAll('#daily-log-list > li').length === 1",
       "The daily tracker did not refresh after the confirmed food log.",

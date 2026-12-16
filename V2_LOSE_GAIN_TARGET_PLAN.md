@@ -5,7 +5,7 @@
 **Decision date:** 2026-11-03
 **Status:** V2-G0–G3 COMPLETE FOR STAGING; G3 CHECKLIST PASSED, USER-CONFIRMED 2026-11-23
 
-**Current handoff (2026-12-12):** D1-D6, P10 and both post-P10 UI chores are staging-accepted. P11 subsequently passed staging per user confirmation on 2026-12-12, with iPhone unavailable. See `V2_P12_RELEASE_VERIFICATION.md` for active production preparation gates. This plan retains historical G-phase evidence; production release still requires separate gates. See [V2_STATUS.md](V2_STATUS.md).
+**Historical handoff (2026-12-12; superseded by current `V2_STATUS.md`):** D1-D6, P10 and both post-P10 UI chores are staging-accepted. P11 subsequently passed staging per user confirmation on 2026-12-12, with iPhone unavailable. See `V2_P12_RELEASE_VERIFICATION.md` for active production preparation gates. This plan retains historical G-phase evidence; production release still requires separate gates. See [V2_STATUS.md](V2_STATUS.md).
 
 ## 1. Accepted product method
 
