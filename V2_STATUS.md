@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-17 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** V2-F1-F5 DONE; approved catalog production closeout COMPLETE.
-**Current status:** PR #12 merged as 359f0b06674e313fdcda61541752997b8eed21e9 after all five exact-head checks and review gates passed at acceptance commit 6c95dd7. READY Production dpl_3NxwaY8nwWmXWhMPm4oTpDHb1i4i and main Security CI/CodeQL passed.
+**Current phase:** V2-F6 domain correction - LOCAL PREPARATION OWNER-APPROVED / STAGING PUBLICATION AUTHORIZED; HUMAN STAGING REVIEW PENDING. V2-F1-F5 and owner public smoke DONE.
+**Current status:** PR #46 merged as 97deb1a after five fresh checks and review gates passed at fd2802f. Main CI/CodeQL and exact-source READY Production dpl_5qVyb8VeWHLqSF9T85kQikooKRpL passed. F6 staging-only publication is now explicitly authorized and in progress; actual edge/staging/public acceptance remains pending.
 **Accepted catalog scope:** 76 total = 11 original + 65 additions; five deferrals, grams-only additions, five partial entries and indexed/non-commercial source limits unchanged.
 **Application catalog now:** 76 records at https://caloriecheck.vercel.app/ and the retained old public address; dataset v2-filipino-demo-2026-12-16.
-**Next action:** Owner public smoke and review of [release record](V2_F5_CLOSEOUT.md). Stop before domain correction; no later phase started.
-**Authorization limit:** Acceptance-document publication, checked PR #12 merge, production verification and main synchronization were explicitly approved and completed. No tag, hosted migration/provider change or domain correction.
+**Next action:** Complete the approved F6 staging-only publication and exact-source Preview checks, then owner reviews the stable Preview. Keep the PR unmerged; no production deployment or F7 implementation.
+**Authorization limit:** Approved PR #46 merge and main synchronization complete. F6 local preparation/review is authorized; staging-only commit/push is now explicitly approved; production release remains separately gated. No tag, hosted migration/provider change or F7 implementation.
 
 ## Review Files
 
@@ -39,7 +39,7 @@ Final hygiene: 16 documents / 172 local links / zero missing; identical final PL
 
 ## Exact Next Human Action
 
-The owner completed staging review and explicitly approved production closeout; that release and main synchronization passed. Next: public smoke and documentation-only release-record review. Stop before domain correction. No migration, provider key change or tag is required. After release, the owner verifies an existing account/history and representative new-food flow on the public site; no existing-user credential or extra device pass is assumed.
+The owner accepted staging and public smoke; approved catalog release and PR #46 closeout/main synchronization passed. Next: F6 local candidate review and staging-only publication approval. No migration, provider key change or tag is required. After release, the owner verifies an existing account/history and representative new-food flow on the public site; no existing-user credential or extra device pass is assumed.
 
 F5 implementation/evidence commit: **dfc0187 - Verify integrated Filipino catalog persistence and staging readiness**. Vite repair remains separate at a44d878.
 
@@ -347,6 +347,10 @@ Catalog production closeout passed on 2026-12-17. Acceptance commit 6c95dd7 pass
 
 Owner reported "Catalog production smoke passed" on 2026-12-17. This accepts the supplied existing-account/history, banana/Siopao, controlled save/edit/refresh/delete and keyboard checklist by human report; device/browser versions and extra email journeys are not inferred. Owner approved conditional PR #46 closeout merge and domain correction preparation for review. No domain deployment is approved by this step.
 
+## Current F6 preparation and PR #46 closeout - 2026-12-17
+
+PR #46 closeout merged as 97deb1acc39d01891b88adc52ce2439f9b0f6632 after all five exact-head checks and effective review rules passed at fd2802f. Main Security CI/CodeQL and exact-source READY Production dpl_5qVyb8VeWHLqSF9T85kQikooKRpL passed; both aliases retain released favicon/catalog behavior. Local main synchronized. Owner public smoke is accepted. F6 was subsequently authorized for local preparation only: 502 tests/build/security and seven synthetic Chrome 307 protocol cases passed; deployment/edge and human acceptance remain open. See [F6 review and exact remaining actions](V2_F6_DOMAIN_REVIEW.md).
+
 ## Current Overall Progress Checklist - Through Community Testing
 
 Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
@@ -370,14 +374,14 @@ Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed relea
 - [x] 7. V2-F4 OWNER-APPROVED 2026-12-17: 254 names/aliases, 55-case query matrix, quantities/units/conversions/null handling, source-specific matching fixes and local browser controls. See V2_F4_MATCHING_SERVING_VERIFICATION.md. Source records unchanged.
 - [x] 8. V2-F5 DONE / OWNER STAGING ACCEPTED 2026-12-17: local regression/build/security, database/API, all-76 persistence, four-browser journeys and exact-source Preview checks passed. Owner reported "F5 staging passed" for review head 5642a26; all five PR checks remain green. No extra device coverage is inferred. See V2_F5_STAGING_VERIFICATION.md.
 - [x] 9. Owner-approved catalog release: acceptance docs committed/pushed as 6c95dd7; all five checks and review gates passed; PR #12 merged as 359f0b0; exact-source READY Production verified at both addresses; main CI/CodeQL passed and local main synchronized. Owner public smoke remains pending; see V2_F5_CLOSEOUT.md.
-- [ ] 10. Correct domain presentation before community sharing: GitHub Website and reviewed canonical/old-domain redirect behavior; preserve preview access, existing accounts and current/previously issued confirmation/recovery links.
-- [ ] 11. Review, implement and test Request this food with an email-draft/GitHub alternative plus food-request and bug-report issue forms; include privacy, spam and honest delivery states. Publish only after review/approval.
-- [ ] 12. Review and publish community contribution rules: source evidence, permitted catalog paths, validation/CI and maintainer approval; no automatic publication of submitted nutrition.
-- [ ] 13. Prepare a public tester guide in README.md: canonical link, supported/unsupported foods, demo-data limitations, mobile/core-flow checklist, expected results, food requests, bug reporting and private security reporting. Review the guide before sharing.
-- [ ] 14. Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
+- [ ] 10. V2-F6 domain correction: LOCAL PREPARATION OWNER-APPROVED; staging-only commit/push authorized; HUMAN STAGING REVIEW PENDING. GitHub Website is already correct; canonical tag and callback-safe temporary old-root redirect prepared locally. Actual Vercel edge behavior, staged review and separately approved production release remain pending. See V2_F6_DOMAIN_REVIEW.md.
+- [ ] 11. V2-F7 (NOT STARTED): Review, implement and test Request this food with an email-draft/GitHub alternative plus food-request and bug-report issue forms; include privacy, spam and honest delivery states. Publish only after review/approval.
+- [ ] 12. V2-F8 (NOT STARTED): Review and publish community contribution rules: source evidence, permitted catalog paths, validation/CI and maintainer approval; no automatic publication of submitted nutrition.
+- [ ] 13. V2-F9 (NOT STARTED): Prepare a public tester guide in README.md: canonical link, supported/unsupported foods, demo-data limitations, mobile/core-flow checklist, expected results, food requests, bug reporting and private security reporting. Review the guide before sharing.
+- [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
 - [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
 - [ ] 16. Review community-test outcomes and agree the next bounded catalog batch or follow-up; requested foods remain pending until their sources and records pass review.
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Owner public smoke passed. Complete the approved PR #46 closeout merge after fresh gates, then prepare domain correction for review. Stop before publishing domain behavior or starting request intake; later phase publication remains separately gated.
+**Next action:** Complete authorized F6 staging-only publication and exact-head Preview/check verification; owner reviews the stable Preview and reports F6 staging passed or defects. Keep the PR draft/unmerged. Separately approve production release/edge verification after staging acceptance; finish F6 before V2-F7.

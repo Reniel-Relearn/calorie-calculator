@@ -344,3 +344,13 @@ Adopt fail-closed product safeguards: age 18–18.99 remains Maintain-only; Lose
 F3 provenance implementation note: the existing hosted source_reference limit is 240 characters. Retain a compact attributed source ID/basis/edition/access-date/scope/library citation in that unchanged field and existing snapshots; retain FNRI's full recommended citation in catalogProvenance and catalog documentation. No snapshot-schema or database change. See [F3 review](V2_F3_CATALOG_REVIEW.md).
 
 F4 implementation clarification - 2026-12-16, human phase review pending: preserve all food records and exact-first behavior. The existing A020 boiled-white-rice alias may pass its source-specific preparation filter; this is not a general cooked/boiled equivalence. R077 requires mung/munggo plus shrimp context; unsupported generic munggo does not select a shrimp dish or bun. Recognize supported baked/steamed/smoked/barbecued preparations and expose them in Advanced Input; recognize unavailable dried/cured preparations without adding records. No new family, nutrient value, serving conversion, snapshot schema or backend change. [F4 matching/serving verification](V2_F4_MATCHING_SERVING_VERIFICATION.md).
+
+## V2-ADR-041 - Temporary canonical-domain transition with callback compatibility
+
+**Status:** LOCAL PREPARATION OWNER-APPROVED / STAGING PUBLICATION AUTHORIZED 2026-12-17. Human staging acceptance and production release remain separately gated.
+
+**Proposal:** Declare `https://caloriecheck.vercel.app/` as the query-free canonical root. Use one fixed-destination temporary 307 rule for only the old public hostname's root, excluding Auth callback query parameters. Keep assets/other paths, canonical, Preview and local origins outside that rule. Do not add a provider-wide redirect or permanent 308 during initial acceptance.
+
+**Reason:** Preserve same-origin legacy callback pages and their module/assets while making ordinary visits use the short public address. Fragment-only implicit callbacks follow standard HTTP fragment inheritance; actual browser behavior is locally verified with synthetic values. Query/host matching is a separate real Vercel deployment gate.
+
+**Consequences:** Existing accounts/backend/allow lists stay intact. Origin-local sessions are not copied; an existing account may need to log in on the canonical origin. No database, identity migration, new provider setup, token forwarding code or path router. F6 remains open until reviewed publication, edge checks and owner acceptance. See [F6 exact scope and gates](V2_F6_DOMAIN_REVIEW.md).
