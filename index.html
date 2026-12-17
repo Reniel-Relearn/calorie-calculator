@@ -945,9 +945,9 @@
             <div class="food-request-actions"><a class="button button--primary" id="food-request-email">Open email draft</a><a class="button button--secondary" id="food-request-github" target="_blank" rel="noopener noreferrer">Review on GitHub (new tab)</a></div>
             <p class="field-help" id="food-request-link-note" hidden>Some details are too long for a draft link. Copy them below and paste into an email or GitHub issue instead.</p>
             <div class="form-field"><label for="food-request-preview">Request details for copying</label><textarea id="food-request-preview" readonly spellcheck="false"></textarea></div>
-            <button class="button button--secondary" id="food-request-copy" type="button">Copy request details</button>
+            <button class="button button--secondary food-request__copy" id="food-request-copy" type="button">Copy request details</button>
             <div class="form-field"><label for="food-request-address">Support email address</label><input id="food-request-address" class="food-request__address" type="text" readonly value="support.caloriecheck@gmail.com"></div>
-            <button class="button button--text" id="food-request-copy-address" type="button">Copy email address</button>
+            <button class="button button--secondary food-request__copy" id="food-request-copy-address" type="button">Copy email address</button>
             <p class="field-help">Please send one request per food. Do not send duplicates, account details or security exploits. <a href="https://github.com/Reniel-Relearn/calorie-calculator/security/advisories/new" target="_blank" rel="noopener noreferrer">Report security vulnerabilities privately (new tab)</a>.</p>
           </section>
           <p class="food-request__status" id="food-request-status" role="status" aria-live="polite" aria-atomic="true"></p>

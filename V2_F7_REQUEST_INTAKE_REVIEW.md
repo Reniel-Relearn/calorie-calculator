@@ -6,10 +6,11 @@
 
 ## Implemented scope
 
-- Food not found retains Edit Search and offers Request this food. The request opens inside Analyze, without a new destination, timer or forced keyboard opening.
+- Food not found retains Edit Search and offers Request this food. The request opens inside Analyze, without a new destination, timed search reset or forced keyboard opening.
 - An editable food/preparation seed uses the parsed food fields only, excluding raw query, quantity, account/profile/history/session information. A shortened seed is disclosed. Optional brand/variant, source/product URL and food context do not require guessed nutrients.
 - Explicit privacy review precedes Prepare request. Field-level errors cover required food/consent, types, lengths, control/header injection, malformed Unicode and HTTP(S) source URLs without embedded credentials.
 - Preparation produces reviewable details, a fixed-recipient email draft, and a fixed-repository GitHub alternative. Nothing sends automatically. Draft-request wording cannot confirm delivery. Clipboard success is acknowledged only after resolution; manual selection fallback remains available on denial/missing clipboard.
+- Both copy buttons share the same outlined design and size. The activated button shows Copying… while pending and Copied with semantic success styling only after the clipboard resolves. It returns to its original label after two seconds; a repeat success renews its timer. Each live-region message identifies request details or email address. Pending repeat activations are suppressed without removing keyboard focus; failed/missing clipboard support returns to the original label and manual-selection guidance. Edits/cancel/reset clear feedback and timers, and stale completions are ignored.
 - Editing invalidates the prepared links/details; cancel, new analysis and calculator/session initialization clear the draft. A late clipboard result cannot restore cleared feedback. No new storage, API, email service, analytics or failed-search collection.
 - Settings includes a public bug-report action and private security-report alternative. Duplicate, privacy and source-review guidance accompanies intake.
 - JSON-compatible YAML files define native GitHub food-request and bug-report forms plus private-security/duplicate links. They use standard YAML-compatible JSON to allow parsing/structural regression checks with built-in Node, without adding a dependency.
@@ -40,7 +41,24 @@ Local tests verify file structure, draft encoding and production-form URL select
 
 Ignored evidence: `.vercel/f7-review/check.log`, browser reports/screenshots and publication/provider metadata. Unsafe reference PDFs/screenshots and credentials stay excluded from commits and build inputs.
 
-## Exact staging review - owner action
+## Copy-button revision - owner review and staging-only approval
+
+The owner reported the initial F7 staging functionality worked at `0d0266c`, then requested consistent Copy request details / Copy email address designs and direct Copied feedback. The behavior was reproduced locally: the first button was outlined, the second text-only, and only a shared message changed after successful copying. No implementation was changed during that review.
+
+The owner subsequently approved implementation, verification, commit/push and staging publication of the copy-button revision only. This does not authorize production merge or complete final acceptance of the revised candidate. PR #50 remains draft/unmerged; F8 remains NOT STARTED.
+
+**Revision verification:** 518 tests passed, zero failed/skipped; 76-food validation, 129-module build, audit zero vulnerabilities and 261-path tracked/build credential-pattern scan passed. The final Chrome/Edge/Firefox/WebKit matrix passed all 16 viewport cases, including matching idle/success styles and dimensions, per-button states/accessibility names, renewed live-region updates, repeated copy/timer expiry, denied/missing clipboard, duplicate pending guard and edit/cancel/session-reset cleanup. Zero external requests, page errors, overflow or automated axe violations. Initial harness assumptions about subpixel geometry and mouse focus were corrected to a 0.01 CSS-pixel comparison and explicit keyboard activation; the final matrix passed without weakening the intended behavior. These remain local synthetic clipboard/shell checks, not physical screen-reader or native phone-clipboard acceptance. Evidence: .vercel/f7-review/copy-revision-browser-report.json and copy-revision-check.log.
+
+### Focused owner re-review
+
+1. At the same stable Preview below, submit `100g boiled latundan`, open Request this food, confirm privacy and prepare the request.
+2. Confirm both copy buttons have matching outlines, widths, heights and spacing.
+3. Copy request details: the button should show Copied after success, then restore Copy request details after about two seconds. Paste into your own temporary note to confirm the intended text.
+4. Copy the email address and paste it: confirm `support.caloriecheck@gmail.com`, the same Copied state and restored label. Repeat either copy before its feedback expires; the latest successful copy should restart the two-second interval.
+5. Edit a field or cancel while Copied is showing: feedback should clear. Copying should retain button focus rather than intentionally opening an editable field. If your browser denies copying, expect manual-copy guidance, not Copied; automated denied/missing-API cases are separately verified locally.
+6. Report **F7 staging passed** or describe a failing step. No email or GitHub issue needs to be sent, and the previously accepted initial flows need not be repeated solely for this copy-button revision.
+
+## Original staging checklist - retained for reference
 
 Use the existing stable review address after the verified handoff:
 

@@ -216,6 +216,8 @@ Update the catalog documentation only after the final included records and count
 
 **Status:** LOCAL VERIFIED / STAGING REVIEW PENDING. Owner approved branch/implementation/verification and commit/push for staging only on 2026-12-17. Editable Request this food, explicit privacy review, email/GitHub draft and copy/manual fallback, Settings bug action, native form files and privacy/spam/private-security guidance are implemented. No submission backend, automatic email or food insertion. Native GitHub forms activate after separately approved default-branch publication; Preview uses an ordinary prefilled draft. See [F7 exact scope, evidence and owner checklist](V2_F7_REQUEST_INTAKE_REVIEW.md).
 
+F7 copy-button follow-up: the owner reported initial functionality worked at 0d0266c and approved matching outlined copy controls with per-button Copying…/Copied feedback, repeat timer renewal, truthful failure fallback and edit/cancel/reset cleanup. Implementation/verification and commit/push are authorized for staging only. See the focused re-review in V2_F7_REQUEST_INTAKE_REVIEW.md; F7 acceptance and production release remain pending.
+
 ### V2-F8 - Community contribution instructions
 
 **Status:** NOT STARTED. After F7 acceptance and approval, document permitted catalog paths, evidence/identity/preparation/serving requirements, local validation/CI and maintainer review. External submissions never publish automatically. Stop for review/publication approval.

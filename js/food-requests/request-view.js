@@ -9,6 +9,45 @@ export function createFoodRequestView() {
   const fields = Object.fromEntries(["food", "preparation", "brand", "source", "context", "privacyReviewed"].map(key => [key, get(`request-${key}`)]));
   const delivery = get("food-request-delivery"), preview = get("food-request-preview"), status = get("food-request-status");
   let seed = {}, revision = 0;
+  let announcementTimer = null;
+  const copyButtons = new Map([
+    [get("food-request-copy"), { label: "Copy request details", description: "Request details", state: "idle", timer: null, attempt: 0 }],
+    [get("food-request-copy-address"), { label: "Copy email address", description: "Email address", state: "idle", timer: null, attempt: 0 }],
+  ]);
+
+  function setStatus(message) {
+    clearTimeout(announcementTimer);
+    announcementTimer = null;
+    status.textContent = message;
+  }
+  function announceCopy(message) {
+    setStatus("");
+    const token = revision;
+    // A separate task renews the live-region update even for the same message.
+    announcementTimer = setTimeout(() => {
+      announcementTimer = null;
+      if (token === revision) status.textContent = message;
+    }, 0);
+  }
+  function showCopyState(button, state) {
+    const entry = copyButtons.get(button);
+    entry.state = state;
+    button.dataset.copyState = state;
+    button.textContent = state === "pending" ? "Copying…" : state === "success" ? "Copied" : entry.label;
+    button.setAttribute("aria-busy", String(state === "pending"));
+    // Keep keyboard focus; the handler suppresses repeated pending activations.
+    button.setAttribute("aria-disabled", String(state === "pending"));
+    if (state === "idle") button.removeAttribute("aria-label");
+    else button.setAttribute("aria-label", `${button.textContent} — ${entry.description.toLowerCase()}`);
+  }
+  function clearCopyFeedback() {
+    for (const [button, entry] of copyButtons) {
+      clearTimeout(entry.timer);
+      entry.timer = null;
+      entry.attempt++;
+      showCopyState(button, "idle");
+    }
+  }
   for (const link of document.querySelectorAll("[data-bug-report-link]")) link.href = bugReportUrl({ useIssueForms });
   function clearErrors() {
     for (const [key, field] of Object.entries(fields)) {
@@ -19,11 +58,12 @@ export function createFoodRequestView() {
   }
   function invalidate() {
     revision++;
+    clearCopyFeedback();
     delivery.hidden = true;
     preview.value = "";
     get("food-request-email").removeAttribute("href");
     get("food-request-github").removeAttribute("href");
-    status.textContent = "";
+    setStatus("");
   }
   function reset(parsed = {}) {
     invalidate(); clearErrors(); form.reset();
@@ -62,25 +102,40 @@ export function createFoodRequestView() {
     }
     get("food-request-link-note").hidden = Boolean(result.mailtoUrl && result.githubUrl);
     delivery.hidden = false;
-    status.textContent = "Request details ready. Nothing has been sent.";
+    setStatus("Request details ready. Nothing has been sent.");
     get("food-request-delivery-heading").focus();
   });
-  get("food-request-email").addEventListener("click", () => { status.textContent = "Email draft requested. If a mail app opens, review it and choose Send there. If nothing opens, copy the details below. Nothing has been sent by CalorieCheck."; });
-  get("food-request-github").addEventListener("click", () => { status.textContent = "GitHub issue draft requested. Sign in, review the public details and submit there. CalorieCheck cannot confirm submission."; });
-  async function copy(text, fallback) {
+  get("food-request-email").addEventListener("click", () => { setStatus("Email draft requested. If a mail app opens, review it and choose Send there. If nothing opens, copy the details below. Nothing has been sent by CalorieCheck."); });
+  get("food-request-github").addEventListener("click", () => { setStatus("GitHub issue draft requested. Sign in, review the public details and submit there. CalorieCheck cannot confirm submission."); });
+  async function copy(text, fallback, button) {
+    const entry = copyButtons.get(button);
+    if (delivery.hidden || entry.state === "pending") return;
     const token = revision;
+    const attempt = ++entry.attempt;
+    clearTimeout(entry.timer);
+    entry.timer = null;
+    setStatus("");
+    showCopyState(button, "pending");
+    const isCurrent = () => token === revision && attempt === entry.attempt;
     try {
       if (!navigator.clipboard?.writeText) throw new Error();
       await navigator.clipboard.writeText(text);
-      if (token === revision) status.textContent = "Copied. Nothing has been sent.";
+      if (!isCurrent()) return;
+      showCopyState(button, "success");
+      announceCopy(`${entry.description} copied. Nothing has been sent.`);
+      entry.timer = setTimeout(() => {
+        entry.timer = null;
+        if (isCurrent()) showCopyState(button, "idle");
+      }, 2000);
     } catch {
-      if (token !== revision) return;
+      if (!isCurrent()) return;
+      showCopyState(button, "idle");
       fallback.focus(); fallback.select();
-      status.textContent = "Automatic copying is unavailable. The text is selected; use your device's Copy command. Nothing has been sent.";
+      announceCopy(`Automatic copying is unavailable. ${entry.description} selected; use your device's Copy command. Nothing has been sent.`);
     }
   }
-  get("food-request-copy").addEventListener("click", () => { if (!delivery.hidden) void copy(preview.value, preview); });
-  get("food-request-copy-address").addEventListener("click", () => { void copy(SUPPORT_EMAIL, get("food-request-address")); });
+  get("food-request-copy").addEventListener("click", event => { void copy(preview.value, preview, event.currentTarget); });
+  get("food-request-copy-address").addEventListener("click", event => { void copy(SUPPORT_EMAIL, get("food-request-address"), event.currentTarget); });
   reset();
   return Object.freeze({ reset });
 }
