@@ -2,7 +2,7 @@
 
 **Phase:** V2-F1 — Candidate Inventory and Source Verification
 
-**Status:** F1-F5 DONE / OWNER-APPROVED; F5 STAGING ACCEPTED 2026-12-17; 76 PREVIEW RECORDS, PRODUCTION RELEASE APPROVAL PENDING
+**Status:** F1-F5 DONE / OWNER-APPROVED; F5 STAGING ACCEPTED 2026-12-17; 76 PRODUCTION RECORDS; PR #12 RELEASE VERIFIED 2026-12-17
 
 **Research date:** 2026-11-02
 
@@ -260,7 +260,7 @@ On 2026-11-02, the user approved for planning:
 5. keeping popular unsourced dishes blocked rather than approximating them;
 6. the supplemental client-priority table as a source-and-scope review queue, without approving branded or restaurant application records.
 
-**Current next gate:** F4 accepted on 2026-12-17; F5 local integrated verification passed. All 76 food records remain unchanged. See [F5 local evidence, publication gate and staging checklist](V2_F5_STAGING_VERIFICATION.md). Staging-only phase commits/push were owner-approved on 2026-12-17; Preview verified and owner staging accepted on 2026-12-17; production release approval remains pending.
+**Current next gate:** F4 accepted on 2026-12-17; F5 local integrated verification passed. All 76 food records remain unchanged. See [F5 local evidence, publication gate and staging checklist](V2_F5_STAGING_VERIFICATION.md). Staging-only phase commits/push were owner-approved on 2026-12-17; Preview verified and owner staging accepted on 2026-12-17; approved catalog production release passed in PR #12; see [release evidence](V2_F5_CLOSEOUT.md).
 
 ## 11. Client-Priority Foods Added for Source-Matrix Review
 
@@ -304,7 +304,7 @@ Before any supplemental candidate becomes application data:
 - [x] Owner approved the revised 76-total first pool and five deferrals within the 60–100 range.
 - [x] Owner approved the reconciled F1 matrix before F2; F2 is now accepted; F3 records are implemented locally and require their own review.
 
-Permission reconciliation and the F1 evidence review are complete locally; owner source/count acceptance is complete; F3 food insertion is complete locally; F3/F4 are owner-approved, staging publication is verified and the owner accepted F5 on 2026-12-17. Catalog production release remains pending approval. Later domain, request-intake and community-contribution work is tracked in [V2_FOOD_CATALOG_PLAN.md](V2_FOOD_CATALOG_PLAN.md) and [V2_STATUS.md](V2_STATUS.md).
+Permission reconciliation and the F1 evidence review are complete locally; owner source/count acceptance is complete; F3 food insertion is complete locally; F3/F4 are owner-approved, staging publication is verified and the owner accepted F5 on 2026-12-17. Approved catalog production release passed in PR #12; owner public smoke passed by human report on 2026-12-17. Later domain, request-intake and community-contribution work is tracked in [V2_FOOD_CATALOG_PLAN.md](V2_FOOD_CATALOG_PLAN.md) and [V2_STATUS.md](V2_STATUS.md).
 
 ## 13. Current Revalidation Decision - 2026-12-16
 
