@@ -1,0 +1,14 @@
+{
+  "name": "Bug report",
+  "description": "Report a reproducible functional or usability issue using synthetic examples.",
+  "title": "[Bug] ",
+  "body": [
+    {"type": "markdown", "attributes": {"value": "Check existing issues first. This is a public report: never include passwords, tokens, email addresses, private profile/log data or full Auth callback URLs. Redact screenshots. Do not publish security exploits here; use the private security-reporting link in the chooser. This is not permission to attack the live app or providers."}},
+    {"type": "dropdown", "id": "destination", "attributes": {"label": "Affected screen", "options": ["Account access", "Onboarding", "Today", "Analyze", "Week", "Settings", "Other"]}, "validations": {"required": true}},
+    {"type": "textarea", "id": "steps", "attributes": {"label": "Steps to reproduce", "description": "Use synthetic food/example inputs. Omit personal account information."}, "validations": {"required": true}},
+    {"type": "textarea", "id": "expected", "attributes": {"label": "Expected result"}, "validations": {"required": true}},
+    {"type": "textarea", "id": "actual", "attributes": {"label": "Actual result", "description": "Sanitized error wording only; never paste full request headers or reset links."}, "validations": {"required": true}},
+    {"type": "input", "id": "environment", "attributes": {"label": "Phone/computer and browser", "description": "For example, Android phone with Chrome. No device identifiers are needed."}, "validations": {"required": true}},
+    {"type": "checkboxes", "id": "review", "attributes": {"label": "Before submitting", "options": [{"label": "I checked for duplicates, removed private information and am reporting a functional/usability issue rather than a security exploit.", "required": true}]}}
+  ]
+}

@@ -1,5 +1,6 @@
 import { APP_STATES } from "./state.js";
 import { getFoodVariety } from "../data/foods/food-families.js";
+import { createFoodRequestView } from "./food-requests/request-view.js";
 
 const MISSING_VALUE = "—";
 
@@ -166,6 +167,7 @@ function getAdjustmentPresentation(servingInput) {
 }
 
 export function createUI(handlers) {
+  const foodRequest = createFoodRequestView();
   let announcementToken = 0;
   let committedServingValue = "";
   const states = Object.fromEntries(
@@ -522,6 +524,7 @@ export function createUI(handlers) {
   }
 
   function reset({ clearSearch = true } = {}) {
+    foodRequest.reset();
     elements.matchList.replaceChildren();
     elements.needsAmountForm.reset();
     elements.needsAmountUnit.replaceChildren();
@@ -632,7 +635,7 @@ export function createUI(handlers) {
     showInvalid,
     showFoodLogError,
     showFoodLogSuccess,
-    showNotFound: () => showState(APP_STATES.NOT_FOUND),
+    showNotFound: (parsed) => { foodRequest.reset(parsed); showState(APP_STATES.NOT_FOUND); },
     showServingError,
     showState,
   };

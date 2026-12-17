@@ -333,7 +333,7 @@ export function createApplicationController(
     }
 
     if (analysis.status === FOOD_MATCH_STATUSES.NOT_FOUND) {
-      ui.showNotFound();
+      ui.showNotFound(analysis.parsedInput);
       return;
     }
 
