@@ -357,7 +357,7 @@ F4 implementation clarification - 2026-12-16, human phase review pending: preser
 
 ## V2-ADR-042 - Reviewed food-request drafts and public issue intake
 
-**Status:** Implementation and staging-only publication OWNER-APPROVED 2026-12-17; LOCAL VERIFIED, owner staging/production acceptance pending.
+**Status:** Implementation and staging-only publication OWNER-APPROVED; STAGING OWNER-ACCEPTED 2026-12-17 at 06f4beb. The checked production release is owner-approved; execution and final public acceptance remain pending.
 
 **Decision:** Add an inline editable request under the existing NOT_FOUND state, seeded only from parsed food/preparation, with explicit privacy review, bounded fields and fixed email/GitHub destinations. Prepare a draft or copyable details; never auto-send, auto-collect failed searches, attach private application data or auto-insert requested nutrition. Invalidate prepared links on edit and clear them on calculator/session reset. Ignore stale clipboard completion. Keep native issue forms in JSON-compatible YAML without a new dependency. Preview uses ordinary issue drafts until default-branch templates activate; the production branch selects matching template/field IDs after separately approved release.
 

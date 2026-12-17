@@ -57,7 +57,7 @@ The F7 candidate adds **Request this food** after an unmatched Analyze search. R
 
 GitHub reports are public and require a GitHub account. Check existing issues and send one request per food or one report per reproducible bug. Include food information or synthetic examples only; omit email addresses, private profile/log data, passwords, tokens and reset links. Settings offers **Report a bug on GitHub**. Report security vulnerabilities through the [private security channel](https://github.com/Reniel-Relearn/calorie-calculator/security/advisories/new), not public issues.
 
-This feature is pending owner staging review and a separately approved production release. Preview uses normal prefilled GitHub drafts; structured food/bug forms activate from the default branch only after release. Requested foods still require source, permission, identity, serving and maintainer review. See [F7 scope, evidence and owner checklist](V2_F7_REQUEST_INTAKE_REVIEW.md). No public testing/penetration campaign is authorized by this feature.
+The owner accepted the revised staging candidate on 2026-12-17. The owner approved the checked production release; execution and final public acceptance remain pending. Preview uses normal prefilled GitHub drafts; structured food/bug forms activate from the default branch only after release. Requested foods still require source, permission, identity, serving and maintainer review. See [F7 scope, evidence and owner checklist](V2_F7_REQUEST_INTAKE_REVIEW.md). No public testing/penetration campaign is authorized by this feature.
 
 ## Measurement Model
 

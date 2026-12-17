@@ -1,7 +1,7 @@
 # V2-F7 - Food-request and issue intake review
 
 **Date:** 2026-12-17 (Asia/Manila).
-**Status:** LOCAL VERIFIED / STAGING REVIEW PENDING. Owner authorized implementation, branch creation, verification and commit/push for staging only. F7 is not DONE. Production merge/deployment and F8 are not authorized.
+**Status:** STAGING OWNER-ACCEPTED / PRODUCTION RELEASE APPROVED / VERIFICATION PENDING. Owner reported "F7 staging passed" for 06f4beb on 2026-12-17. Owner authorized implementation, branch creation, verification and commit/push for staging only. F7 is not DONE. The owner subsequently approved the checked production release below; F8 remains unauthorized.
 **Branch:** `feature/v2-f7-food-requests`, from synchronized main `7b37486` (F6 DONE / owner-accepted; PR #49 merged).
 
 ## Implemented scope
@@ -37,7 +37,7 @@ Local tests verify file structure, draft encoding and production-form URL select
 - An initial browser harness run retained its deliberately pending clipboard fixture between viewport cases; the fixture was reset per case and the full four-engine run subsequently passed. No application test expectation was weakened to conceal a failure.
 - Four additional Chrome cases exercise the production native-form URL branch locally; draft navigation is intercepted. Four existing catalog-browser cases also passed serving/matching/null/context controls; axe has no violations, with its existing incomplete color-contrast review at 320/390 pixels retained.
 - No database, migration, RLS/RPC, nutrition values, target logic, SMTP, Turnstile configuration, Auth origin or production alias change. Existing controller/service tests run in the project check; no new hosted account/email/data mutation is performed by automation.
-- Pattern scanning and automated axe are bounded checks, not exhaustive security/accessibility claims. Real phone keyboard, native mail-client handoff and owner acceptance remain below.
+- Pattern scanning and automated axe are bounded checks, not exhaustive security/accessibility claims. Owner staging acceptance is recorded below; automated checks do not establish additional physical-device, screen-reader or native mail-client coverage.
 
 Ignored evidence: `.vercel/f7-review/check.log`, browser reports/screenshots and publication/provider metadata. Unsafe reference PDFs/screenshots and credentials stay excluded from commits and build inputs.
 
@@ -49,7 +49,11 @@ The owner subsequently approved implementation, verification, commit/push and st
 
 **Revision verification:** 518 tests passed, zero failed/skipped; 76-food validation, 129-module build, audit zero vulnerabilities and 261-path tracked/build credential-pattern scan passed. The final Chrome/Edge/Firefox/WebKit matrix passed all 16 viewport cases, including matching idle/success styles and dimensions, per-button states/accessibility names, renewed live-region updates, repeated copy/timer expiry, denied/missing clipboard, duplicate pending guard and edit/cancel/session-reset cleanup. Zero external requests, page errors, overflow or automated axe violations. Initial harness assumptions about subpixel geometry and mouse focus were corrected to a 0.01 CSS-pixel comparison and explicit keyboard activation; the final matrix passed without weakening the intended behavior. These remain local synthetic clipboard/shell checks, not physical screen-reader or native phone-clipboard acceptance. Evidence: .vercel/f7-review/copy-revision-browser-report.json and copy-revision-check.log.
 
-### Focused owner re-review
+## F7 owner staging acceptance - 2026-12-17
+
+The owner reported "F7 staging passed" for revised candidate 06f4beb4b4066deb72633c8ea748f2981c1566a2 at the existing stable Preview. This records human acceptance of the supplied staging checklist and copy-button revision; no additional device coverage, real email/issue submission or physical assistive-technology test is inferred. Recorded local verification passed 518 tests and the 16-case Chrome/Edge/Firefox/WebKit matrix; all five PR #50 checks passed at that source. F7 is STAGING OWNER-ACCEPTED, not DONE. PR #50 remains draft/unmerged, and production release still requires explicit approval. Native GitHub food/bug form rendering and prefill remain a post-merge release gate, followed by owner public acceptance. No F8 work is authorized.
+
+### Focused owner re-review - accepted checklist retained for reference
 
 1. At the same stable Preview below, submit `100g boiled latundan`, open Request this food, confirm privacy and prepare the request.
 2. Confirm both copy buttons have matching outlines, widths, heights and spacing.
@@ -75,9 +79,13 @@ https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.ap
 9. Check phone and desktop layout, text wrapping, focus and scrolling. In particular, on the Realme/Bing setup check that request open/prepare and normal food logging do not unexpectedly summon the keyboard.
 10. Report **F7 staging passed**, or identify a failing step. No real request email/issue submission is required.
 
-## Release boundary and next approval
+## F7 production release authorization - 2026-12-17
 
-After staging acceptance, reconcile acceptance docs and recheck every exact-head PR/review gate. Merge/production release requires explicit owner approval. Post-release: verify both public addresses retain F6 behavior, canonical core flows remain available, native food/bug forms render from main with expected field prefill and private-report link, then obtain bounded owner public acceptance. Do not create a real public issue or send email automatically.
+The owner explicitly approved committing/pushing staging acceptance documentation, marking PR #50 ready, rechecking every exact-head PR/review gate, merging only if all pass, verifying production and native GitHub forms, synchronizing main and stopping before F8. This supersedes the staging-only publication restriction for F7. Execution and final owner public acceptance remain pending at this record; no successful merge/deployment is inferred. No database/provider change, automatic email/issue submission or F8 work is authorized.
+
+## Release boundary and final acceptance
+
+Owner production release approval is recorded above. Reconcile acceptance docs and recheck every exact-head PR/review gate; merge only if all pass. Post-release: verify both public addresses retain F6 behavior, canonical core flows remain available, native food/bug forms render from main with expected field prefill and private-report link, then obtain bounded owner public acceptance. Do not create a real public issue or send email automatically.
 
 F8 contribution documentation, F9 public tester guide and F10 community sharing remain NOT STARTED and separately gated. Request intake never publishes food values or authorizes penetration testing.
 

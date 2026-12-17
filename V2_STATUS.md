@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-17 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** V2-F7 food-request and issue intake - COPY REVISION LOCAL VERIFIED / STAGING RE-REVIEW PENDING. F1-F6 DONE; F8 NOT STARTED.
-**Current status:** Initial F7 PR #50 candidate 0d0266c passed all five checks and exact-source protected stable Preview verification; owner reported functionality worked and approved the copy-button revision for staging only. Revised matching controls, pending/success states, repeat timer, announcements and reset/failure behavior are implemented and locally verified. Owner re-review remains pending.
+**Current phase:** V2-F7 food-request and issue intake - STAGING OWNER-ACCEPTED / PRODUCTION RELEASE APPROVED / VERIFICATION PENDING. F1-F6 DONE; F8 NOT STARTED.
+**Current status:** Owner reported "F7 staging passed" for revised candidate 06f4beb on 2026-12-17. Request intake and matching copy controls are staging accepted; recorded verification passed 518 tests, 16 browser/viewport cases and all five exact-head PR #50 checks. Owner approved the checked F7 production release; merge/deployment execution, native hosted-form verification and final public acceptance remain pending.
 **Accepted catalog scope:** 76 total = 11 original + 65 additions; five deferrals, grams-only additions, five partial entries and indexed/non-commercial source limits unchanged.
 **Application catalog now:** 76 records at https://caloriecheck.vercel.app/; the retained old root now temporarily redirects there, with callback/asset exceptions. Dataset v2-filipino-demo-2026-12-16 unchanged.
-**Next action:** Review the revised copy buttons on the same stable Preview using the [focused F7 steps](V2_F7_REQUEST_INTAKE_REVIEW.md). Report "F7 staging passed" or defects. No production release or F8 approval is implied.
-**Authorization limit:** F7 branch, implementation/verification and commit/push for staging only approved. Keep the F7 PR draft/unmerged; production/provider/database changes and F8 are not authorized.
+**Next action:** Execute the owner-approved F7 release using the [release boundary and checklist](V2_F7_REQUEST_INTAKE_REVIEW.md): commit/push acceptance docs, verify all PR #50 gates, merge if passing, verify production/native forms and synchronize main. Stop before F8 and obtain final owner public acceptance.
+**Authorization limit:** F7 acceptance-document publication and conditional PR #50 merge/production release explicitly approved. Recheck all gates before merging. No provider/database change or F8 work is authorized.
 
 ## Review Files
 
@@ -381,6 +381,14 @@ Owner explicitly approved V2-F7 branch creation, implementation/verification and
 
 Owner reported initial F7 functionality worked at 0d0266c, then requested consistent copy-button designs and direct success feedback. Owner approved this revision, verification, commit/push and staging-only publication on 2026-12-17. Both outlined controls now use per-button Copying…/Copied states, a renewed two-second success interval, specific live announcements, truthful manual fallback and edit/cancel/reset cleanup. Initial owner feedback does not constitute final acceptance of the revised candidate. PR #50 stays draft/unmerged; production release and F8 remain unapproved. See V2_F7_REQUEST_INTAKE_REVIEW.md for the focused owner re-review and actual verification evidence.
 
+## F7 owner staging acceptance - 2026-12-17
+
+The owner reported "F7 staging passed" for revised candidate 06f4beb4b4066deb72633c8ea748f2981c1566a2 at the existing stable Preview. This records human acceptance of the supplied staging checklist and copy-button revision; no additional device coverage, real email/issue submission or physical assistive-technology test is inferred. Recorded local verification passed 518 tests and the 16-case Chrome/Edge/Firefox/WebKit matrix; all five PR #50 checks passed at that source. F7 is STAGING OWNER-ACCEPTED, not DONE. PR #50 remains draft/unmerged, and production release still requires explicit approval. Native GitHub food/bug form rendering and prefill remain a post-merge release gate, followed by owner public acceptance. No F8 work is authorized.
+
+## F7 production release authorization - 2026-12-17
+
+The owner explicitly approved committing/pushing staging acceptance documentation, marking PR #50 ready, rechecking every exact-head PR/review gate, merging only if all pass, verifying production and native GitHub forms, synchronizing main and stopping before F8. This supersedes the staging-only publication restriction for F7. Execution and final owner public acceptance remain pending at this record; no successful merge/deployment is inferred. No database/provider change, automatic email/issue submission or F8 work is authorized.
+
 ## Current Overall Progress Checklist - Through Community Testing
 
 Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
@@ -405,7 +413,7 @@ Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed relea
 - [x] 8. V2-F5 DONE / OWNER STAGING ACCEPTED 2026-12-17: local regression/build/security, database/API, all-76 persistence, four-browser journeys and exact-source Preview checks passed. Owner reported "F5 staging passed" for review head 5642a26; all five PR checks remain green. No extra device coverage is inferred. See V2_F5_STAGING_VERIFICATION.md.
 - [x] 9. Owner-approved catalog release: acceptance docs committed/pushed as 6c95dd7; all five checks and review gates passed; PR #12 merged as 359f0b0; exact-source READY Production verified at both addresses; main CI/CodeQL passed and local main synchronized. Owner public smoke passed by human report on 2026-12-17; see V2_F5_CLOSEOUT.md.
 - [x] 10. V2-F6 DONE / OWNER-ACCEPTED 2026-12-17: PR #48 released as 84da452 after five gates; actual redirect/callback/asset/Preview checks and main CI/CodeQL passed. Owner reported "F6 production checks passed" for the final public checklist and authorized documentation closeout PR #49 through fresh gates. See V2_F6_CLOSEOUT.md.
-- [ ] 11. V2-F7 LOCAL VERIFIED / STAGING RE-REVIEW PENDING 2026-12-17: request/draft/copy/issue intake implemented. Owner reported initial flows worked at 0d0266c and approved consistent copy controls with per-button pending/success feedback, renewed timers, truthful fallback and cleanup. Updated PR #50 remains staging-only and draft; revised owner acceptance and production approval remain pending. See V2_F7_REQUEST_INTAKE_REVIEW.md.
+- [ ] 11. V2-F7 STAGING OWNER-ACCEPTED / PRODUCTION RELEASE APPROVED / VERIFICATION PENDING 2026-12-17: owner reported "F7 staging passed" for 06f4beb, including the copy-button revision. Request/draft/copy/issue intake is verified; PR #50 remains draft/unmerged. Checked production release is now owner-approved; execution, native hosted-form verification and final owner public acceptance remain pending. See V2_F7_REQUEST_INTAKE_REVIEW.md.
 - [ ] 12. V2-F8 (NOT STARTED): Review and publish community contribution rules: source evidence, permitted catalog paths, validation/CI and maintainer approval; no automatic publication of submitted nutrition.
 - [ ] 13. V2-F9 (NOT STARTED): Prepare a public tester guide in README.md: canonical link, supported/unsupported foods, demo-data limitations, mobile/core-flow checklist, expected results, food requests, bug reporting and private security reporting. Review the guide before sharing.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
@@ -414,4 +422,4 @@ Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Owner follows the focused copy-button re-review in V2_F7_REQUEST_INTAKE_REVIEW.md at the same stable Preview, then reports "F7 staging passed" or defects. Previously reported initial functionality need not be repeated solely for this revision. Do not merge/release production or start F8 without separate approval; native hosted forms remain a post-merge gate.
+**Next action:** Execute the owner-approved F7 release: commit/push staging acceptance docs, mark PR #50 ready, recheck every exact-head PR/review gate, merge only if all pass, verify production and native GitHub forms without sending requests, and synchronize main. Obtain owner final public acceptance before closing F7. Stop before F8.
