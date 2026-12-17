@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-17 (Asia/Manila).
 
-**Status:** READY PREVIEW / BLOCKED - USER ACTION REQUIRED (HUMAN STAGING REVIEW). Staging-only publication and technical Preview verification passed. F6 is not DONE; production release remains separately gated.
+**Status:** STAGING OWNER-ACCEPTED / PRODUCTION RELEASE AUTHORIZED 2026-12-17. Release execution, actual old-host edge verification and final public acceptance remain pending. F6 is not DONE.
 
 **Authority:** Owner reported Catalog production smoke passed, approved PR #46 closeout merge after fresh gates, and authorized domain correction preparation for review. Owner subsequently approved F6 commit/push for staging review only on 2026-12-17. Keep the PR draft/unmerged; no production deployment or provider change. Request intake and later phases remain unstarted.
 
@@ -62,6 +62,14 @@ Owner approved F6 local preparation and staging-only commit/push on 2026-12-17. 
 4. Check a controlled recovery/confirmation journey if requested; keep tokens and email links private. No new account or hostname setting is required.
 5. Report **F6 staging passed** or the failing action/device. The old public address will not redirect yet: F6 production publication is not approved.
 
+## Owner staging acceptance - 2026-12-17
+
+The owner reported "F6 staging passed" on 2026-12-17 after the stable review handoff at ca3ade3013c3520a9d5529f721d6dda66cfc7373 / READY Preview dpl_HS649C7N6sxHyZgZGoSsJmwSFm4d. This is owner-reported acceptance of the supplied checklist, not an agent-run physical-device test. No additional device/browser versions or specific real-email journeys were supplied and none are inferred. Fresh read-only GitHub checks confirm PR #48 remains OPEN/draft at the same head with all five checks passing; main remains 97deb1a. F6 remains open for explicit production release approval, actual old-host edge verification and final public acceptance. No new commit, push, merge, deployment, provider setting, database change or F7 work is authorized by staging acceptance alone.
+
+## Production release authorization - 2026-12-17
+
+Owner explicitly approved F6 production release on 2026-12-17: commit/push staging acceptance docs, mark PR #48 ready, recheck every gate, merge only if all pass, verify actual old-domain redirect/callback/asset/Preview behavior, synchronize main, and stop before F7. This supersedes earlier staging-only restrictions for this release. Execution and final public acceptance remain pending at this authorization record; no successful deployment is inferred. No tag, migration, provider-key change or F7 implementation is authorized.
+
 ## Exact remaining F6 checklist
 
 - [x] Record F5 public acceptance; update and merge PR #46 after fresh gates; verify production and synchronize main.
@@ -70,8 +78,8 @@ Owner approved F6 local preparation and staging-only commit/push on 2026-12-17. 
 - [x] Run local regression/build/security and browser protocol checks; document their limits.
 - [x] Owner reviewed local preparation and explicitly approved staging-only commit/push on 2026-12-17.
 - [x] Approved implementation committed/pushed as 88a6a5d; draft PR #48 has five passing checks; exact-source Ready Preview and the configured stable alias verified. No merge/production release. Final documentation-only head is rechecked at handoff.
-- [ ] Owner reviews the stable Preview on phone/desktop: login, core food flow, recovery/confirmation when requested, no unintended move to the public domain. Report F6 staging passed or defects.
-- [ ] Owner approves the production redirect release separately. Recheck every PR gate and merge only if all pass.
+- [x] Owner reported F6 staging passed on 2026-12-17 for the supplied review checklist at ca3ade3. Additional device/email coverage is not inferred.
+- [x] Owner explicitly approved production release on 2026-12-17, conditional on every fresh PR/review gate passing. Execution and verification follow; final public acceptance remains open.
 - [ ] Verify the actual deployed edge: old plain root -> one 307 to canonical; canonical -> 200/no loop; non-Auth root query retained; old callback query -> 200 on old origin; old assets -> 200 without cross-origin redirect; Preview still accessible/protected; canonical tag/favicon/headers/backend unchanged as intended.
 - [ ] Owner checks existing login/history on canonical and a controlled old-origin recovery flow. Still-valid previously issued callback links should retain their callback path; expired/used tokens are not promised to become valid. Do not delete an existing account to test a hostname change.
 - [ ] Record acceptance, publish reviewed completion evidence through checks, synchronize main, mark F6 DONE. Then request approval for F7; do not start it automatically.
@@ -84,9 +92,9 @@ Completed approval:
 
 > Approve F6 local preparation. Commit and push F6 for staging review only. Do not merge or deploy production yet.
 
-After the staged review passes, the separate release approval is:
+Staging is accepted. The exact next release approval is:
 
-> F6 staging passed. Approve F6 production release: recheck all gates, merge if they pass, verify the actual old-domain redirect and callbacks, synchronize main, and stop before F7.
+> Approve F6 production release. Commit/push the staging acceptance docs, mark PR #48 ready, recheck every gate, merge if they pass, verify the actual old-domain redirect and callbacks, synchronize main, and stop before F7.
 
 The stable review address remains:
 

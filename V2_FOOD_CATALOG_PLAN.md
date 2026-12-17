@@ -1,6 +1,6 @@
 # CalorieCheck V2 Filipino-First Food Catalog Expansion Plan
 
-**Status:** F1-F5 / PUBLIC SMOKE / PR #46 CLOSEOUT DONE; V2-F6 READY PREVIEW / HUMAN STAGING REVIEW PENDING
+**Status:** F1-F5 / PUBLIC SMOKE / PR #46 CLOSEOUT DONE; V2-F6 STAGING OWNER-ACCEPTED / PRODUCTION RELEASE APPROVAL PENDING
 
 **Created:** 2026-11-02
 
@@ -210,7 +210,7 @@ Update the catalog documentation only after the final included records and count
 
 ### V2-F6 - Canonical domain correction
 
-**Status:** READY PREVIEW / HUMAN STAGING REVIEW PENDING. Owner authorized preparation and then staging-only commit/push on 2026-12-17. [F6 implementation, evidence and release runbook](V2_F6_DOMAIN_REVIEW.md) is executable: one canonical root, exact old-root temporary redirect with callback/asset exceptions, retained Preview/provider/account contracts, actual edge and owner acceptance before DONE.
+**Status:** STAGING OWNER-ACCEPTED 2026-12-17 / PRODUCTION RELEASE APPROVAL PENDING. Owner authorized preparation and then staging-only commit/push on 2026-12-17. [F6 implementation, evidence and release runbook](V2_F6_DOMAIN_REVIEW.md) is executable: one canonical root, exact old-root temporary redirect with callback/asset exceptions, retained Preview/provider/account contracts, actual edge and owner acceptance before DONE.
 
 ### V2-F7 - Food request and issue intake
 
@@ -327,7 +327,7 @@ This is an execution plan, not approval to implement the later features. Version
 | 0 | Synchronize the existing catalog branch with frozen main | SYNCHRONIZED IN 3327915; STAGING-ONLY PUSH APPROVED | Preserve catalog plans/client requests, retain all released behavior, resolve documentation conflicts and check asset hygiene; no auto commit |
 | 1 | F1 reconciliation and source revalidation | DONE; OWNER-APPROVED 76-TOTAL POOL | Non-commercial FNRI permission recorded; actual source/nutrient/preparation evidence rechecked and matrix reviewed |
 | 2 | F2 structure, F3 verified batches, F4 matching/servings, F5 integrated/staging review | F1-F5 DONE / OWNER STAGING ACCEPTED; PRODUCTION RELEASE VERIFIED | Approved first release is 76 total foods; no invented values; snapshots and regression checks pass; owner accepts before release |
-| 3 | V2-F6: Correct the public domain presentation before community sharing | READY PREVIEW; HUMAN STAGING REVIEW PENDING | GitHub Website link uses the short address; reviewed old-domain redirect and canonical metadata; current and previously issued Auth links tested |
+| 3 | V2-F6: Correct the public domain presentation before community sharing | STAGING OWNER-ACCEPTED; PRODUCTION RELEASE APPROVAL PENDING | GitHub Website link uses the short address; reviewed old-domain redirect and canonical metadata; current and previously issued Auth links tested |
 | 4 | Request button, support email draft and GitHub issue forms | PROPOSED; IMPLEMENTATION NOT STARTED | Accessible flow and intake/privacy rules approved; no automatic food insertion or false delivery confirmation |
 | 5 | Documented community PR contributions | PROPOSED; IMPLEMENTATION NOT STARTED | Stable catalog schema, contribution instructions, source evidence and validation/review gates; no direct repository write access required |
 
