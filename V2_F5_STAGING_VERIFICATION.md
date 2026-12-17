@@ -1,8 +1,8 @@
 # V2-F5 - Integrated Catalog Verification and Staging Review
 
 **Date:** 2026-12-17 (Asia/Manila).
-**Status:** DONE / OWNER STAGING ACCEPTED 2026-12-17. The owner reported "F5 staging passed" for the published review candidate. Catalog production release remains separately gated.
-**Authority:** Owner accepted F4 and authorized the separate phase commits, staging-only push and Preview/check verification on 2026-12-17. This supersedes the prior no-publication restriction for Preview only. No production release or hosted database changes are authorized.
+**Status:** DONE / OWNER STAGING ACCEPTED 2026-12-17. The owner reported "F5 staging passed" for the published review candidate. The separately approved catalog production release passed; see [closeout](V2_F5_CLOSEOUT.md).
+**Authority:** Owner accepted F4/F5, approved staged publication, then explicitly approved conditional PR #12 merge, production verification and main synchronization on 2026-12-17. Catalog release passed. No hosted database/provider change or domain correction is authorized by this closeout. Earlier staging-only instructions below are historical.
 **Candidate:** 76 foods = 11 unchanged original records + 65 approved additions; dataset `v2-filipino-demo-2026-12-16`. [Complete catalog](FOOD_CATALOG.md), [accepted F4 evidence](V2_F4_MATCHING_SERVING_VERIFICATION.md), [plan](V2_FOOD_CATALOG_PLAN.md).
 
 ## Owner staging acceptance - 2026-12-17
@@ -110,3 +110,7 @@ Verification requires the same metadata key set, allows only generated deploymen
 ## Catalog production closeout authorization - 2026-12-17
 
 Owner explicitly approved F5 closeout and catalog production release on 2026-12-17: commit/push acceptance documents, mark PR #12 ready, verify every gate, merge only if they pass, verify production and synchronize main. Stop before domain correction. No tag, migration, provider-key change or later phase is authorized. Execution and production verification remain pending; this authorization does not claim release success. This supersedes earlier staging-only publication restrictions for this release only.
+
+## Production closeout COMPLETE - 2026-12-17
+
+Catalog production closeout passed on 2026-12-17. Acceptance commit 6c95dd7 passed all five exact-head checks; PR #12 merged without bypass as 359f0b06674e313fdcda61541752997b8eed21e9. READY Production dpl_3NxwaY8nwWmXWhMPm4oTpDHb1i4i serves both public aliases with all 76 foods, unchanged backend/public service configuration and eight exact security headers. Main Security CI (499 tests, zero failures, dependency audit zero findings, credential scan 245 paths) and CodeQL passed. Local main was synchronized. Read-only artifact verification is not a new signed-in, email, CAPTCHA or physical-device test. Owner public smoke remains pending. Domain correction and later intake/contribution/testing phases are NOT STARTED. See [catalog production closeout](V2_F5_CLOSEOUT.md).
