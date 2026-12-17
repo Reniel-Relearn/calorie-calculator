@@ -304,7 +304,7 @@ Before any supplemental candidate becomes application data:
 - [x] Owner approved the revised 76-total first pool and five deferrals within the 60–100 range.
 - [x] Owner approved the reconciled F1 matrix before F2; F2 is now accepted; F3 records are implemented locally and require their own review.
 
-Permission reconciliation and the F1 evidence review are complete locally; owner source/count acceptance is complete; F3 food insertion is complete locally; F3/F4 are owner-approved, staging publication is verified and the owner accepted F5 on 2026-12-17. Approved catalog production release passed in PR #12; owner public smoke remains pending. Later domain, request-intake and community-contribution work is tracked in [V2_FOOD_CATALOG_PLAN.md](V2_FOOD_CATALOG_PLAN.md) and [V2_STATUS.md](V2_STATUS.md).
+Permission reconciliation and the F1 evidence review are complete locally; owner source/count acceptance is complete; F3 food insertion is complete locally; F3/F4 are owner-approved, staging publication is verified and the owner accepted F5 on 2026-12-17. Approved catalog production release passed in PR #12; owner public smoke passed by human report on 2026-12-17. Later domain, request-intake and community-contribution work is tracked in [V2_FOOD_CATALOG_PLAN.md](V2_FOOD_CATALOG_PLAN.md) and [V2_STATUS.md](V2_STATUS.md).
 
 ## 13. Current Revalidation Decision - 2026-12-16
 

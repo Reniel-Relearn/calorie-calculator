@@ -1,7 +1,7 @@
 # Filipino catalog production closeout
 
 **Date:** 2026-12-17 (Asia/Manila).
-**Status:** APPROVED RELEASE COMPLETE / TECHNICAL PRODUCTION VERIFICATION PASSED. Owner public-site smoke remains pending. Stop before domain correction.
+**Status:** APPROVED RELEASE COMPLETE / TECHNICAL PRODUCTION VERIFICATION PASSED. Owner public-site smoke passed by human report on 2026-12-17. Stop before domain correction.
 
 ## Authorization and release
 
@@ -62,3 +62,7 @@ Ignored evidence: `.vercel/catalog-publication/release-gates.json`, `release-mer
 5. Report **Catalog production smoke passed**, or provide the failing query and expected/actual result without credentials, tokens or private records.
 
 Review the documentation-only closeout PR. Domain correction is the next planned phase, **NOT STARTED and awaiting separate approval**. Request intake, contribution rules and community testing follow later. No unrestricted penetration testing against the shared live backend is authorized.
+
+## Owner public acceptance and closeout publication - 2026-12-17
+
+Owner reported "Catalog production smoke passed" on 2026-12-17. This accepts the supplied existing-account/history, banana/Siopao, controlled save/edit/refresh/delete and keyboard checklist by human report; device/browser versions and extra email journeys are not inferred. The owner also explicitly approved PR #46 closeout merge after current-head gates pass, followed by domain correction preparation for review. Favicon PR #47 is already released at f31ed29; its unchanged logo asset was verified at both public addresses. PR #46 was brought up to date with that release without changing the favicon. GitHub Website read-back already points to https://caloriecheck.vercel.app/. No domain correction is published by this documentation merge.

@@ -294,7 +294,7 @@ The V2-F0 checklist below was approved on 2026-11-02:
 
 Current human gate after verified staging publication:
 
-> Owner reported **F5 staging passed** on 2026-12-17. The owner subsequently approved release. PR #12 is merged and production verification passed; owner public smoke is next. Stop before domain correction.
+> Owner reported **F5 staging passed** on 2026-12-17. The owner subsequently approved release. PR #12 is merged and production verification passed; owner public smoke subsequently passed on 2026-12-17. Stop before domain correction.
 
 The current review decisions and remaining source/identity questions are maintained in [V2_FOOD_SOURCE_MATRIX.md](V2_FOOD_SOURCE_MATRIX.md). Current authorization and progress are in [V2_STATUS.md](V2_STATUS.md).
 
@@ -345,7 +345,7 @@ These paths identify the edit surface. F2/F3 files are listed in their reports; 
 
 ### Scope boundaries and owner actions
 
-Review [F5 integrated verification and staging gate](V2_F5_STAGING_VERIFICATION.md); publication and technical Preview checks passed on 2026-12-17; the owner reported F5 staging passed; catalog production release subsequently passed and owner public smoke is next. The complete food list is unchanged. The 76-total F1 pool and five deferrals are owner-approved. The original 80-row proposal remains preserved. Branch synchronization and phase commits are approved; 65 food records were added, with verified staging and subsequently approved production publication. Existing email acknowledgement is complete. Only unresolved product identities, unavailable source evidence, branded-scope changes and phase acceptance require further owner decisions. No new provider account, password, paid service, public attack campaign or unrestricted production testing is needed for the catalog plan.
+Review [F5 integrated verification and staging gate](V2_F5_STAGING_VERIFICATION.md); publication and technical Preview checks passed on 2026-12-17; the owner reported F5 staging passed; catalog production release subsequently passed and owner public smoke subsequently passed on 2026-12-17. The complete food list is unchanged. The 76-total F1 pool and five deferrals are owner-approved. The original 80-row proposal remains preserved. Branch synchronization and phase commits are approved; 65 food records were added, with verified staging and subsequently approved production publication. Existing email acknowledgement is complete. Only unresolved product identities, unavailable source evidence, branded-scope changes and phase acceptance require further owner decisions. No new provider account, password, paid service, public attack campaign or unrestricted production testing is needed for the catalog plan.
 
 ## F3 scope amendment - owner-approved 2026-12-16
 
