@@ -2,11 +2,11 @@
 
 **Updated:** 2026-12-17 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** V2-F6 domain correction - LOCAL PREPARATION OWNER-APPROVED / STAGING PUBLICATION AUTHORIZED; HUMAN STAGING REVIEW PENDING. V2-F1-F5 and owner public smoke DONE.
-**Current status:** PR #46 merged as 97deb1a after five fresh checks and review gates passed at fd2802f. Main CI/CodeQL and exact-source READY Production dpl_5qVyb8VeWHLqSF9T85kQikooKRpL passed. F6 staging-only publication is now explicitly authorized and in progress; actual edge/staging/public acceptance remains pending.
+**Current phase:** V2-F6 domain correction - READY PREVIEW / BLOCKED - USER ACTION REQUIRED (HUMAN STAGING REVIEW). V2-F1-F5 and owner public smoke DONE.
+**Current status:** PR #46 merged as 97deb1a after five fresh checks and review gates passed at fd2802f. Main CI/CodeQL and exact-source READY Production dpl_5qVyb8VeWHLqSF9T85kQikooKRpL passed. F6 staging-only publication is verified at implementation 88a6a5d in draft PR #48; five checks passed, Preview/stable alias verified. Actual old-host edge/staging/public acceptance remains pending.
 **Accepted catalog scope:** 76 total = 11 original + 65 additions; five deferrals, grams-only additions, five partial entries and indexed/non-commercial source limits unchanged.
 **Application catalog now:** 76 records at https://caloriecheck.vercel.app/ and the retained old public address; dataset v2-filipino-demo-2026-12-16.
-**Next action:** Complete the approved F6 staging-only publication and exact-source Preview checks, then owner reviews the stable Preview. Keep the PR unmerged; no production deployment or F7 implementation.
+**Next action:** Owner reviews the verified stable Preview using [F6 staging checklist](V2_F6_DOMAIN_REVIEW.md), then reports F6 staging passed or defects. Keep PR #48 draft/unmerged; no production deployment or F7 implementation.
 **Authorization limit:** Approved PR #46 merge and main synchronization complete. F6 local preparation/review is authorized; staging-only commit/push is now explicitly approved; production release remains separately gated. No tag, hosted migration/provider change or F7 implementation.
 
 ## Review Files
@@ -351,6 +351,10 @@ Owner reported "Catalog production smoke passed" on 2026-12-17. This accepts the
 
 PR #46 closeout merged as 97deb1acc39d01891b88adc52ce2439f9b0f6632 after all five exact-head checks and effective review rules passed at fd2802f. Main Security CI/CodeQL and exact-source READY Production dpl_5qVyb8VeWHLqSF9T85kQikooKRpL passed; both aliases retain released favicon/catalog behavior. Local main synchronized. Owner public smoke is accepted. F6 was subsequently authorized for local preparation only: 502 tests/build/security and seven synthetic Chrome 307 protocol cases passed; deployment/edge and human acceptance remain open. See [F6 review and exact remaining actions](V2_F6_DOMAIN_REVIEW.md).
 
+## F6 staging publication verified - 2026-12-17
+
+Owner approved F6 local preparation and staging-only commit/push on 2026-12-17. Implementation 88a6a5d3096f23fa34498a305ab5c7c9ef9b1205 passed all five exact-head checks in OPEN/draft PR #48. READY Preview dpl_49fzrNLHuNhnqPcPEq7J3HvHYHJY, correct project and maintenance/v2-f6-domain branch, passed authenticated static root/module/icon verification. The existing configured stable review alias was deliberately reassigned/read back to that deployment; no new hostname or provider setting was needed. Canonical metadata, all eight security headers, staging environment, unchanged 76-food runtime/public service configuration and unchanged logo bytes passed. Both public aliases remain on dpl_5qVyb8VeWHLqSF9T85kQikooKRpL / 97deb1a. Preview protection stays enabled; the authenticated CLI did not disable it. The documentation-only handoff is verified again at its final exact head before the owner review. Human staging acceptance and real old-host edge matching remain pending; no merge, production release, provider key, database or F7 change.
+
 ## Current Overall Progress Checklist - Through Community Testing
 
 Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
@@ -374,7 +378,7 @@ Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed relea
 - [x] 7. V2-F4 OWNER-APPROVED 2026-12-17: 254 names/aliases, 55-case query matrix, quantities/units/conversions/null handling, source-specific matching fixes and local browser controls. See V2_F4_MATCHING_SERVING_VERIFICATION.md. Source records unchanged.
 - [x] 8. V2-F5 DONE / OWNER STAGING ACCEPTED 2026-12-17: local regression/build/security, database/API, all-76 persistence, four-browser journeys and exact-source Preview checks passed. Owner reported "F5 staging passed" for review head 5642a26; all five PR checks remain green. No extra device coverage is inferred. See V2_F5_STAGING_VERIFICATION.md.
 - [x] 9. Owner-approved catalog release: acceptance docs committed/pushed as 6c95dd7; all five checks and review gates passed; PR #12 merged as 359f0b0; exact-source READY Production verified at both addresses; main CI/CodeQL passed and local main synchronized. Owner public smoke remains pending; see V2_F5_CLOSEOUT.md.
-- [ ] 10. V2-F6 domain correction: LOCAL PREPARATION OWNER-APPROVED; staging-only commit/push authorized; HUMAN STAGING REVIEW PENDING. GitHub Website is already correct; canonical tag and callback-safe temporary old-root redirect prepared locally. Actual Vercel edge behavior, staged review and separately approved production release remain pending. See V2_F6_DOMAIN_REVIEW.md.
+- [ ] 10. V2-F6 READY PREVIEW / HUMAN STAGING REVIEW PENDING: owner-approved implementation 88a6a5d pushed in draft PR #48; five checks and exact-source Preview/stable-alias verification passed. Canonical/redirect candidate is staged; production unchanged. Actual old-host edge behavior and separately approved release remain pending. See V2_F6_DOMAIN_REVIEW.md.
 - [ ] 11. V2-F7 (NOT STARTED): Review, implement and test Request this food with an email-draft/GitHub alternative plus food-request and bug-report issue forms; include privacy, spam and honest delivery states. Publish only after review/approval.
 - [ ] 12. V2-F8 (NOT STARTED): Review and publish community contribution rules: source evidence, permitted catalog paths, validation/CI and maintainer approval; no automatic publication of submitted nutrition.
 - [ ] 13. V2-F9 (NOT STARTED): Prepare a public tester guide in README.md: canonical link, supported/unsupported foods, demo-data limitations, mobile/core-flow checklist, expected results, food requests, bug reporting and private security reporting. Review the guide before sharing.
@@ -384,4 +388,4 @@ Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Complete authorized F6 staging-only publication and exact-head Preview/check verification; owner reviews the stable Preview and reports F6 staging passed or defects. Keep the PR draft/unmerged. Separately approve production release/edge verification after staging acceptance; finish F6 before V2-F7.
+**Next action:** Open https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/ and follow the owner checklist in V2_F6_DOMAIN_REVIEW.md. Sign into Vercel if prompted, then use original CalorieCheck credentials. Report "F6 staging passed" or defects. PR #48 stays draft/unmerged; production release and V2-F7 require separate approval.

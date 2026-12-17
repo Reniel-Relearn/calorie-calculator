@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-17 (Asia/Manila).
 
-**Status:** LOCAL PREPARATION OWNER-APPROVED / STAGING PUBLICATION AUTHORIZED AND IN PROGRESS. F6 is not DONE; staging acceptance and a separate production release remain pending.
+**Status:** READY PREVIEW / BLOCKED - USER ACTION REQUIRED (HUMAN STAGING REVIEW). Staging-only publication and technical Preview verification passed. F6 is not DONE; production release remains separately gated.
 
 **Authority:** Owner reported Catalog production smoke passed, approved PR #46 closeout merge after fresh gates, and authorized domain correction preparation for review. Owner subsequently approved F6 commit/push for staging review only on 2026-12-17. Keep the PR draft/unmerged; no production deployment or provider change. Request intake and later phases remain unstarted.
 
@@ -50,6 +50,18 @@ The browser harness uses synthetic values and two loopback origins, with externa
 
 Ignored evidence: `.vercel/f6-review/provider-preflight.json`, `browser-protocol.json`, `.vercel/f6-project-check.log` and PR #46 gate/merge records. Reference PDFs and captured assets remain excluded.
 
+## Verified staging publication - 2026-12-17
+
+Owner approved F6 local preparation and staging-only commit/push on 2026-12-17. Implementation 88a6a5d3096f23fa34498a305ab5c7c9ef9b1205 passed all five exact-head checks in OPEN/draft PR #48. READY Preview dpl_49fzrNLHuNhnqPcPEq7J3HvHYHJY, correct project and maintenance/v2-f6-domain branch, passed authenticated static root/module/icon verification. The existing configured stable review alias was deliberately reassigned/read back to that deployment; no new hostname or provider setting was needed. Canonical metadata, all eight security headers, staging environment, unchanged 76-food runtime/public service configuration and unchanged logo bytes passed. Both public aliases remain on dpl_5qVyb8VeWHLqSF9T85kQikooKRpL / 97deb1a. Preview protection stays enabled; the authenticated CLI did not disable it. The documentation-only handoff is verified again at its final exact head before the owner review. Human staging acceptance and real old-host edge matching remain pending; no merge, production release, provider key, database or F7 change.
+
+### Owner staging checklist
+
+1. Open the stable review URL below on your phone and desktop; complete the existing Vercel login if prompted, then use your original CalorieCheck credentials.
+2. Confirm the address remains the Preview origin during navigation and refresh; it must not redirect to the public domain. Verify the logo/favicon and prior profile/history.
+3. Analyze a supported food, add only a test log, edit/refresh it and delete that entry. Confirm normal Today/Analyze/Week/Settings behavior.
+4. Check a controlled recovery/confirmation journey if requested; keep tokens and email links private. No new account or hostname setting is required.
+5. Report **F6 staging passed** or the failing action/device. The old public address will not redirect yet: F6 production publication is not approved.
+
 ## Exact remaining F6 checklist
 
 - [x] Record F5 public acceptance; update and merge PR #46 after fresh gates; verify production and synchronize main.
@@ -57,7 +69,7 @@ Ignored evidence: `.vercel/f6-review/provider-preflight.json`, `browser-protocol
 - [x] Prepare canonical metadata and the bounded temporary redirect with callback/asset protection.
 - [x] Run local regression/build/security and browser protocol checks; document their limits.
 - [x] Owner reviewed local preparation and explicitly approved staging-only commit/push on 2026-12-17.
-- [ ] After approval, create the bounded F6 branch/PR, commit/push, inspect every exact-head check and Ready Preview, and reuse the configured stable review alias. Do not merge/release F6 automatically.
+- [x] Approved implementation committed/pushed as 88a6a5d; draft PR #48 has five passing checks; exact-source Ready Preview and the configured stable alias verified. No merge/production release. Final documentation-only head is rechecked at handoff.
 - [ ] Owner reviews the stable Preview on phone/desktop: login, core food flow, recovery/confirmation when requested, no unintended move to the public domain. Report F6 staging passed or defects.
 - [ ] Owner approves the production redirect release separately. Recheck every PR gate and merge only if all pass.
 - [ ] Verify the actual deployed edge: old plain root -> one 307 to canonical; canonical -> 200/no loop; non-Auth root query retained; old callback query -> 200 on old origin; old assets -> 200 without cross-origin redirect; Preview still accessible/protected; canonical tag/favicon/headers/backend unchanged as intended.
@@ -80,7 +92,7 @@ The stable review address remains:
 
 https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
 
-Staging publication is authorized; the actual exact-head deployment and alias must be verified before the review handoff. Because that hostname intentionally does not match the redirect's old-public-host condition, Preview cannot alone prove the production-host redirect. Controlled exact-source edge verification is required after approved release.
+The review address serves the verified F6 Preview. Existing Vercel protection is retained: sign into your Vercel account if prompted, then into CalorieCheck with your original password. Use only your own controlled test entries because Preview shares the live backend. Because that hostname intentionally does not match the redirect's old-public-host condition, Preview cannot alone prove the production-host redirect. Controlled exact-source edge verification is required after approved release.
 
 ## Following phase: V2-F7 - Food request and issue intake
 
