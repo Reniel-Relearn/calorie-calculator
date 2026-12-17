@@ -347,9 +347,9 @@ F4 implementation clarification - 2026-12-16, human phase review pending: preser
 
 ## V2-ADR-041 - Temporary canonical-domain transition with callback compatibility
 
-**Status:** STAGING OWNER-ACCEPTED 2026-12-17. Production release approval, real edge verification and final public acceptance remain pending; no production redirect is published.
+**Status:** OWNER-APPROVED AND RELEASED 2026-12-17 in PR #48 / 84da452. Actual edge verification and owner final public acceptance passed. F6 DONE / OWNER-ACCEPTED 2026-12-17; PR #49 checked documentation closeout publication authorized.
 
-**Proposal:** Declare `https://caloriecheck.vercel.app/` as the query-free canonical root. Use one fixed-destination temporary 307 rule for only the old public hostname's root, excluding Auth callback query parameters. Keep assets/other paths, canonical, Preview and local origins outside that rule. Do not add a provider-wide redirect or permanent 308 during initial acceptance.
+**Decision:** Declare `https://caloriecheck.vercel.app/` as the query-free canonical root. Use one fixed-destination temporary 307 rule for only the old public hostname's root, excluding Auth callback query parameters. Keep assets/other paths, canonical, Preview and local origins outside that rule. Do not add a provider-wide redirect or permanent 308 during initial acceptance.
 
 **Reason:** Preserve same-origin legacy callback pages and their module/assets while making ordinary visits use the short public address. Fragment-only implicit callbacks follow standard HTTP fragment inheritance; actual browser behavior is locally verified with synthetic values. Query/host matching is a separate real Vercel deployment gate.
 
