@@ -1,0 +1,982 @@
+{
+  "accessedOn": "2026-12-16",
+  "accessMethod": "indexed-official-text",
+  "sourceVersion": "PhilFCT Release 1 December 2019",
+  "records": [
+    {
+      "id": "A021",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/2983",
+      "description": "Rice, well-milled, fried",
+      "basis100g": true,
+      "fields": {
+        "energy": 187,
+        "protein": 2.6,
+        "fat": 4,
+        "carbs": 35.2,
+        "fiber": 0.5,
+        "sugar": 0.1,
+        "sodium": 4
+      }
+    },
+    {
+      "id": "A016",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/2978",
+      "description": "Rice, undermilled, glutinous, purple, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 124,
+        "protein": 2.4,
+        "fat": 0.4,
+        "carbs": 27.8,
+        "fiber": 1.3,
+        "sugar": 0.1,
+        "sodium": 7
+      }
+    },
+    {
+      "id": "A005",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/2967",
+      "description": "Corn on cob, yellow, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 167,
+        "protein": 3.3,
+        "fat": 1.2,
+        "carbs": 35.7,
+        "fiber": 3.7,
+        "sugar": 7,
+        "sodium": 1
+      }
+    },
+    {
+      "id": "A042",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3004",
+      "description": "Bread, pan de sal",
+      "basis100g": true,
+      "fields": {
+        "energy": 330,
+        "protein": 10.1,
+        "fat": 4.2,
+        "carbs": 62.9,
+        "fiber": 2.5,
+        "sugar": 7.6,
+        "sodium": 596
+      }
+    },
+    {
+      "id": "A135",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3097",
+      "description": "Noodles, mung bean starch, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 78,
+        "protein": 0,
+        "fat": 0.1,
+        "carbs": 19.3,
+        "fiber": 0.1,
+        "sugar": 0,
+        "sodium": 2
+      }
+    },
+    {
+      "id": "A038",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3000",
+      "description": "Bread, pan de coco",
+      "basis100g": true,
+      "fields": {
+        "energy": 349,
+        "protein": 9.2,
+        "fat": 7.6,
+        "carbs": 60.9,
+        "fiber": 6.6,
+        "sugar": 16.7,
+        "sodium": 262
+      }
+    },
+    {
+      "id": "A138",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3100",
+      "description": "Noodles, rice, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 115,
+        "protein": 0.5,
+        "fat": 0.6,
+        "carbs": 26.9,
+        "fiber": 1.1,
+        "sugar": 0,
+        "sodium": 4
+      }
+    },
+    {
+      "id": "A045",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3007",
+      "description": "Bread, sweet roll",
+      "basis100g": true,
+      "fields": {
+        "energy": 326,
+        "protein": 8.6,
+        "fat": 5,
+        "carbs": 61.6,
+        "fiber": 1.3,
+        "sugar": 8.8,
+        "sodium": 383
+      }
+    },
+    {
+      "id": "A145",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3107",
+      "description": "Noodles, wheat, thin, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 100,
+        "protein": 0.9,
+        "fat": 0.1,
+        "carbs": 23.8,
+        "fiber": 1.2,
+        "sugar": 1.4,
+        "sodium": 395
+      }
+    },
+    {
+      "id": "A154",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3116",
+      "description": "Pasta, spaghetti, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 156,
+        "protein": 5.5,
+        "fat": 0.1,
+        "carbs": 33.3,
+        "fiber": 1.9,
+        "sugar": 0.6,
+        "sodium": 1
+      }
+    },
+    {
+      "id": "A147",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3109",
+      "description": "Noodles, wheat, miki, dry, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 110,
+        "protein": 1.7,
+        "fat": 2.9,
+        "carbs": 19.2,
+        "fiber": 0.9,
+        "sugar": 0.3,
+        "sodium": 4
+      }
+    },
+    {
+      "id": "A183",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3145",
+      "description": "Rice gruel, thin",
+      "basis100g": true,
+      "fields": {
+        "energy": 71,
+        "protein": 1.4,
+        "fat": 1.1,
+        "carbs": 13.9,
+        "fiber": 0.1,
+        "sugar": 0.1,
+        "sodium": 1
+      }
+    },
+    {
+      "id": "F018",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3725",
+      "description": "Beef lean meat, fried",
+      "basis100g": true,
+      "fields": {
+        "energy": 183,
+        "protein": 30.2,
+        "fat": 6.9,
+        "carbs": 0,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 55
+      }
+    },
+    {
+      "id": "F148",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3855",
+      "description": "Pork belly, broiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 213,
+        "protein": 14,
+        "fat": 17.4,
+        "carbs": 0,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 56
+      }
+    },
+    {
+      "id": "F007",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3714",
+      "description": "Beef chuck, lean, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 109,
+        "protein": 11.4,
+        "fat": 2.4,
+        "carbs": 10.4,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 42
+      }
+    },
+    {
+      "id": "F017",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3724",
+      "description": "Beef lean meat, broiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 149,
+        "protein": 30.4,
+        "fat": 3,
+        "carbs": 0,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 67
+      }
+    },
+    {
+      "id": "F112",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3819",
+      "description": "Chicken, white meat, fried",
+      "basis100g": true,
+      "fields": {
+        "energy": 226,
+        "protein": 40.3,
+        "fat": 7.2,
+        "carbs": 0,
+        "fiber": 0.1,
+        "sugar": 0,
+        "sodium": 104
+      }
+    },
+    {
+      "id": "F111",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3818",
+      "description": "Chicken, white meat, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 173,
+        "protein": 32.9,
+        "fat": 4.6,
+        "carbs": 0,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 81
+      }
+    },
+    {
+      "id": "F149",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3856",
+      "description": "Pork belly, fried",
+      "basis100g": true,
+      "fields": {
+        "energy": 245,
+        "protein": 12.3,
+        "fat": 21.8,
+        "carbs": 0,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 61
+      }
+    },
+    {
+      "id": "G075",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4055",
+      "description": "Milkfish, broiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 137,
+        "protein": 23.4,
+        "fat": 4.8,
+        "carbs": 0,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 82
+      }
+    },
+    {
+      "id": "H011",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4223",
+      "description": "Egg, quail, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 150,
+        "protein": 11.8,
+        "fat": 10.4,
+        "carbs": 2.2,
+        "fiber": 0,
+        "sugar": 0.4,
+        "sodium": 105
+      }
+    },
+    {
+      "id": "G208",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4188",
+      "description": "Scad, round, smoked",
+      "basis100g": true,
+      "fields": {
+        "energy": 158,
+        "protein": 31.6,
+        "fat": 3.5,
+        "carbs": 0,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 1478
+      }
+    },
+    {
+      "id": "G076",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4056",
+      "description": "Milkfish, fried",
+      "basis100g": true,
+      "fields": {
+        "energy": 188,
+        "protein": 23.6,
+        "fat": 10.4,
+        "carbs": 0,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 106
+      }
+    },
+    {
+      "id": "G071",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4051",
+      "description": "Mackerel, short-bodied, fried",
+      "basis100g": true,
+      "fields": {
+        "energy": 221,
+        "protein": 21.6,
+        "fat": 14.9,
+        "carbs": 0,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 117
+      }
+    },
+    {
+      "id": "C064",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3274",
+      "description": "Soybean cheese, hard curd",
+      "basis100g": true,
+      "fields": {
+        "energy": 123,
+        "protein": 12.9,
+        "fat": 7,
+        "carbs": 2,
+        "fiber": 0.5,
+        "sugar": 0.8,
+        "sodium": 114
+      }
+    },
+    {
+      "id": "R005",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4425",
+      "description": "Steamed bun, pork filling",
+      "basis100g": true,
+      "fields": {
+        "energy": 294,
+        "protein": 9.2,
+        "fat": 11.2,
+        "carbs": 39,
+        "fiber": null,
+        "sugar": null,
+        "sodium": null
+      }
+    },
+    {
+      "id": "R011",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4431",
+      "description": "Rice gruel w/ chicken",
+      "basis100g": true,
+      "fields": {
+        "energy": 63,
+        "protein": 2,
+        "fat": 0.4,
+        "carbs": 12.8,
+        "fiber": 0.5,
+        "sugar": 0.7,
+        "sodium": 453
+      }
+    },
+    {
+      "id": "R004",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4424",
+      "description": "Steamed bun, mung bean filling",
+      "basis100g": true,
+      "fields": {
+        "energy": 279,
+        "protein": 6.7,
+        "fat": 2.9,
+        "carbs": 56.4,
+        "fiber": null,
+        "sugar": null,
+        "sodium": null
+      }
+    },
+    {
+      "id": "R009",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4429",
+      "description": "Meat pie",
+      "basis100g": true,
+      "fields": {
+        "energy": 435,
+        "protein": 11.9,
+        "fat": 24.8,
+        "carbs": 41.1,
+        "fiber": 2.5,
+        "sugar": 2.3,
+        "sodium": 555
+      }
+    },
+    {
+      "id": "F265",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3972",
+      "description": "Chicken, whole, seasoned, roasted",
+      "basis100g": true,
+      "fields": {
+        "energy": 226,
+        "protein": 24.8,
+        "fat": 12,
+        "carbs": 4.7,
+        "fiber": 0,
+        "sugar": 1.5,
+        "sodium": 716
+      }
+    },
+    {
+      "id": "R013",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4433",
+      "description": "Rice gruel w/ tripe",
+      "basis100g": true,
+      "fields": {
+        "energy": 53,
+        "protein": 2,
+        "fat": 1.3,
+        "carbs": 8.3,
+        "fiber": 0.1,
+        "sugar": 0.2,
+        "sodium": 179
+      }
+    },
+    {
+      "id": "R077",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4497",
+      "description": "Soup, mungbean w/ shrimp, ckd",
+      "basis100g": true,
+      "fields": {
+        "energy": 50,
+        "protein": 3.1,
+        "fat": 0.5,
+        "carbs": 8.3,
+        "fiber": 2.8,
+        "sugar": 1.4,
+        "sodium": 180
+      }
+    },
+    {
+      "id": "R108",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4528",
+      "description": "Pork ball, wrapped",
+      "basis100g": true,
+      "fields": {
+        "energy": 298,
+        "protein": 10.5,
+        "fat": 16.7,
+        "carbs": 26.4,
+        "fiber": 0.6,
+        "sugar": 1.2,
+        "sodium": 291
+      }
+    },
+    {
+      "id": "F267",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3974",
+      "description": "Pork, bbq",
+      "basis100g": true,
+      "fields": {
+        "energy": 408,
+        "protein": 21.5,
+        "fat": 29.8,
+        "carbs": 13.5,
+        "fiber": 0,
+        "sugar": null,
+        "sodium": 340
+      }
+    },
+    {
+      "id": "G162",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4142",
+      "description": "Fish ball, fried",
+      "basis100g": true,
+      "fields": {
+        "energy": 266,
+        "protein": 10.3,
+        "fat": 10.2,
+        "carbs": 33.3,
+        "fiber": 0,
+        "sugar": 0.8,
+        "sodium": 1723
+      }
+    },
+    {
+      "id": "G163",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4143",
+      "description": "Fish preparation, quekiam",
+      "basis100g": true,
+      "fields": {
+        "energy": 129,
+        "protein": 4.2,
+        "fat": 2.1,
+        "carbs": 23.4,
+        "fiber": null,
+        "sugar": null,
+        "sodium": null
+      }
+    },
+    {
+      "id": "F242",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3949",
+      "description": "Pork crackling, skin",
+      "basis100g": true,
+      "fields": {
+        "energy": 591,
+        "protein": 65.6,
+        "fat": 36.5,
+        "carbs": 0,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 472
+      }
+    },
+    {
+      "id": "C066",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3276",
+      "description": "Soybean pudding/Geerlig's cheese w/ syrup & tapioca starch ball",
+      "basis100g": true,
+      "fields": {
+        "energy": 62,
+        "protein": 2.2,
+        "fat": 0.1,
+        "carbs": 13.1,
+        "fiber": 0.1,
+        "sugar": 6.2,
+        "sodium": 23
+      }
+    },
+    {
+      "id": "A205",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3167",
+      "description": "Instant noodles, chicken flvr, ckd",
+      "basis100g": true,
+      "fields": {
+        "energy": 48,
+        "protein": 1.3,
+        "fat": 2.1,
+        "carbs": 6,
+        "fiber": 0,
+        "sugar": 0.8,
+        "sodium": 320
+      }
+    },
+    {
+      "id": "E102",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3684",
+      "description": "Banana, saba, w/ sugar, wrapped, fried",
+      "basis100g": true,
+      "fields": {
+        "energy": 259,
+        "protein": 2.4,
+        "fat": 6.4,
+        "carbs": 48,
+        "fiber": 1.6,
+        "sugar": 28.8,
+        "sodium": 89
+      }
+    },
+    {
+      "id": "R019",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4439",
+      "description": "Halu-halo, w/ ice",
+      "basis100g": true,
+      "fields": {
+        "energy": 82,
+        "protein": 1,
+        "fat": 0.3,
+        "carbs": 18.7,
+        "fiber": null,
+        "sugar": null,
+        "sodium": null
+      }
+    },
+    {
+      "id": "E051",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3633",
+      "description": "Mango, Manila super, ripe",
+      "basis100g": true,
+      "fields": {
+        "energy": 70,
+        "protein": 0.6,
+        "fat": 0.2,
+        "carbs": 16.4,
+        "fiber": 1.7,
+        "sugar": 13.8,
+        "sodium": 4
+      }
+    },
+    {
+      "id": "E069",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3651",
+      "description": "Papaya fruit, ripe",
+      "basis100g": true,
+      "fields": {
+        "energy": 53,
+        "protein": 0.5,
+        "fat": 0.3,
+        "carbs": 12.1,
+        "fiber": 1.9,
+        "sugar": 8.8,
+        "sodium": 3
+      }
+    },
+    {
+      "id": "E031",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3613",
+      "description": "Guava, red",
+      "basis100g": true,
+      "fields": {
+        "energy": 102,
+        "protein": 0.9,
+        "fat": 0.4,
+        "carbs": 23.8,
+        "fiber": 7.2,
+        "sugar": 11.9,
+        "sodium": 5
+      }
+    },
+    {
+      "id": "E073",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3655",
+      "description": "Pineapple",
+      "basis100g": true,
+      "fields": {
+        "energy": 55,
+        "protein": 0.4,
+        "fat": 0.2,
+        "carbs": 13,
+        "fiber": 1.4,
+        "sugar": 9.9,
+        "sodium": 2
+      }
+    },
+    {
+      "id": "E023",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3605",
+      "description": "Calamansi/Philippine lemon",
+      "basis100g": true,
+      "fields": {
+        "energy": 44,
+        "protein": 0.4,
+        "fat": 1,
+        "carbs": 8.3,
+        "fiber": 2.4,
+        "sugar": 1.5,
+        "sodium": 3
+      }
+    },
+    {
+      "id": "E064",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3646",
+      "description": "Melon, watermelon",
+      "basis100g": true,
+      "fields": {
+        "energy": 31,
+        "protein": 0.1,
+        "fat": 0.2,
+        "carbs": 7.2,
+        "fiber": 0.4,
+        "sugar": 5.6,
+        "sodium": 1
+      }
+    },
+    {
+      "id": "E079",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3661",
+      "description": "Sapodilla",
+      "basis100g": true,
+      "fields": {
+        "energy": 108,
+        "protein": 0.5,
+        "fat": 0.9,
+        "carbs": 24.5,
+        "fiber": 6.3,
+        "sugar": 16.3,
+        "sodium": 5
+      }
+    },
+    {
+      "id": "E083",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3665",
+      "description": "Soursop",
+      "basis100g": true,
+      "fields": {
+        "energy": 70,
+        "protein": 1.1,
+        "fat": 0.1,
+        "carbs": 16.2,
+        "fiber": 3.2,
+        "sugar": 12.9,
+        "sodium": 4
+      }
+    },
+    {
+      "id": "D019",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3298",
+      "description": "Bitter melon/gourd fruit, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 19,
+        "protein": 0.4,
+        "fat": 0.2,
+        "carbs": 3.8,
+        "fiber": 1.6,
+        "sugar": 1.5,
+        "sodium": 1
+      }
+    },
+    {
+      "id": "D161",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3440",
+      "description": "Pechay lvs, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 21,
+        "protein": 1.7,
+        "fat": 0.5,
+        "carbs": 2.4,
+        "fiber": 1.1,
+        "sugar": 0.8,
+        "sodium": 12
+      }
+    },
+    {
+      "id": "D243",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3522",
+      "description": "Swamp cabbage lvs, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 28,
+        "protein": 1.5,
+        "fat": 0.4,
+        "carbs": 4.7,
+        "fiber": 2.6,
+        "sugar": 0.4,
+        "sodium": 78
+      }
+    },
+    {
+      "id": "E011",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/food_content/E",
+      "description": "Banana, lacatan",
+      "basis100g": true,
+      "fields": {
+        "energy": 126,
+        "protein": 1.4,
+        "fat": 0.2,
+        "carbs": 29.6,
+        "fiber": 3.3,
+        "sugar": 15.6,
+        "sodium": 2
+      }
+    },
+    {
+      "id": "E089",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/food_content/E",
+      "description": "Sugar apple/Sweetsop",
+      "basis100g": true,
+      "fields": {
+        "energy": 104,
+        "protein": 1.3,
+        "fat": 0.4,
+        "carbs": 23.7,
+        "fiber": 4.3,
+        "sugar": 17.7,
+        "sodium": 4
+      }
+    },
+    {
+      "id": "A167",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3129",
+      "description": "Rice cake (glutinous), bibingka",
+      "basis100g": true,
+      "fields": {
+        "energy": 256,
+        "protein": 2.8,
+        "fat": 1,
+        "carbs": 59,
+        "fiber": 2.1,
+        "sugar": 18.2,
+        "sodium": 69
+      }
+    },
+    {
+      "id": "A168",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3130",
+      "description": "Rice cake (glutinous), biko",
+      "basis100g": true,
+      "fields": {
+        "energy": 252,
+        "protein": 2.2,
+        "fat": 0.9,
+        "carbs": 58.7,
+        "fiber": 2,
+        "sugar": 22.4,
+        "sodium": 94
+      }
+    },
+    {
+      "id": "A175",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3137",
+      "description": "Rice cake, puto bumbong, purple",
+      "basis100g": true,
+      "fields": {
+        "energy": 252,
+        "protein": 3.5,
+        "fat": 1.3,
+        "carbs": 56.5,
+        "fiber": 1.7,
+        "sugar": 16.2,
+        "sodium": 71
+      }
+    },
+    {
+      "id": "A173",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3135",
+      "description": "Rice cake, bibingka",
+      "basis100g": true,
+      "fields": {
+        "energy": 234,
+        "protein": 3.6,
+        "fat": 0.9,
+        "carbs": 52.9,
+        "fiber": 0.8,
+        "sugar": 10,
+        "sodium": 139
+      }
+    },
+    {
+      "id": "A188",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3150",
+      "description": "Rice prep (glutinous), palitaw",
+      "basis100g": true,
+      "fields": {
+        "energy": 206,
+        "protein": 2.6,
+        "fat": 2.8,
+        "carbs": 42.5,
+        "fiber": 1.4,
+        "sugar": 0.1,
+        "sodium": 4
+      }
+    },
+    {
+      "id": "A191",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3153",
+      "description": "Rice prep (glutinous), suman sa ibos",
+      "basis100g": true,
+      "fields": {
+        "energy": 171,
+        "protein": 3.1,
+        "fat": 0.7,
+        "carbs": 38,
+        "fiber": 2.2,
+        "sugar": 1.5,
+        "sodium": 367
+      }
+    },
+    {
+      "id": "A179",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3141",
+      "description": "Rice cake, cuchinta",
+      "basis100g": true,
+      "fields": {
+        "energy": 166,
+        "protein": 1.4,
+        "fat": 0.8,
+        "carbs": 38.4,
+        "fiber": 0.7,
+        "sugar": 18,
+        "sodium": 86
+      }
+    },
+    {
+      "id": "A177",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3139",
+      "description": "Rice cake, puto, white",
+      "basis100g": true,
+      "fields": {
+        "energy": 214,
+        "protein": 2.8,
+        "fat": 0.3,
+        "carbs": 49.9,
+        "fiber": 1.5,
+        "sugar": 19.2,
+        "sodium": 225
+      }
+    },
+    {
+      "id": "M040",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4311",
+      "description": "Polvoron",
+      "basis100g": true,
+      "fields": {
+        "energy": 469,
+        "protein": 6.8,
+        "fat": 16.4,
+        "carbs": 73.6,
+        "fiber": 1.2,
+        "sugar": 46.2,
+        "sodium": 194
+      }
+    },
+    {
+      "id": "B026",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3193",
+      "description": "Cassava cake, bibingka",
+      "basis100g": true,
+      "fields": {
+        "energy": 181,
+        "protein": 0.4,
+        "fat": 0.3,
+        "carbs": 44.1,
+        "fiber": 1.6,
+        "sugar": 23.9,
+        "sodium": 26
+      }
+    },
+    {
+      "id": "M004",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4275",
+      "description": "Candy, custard",
+      "basis100g": true,
+      "fields": {
+        "energy": 381,
+        "protein": 4.1,
+        "fat": 1.6,
+        "carbs": 87.6,
+        "fiber": 0,
+        "sugar": 69.3,
+        "sodium": 159
+      }
+    }
+  ]
+}

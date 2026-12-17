@@ -80,7 +80,7 @@ test("captures versioned source and reference data that can reproduce the result
 });
 
 test("preserves explicit zero separately from an unavailable nutrient", () => {
-  const result = resultFor("100g banana");
+  const result = resultFor("100g regular banana");
   result.nutritionCalculation = {
     ...result.nutritionCalculation,
     nutrition: {
@@ -99,8 +99,8 @@ test("preserves explicit zero separately from an unavailable nutrient", () => {
 
 test("derives the stable local date in the profile timezone", () => {
   const instant = new Date("2026-01-01T16:30:00.000Z");
-  const manila = mapResult(resultFor("100g banana"), { consumedAt: instant });
-  const losAngeles = mapResult(resultFor("100g banana"), {
+  const manila = mapResult(resultFor("100g regular banana"), { consumedAt: instant });
+  const losAngeles = mapResult(resultFor("100g regular banana"), {
     consumedAt: instant,
     profile: { timezoneName: "America/Los_Angeles" },
   });
@@ -122,13 +122,13 @@ test("does not mutate the source food or successful result", () => {
 test("rejects incomplete results, invalid timezones, and invalid nutrients safely", () => {
   assert.equal(mapResult(null).code, "INVALID_RESULT");
   assert.equal(
-    mapResult(resultFor("100g banana"), {
+    mapResult(resultFor("100g regular banana"), {
       profile: { timezoneName: "Not/A_Timezone" },
     }).code,
     "INVALID_TIMEZONE",
   );
 
-  const result = resultFor("100g banana");
+  const result = resultFor("100g regular banana");
   result.nutritionCalculation = {
     ...result.nutritionCalculation,
     nutrition: { ...result.nutritionCalculation.nutrition, proteinG: Number.NaN },

@@ -53,8 +53,11 @@ test("keeps incompatible measurement bases invalid", () => {
   assert.equal(liquidAsMass.applicationState, APP_STATES.INVALID);
 });
 
-test("keeps generic banana and saba banana matching separate", () => {
-  const banana = calculateFoodInput("100g banana");
+test("offers banana-family choices and preserves explicit generic/Saba selection", () => {
+  const family = calculateFoodInput("100g banana");
+  assert.equal(family.applicationState, APP_STATES.AMBIGUOUS);
+  assert.deepEqual(family.matches.map(({ id }) => id), ["banana", "saba-banana", "banana-lakatan"]);
+  const banana = calculateFoodInput("100g regular banana");
   const saba = calculateFoodInput("100g saba banana");
 
   assert.equal(banana.matches[0].id, "banana");

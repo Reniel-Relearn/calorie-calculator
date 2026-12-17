@@ -322,3 +322,25 @@ Adopt fail-closed product safeguards: age 18–18.99 remains Maintain-only; Lose
 **Reason:** Establish a reproducible completed scope without turning deferred catalog, installation or infrastructure work into an automatic next phase.
 
 **Consequences:** Preserve V1/V2 behavior and historical snapshots. Require separately reviewed scope for maintenance, sourced food expansion or future features; separate staging remains pending before later high-impact remote work. Retain all security, science, data, provider and device verification limits. The owner separately approved committing/pushing and conditionally merging the freeze documentation after all checks pass. No code change, package release, automatic Version 3, tag or further implementation is authorized.
+
+## V2-ADR-039 - Preserve the legacy catalog behind a validated expansion facade
+
+**Status:** OWNER-APPROVED (2026-12-16); F2 checkpoint preserved, F3 owner-approved; F4 local verification pending separate review. Owner-approved F1 scope is 76 total, with five deferrals and explicit indexed-source limits.
+
+**Decision:** Keep data/foods.js imports/exports stable. Preserve original record blocks/order in a recursively frozen legacy-v1 module. Separate schema/version/provenance validation; share existing exact-phrase normalization with the matcher. Create category modules only when reviewed F3 records are added, appending after legacy records. Require a new dataset version for new IDs, explicit new-record provenance and reviewed exact-collision allowances.
+
+**Reason:** Expand the local subset without changing the deterministic engine, original values/servings or captured historical logs. Avoid empty category scaffolding and divergent alias normalization.
+
+**Consequences:** F2 retains only 11 records and the old dataset version. New CLI/regression gates reject malformed data but do not prove source accuracy, rights or access. No new dependency, UI, database migration or snapshot-schema change. Source/citation/access qualifications for F3 must remain available in the existing captured sourceReference. Full implementation/verification: [V2_F2_CATALOG_FOUNDATION.md](V2_F2_CATALOG_FOUNDATION.md). F2 review is accepted; F3 is owner-approved; F4 now awaits human review before F5. No commit/push/release inferred.
+
+## V2-ADR-040 - Banana family and explicit supported-variety choices
+
+**Status:** OWNER-APPROVED 2026-12-16; implemented/verified in F3 and accepted by the owner; F4 retains this contract.
+
+**Decision:** Treat Banana as a food family, varieties as separate from preparations, and broad banana queries as a choice of supported exact records. Retain legacy food values and names; keep taxonomy/choice presentation metadata separate. Only generic/unspecified raw Banana, raw Saba and raw Lakatan are supported family choices in this expansion. Unsupported Latundan, Senorita, dried or plain fried banana are not inferred. Turon remains a distinct prepared dish. Quantity/descriptor input survives selection; unsupported descriptors fail safely.
+
+**Consequence:** This owner-approved scope exception supersedes the earlier automatic generic Banana selection, while preserving exact qualified searches and historical snapshots. Update expected generic-query tests explicitly; do not regenerate original nutrient fingerprints. No separate navigation or tree-style UI, new source data, backend change or publication is implied. Stop for F3 review.
+
+F3 provenance implementation note: the existing hosted source_reference limit is 240 characters. Retain a compact attributed source ID/basis/edition/access-date/scope/library citation in that unchanged field and existing snapshots; retain FNRI's full recommended citation in catalogProvenance and catalog documentation. No snapshot-schema or database change. See [F3 review](V2_F3_CATALOG_REVIEW.md).
+
+F4 implementation clarification - 2026-12-16, human phase review pending: preserve all food records and exact-first behavior. The existing A020 boiled-white-rice alias may pass its source-specific preparation filter; this is not a general cooked/boiled equivalence. R077 requires mung/munggo plus shrimp context; unsupported generic munggo does not select a shrimp dish or bun. Recognize supported baked/steamed/smoked/barbecued preparations and expose them in Advanced Input; recognize unavailable dried/cured preparations without adding records. No new family, nutrient value, serving conversion, snapshot schema or backend change. [F4 matching/serving verification](V2_F4_MATCHING_SERVING_VERIFICATION.md).

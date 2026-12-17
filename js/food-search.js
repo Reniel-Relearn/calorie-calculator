@@ -1,5 +1,7 @@
 import { foods } from "../data/foods.js";
-import { normalizeInput } from "./input-parser.js";
+import { foodFamilies } from "../data/foods/food-families.js";
+import { foodSearchRules, unsupportedGenericQueries } from "../data/foods/search-rules.js";
+import { normalizeSearchPhrase } from "./search-normalization.js";
 import { APP_STATES } from "./state.js";
 
 export const FOOD_MATCH_STATUSES = Object.freeze({
@@ -12,26 +14,6 @@ const PREPARATION_MODIFIERS = Object.freeze({
   boiled: "hard",
   fried: "pan",
 });
-
-function singularizeToken(token) {
-  if (token.length <= 3 || !token.endsWith("s") || token.endsWith("ss")) {
-    return token;
-  }
-
-  if (token.endsWith("ies")) return `${token.slice(0, -3)}y`;
-  if (/(ches|shes|xes|zes|ses)$/.test(token)) return token.slice(0, -2);
-
-  return token.slice(0, -1);
-}
-
-function normalizeSearchPhrase(value) {
-  return normalizeInput(value)
-    .replace(/[.\-]+/g, " ")
-    .split(/\s+/)
-    .filter(Boolean)
-    .map(singularizeToken)
-    .join(" ");
-}
 
 function removePreparation(phrase, preparation) {
   const tokens = phrase.split(" ");
@@ -71,13 +53,41 @@ export function searchFoods(parsedInput, catalog = foods) {
   const queryText = normalizeSearchPhrase(parsedInput?.foodText ?? "");
   const preparation = parsedInput?.preparation ?? null;
   const query = Object.freeze({ foodText: queryText, preparation });
+  const queryTokenSet = new Set(queryText.split(" "));
 
   if (!queryText || parsedInput?.isValid === false) {
     return createResult(FOOD_MATCH_STATUSES.NOT_FOUND, [], query);
   }
 
+  if (unsupportedGenericQueries.some((phrase) => normalizeSearchPhrase(phrase) === queryText)) {
+    return createResult(FOOD_MATCH_STATUSES.NOT_FOUND, [], query);
+  }
+
+  // An umbrella name asks the user to choose a supported variety/preparation.
+  // A qualified member can never fall through to a different banana dish.
+  for (const family of foodFamilies) {
+    const isParent = family.parentQueries.some((phrase) => normalizeSearchPhrase(phrase) === queryText);
+    const member = family.members.find((entry) =>
+      entry.queries.some((phrase) => normalizeSearchPhrase(phrase) === queryText));
+    if (!isParent && !member) continue;
+    const ids = new Set(isParent ? family.members.map((entry) => entry.foodId) : [member.foodId]);
+    const matches = catalog.filter((food) => ids.has(food.id) && (!preparation || food.preparation === preparation));
+    return createResult(
+      matches.length === 0 ? FOOD_MATCH_STATUSES.NOT_FOUND :
+        matches.length === 1 ? FOOD_MATCH_STATUSES.MATCH : FOOD_MATCH_STATUSES.AMBIGUOUS,
+      matches.map((food) => ({ food })), query, isParent ? "family" : "exact",
+    );
+  }
+
   const candidates = catalog
-    .filter((food) => !preparation || food.preparation === preparation)
+    .filter((food) => {
+      const rule = foodSearchRules[food.id];
+      const preparationMatches = !preparation || food.preparation === preparation ||
+        rule?.additionalPreparations?.includes(preparation);
+      const contextMatches = !rule?.requiredQueryTokenGroups ||
+        rule.requiredQueryTokenGroups.every((group) => group.some((token) => queryTokenSet.has(token)));
+      return preparationMatches && contextMatches;
+    })
     .map((food) => {
       const namePhrase = normalizeSearchPhrase(food.name);
       const phrases = getFoodPhrases(food);

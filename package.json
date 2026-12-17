@@ -11,6 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",
+    "catalog:validate": "node scripts/validate-food-catalog.mjs",
     "test:auth:local": "node tests/integration/auth-local.mjs",
     "test:security:local": "node tests/integration/security-local.mjs",
     "test:security:supplement:local": "node tests/integration/security-supplement-local.mjs",
@@ -20,7 +21,7 @@
     "security:scan": "node scripts/security-scan.mjs",
     "security:history": "node scripts/security-history-scan.mjs",
     "check:security": "npm audit --audit-level=high && npm run security:scan",
-    "check": "npm run test && npm run build && npm run check:security",
+    "check": "npm run catalog:validate && npm run test && npm run build && npm run check:security",
     "supabase": "supabase",
     "supabase:start": "supabase start",
     "supabase:db:reset": "supabase db reset",
@@ -35,6 +36,6 @@
     "@axe-core/playwright": "4.14.1",
     "playwright": "1.66.0",
     "supabase": "2.118.0",
-    "vite": "8.3.4"
+    "vite": "8.3.7"
   }
 }

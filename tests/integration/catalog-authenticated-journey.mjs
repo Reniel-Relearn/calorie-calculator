@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+
+// Hooked into the real disposable-account/local-Mailpit journey after its ordinary log tests.
+export async function auditCatalogJourney(page, { click, setForm, waitForVisible }) {
+  await click(page, '#primary-navigation [data-navigate="analyze"]');
+  await waitForVisible(page, "#state-idle");
+  await setForm(page, { "#food-query": "100g pork siopao" });
+  await click(page, "#analyze-food-button");
+  await waitForVisible(page, "#state-success");
+  assert.equal(await page.evaluate('document.getElementById("result-calories").textContent'), "294");
+  assert.equal(await page.evaluate('document.getElementById("result-sugar").textContent.includes("—")'), true);
+  await page.capture("f5-siopao-result");
+  await click(page, "#add-to-log");
+  await page.waitFor('document.getElementById("food-log-status").textContent === "Added to today\'s log."', "F5 new food did not save");
+  await click(page, "#view-today-log");
+  await page.waitFor('document.getElementById("daily-calories").textContent === "294 kcal"', "F5 daily intake did not update");
+  await click(page, '#daily-log-list button[aria-label="Edit Pork Siopao"]');
+  await page.waitFor('document.getElementById("log-edit-dialog").open', "F5 edit dialog missing");
+  await setForm(page, { "#log-edit-quantity": "150" });
+  await click(page, "#log-edit-submit");
+  await page.waitFor('!document.getElementById("log-edit-dialog").open && document.getElementById("daily-calories").textContent === "441 kcal"', "F5 captured correction failed");
+  await page.capture("f5-siopao-saved-edited");
+  await click(page, '#primary-navigation [data-navigate="week"]');
+  await click(page, "#weekly-current");
+  await page.waitFor('document.querySelector("#weekly-day-list .weekly-day--today dd").textContent === "441 kcal"', "F5 week did not update");
+  await click(page, '#primary-navigation [data-navigate="today"]');
+  await click(page, '#daily-log-list button[aria-label="Delete Pork Siopao"]');
+  await page.waitFor('document.getElementById("log-delete-dialog").open', "F5 delete dialog missing");
+  await click(page, "#log-delete-confirm");
+  await page.waitFor('document.getElementById("daily-calories").textContent === "0 kcal"', "F5 deletion did not update totals");
+  await click(page, '#primary-navigation [data-navigate="analyze"]');
+  await waitForVisible(page, "#state-idle");
+  await setForm(page, { "#food-query": "100g banana" });
+  await click(page, "#analyze-food-button");
+  await waitForVisible(page, "#state-ambiguous");
+  assert.equal(await page.evaluate('document.querySelectorAll("#match-list button").length'), 3);
+  await click(page, '#match-list [data-food-id="banana-lakatan"]');
+  await waitForVisible(page, "#state-success");
+  assert.equal(await page.evaluate('document.getElementById("serving-adjustment").value'), "100");
+  await click(page, "#add-to-log");
+  await page.waitFor('document.getElementById("food-log-status").textContent === "Added to today\'s log."', "F5 banana did not save");
+  await click(page, "#view-today-log");
+  await page.waitFor('document.getElementById("daily-calories").textContent === "126 kcal"', "F5 banana daily intake incorrect");
+  await page.capture("f5-lakatan-saved");
+  await click(page, '#daily-log-list button[aria-label="Delete Banana Lakatan"]');
+  await page.waitFor('document.getElementById("log-delete-dialog").open', "F5 banana deletion missing");
+  await click(page, "#log-delete-confirm");
+  await page.waitFor('document.getElementById("daily-calories").textContent === "0 kcal"', "F5 banana cleanup failed");
+  console.log("F5 authenticated catalog journey passed: partial-food save/edit/Week/delete and banana choice/save/delete.");
+}

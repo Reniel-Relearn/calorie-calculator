@@ -1,0 +1,378 @@
+{
+  "scope": "F4 reviewed deterministic queries; not a claim of complete food search",
+  "cases": [
+    {
+      "query": "100g rice",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "cooked-white-rice",
+        "fried-rice",
+        "cooked-purple-glutinous-rice"
+      ]
+    },
+    {
+      "query": "100g bread",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "pandesal",
+        "ensaymada",
+        "pan-de-coco"
+      ]
+    },
+    {
+      "query": "100g noodles",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "cooked-sotanghon-noodles",
+        "cooked-bihon-noodles",
+        "cooked-misua-noodles",
+        "cooked-miki-noodles",
+        "cooked-spaghetti-noodles",
+        "cooked-chicken-instant-noodles"
+      ]
+    },
+    {
+      "query": "100g chicken",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "grilled-chicken-breast",
+        "fried-chicken",
+        "roasted-chicken-thigh",
+        "boiled-chicken-white-meat",
+        "fried-chicken-white-meat",
+        "cooked-chicken-instant-noodles"
+      ]
+    },
+    {
+      "query": "100g beef",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "boiled-lean-beef-chuck",
+        "grilled-lean-beef",
+        "fried-lean-beef"
+      ]
+    },
+    {
+      "query": "100g pork",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "grilled-pork-belly",
+        "fried-pork-belly",
+        "pork-siopao",
+        "pork-siomai",
+        "pork-barbecue",
+        "pork-chicharon"
+      ]
+    },
+    {
+      "query": "100g egg",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "fried-egg",
+        "boiled-egg",
+        "boiled-quail-egg"
+      ]
+    },
+    {
+      "query": "100g bangus",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "grilled-milkfish",
+        "fried-milkfish"
+      ]
+    },
+    {
+      "query": "100g milkfish",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "grilled-milkfish",
+        "fried-milkfish"
+      ]
+    },
+    {
+      "query": "100g bibingka",
+      "status": "SUCCESS",
+      "foodIds": [
+        "bibingka"
+      ]
+    },
+    {
+      "query": "100g lugaw",
+      "status": "SUCCESS",
+      "foodIds": [
+        "plain-lugaw"
+      ]
+    },
+    {
+      "query": "100g banana",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "banana",
+        "saba-banana",
+        "banana-lakatan"
+      ]
+    },
+    {
+      "query": "100g fried bangus",
+      "status": "SUCCESS",
+      "foodIds": [
+        "fried-milkfish"
+      ]
+    },
+    {
+      "query": "100g grilled bangus",
+      "status": "SUCCESS",
+      "foodIds": [
+        "grilled-milkfish"
+      ]
+    },
+    {
+      "query": "100g boiled beef",
+      "status": "SUCCESS",
+      "foodIds": [
+        "boiled-lean-beef-chuck"
+      ]
+    },
+    {
+      "query": "100g grilled beef",
+      "status": "SUCCESS",
+      "foodIds": [
+        "grilled-lean-beef"
+      ]
+    },
+    {
+      "query": "100g fried beef",
+      "status": "SUCCESS",
+      "foodIds": [
+        "fried-lean-beef"
+      ]
+    },
+    {
+      "query": "100g fried chicken",
+      "status": "SUCCESS",
+      "foodIds": [
+        "fried-chicken"
+      ]
+    },
+    {
+      "query": "100g fried chicken meat",
+      "status": "SUCCESS",
+      "foodIds": [
+        "fried-chicken-white-meat"
+      ]
+    },
+    {
+      "query": "100g chicken meat",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "boiled-chicken-white-meat",
+        "fried-chicken-white-meat"
+      ]
+    },
+    {
+      "query": "100g bibingkang malagkit",
+      "status": "SUCCESS",
+      "foodIds": [
+        "bibingkang-malagkit"
+      ]
+    },
+    {
+      "query": "100g cassava bibingka",
+      "status": "SUCCESS",
+      "foodIds": [
+        "cassava-cake"
+      ]
+    },
+    {
+      "query": "100g arroz caldo",
+      "status": "SUCCESS",
+      "foodIds": [
+        "arroz-caldo"
+      ]
+    },
+    {
+      "query": "100g rice porridge",
+      "status": "SUCCESS",
+      "foodIds": [
+        "plain-lugaw"
+      ]
+    },
+    {
+      "query": "100g boiled white rice",
+      "status": "SUCCESS",
+      "foodIds": [
+        "cooked-white-rice"
+      ]
+    },
+    {
+      "query": "100g boiled rice",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "cooked-white-rice",
+        "cooked-purple-glutinous-rice"
+      ]
+    },
+    {
+      "query": "100g steamed siopao",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "mung-bean-siopao",
+        "pork-siopao"
+      ]
+    },
+    {
+      "query": "100g baked pandesal",
+      "status": "SUCCESS",
+      "foodIds": [
+        "pandesal"
+      ]
+    },
+    {
+      "query": "100g smoked galunggong",
+      "status": "SUCCESS",
+      "foodIds": [
+        "smoked-galunggong"
+      ]
+    },
+    {
+      "query": "100g barbecued pork",
+      "status": "SUCCESS",
+      "foodIds": [
+        "pork-barbecue"
+      ]
+    },
+    {
+      "query": "100g ginisang munggo with shrimp",
+      "status": "SUCCESS",
+      "foodIds": [
+        "mung-bean-soup-with-shrimp"
+      ]
+    },
+    {
+      "query": "100g raw banana",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "banana",
+        "saba-banana",
+        "banana-lakatan"
+      ]
+    },
+    {
+      "query": "100g fried banana turon",
+      "status": "SUCCESS",
+      "foodIds": [
+        "turon"
+      ]
+    },
+    {
+      "query": "100g munggo",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g mung bean soup",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g mongo bean soup",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g ginisang munggo",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g garlic fried rice",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g pork broth",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g Jollibee chicken breast",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g Century Tuna",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g pinakbet",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g boiled banana",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g fried banana",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g dried banana",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g banana latundan",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g senorita banana",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g raw pechay",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g fried siomai",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g boiled squid",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g pork tocino",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g raw fried milkfish",
+      "status": "INVALID",
+      "foodIds": []
+    },
+    {
+      "query": "100g smoked grilled bangus",
+      "status": "INVALID",
+      "foodIds": []
+    },
+    {
+      "query": "100g shrimp",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    },
+    {
+      "query": "100g shrimp soup",
+      "status": "NOT_FOUND",
+      "foodIds": []
+    }
+  ]
+}

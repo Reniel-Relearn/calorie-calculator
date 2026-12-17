@@ -1,0 +1,354 @@
+# CalorieCheck V2 Filipino-First Food Catalog Expansion Plan
+
+**Status:** F1-F5 DONE / OWNER-APPROVED; F5 STAGING ACCEPTED 2026-12-17; CATALOG PRODUCTION RELEASE APPROVAL PENDING
+
+**Created:** 2026-11-02
+
+**Planning update:** 2026-12-16 — food expansion first, followed by domain correction before community sharing, request intake, and documented community contributions
+
+**Release baseline:** Version 2 remains frozen on main at f6292f1 with 11 foods. Its reviewed import is committed as 3327915; phase commits preserve the approved catalog work. Staging-only publication passed technical verification; production remains unchanged.
+
+**Planning authorization:** Approved 2026-11-02
+
+**V2-F1 research authorization:** Approved 2026-11-02
+
+**Current authorization:** Owner accepted F4 and authorized F5 integrated verification through staging-review preparation on 2026-12-17. Catalog unchanged at 76. Owner approved separate phase commits and staging-only push/verification on 2026-12-17; no production release, provider-key or database change. See [F5 verification and staging gate](V2_F5_STAGING_VERIFICATION.md).
+
+**Branch:** `feature/v2-filipino-catalog-expansion`
+
+**Delivery model:** One branch, one draft pull request, sequential reviewable commits
+
+## 1. Objective
+
+Expand the local CalorieCheck catalog from 11 records to a Filipino-first catalog containing:
+
+- **minimum:** 60 total records;
+- **target:** 80 total records;
+- **maximum:** 100 total records.
+
+The historical target was 80; the owner approved the revised first pool of 76 (11 existing + 65 additions) on 2026-12-16. Five original candidates are deferred and client-requested Lakatan is included locally; no inventory table is deleted. See the F1 report.
+
+These totals include the existing 11 records. The expansion is intended to make the released calculator useful for a wider set of common Filipino food searches. The existing inventory proposes 69 additions for 80 total foods; it is a candidate inventory, not 69 new production records. Grow toward 100 only with verified sources and reviewed inventory changes. Expansion beyond 100 requires a separately reviewed scope.
+
+The expanded catalog remains a manually curated local subset and must continue to be identified in the interface as:
+
+> Demo nutrition dataset
+
+This program does not claim comprehensive food coverage, medical-grade precision, or live provider data.
+
+## 2. Why This Is a Separate V2 Program
+
+The frozen Version 1 catalog and original Version 2 roadmap retained 11 records and deferred production nutrition search. The user authorized a bounded Filipino-first catalog plan on 2026-11-02. Its initial placement before the design revision was subsequently superseded by the accepted release sequence: complete V2-P14 freeze, then resume the catalog program.
+
+Version 2 design, Lose/Gain integration and release/freeze are complete on main. Do not restart those phases or restore their former blockers when this older branch is synchronized. Catalog changes must preserve the released UI, target methodology, authentication/security behavior and immutable historical snapshots.
+
+Production-scale search remains deferred. It still requires separate provider, backend, caching, credential, rate-limit, licensing, and normalization decisions.
+
+## 3. Proposed Defaults for Final Review
+
+- Nationwide common Filipino foods receive priority over regional specialties.
+- DOST-FNRI Philippine Food Composition Table is the preferred source for directly matching foods.
+- USDA FoodData Central is the fallback for standard foods without a suitable PhilFCT match.
+- Another authoritative source requires a documented reason and review.
+- Branded products, restaurant-chain items, custom recipes, barcode lookup, and live API search are excluded.
+- Composite Filipino dishes are included only when an authoritative source provides a directly usable prepared-food entry.
+- Nutrition is never generated, inferred, or averaged by AI.
+- Household conversions are added only when the exact food has a reliable source-backed conversion.
+- Grams remain the required path for mass-based solids; milliliters remain the required path for volume-based liquids.
+- Missing source nutrients remain `null`; reported zero remains numeric zero.
+- Existing food-log snapshots remain immutable and continue using their captured dataset version and nutrition reference.
+
+## 4. Catalog Allocation
+
+The exact inventory is determined in V2-F1 after source verification. The target allocation is:
+
+| Category | Target range | Examples for source investigation only |
+|---|---:|---|
+| Staples, rice, bread, and noodles | 10-15 | rice preparations, pandesal, bread, lugaw, common noodles |
+| Proteins, fish, seafood, eggs, and tofu | 15-20 | chicken, pork, beef, bangus, tilapia, galunggong, tuna, tofu |
+| Prepared Filipino dishes, soups, and stews | 20-25 | adobo, sinigang, tinola, nilaga, menudo, afritada, munggo, pancit |
+| Fruits and vegetables | 10-15 | mango, papaya, pineapple, calamansi, kangkong, squash, eggplant |
+| Breakfast foods, snacks, desserts, and drinks | 10-15 | champorado, taho, puto, turon, bibingka, coffee, common beverages |
+
+The examples are candidate search areas, not approved records. A candidate is removed when its identity, preparation, nutrition basis, licensing, or source traceability cannot be established safely.
+
+## 5. Source and Provenance Policy
+
+Every included record must identify enough information to reproduce its curation decision:
+
+- source organization and database;
+- source food ID or stable reference;
+- exact source description;
+- reference amount and unit;
+- edible-portion or prepared-state basis where applicable;
+- access date;
+- relevant serving-conversion source when a conversion is included;
+- missing nutrient fields;
+- any material limitation in how the source maps to the display food.
+
+Source hierarchy:
+
+1. DOST-FNRI PhilFCT direct match;
+2. USDA FoodData Central direct match;
+3. another government, academic, or standards-based authoritative source after review.
+
+Not accepted:
+
+- blogs, recipe sites, fitness sites, random calorie pages, or crowdsourced values;
+- AI-created nutrition values;
+- nutrition copied from a similar food when the exact preparation differs;
+- recipe calculations assembled from undocumented ingredient assumptions;
+- a conversion such as one piece, cup, bowl, slice, or serving without food-specific evidence;
+- treating an unavailable nutrient as zero.
+
+V2-F1 must record blocked candidates rather than filling source gaps with estimates.
+
+### FNRI correspondence reconciliation — 2026-12-16
+
+The owner supplied the PhilFCT Team's reply dated 2026-11-04 and confirmed sending an acknowledgement. It allows information available on the PhilFCT website for **non-commercial purposes with proper citation and attribution**. The reply also reported website downtime and stated that FNRI could not enter licensing agreements at that time.
+
+The old blanket status “permission not received” is superseded for that confirmed non-commercial, attributed use. This is not a commercial-use permission, a blanket open-data license or proof that every candidate's nutrient values are available and verified. No repeat acknowledgement email is required. Record the supplied correspondence as owner-provided evidence; keep private email headers and personal information out of the repository.
+
+Use FNRI's recommended citation, filling the actual retrieval date rather than inventing one:
+
+> Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. *Philippine Food Composition Table (PhilFCT) Online Database.* iFNRI Website. Retrieved MONTH-DAY-YEAR, from http://i.fnri.dost.gov.ph/fct/library.
+
+F1 must still verify actual source access, exact preparation/identity, reference basis, nutrient fields, missing values and provenance before records are eligible for implementation. The F1 follow-up rechecked indexed official evidence; direct origin access failed. See the F1 report for exact access limits, candidate observations and deferrals. Any use outside the confirmed scope needs separate review.
+
+## 6. Record Acceptance Contract
+
+Each new food must satisfy the existing catalog schema and validation rules, including:
+
+- stable unique `id` independent of UI wording;
+- clear display `name`;
+- concise Filipino and English aliases that are actually used;
+- explicit preparation and food type;
+- mass or volume measurement basis;
+- positive finite reference amount;
+- matching reference and normalized units;
+- required nutrient keys using finite non-negative numbers or `null` where unavailable;
+- food-specific supported units and conversions;
+- complete source metadata;
+- no mutation of existing records during parsing, matching, conversion, calculation, or logging.
+
+Aliases must not create an undocumented exact collision. When common language legitimately maps to several foods, the search result must remain ambiguous and let the user choose.
+
+## 7. Planned Data Architecture
+
+The existing import contract remains stable: application modules continue importing catalog exports from `data/foods.js`. F2 now stores the original 11 unchanged records in `data/foods/legacy-v1.js`, with separate schema, validator and recursive-freeze helpers. Shared exact-phrase normalization lives in `js/search-normalization.js`. F3 category modules now contain their real approved records; no empty scaffolding. See [F2 foundation](V2_F2_CATALOG_FOUNDATION.md).
+
+F2 retains the facade; F3 now appends reviewed records from these category modules:
+
+```text
+data/
+|- foods.js
+`- foods/
+   |- staples.js
+   |- proteins.js
+   |- prepared-foods.js
+   |- produce.js
+   `- snacks.js
+```
+
+The facade remains responsible for the authoritative combined export, nutrient-field constants, dataset version, and public validation entry point. Shared schema helpers may be extracted only when they reduce duplication without changing runtime behavior.
+
+The expanded catalog receives a new dataset version. Previously saved food logs retain their captured food name, source, reference nutrition, conversion metadata, and earlier dataset version. No database migration or historical rewrite is planned.
+
+## 8. Phase Sequence
+
+### V2-F0 - Scope and Catalog Plan
+
+**Status:** DONE — APPROVED 2026-11-02
+
+Deliver this plan, synchronize the V2 roadmap documents, push the planning commit, and open one draft pull request. Add no food records.
+
+Acceptance requires explicit user approval of the total-count interpretation, source policy, category allocation, architecture direction, phase sequence, and exclusions.
+
+### V2-F1 - Candidate Inventory and Source Verification
+
+**Current status:** DONE - OWNER-APPROVED 2026-12-16; revised first pool is 76 total with five deferrals and indexed-evidence limits. See [V2_F1_SOURCE_REVALIDATION.md](V2_F1_SOURCE_REVALIDATION.md).
+
+Build the exact proposed food inventory and a source matrix. Research current authoritative sources and usage terms. Record exact IDs, descriptions, reference bases, nutrient availability, preparation matches, conversion evidence, and blocked candidates.
+
+The proposed 80-record inventory, nutrient-availability results, serving limitations, alias risks, blocked foods, supplemental client-priority requests, and source-use finding are recorded in `V2_FOOD_SOURCE_MATRIX.md`. The user approved the updated matrix for planning on 2026-11-02. Supplemental branded and restaurant requests remain review-only and do not authorize a scope amendment or application records.
+
+No candidate becomes application data until its source row passes review. Preserve the approved November inventory and all client-priority requests, reconcile FNRI's reply, and verify current source evidence after branch synchronization. Stop for review of the reconciled source matrix before V2-F2 or adding records. Branded/restaurant requests, generic recipe gaps and unsupported household servings remain unresolved where documented; the email does not resolve those separate questions.
+
+### V2-F2 - Catalog Architecture and Validation Foundation
+
+**Current status:** DONE / OWNER-APPROVED 2026-12-16. [F2 checkpoint evidence](V2_F2_CATALOG_FOUNDATION.md); F3 now supplies the separately authorized records.
+
+Modularize the catalog while preserving `data/foods.js` exports and existing behavior. Strengthen invariant checks for unique IDs, aliases, measurement bases, references, nutrients, units, conversions, source metadata, and dataset versioning.
+
+The catalog must still contain only the original 11 records at the start of this phase's behavioral comparison. Existing V1 and V2 tests must pass before new records are introduced.
+
+### V2-F3 - Curated Food Batches
+
+**Current status:** DONE / OWNER-APPROVED 2026-12-16. [F3 checkpoint](V2_F3_CATALOG_REVIEW.md); [complete 76-food list](FOOD_CATALOG.md).
+
+Added only the 65 V2-F1-approved records in reviewable category batches:
+
+1. staples and proteins: 25 additions, 36 cumulative;
+2. prepared dishes and produce including Lakatan: 29 additions, 65 cumulative;
+3. snacks and desserts: 11 additions, 76 cumulative.
+
+Every batch requires dataset, calculation, conversion, matching, nonmutation and source traceability gates. Source transcriptions and catalog validation were checked at batch insertion; final regression replays all three cumulative catalogs and each new display-name calculation. No later-phase acceptance is inferred. The owner explicitly added the narrow banana-family choice exception to F3 (ADR-040); F4 is now owner-approved and F5 integrated/staging acceptance remains pending. Full recommended citation remains in catalog/docs; existing saved logs retain an attributed compact reference within their unchanged 240-character limit.
+
+### V2-F4 - Matching, Ambiguity, and Serving Verification
+
+**Current status:** DONE / OWNER-APPROVED 2026-12-17. [F4 matching/serving verification](V2_F4_MATCHING_SERVING_VERIFICATION.md). All 76 records unchanged; source-specific preparation/context fixes, 254 name/alias checks, 55 query expectations, serving/null/snapshot checks and bounded local Chrome controls verified. F5 was subsequently completed and owner staging acceptance passed on 2026-12-17.
+
+Verify Filipino and English aliases, preparation-specific matches, legitimate ambiguous queries, unsupported descriptors, grams/milliliters, and sourced household conversions. Add no AI parsing, multiple-food parsing, fuzzy production search, meal building, or automatic logging.
+
+### V2-F5 - Integrated Verification and Staging Approval
+
+**Current status:** DONE / OWNER STAGING ACCEPTED 2026-12-17. Local regression/build/security, database/API, all-food persistence and all four authenticated browser engines passed. Exact-source Ready Preview/stable-alias verification and all five checks passed at final review head 5642a26. The owner reported "F5 staging passed"; no additional physical-device coverage is inferred. Production release remains a separate approval. See [F5 report](V2_F5_STAGING_VERIFICATION.md).
+
+Run the full regression suite, database authorization suite, authenticated browser flow, production build, security checks, responsive smoke tests, and representative staging searches. Verify that logged snapshots preserve the new dataset version without changing older history.
+
+Update the catalog documentation only after the final included records and count are verified. Obtain explicit user staging approval before merging the draft pull request.
+
+## 9. Required Verification
+
+At minimum, the completed program must prove:
+
+1. The final catalog contains 60-100 total records and reports its exact count.
+2. Every ID is unique and stable.
+3. Every record has a display name, aliases, preparation, measurement basis, positive reference amount, supported units, and source metadata.
+4. Every nutrition field is a finite non-negative number or explicit `null`.
+5. Missing values never become zero.
+6. Mass and volume references remain separate.
+7. Cups, pieces, servings, and descriptors are food-specific and sourced.
+8. No generic conversion leaks between foods.
+9. Filipino and English aliases do not silently select the wrong preparation.
+10. Broad terms produce ambiguity where appropriate.
+11. Unsupported foods and servings fail safely without fabricated output.
+12. Existing 11 foods preserve their tested behavior unless an objective source correction is separately reviewed.
+13. Existing logged snapshots remain reproducible after the dataset-version change.
+14. The catalog and calculation source objects remain immutable.
+15. Node tests, build, dependency audit, secret scan, database tests, and local authenticated browser integration pass.
+16. Representative phone and desktop staging searches pass without page-level overflow or inaccessible match controls.
+
+## 10. Git and Pull Request Strategy
+
+Use one branch and one draft pull request for the complete program:
+
+```text
+feature/v2-filipino-catalog-expansion -> main
+```
+
+Planned commits:
+
+1. `Plan V2 Filipino-first food catalog expansion`
+2. `Record verified Filipino food source matrix`
+3. `Modularize and validate the demo food catalog`
+4. `Add Filipino staples and protein foods`
+5. `Add Filipino dishes and produce`
+6. `Add Filipino breakfast snacks and drinks`
+7. `Expand food matching and catalog regression coverage`
+8. `Record Filipino catalog staging verification`
+
+The existing draft catalog PR is #12. Preserve it and the completed F0/F1 documentation commits. Synchronize the existing branch with frozen main only after authorization, preserving both catalog documents and all released safeguards. Stop on conflicting or untracked assets; never stage reference screenshots/PDFs through a blanket add.
+
+Use separate reviewable commits for synchronization/planning reconciliation, F2, each F3 category batch, F4, and F5. F5 also requires a separate security-maintenance commit for the fresh Vite advisory repair (exact 8.3.7 pin and lockfile); the full local regression must pass before publication. Do not combine the program into one “add more food” commit. Each commit/push/merge requires explicit authorization. PR #12 remains draft until F5 and owner staging acceptance pass; merge only after all required checks and release approval. The domain, request-intake and community-contribution work below uses separate reviewed changes after the catalog release.
+
+## 11. Explicit Non-Goals
+
+- live nutrition API integration;
+- protected provider backend or API proxy;
+- branded grocery products or restaurant-chain menus;
+- barcode scanning, image recognition, or custom-food creation;
+- multiple foods in one sentence or meal construction;
+- recipe editor or ingredient-level recipe calculation;
+- changing calorie-target methodology;
+- changing authentication, RLS, account deletion, or provider configuration;
+- redesign implementation from V2-D1 through V2-D6;
+- claiming comprehensive Philippine, global, or medical nutrition coverage.
+
+## 12. Stop Conditions
+
+Stop and return for user review when:
+
+- fewer than 60 total records can be sourced safely;
+- an essential source has unclear access or reuse terms;
+- a candidate requires guessed nutrients, preparation equivalence, or serving weights;
+- alias collisions would silently choose the wrong food;
+- the existing parser or UI cannot present the approved catalog safely without a larger product change;
+- bundle size or mobile performance materially regresses;
+- historical log reproduction changes;
+- a new backend, secret, paid provider, or live API becomes necessary;
+- any security, privacy, accessibility, database, or frozen V1 regression fails.
+
+## 13. Plan Review Checklist
+
+The V2-F0 checklist below was approved on 2026-11-02:
+
+- 60-100 means total records, including the existing 11;
+- target count is 80;
+- nationwide common Filipino foods come before regional specialties;
+- branded and restaurant items remain excluded;
+- composite dishes require direct authoritative prepared-food entries;
+- the application continues to say **Demo nutrition dataset**;
+- one branch, one draft PR, and the eight planned commits are acceptable;
+- source verification happens before any new food record is written.
+
+Current human gate after verified staging publication:
+
+> Owner reported **F5 staging passed** on 2026-12-17. Next: explicitly approve F5 acceptance-document publication and catalog production release; keep PR #12 draft and production unchanged until then.
+
+The current review decisions and remaining source/identity questions are maintained in [V2_FOOD_SOURCE_MATRIX.md](V2_FOOD_SOURCE_MATRIX.md). Current authorization and progress are in [V2_STATUS.md](V2_STATUS.md).
+
+## 14. Ordered Post-Freeze Follow-up Flow
+
+This is an execution plan, not approval to implement the later features. Version 2 remains frozen; these are separately reviewed changes to the released application, not an automatic Version 3. Food expansion is the first product priority.
+
+| Order | Work | Current status | Completion / review gate |
+| --- | --- | --- | --- |
+| 0 | Synchronize the existing catalog branch with frozen main | SYNCHRONIZED IN 3327915; STAGING-ONLY PUSH APPROVED | Preserve catalog plans/client requests, retain all released behavior, resolve documentation conflicts and check asset hygiene; no auto commit |
+| 1 | F1 reconciliation and source revalidation | DONE; OWNER-APPROVED 76-TOTAL POOL | Non-commercial FNRI permission recorded; actual source/nutrient/preparation evidence rechecked and matrix reviewed |
+| 2 | F2 structure, F3 verified batches, F4 matching/servings, F5 integrated/staging review | F1-F5 DONE / OWNER STAGING ACCEPTED; PRODUCTION RELEASE APPROVAL PENDING | Approved first release is 76 total foods; no invented values; snapshots and regression checks pass; owner accepts before release |
+| 3 | Correct the public domain presentation before community sharing | NOT STARTED | GitHub Website link uses the short address; reviewed old-domain redirect and canonical metadata; current and previously issued Auth links tested |
+| 4 | Request button, support email draft and GitHub issue forms | PROPOSED; IMPLEMENTATION NOT STARTED | Accessible flow and intake/privacy rules approved; no automatic food insertion or false delivery confirmation |
+| 5 | Documented community PR contributions | PROPOSED; IMPLEMENTATION NOT STARTED | Stable catalog schema, contribution instructions, source evidence and validation/review gates; no direct repository write access required |
+
+### Domain correction
+
+Read-only inspection on 2026-12-16 found that the GitHub repository Website field still points to `https://calorie-calculator-gamma-ten.vercel.app`. Both that hostname and `caloriecheck.vercel.app` are verified in Vercel, with no domain redirect configured. Release documentation already designates `https://caloriecheck.vercel.app/` as canonical.
+
+After the food release and before community sharing, re-read settings, correct the GitHub Website field, and review a host-specific old-to-short-domain redirect. Keep the old hostname and test paths, query parameters, session re-entry, confirmation/recovery and previously issued links before permanent redirect behavior. Do not redirect the stable Preview globally, remove legacy callbacks prematurely, create new accounts, or migrate the database merely to change the website address. Existing accounts/data stay authoritative; sessions on different browser origins may require login again.
+
+### Proposed request intake
+
+- Keep Edit Search and add Request this food to the existing Food not found state after the expanded catalog is released. Do not automatically collect every failed search.
+- Let the user review/edit the food name, preparation and optional brand/variant/market/source information. A food request does not require the user to supply nutrient values.
+- Proposed initial delivery: open an explicitly labelled email draft to `support.caloriecheck@gmail.com`, with a GitHub food-request form as the technical-user alternative. A mail draft needs a mail app and is not a confirmed submission; GitHub submission needs a GitHub account.
+- Maintain one public issue per food request or bug; group duplicates and use statuses such as needs-source, needs-details, verified, planned and released. Keep private contact details, profile/history data, tokens and security exploit details out of public issues. Private security reporting remains separate.
+- Public email can receive spam: retain mailbox filtering/blocking and avoid automatic replies initially. A later direct in-app submission endpoint requires a separate approved backend design with server-side Turnstile validation, rate limits, bounded input and duplicate controls. Never put SMTP/App Passwords in frontend code. No such backend is part of the initial draft-link proposal.
+- Requested or contributed nutrition is untrusted until provenance, exact identity and units are reviewed. No automatic catalog publication, recipe assumptions or serving conversions.
+
+### Proposed community contributions
+
+Contributors fork the public repository and propose a PR; the maintainer does not open a shared editable PR or grant direct write access. Standard PRs do not restrict a fork to one editable file. Document permitted data paths, require source/citation and preparation evidence, validate schema and protected original-food behavior, inspect unrelated changes and require maintainer approval before merge. Final submission format and any additional CI gate are reviewed after F2 establishes the catalog schema. Do not introduce unsafe CI execution with production secrets or auto-merge external nutrition.
+
+### File manifest - F2 accepted, F3 implemented locally, later features planned
+
+These paths identify the edit surface. F2/F3 files are listed in their reports; intake/contribution paths remain proposals. Each phase confirms its actual diff before implementation. Changes to matching/calculation modules require a demonstrated catalog issue, not an automatic refactor.
+
+| Work | Existing files / provider settings | Proposed new files |
+| --- | --- | --- |
+| Planning and F1 | `V2_FOOD_CATALOG_PLAN.md`, `V2_FOOD_SOURCE_MATRIX.md`, `V2_PLAN.md`, `V2_STATUS.md`, `V2_RESEARCH.md`, `V2_MASTER_SPEC.md`; release/scope handoffs reconciled during branch synchronization | `V2_F1_SOURCE_REVALIDATION.md` (research/review only) |
+| F2/F3 catalog | Implemented `data/foods.js`, `data/foods/legacy-v1.js`, `data/foods/catalog-schema.js`, `data/foods/catalog-validator.js`, `data/foods/freeze-catalog.js`, shared `js/search-normalization.js`; original 11 food objects preserved; generic-banana selection explicitly revised by ADR-040 | `data/foods/staples.js`, `data/foods/proteins.js`, `data/foods/prepared-foods.js`, `data/foods/produce.js`, `data/foods/snacks.js`; implemented shared philfct-record.js provenance helper and food-families.js sidecar |
+| F4/F5 verification | `js/food-search.js` only if needed; `tests/v1-regression.test.js`, `tests/food-log-mapper.test.js`, `tests/food-log-editor.test.js`, `tests/integration/auth-local.mjs`, `TESTING.md`, `README.md`, current catalog/phase documents | Catalog/alias/serving regression suites, with exact filenames finalized in F2 |
+| Domain | GitHub Website field; existing Vercel domain redirect; `index.html` for reviewed canonical metadata; `vercel.json` only if a repository rule is chosen; Auth/origin settings verified rather than blindly reset | None required |
+| Request UI and issue forms | `index.html`, `js/ui.js`, `js/app.js`, existing CSS as needed, `README.md`, `SECURITY.md` | Proposed `js/food-requests/request-links.js`, its tests, `.github/ISSUE_TEMPLATE/food_request.yml`, `.github/ISSUE_TEMPLATE/bug_report.yml`, `.github/ISSUE_TEMPLATE/config.yml` |
+| Community PR instructions | Catalog validation/tests and existing CI only where an additional check is required; `README.md` | `CONTRIBUTING.md`, `.github/pull_request_template.md`; final declarative submission format/path reviewed separately |
+
+### Scope boundaries and owner actions
+
+Review [F5 integrated verification and staging gate](V2_F5_STAGING_VERIFICATION.md); publication and technical Preview checks passed on 2026-12-17; the owner reported F5 staging passed; catalog production-release approval is next. The complete food list is unchanged. The 76-total F1 pool and five deferrals are owner-approved. The original 80-row proposal remains preserved. Branch synchronization and phase commits are approved; 65 food records were added, with verified staging-only publication. Existing email acknowledgement is complete. Only unresolved product identities, unavailable source evidence, branded-scope changes and phase acceptance require further owner decisions. No new provider account, password, paid service, public attack campaign or unrestricted production testing is needed for the catalog plan.
+
+## F3 scope amendment - owner-approved 2026-12-16
+
+F2 is accepted. Implement the 65 approved additions (76 total) and the narrowly scoped banana-family choice flow, then stop for F3 review before F4/F5. No commit, push or deployment is authorized. Banana is the parent family; Saba/Lakatan are supported varieties; raw/boiled/fried/dried are preparations, not varieties. Family metadata stays separate from the unchanged legacy records. Generic banana/saging searches offer only supported raw generic/unspecified, Saba and Lakatan records, preserving the entered quantity. Qualified searches retain exact-match behavior. Unsupported varieties/preparations stay unavailable; Turon is not a substitute for plain fried banana. Use the existing accessible choice list and show variety/preparation detail.
+
+This explicitly supersedes the earlier generic-banana exact-match exception: unqualified banana now requires selection. Preserve all 11 original food objects/nutrient values and saved snapshots. Amend regression expectations only for this approved generic query change; retain frozen-record fingerprints and the old baseline evidence. Source/data/transcription checks run after each of the three batches. F3 and F4 were subsequently owner-approved; F5 local verification passed; Preview verified and owner staging accepted on 2026-12-17; production release approval remains pending. See V2_F4_MATCHING_SERVING_VERIFICATION.md.

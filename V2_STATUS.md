@@ -1,3 +1,53 @@
+# CalorieCheck - Post-Freeze Food Expansion and Community Flow
+
+**Updated:** 2026-12-17 (Asia/Manila).
+**Released Version 2:** COMPLETE / FROZEN on main at f6292f1fa77358e9629def8309fa5644e428638c.
+**Current phase:** V2-F5 DONE / OWNER STAGING ACCEPTED 2026-12-17. Next planned step: separately approved catalog production release.
+**Current status:** F1-F5 DONE. Owner reported "F5 staging passed" for reviewed head 5642a26. Fresh read-only PR preflight confirms all five checks still pass and PR #12 remains OPEN/draft. Awaiting explicit production-release approval; the completed F5 phase is no longer blocked.
+**Accepted catalog scope:** 76 total = 11 original + 65 additions; five deferrals, grams-only additions, five partial entries and indexed/non-commercial source limits unchanged.
+**Application catalog now:** 76 records on the reviewed catalog Preview, dataset v2-filipino-demo-2026-12-16; complete food fingerprints unchanged from the accepted pre-F4 checkpoint. Released main still has 11.
+**Next action:** Obtain approval to publish the acceptance documentation, mark PR #12 ready, reverify every check/review gate, merge the catalog if gates pass, verify production and synchronize main. Stop before domain correction. Production release/domain/intake/community phases have not started.
+**Authorization limit:** Separate phase commits, catalog-branch push and Preview verification are authorized. No production merge/release, migration or hosted provider-key change.
+
+## Review Files
+
+- [F5 integrated verification and staging checklist](V2_F5_STAGING_VERIFICATION.md)
+- [Accepted F4 matching/serving verification](V2_F4_MATCHING_SERVING_VERIFICATION.md)
+- [Complete food list](FOOD_CATALOG.md), [55-case query matrix](tests/fixtures/catalog-matching-matrix.json) and [F4 tests](tests/catalog-matching-serving.test.js)
+- [Accepted F3 checkpoint](V2_F3_CATALOG_REVIEW.md), [F2 checkpoint](V2_F2_CATALOG_FOUNDATION.md), [catalog plan](V2_FOOD_CATALOG_PLAN.md) and [overall roadmap](V2_PLAN.md)
+
+## Branch and Git State
+
+Working branch: feature/v2-filipino-catalog-expansion. Approved frozen-main synchronization committed as 3327915, followed by separate F2, three F3 batch, F4 and Vite repair commits. The complete reviewed working candidate was preserved before publication. Exact staged intermediate trees passed their Node tests/catalog validation: 208 tests at F2/36-food/65-food checkpoints, 282 at completed F3, 499 at F4 and the Vite repair. The earlier F2 report retains its original 207-test historical run; the reconstructed publication checkpoint also includes the later source-reference validation case. PR #12 stays OPEN/draft. Retain safety stash/backups; both reference PDFs and third-party screenshots remain excluded. F5 implementation/evidence committed and pushed as dfc0187; all five checks passed and deployment dpl_4ySN6YYjxGQb4sYJbSHwEa6ac5bq was Ready at that source. The stable review alias now serves the catalog candidate. This documentation-only handoff is published afterward; its exact PR head/Preview is verified through provider metadata and identical runtime code/data after excluding generated public Vercel build metadata. No merge into main or production release.
+
+## Completed This Phase
+
+- Owner reported F5 staging acceptance on 2026-12-17 for the supplied review checklist at 5642a26; see the separate human-evidence attribution in the F5 report. No production release approval is implied.
+
+- Accepted F4 and progressed F5 local integration without adding foods or changing nutrition values, servings, snapshots, targets or database schema.
+- All 76 foods passed real local service/RPC create, reload, replay, captured-snapshot edit and delete. Eleven synthetic legacy-version rows and 65 current rows retained their versions; five partial foods retained nulls. Target history and source catalog stayed unchanged.
+- Eight migrations replayed in a disposable local database: 12 suites / 234 assertions. Preserved local database: 12 rollback-only suites / 234 assertions. Developer database was not reset. Existing direct and supplemental API suites passed 12 + seven grouped checks using disposable local identities.
+- Fixed the fresh Vite dependency finding with exact patched 8.3.7 and its locked build-tool dependencies. No force upgrade, security bypass or framework change. See the advisory, actual scope and evidence in the F5 report.
+
+## Verification
+
+Fresh project check: 499 tests passed, zero failed/skipped; 76-food validation; 126-module build; zero dependency vulnerabilities; credential-pattern scan 247 source/build paths. History scan: non-shallow, 995 text blobs, zero selected-pattern findings, with binary/unreachable/unknown-format limits.
+
+Chrome 159.0.8154.60, Edge 159.0.4402.55, Firefox 162.0 and WebKit 27.2 all passed the complete local authenticated journey plus catalog save/edit/Week/delete and banana selection/save/delete. Each: 63 screen checkpoints, 1,134 layouts, 18 keyboard checks and 75 axe scans with zero reported violations. Color-contrast incomplete results remain. Do not infer hosted, physical-phone or iPhone/Safari acceptance. Earlier F4 presentation-only evidence remains in its accepted report; F5 uses real local Auth, Mailpit and Supabase services. No real email or hosted account test was sent by the agent. The owner subsequently reported the F5 staging checklist passed on 2026-12-17; specific device/browser coverage beyond that report is not inferred.
+
+Final hygiene: 16 documents / 172 local links / zero missing; identical final PLAN/STATUS checklists; all 76 food fingerprints and 125 historical source-matrix lines preserved; excluded PDFs unchanged; no unresolved merge entries and whitespace clean against origin/main.
+
+## Exact Next Human Action
+
+The owner completed staging review. Next approval: **Approve F5 closeout and catalog production release: commit/push the acceptance docs, mark PR #12 ready, verify every check and review gate, merge if all gates pass, verify production and synchronize main. Stop before domain correction.** No migration, provider key change or tag is required. After release, the owner verifies an existing account/history and representative new-food flow on the public site; no existing-user credential or extra device pass is assumed.
+
+F5 implementation/evidence commit: **dfc0187 - Verify integrated Filipino catalog persistence and staging readiness**. Vite repair remains separate at a44d878.
+
+## Frozen Release Status Record
+
+<details>
+<summary>Completed V2 release record preserved from frozen main</summary>
+
 # CalorieCheck Version 2 Status
 
 **Current Version:** Version 2 COMPLETE / FROZEN (2026-12-16)
@@ -282,3 +332,44 @@ Earlier pending/authorization-only statements in the dated application notes abo
 ## V2-P14 COMPLETE / FROZEN - 2026-12-16
 
 Version 2 COMPLETE / FROZEN on 2026-12-16. PR #44 merged as `e18bb35902b40f7aac7c609939dffe6486c45816` after five exact-head checks passed. That exact source is verified on READY Production `dpl_GK5KWrLq7M37cwbh5GU4NiTxh8kd` at both public addresses; main Security CI/CodeQL and fresh local checks pass. V2-P14 is DONE; the owner approved freeze documentation publication through the checked PR workflow on 2026-12-16. No tag or later implementation is authorized. See [freeze record](V2_P14_FREEZE.md). No next implementation phase is assigned. Fresh local check: 165/165 tests, zero failed/skipped; 113-module build; dependency audit zero vulnerabilities; credential-pattern scan 214 tracked/build files. Earlier dated statements that P14 was unstarted are historical. This record and `V2_P14_FREEZE.md` control the current status. No application code, dataset, provider or private data changed.
+
+</details>
+
+## Catalog production closeout authorization - 2026-12-17
+
+Owner explicitly approved F5 closeout and catalog production release on 2026-12-17: commit/push acceptance documents, mark PR #12 ready, verify every gate, merge only if they pass, verify production and synchronize main. Stop before domain correction. No tag, migration, provider-key change or later phase is authorized. Execution and production verification remain pending; this authorization does not claim release success.
+
+## Current Overall Progress Checklist - Through Community Testing
+
+Updated 2026-12-16 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
+
+### Completed baseline
+
+- [x] Version 2 released and frozen; freeze publication is on main at f6292f1.
+- [x] V2-F0 plan approved (historical target 80 within 60-100); revised F1 first-release pool of 76 total is now owner-approved.
+- [x] Initial V2-F1 candidate inventory/source-matrix planning reviewed; all candidates and 12 client requests preserved.
+- [x] FNRI non-commercial-use/attribution reply received and acknowledged; indexed official evidence revalidated with explicit live-access and row-level limits.
+- [x] Follow-up planning and F1 source/count review approved; F2 foundation accepted; F3's 65 additions and banana-family choices owner-approved; F4 owner-approved 2026-12-17; F5 local/technical Preview checks passed and owner reported staging passed on 2026-12-17. No additional foods released to production.
+
+### Execute in this order
+
+- [x] 1. Owner approved catalog branch synchronization and F1 revalidation on 2026-12-16. No food records yet.
+- [x] 2. Catalog branch synchronized with frozen main in approved commit 3327915; separate phase commits preserve the reviewed work. References and prior plans preserved; no merge into main or production release.
+- [x] 3. V2-F1 source/preparation/serving review completed with explicit indexed-evidence limits and deferrals; all historical rows retained.
+- [x] 4. Owner approved the 76-total first pool, Lakatan, five deferrals, grams-only additions, five partial entries, matching contract and indexed-evidence limits before F2.
+- [x] 5. V2-F2 OWNER-APPROVED: facade/legacy/schema/validator, immutable data, shared normalization and CLI; F2 checkpoint passed 207 tests. F3 preserves its original-record fingerprints.
+- [x] 6. V2-F3 OWNER-APPROVED: 65 additions in 25/29/11 batches, 76 total foods, grams-only new data and banana choices; F3 checkpoint passed 282 tests. Production release pending.
+- [x] 7. V2-F4 OWNER-APPROVED 2026-12-17: 254 names/aliases, 55-case query matrix, quantities/units/conversions/null handling, source-specific matching fixes and local browser controls. See V2_F4_MATCHING_SERVING_VERIFICATION.md. Source records unchanged.
+- [x] 8. V2-F5 DONE / OWNER STAGING ACCEPTED 2026-12-17: local regression/build/security, database/API, all-76 persistence, four-browser journeys and exact-source Preview checks passed. Owner reported "F5 staging passed" for review head 5642a26; all five PR checks remain green. No extra device coverage is inferred. See V2_F5_STAGING_VERIFICATION.md.
+- [ ] 9. With release approval, finish PR #12 checks, merge/deploy the catalog, verify production and synchronize main. Commit/push only when explicitly authorized.
+- [ ] 10. Correct domain presentation before community sharing: GitHub Website and reviewed canonical/old-domain redirect behavior; preserve preview access, existing accounts and current/previously issued confirmation/recovery links.
+- [ ] 11. Review, implement and test Request this food with an email-draft/GitHub alternative plus food-request and bug-report issue forms; include privacy, spam and honest delivery states. Publish only after review/approval.
+- [ ] 12. Review and publish community contribution rules: source evidence, permitted catalog paths, validation/CI and maintainer approval; no automatic publication of submitted nutrition.
+- [ ] 13. Prepare a public tester guide in README.md: canonical link, supported/unsupported foods, demo-data limitations, mobile/core-flow checklist, expected results, food requests, bug reporting and private security reporting. Review the guide before sharing.
+- [ ] 14. Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
+- [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
+- [ ] 16. Review community-test outcomes and agree the next bounded catalog batch or follow-up; requested foods remain pending until their sources and records pass review.
+
+**Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
+
+**Next action:** Execute the owner-approved catalog closeout: publish acceptance docs, mark PR #12 ready, recheck every CI/review gate, merge only if all pass, verify production and synchronize main. Stop before domain correction; owner public-site smoke follows release.

@@ -6,6 +6,10 @@ Baseline: Version 1 at commit `ee81f9d` is complete and frozen.
 Operational plan: [V2_PLAN.md](V2_PLAN.md)  
 Current phase: [V2_STATUS.md](V2_STATUS.md)
 
+## Post-freeze catalog preparation - 2026-12-16
+
+The released Version 2 scope below remains frozen with 11 foods. The owner separately approved F1/F2 and the F3 65-addition pool with the banana-family choice exception. F3 is implemented locally: 76 records, original values/IDs preserved, grams-only new entries, five deferrals and indexed/non-commercial source limits. F3 is owner-approved. F4 matching/serving verification is owner-approved on 2026-12-17; F5 local integrated verification passed, with verified staging-only publication and owner-reported F5 staging acceptance on 2026-12-17; production release approval pending. Staging-only commits/push and F5 owner acceptance are complete; no production release or hosted backend/target change. See [F5 verification](V2_F5_STAGING_VERIFICATION.md). See [F4 matching/serving verification](V2_F4_MATCHING_SERVING_VERIFICATION.md). See [F3 implementation/review](V2_F3_CATALOG_REVIEW.md), [complete 76-food list](FOOD_CATALOG.md) and the current V2_STATUS/V2_PLAN checklist. The branch synchronization merge is committed as 3327915.
+
 ## 1. Product Purpose
 
 Version 2 extends the frozen CalorieCheck calculator into a private, authenticated calorie tracking application. It preserves the existing deterministic calculator and adds a personal profile, transparent energy estimates, explicit food logging, daily and weekly views, persistent storage, and deployable staging and production environments.

@@ -50,6 +50,12 @@ const PREPARATION_PATTERNS = Object.freeze([
   { phrase: "fried", value: "fried" },
   { phrase: "boiled", value: "boiled" },
   { phrase: "roasted", value: "roasted" },
+  { phrase: "baked", value: "baked" },
+  { phrase: "steamed", value: "steamed" },
+  { phrase: "smoked", value: "smoked" },
+  { phrase: "barbecued", value: "barbecued" },
+  { phrase: "dried", value: "dried" },
+  { phrase: "cured", value: "cured" },
   { phrase: "cooked", value: "cooked" },
   { phrase: "raw", value: "raw" },
 ]);

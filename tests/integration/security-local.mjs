@@ -46,7 +46,7 @@ try {
   const command=createProfileTargetCommand(profile,target);
   const onboard=await createProfileService(a.client).completeOnboarding(command);
   assert.equal(onboard.ok,true,'Owner onboarding'); check('owner atomic onboarding');
-  const c=calculateFoodInput('100g banana');
+  const c=calculateFoodInput('100g regular banana');
   const mapped=createFoodLogCommand({requestId:randomUUID(),profile,result:{food:c.matches[0],
     servingInput:{quantity:100,unit:'grams',servingDescriptor:null},conversion:c.conversion,nutritionCalculation:c.nutritionCalculation},consumedAt:new Date()});
   assert.equal(mapped.ok,true);

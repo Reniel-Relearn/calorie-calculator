@@ -1,0 +1,27 @@
+{
+  "sourceCommit": "f6292f1fa77358e9629def8309fa5644e428638c",
+  "datasetVersion": "v1-demo-2026-09-25",
+  "recordHashes": {
+    "grilled-chicken-breast": "c673f5a88655c5297b28a292d793126df92629937309133536f471297dbe717b",
+    "fried-chicken": "20d4c56c01ee1f5ec94f8a042721421918cad5bf2be791c12f65a7f90397abc3",
+    "roasted-chicken-thigh": "6b62adb8a1729cc43a3869fed0fa3e975740ab20f465ae1b79c4ca23d7d2f280",
+    "fried-egg": "128ef41f2b4e91743a4f272ca79f37e21ec20068a4e24f38531bb2bbcac2e7bf",
+    "boiled-egg": "eca89ef03359542dd6228e373b74176a53559ef344afae0726e3ba859d2502f1",
+    "cooked-white-rice": "49efa5e3728fb4eb30de54c8145ac2f6cdcd50539224e646fb5e1243886d4d7a",
+    "banana": "6d9ef4f134c47c27e02467ef734c81423b77da6720ddf02ccc9896bc09143cf0",
+    "saba-banana": "b8e086e3abf787d1b86cfa58467dea164c4ed73613f9b550320a1ab7033ddf28",
+    "cheeseburger": "8204f2233a6ddab5b46b6efe5f601dd3b3d673a4356a7b11c857fdefb709f3e8",
+    "whole-milk": "109c57c99380423d66a56ef36491b7756532c3127f37521518af8df448725154",
+    "orange-juice": "6e26e6604a5ba4fb398d667a343a1830efda62480ebb95b6fb18f9b5e41df985"
+  },
+  "calculationHashes": {
+    "150g grilled chicken breast": "8477a30a3e8e7d6fdad37b1e7b3d230b4bf019d0190cd3b34199c9c1de828694",
+    "1 cup cooked white rice": "a4239d36172ed94a2e0af076b1e5c3d51d7d3360cf294607c0bcceb92e776381",
+    "250ml whole milk": "68804de5389407f2b521108e371d5f3023a704deb46824b5a324a01914a919aa",
+    "250ml orange juice": "0fcdfade683f251ee3aa88a8374677ac8852bd2c3f96bde6cb3ed308c43d6ac0",
+    "1 large fried egg": "e37a85f13d016c1cc5b4eaf24bf696b06698996016eac8606609aece0d46073f",
+    "1 medium banana": "6893b15a51a778f69887b2b45af614fdb9e50094b769b080e2ff9ade207d6cc9",
+    "chicken": "b2e5abbb6b15627025b31bb416a4596828f6fbf97f7c8bafdd574a45bab3e007",
+    "100g saba banana": "87ed4b9486f0a6f80bf99b84f0e08d988e5426e4955cab1c8b8fcd108c88e2e8"
+  }
+}
