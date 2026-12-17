@@ -26,6 +26,12 @@ Only the existing 11 foods are present at F2 acceptance. F3 adds category record
 
 # Functional Tests
 
+## Post-freeze F6 domain compatibility gate
+
+Run `npm.cmd run check` and `node tests/integration/domain-redirect-browser.mjs`. The domain configuration suite protects the exact old-root host condition, fixed temporary destination, Auth-query exceptions, same-origin callback assets and query-free canonical metadata. The Chrome harness checks real loopback HTTP 307 fragment/query behavior and the existing callback parser/cleanup with synthetic values, including origin-storage isolation. It does not evaluate Vercel's edge matcher or send real email/Auth requests.
+
+Before F6 is DONE, approved exact-source deployment must verify old-root redirect status/destination/query retention, canonical no-loop behavior, old callback/asset exceptions and retained Preview access; the owner must accept controlled public Auth/core flows. Local success and a Preview origin that does not match the old hostname cannot certify these edge/real-user gates. See [F6 review/runbook](V2_F6_DOMAIN_REVIEW.md).
+
 ## Post-freeze F3 source/batch/banana gate
 
 Run npm.cmd run check and node tests/integration/catalog-f3-review.mjs. The latter uses an isolated synthetic localhost shell, blocks external requests and does not test authentication. tests/filipino-catalog.test.js checks the exact 65-row approved pool, all seven source/F1 values, 25/100/150/10,000 g scaling, five partial entries, grams-only units, unchanged log-command mapping and nonmutation; it replays cumulative 36/65/76 catalogs and each new displayed name. The validator rejects source references over the existing hosted 240-character limit.

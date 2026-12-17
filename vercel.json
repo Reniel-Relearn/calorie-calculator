@@ -1,6 +1,36 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "calorie-calculator-gamma-ten.vercel.app"
+        }
+      ],
+      "missing": [
+        { "type": "query", "key": "auth" },
+        { "type": "query", "key": "code" },
+        { "type": "query", "key": "sb_flow_id" },
+        { "type": "query", "key": "access_token" },
+        { "type": "query", "key": "refresh_token" },
+        { "type": "query", "key": "provider_token" },
+        { "type": "query", "key": "provider_refresh_token" },
+        { "type": "query", "key": "token" },
+        { "type": "query", "key": "token_hash" },
+        { "type": "query", "key": "type" },
+        { "type": "query", "key": "expires_at" },
+        { "type": "query", "key": "expires_in" },
+        { "type": "query", "key": "error" },
+        { "type": "query", "key": "error_code" },
+        { "type": "query", "key": "error_description" }
+      ],
+      "destination": "https://caloriecheck.vercel.app/",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
