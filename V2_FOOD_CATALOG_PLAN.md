@@ -1,6 +1,6 @@
 # CalorieCheck V2 Filipino-First Food Catalog Expansion Plan
 
-**Status:** F1-F4 OWNER-APPROVED; F5 LOCAL PASS / READY PREVIEW; HUMAN STAGING ACCEPTANCE PENDING
+**Status:** F1-F5 DONE / OWNER-APPROVED; F5 STAGING ACCEPTED 2026-12-17; CATALOG PRODUCTION RELEASE APPROVAL PENDING
 
 **Created:** 2026-11-02
 
@@ -196,13 +196,13 @@ Every batch requires dataset, calculation, conversion, matching, nonmutation and
 
 ### V2-F4 - Matching, Ambiguity, and Serving Verification
 
-**Current status:** DONE / OWNER-APPROVED 2026-12-17. [F4 matching/serving verification](V2_F4_MATCHING_SERVING_VERIFICATION.md). All 76 records unchanged; source-specific preparation/context fixes, 254 name/alias checks, 55 query expectations, serving/null/snapshot checks and bounded local Chrome controls verified. F5 integrated verification is authorized; staging acceptance remains pending.
+**Current status:** DONE / OWNER-APPROVED 2026-12-17. [F4 matching/serving verification](V2_F4_MATCHING_SERVING_VERIFICATION.md). All 76 records unchanged; source-specific preparation/context fixes, 254 name/alias checks, 55 query expectations, serving/null/snapshot checks and bounded local Chrome controls verified. F5 was subsequently completed and owner staging acceptance passed on 2026-12-17.
 
 Verify Filipino and English aliases, preparation-specific matches, legitimate ambiguous queries, unsupported descriptors, grams/milliliters, and sourced household conversions. Add no AI parsing, multiple-food parsing, fuzzy production search, meal building, or automatic logging.
 
 ### V2-F5 - Integrated Verification and Staging Approval
 
-**Current status:** READY PREVIEW / BLOCKED - USER ACTION REQUIRED (HUMAN STAGING ACCEPTANCE). Local regression/build/security, database/API, all-food persistence and all four authenticated browser engines passed. Implementation dfc0187 passed all five checks and exact-source Ready Preview/stable-alias verification; human staging acceptance remains open. See [F5 report](V2_F5_STAGING_VERIFICATION.md).
+**Current status:** DONE / OWNER STAGING ACCEPTED 2026-12-17. Local regression/build/security, database/API, all-food persistence and all four authenticated browser engines passed. Exact-source Ready Preview/stable-alias verification and all five checks passed at final review head 5642a26. The owner reported "F5 staging passed"; no additional physical-device coverage is inferred. Production release remains a separate approval. See [F5 report](V2_F5_STAGING_VERIFICATION.md).
 
 Run the full regression suite, database authorization suite, authenticated browser flow, production build, security checks, responsive smoke tests, and representative staging searches. Verify that logged snapshots preserve the new dataset version without changing older history.
 
@@ -294,7 +294,7 @@ The V2-F0 checklist below was approved on 2026-11-02:
 
 Current human gate after verified staging publication:
 
-> Complete the phone/desktop checklist, then say **F5 staging passed** or report defects. Production release needs separate approval.
+> Owner reported **F5 staging passed** on 2026-12-17. Next: explicitly approve F5 acceptance-document publication and catalog production release; keep PR #12 draft and production unchanged until then.
 
 The current review decisions and remaining source/identity questions are maintained in [V2_FOOD_SOURCE_MATRIX.md](V2_FOOD_SOURCE_MATRIX.md). Current authorization and progress are in [V2_STATUS.md](V2_STATUS.md).
 
@@ -306,7 +306,7 @@ This is an execution plan, not approval to implement the later features. Version
 | --- | --- | --- | --- |
 | 0 | Synchronize the existing catalog branch with frozen main | SYNCHRONIZED IN 3327915; STAGING-ONLY PUSH APPROVED | Preserve catalog plans/client requests, retain all released behavior, resolve documentation conflicts and check asset hygiene; no auto commit |
 | 1 | F1 reconciliation and source revalidation | DONE; OWNER-APPROVED 76-TOTAL POOL | Non-commercial FNRI permission recorded; actual source/nutrient/preparation evidence rechecked and matrix reviewed |
-| 2 | F2 structure, F3 verified batches, F4 matching/servings, F5 integrated/staging review | F1-F4 ACCEPTED; F5 LOCAL PASS / READY PREVIEW; STAGING ACCEPTANCE PENDING | Approved first release is 76 total foods; no invented values; snapshots and regression checks pass; owner accepts before release |
+| 2 | F2 structure, F3 verified batches, F4 matching/servings, F5 integrated/staging review | F1-F5 DONE / OWNER STAGING ACCEPTED; PRODUCTION RELEASE APPROVAL PENDING | Approved first release is 76 total foods; no invented values; snapshots and regression checks pass; owner accepts before release |
 | 3 | Correct the public domain presentation before community sharing | NOT STARTED | GitHub Website link uses the short address; reviewed old-domain redirect and canonical metadata; current and previously issued Auth links tested |
 | 4 | Request button, support email draft and GitHub issue forms | PROPOSED; IMPLEMENTATION NOT STARTED | Accessible flow and intake/privacy rules approved; no automatic food insertion or false delivery confirmation |
 | 5 | Documented community PR contributions | PROPOSED; IMPLEMENTATION NOT STARTED | Stable catalog schema, contribution instructions, source evidence and validation/review gates; no direct repository write access required |
@@ -345,10 +345,10 @@ These paths identify the edit surface. F2/F3 files are listed in their reports; 
 
 ### Scope boundaries and owner actions
 
-Review [F5 integrated verification and staging gate](V2_F5_STAGING_VERIFICATION.md); publication and technical Preview checks passed on 2026-12-17; human phone/desktop acceptance is next. The complete food list is unchanged. The 76-total F1 pool and five deferrals are owner-approved. The original 80-row proposal remains preserved. Branch synchronization and phase commits are approved; 65 food records were added, with verified staging-only publication. Existing email acknowledgement is complete. Only unresolved product identities, unavailable source evidence, branded-scope changes and phase acceptance require further owner decisions. No new provider account, password, paid service, public attack campaign or unrestricted production testing is needed for the catalog plan.
+Review [F5 integrated verification and staging gate](V2_F5_STAGING_VERIFICATION.md); publication and technical Preview checks passed on 2026-12-17; the owner reported F5 staging passed; catalog production-release approval is next. The complete food list is unchanged. The 76-total F1 pool and five deferrals are owner-approved. The original 80-row proposal remains preserved. Branch synchronization and phase commits are approved; 65 food records were added, with verified staging-only publication. Existing email acknowledgement is complete. Only unresolved product identities, unavailable source evidence, branded-scope changes and phase acceptance require further owner decisions. No new provider account, password, paid service, public attack campaign or unrestricted production testing is needed for the catalog plan.
 
 ## F3 scope amendment - owner-approved 2026-12-16
 
 F2 is accepted. Implement the 65 approved additions (76 total) and the narrowly scoped banana-family choice flow, then stop for F3 review before F4/F5. No commit, push or deployment is authorized. Banana is the parent family; Saba/Lakatan are supported varieties; raw/boiled/fried/dried are preparations, not varieties. Family metadata stays separate from the unchanged legacy records. Generic banana/saging searches offer only supported raw generic/unspecified, Saba and Lakatan records, preserving the entered quantity. Qualified searches retain exact-match behavior. Unsupported varieties/preparations stay unavailable; Turon is not a substitute for plain fried banana. Use the existing accessible choice list and show variety/preparation detail.
 
-This explicitly supersedes the earlier generic-banana exact-match exception: unqualified banana now requires selection. Preserve all 11 original food objects/nutrient values and saved snapshots. Amend regression expectations only for this approved generic query change; retain frozen-record fingerprints and the old baseline evidence. Source/data/transcription checks run after each of the three batches. F3 and F4 were subsequently owner-approved; F5 local verification passed; Preview verified; human staging acceptance remains pending. See V2_F4_MATCHING_SERVING_VERIFICATION.md.
+This explicitly supersedes the earlier generic-banana exact-match exception: unqualified banana now requires selection. Preserve all 11 original food objects/nutrient values and saved snapshots. Amend regression expectations only for this approved generic query change; retain frozen-record fingerprints and the old baseline evidence. Source/data/transcription checks run after each of the three batches. F3 and F4 were subsequently owner-approved; F5 local verification passed; Preview verified and owner staging accepted on 2026-12-17; production release approval remains pending. See V2_F4_MATCHING_SERVING_VERIFICATION.md.

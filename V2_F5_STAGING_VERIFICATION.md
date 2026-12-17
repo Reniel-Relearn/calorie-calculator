@@ -1,9 +1,15 @@
 # V2-F5 - Integrated Catalog Verification and Staging Review
 
 **Date:** 2026-12-17 (Asia/Manila).
-**Status:** READY FOR HUMAN STAGING REVIEW / BLOCKED - USER ACTION REQUIRED. Approved catalog implementation pushed; all five exact-head checks passed, Preview Ready, stable review alias verified. F5 remains open for owner acceptance.
+**Status:** DONE / OWNER STAGING ACCEPTED 2026-12-17. The owner reported "F5 staging passed" for the published review candidate. Catalog production release remains separately gated.
 **Authority:** Owner accepted F4 and authorized the separate phase commits, staging-only push and Preview/check verification on 2026-12-17. This supersedes the prior no-publication restriction for Preview only. No production release or hosted database changes are authorized.
 **Candidate:** 76 foods = 11 unchanged original records + 65 approved additions; dataset `v2-filipino-demo-2026-12-16`. [Complete catalog](FOOD_CATALOG.md), [accepted F4 evidence](V2_F4_MATCHING_SERVING_VERIFICATION.md), [plan](V2_FOOD_CATALOG_PLAN.md).
+
+## Owner staging acceptance - 2026-12-17
+
+The owner reported **F5 staging passed** after the review handoff at 5642a264c7a6c8a35c2de9fb3061289e6ae7ac15 / Ready Preview dpl_689jeq7B3jf6iHFNoAZpSH8ebuXk. This is owner-reported acceptance of the supplied checklist, not an agent-run physical-device test. Specific device/browser versions, physical iPhone/Safari coverage and additional journeys were not separately supplied and are not inferred. A fresh read-only PR check confirms the same head is OPEN/draft with all five checks passing.
+
+The accepted scope is 76 foods, five retained deferrals, grams-only additions, five partial records and the documented indexed/non-commercial source limits. No production merge, deployment, database migration or new provider change follows automatically. Next: approve acceptance-document publication and catalog production release; recheck all gates before changing main.
 
 ## Local verification
 
@@ -79,7 +85,7 @@ The existing stable design-review alias was deliberately reassigned to the verif
 7. Confirm ordinary login/logout still works. If testing confirmation/recovery, use your controlled email account and the verified Preview URL; do not run local security/reset scripts against the hosted project.
 8. Report **F5 staging passed**, or list the failing query, expected/actual result and device/browser. Share no password, token, email link or unredacted request payload.
 
-F5 remains open until this acceptance. Production release, domain presentation, request intake and community contribution work remain separate approved steps in the overall tracker.
+The owner completed this acceptance on 2026-12-17. F5 is DONE. Catalog production release, domain presentation, request intake and community contribution work remain separate approved steps in the overall tracker.
 
 ## Approved publication checkpoint - 2026-12-17
 
@@ -100,3 +106,7 @@ Pre-push publication check passed again: 499 tests, zero failed/skipped; 76-food
 The raw JS equality check between implementation dfc0187 and documentation head 05ac5c1 initially failed. Investigation established exactly four differing public Vercel fields: VITE_VERCEL_DEPLOYMENT_ID, VITE_VERCEL_GIT_COMMIT_MESSAGE, VITE_VERCEL_GIT_COMMIT_SHA and VITE_VERCEL_URL. These fields are injected into import.meta.env by the build. The application reads its explicit public configuration fields, not these metadata fields. All other bytes, including runtime code, food values and application configuration, are identical.
 
 Verification requires the same metadata key set, allows only generated deployment/commit/URL metadata differences, then compares the entire normalized artifact byte-for-byte; it does not merely skip the hash assertion. Normalized runtime SHA-256: 1b197fd0cbc887d2d983e789de77f1970e831d7b6e27a19ea5014b782e504aa7. The implementation raw hash above remains evidence for its specific deployment, not a promised byte hash for later deployments. The ignored artifact comparison report retains both raw hashes and differing key names without credentials. The final documentation head is verified with this same bounded comparison and all PR checks.
+
+## Catalog production closeout authorization - 2026-12-17
+
+Owner explicitly approved F5 closeout and catalog production release on 2026-12-17: commit/push acceptance documents, mark PR #12 ready, verify every gate, merge only if they pass, verify production and synchronize main. Stop before domain correction. No tag, migration, provider-key change or later phase is authorized. Execution and production verification remain pending; this authorization does not claim release success. This supersedes earlier staging-only publication restrictions for this release only.
