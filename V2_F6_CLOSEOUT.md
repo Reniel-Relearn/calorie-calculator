@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-17 (Asia/Manila).
 
-**Status:** PRODUCTION RELEASE VERIFIED / BLOCKED - USER ACTION REQUIRED (FINAL PUBLIC ACCEPTANCE). F6 remains open until the owner accepts the public login/history and controlled recovery checklist and reviewed completion evidence is published. F7 is NOT STARTED.
+**Status:** DONE / OWNER-ACCEPTED 2026-12-17. Production verification and final owner acceptance passed. Documentation-only PR #49 closeout merge and main synchronization are explicitly authorized after fresh gates. F7 is NOT STARTED.
 
 ## Authorization and checked release
 
@@ -43,9 +43,13 @@ SHA-256: `8375b94f46f1aa11c3d54b5bac5b04d21cd4c96f5ae5f918bb7096966d873cb4`.
 
 The comparison requires identical metadata key sets and exact service configuration, allowing only declared public deployment/commit/branch/URL/PR fields plus the expected staging-to-production app environment. All other runtime bytes must match. Actual edge query behavior now supplements the earlier seven synthetic loopback Chrome fragment/callback checks. No production fragment containing a real token was obtained or tested by the agent.
 
-These are bounded edge, artifact and anonymous health checks. Real recovery email delivery/token exchange, signed-in historical data and physical-device behavior are the owner's final checks below. No hosted account write, email, database migration, function redeployment, SMTP/widget change or session-transfer mechanism was performed. Pattern scans are not exhaustive security guarantees.
+These are bounded edge, artifact and anonymous health checks. The owner subsequently accepted the supplied real-account/recovery checklist below; these remain owner-reported results rather than agent-run real-token or physical-device evidence. No hosted account write, email, database migration, function redeployment, SMTP/widget change or session-transfer mechanism was performed. Pattern scans are not exhaustive security guarantees.
 
-## Exact remaining owner actions
+## Final public checklist - OWNER ACCEPTED 2026-12-17
+
+The owner reported "F6 production checks passed" on 2026-12-17 for the supplied public checklist: existing-account profile/goal/history, old bare-root redirection and controlled old-origin recovery/new-password login. This is owner-reported acceptance, not an agent-run login, real-email/token or physical-device test; no additional device/browser details are inferred. The owner explicitly approved PR #49 closeout merge after fresh gates, main synchronization and a stop before F7. This documents completed acceptance and that conditional publication authorization; it does not assert a merge before execution. Runtime, catalog, provider settings and hosted data are unchanged by this documentation-only closeout.
+
+The accepted checklist is retained for traceability; it is not a request to repeat these checks:
 
 1. Open the canonical site and log in with an existing account. Confirm profile, current goal and earlier logs remain available:
 
@@ -61,11 +65,15 @@ These are bounded edge, artifact and anonymous health checks. Real recovery emai
 
 4. Report **F6 production checks passed**, or describe the failing step and expected/actual result. No new signup or provider configuration is needed.
 
-Review the documentation-only closeout PR. After the public checks pass, the approval wording is:
+## Closeout authorization and next boundary
 
-> F6 production checks passed. Approve the documentation closeout PR merge after all gates pass, synchronize main, and stop before F7.
+The owner granted:
 
-That permits recording final acceptance and completing F6. F7 remains a separate approval and will add Request this food, editable email-draft/copy fallback, GitHub food-request/bug forms, privacy/spam guidance and verification. No such feature is part of this release.
+> F6 production checks passed. Approve PR #49 closeout merge after rechecking all gates, synchronize main, and stop before F7.
+
+[PR #49](https://github.com/Reniel-Relearn/calorie-calculator/pull/49) carries this documentation-only completion record. Recheck the updated exact head, review threads, required branch rules and every check; merge only when they pass. GitHub and ignored closeout evidence record execution without inventing a future merge SHA in this pre-merge acceptance record.
+
+No human F6 check remains pending. F7 requires separate approval: Request this food, editable email-draft/copy fallback, GitHub food-request/bug forms, privacy/spam guidance and verification. Stop before implementing it.
 
 ## Evidence and retained scope
 

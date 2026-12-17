@@ -347,7 +347,7 @@ F4 implementation clarification - 2026-12-16, human phase review pending: preser
 
 ## V2-ADR-041 - Temporary canonical-domain transition with callback compatibility
 
-**Status:** OWNER-APPROVED AND RELEASED 2026-12-17 in PR #48 / 84da452. Actual edge verification passed. F6 final owner public acceptance remains pending.
+**Status:** OWNER-APPROVED AND RELEASED 2026-12-17 in PR #48 / 84da452. Actual edge verification and owner final public acceptance passed. F6 DONE / OWNER-ACCEPTED 2026-12-17; PR #49 checked documentation closeout publication authorized.
 
 **Decision:** Declare `https://caloriecheck.vercel.app/` as the query-free canonical root. Use one fixed-destination temporary 307 rule for only the old public hostname's root, excluding Auth callback query parameters. Keep assets/other paths, canonical, Preview and local origins outside that rule. Do not add a provider-wide redirect or permanent 308 during initial acceptance.
 

@@ -1,6 +1,6 @@
 # CalorieCheck V2 Filipino-First Food Catalog Expansion Plan
 
-**Status:** F1-F5 / PUBLIC SMOKE / PR #46 CLOSEOUT DONE; V2-F6 PRODUCTION RELEASE VERIFIED / FINAL PUBLIC ACCEPTANCE PENDING
+**Status:** F1-F5 / PUBLIC SMOKE / PR #46 CLOSEOUT DONE; V2-F6 DONE / OWNER-ACCEPTED 2026-12-17
 
 **Created:** 2026-11-02
 
@@ -12,9 +12,9 @@
 
 **V2-F1 research authorization:** Approved 2026-11-02
 
-**Current authorization:** Owner accepted F4 and authorized F5 integrated verification through staging-review preparation on 2026-12-17. Catalog unchanged at 76. Owner approved phase publication and then conditional production closeout on 2026-12-17; release passed with no provider-key or database change. Owner subsequently accepted public smoke, approved PR #46 merge and authorized F6 domain preparation for review; that closeout passed. The owner subsequently approved F6 production release; checked PR #48 merge, actual edge verification and main synchronization passed. F6 final owner acceptance/completion publication remains open; F7 is separately gated. See [F6 review](V2_F6_DOMAIN_REVIEW.md).
+**Current authorization:** Owner accepted F4 and authorized F5 integrated verification through staging-review preparation on 2026-12-17. Catalog unchanged at 76. Owner approved phase publication and then conditional production closeout on 2026-12-17; release passed with no provider-key or database change. Owner subsequently accepted public smoke, approved PR #46 merge and authorized F6 domain preparation for review; that closeout passed. The owner subsequently approved F6 production release; checked PR #48 merge, actual edge verification and main synchronization passed. F6 final owner public acceptance passed; PR #49 checked closeout merge/main synchronization are authorized. F7 is separately gated. See [F6 review](V2_F6_DOMAIN_REVIEW.md).
 
-**Catalog F0-F5 branch:** `feature/v2-filipino-catalog-expansion` (PR #12 and closeout #46 merged); F6 publication branch is `maintenance/v2-f6-domain`. Approved release PR #48 merged; this branch now carries documentation-only release evidence for review. Final owner public acceptance remains open.
+**Catalog F0-F5 branch:** `feature/v2-filipino-catalog-expansion` (PR #12 and closeout #46 merged); F6 publication branch is `maintenance/v2-f6-domain`. Approved release PR #48 merged; this branch now carries documentation-only release evidence for review. Final owner public acceptance passed; checked documentation closeout publication is authorized in PR #49.
 
 **Delivery model:** F0-F5 used one catalog branch and reviewed phase commits, followed by release-documentation closeout. F6 onward use separate bounded review/publication gates; no automatic release.
 
@@ -210,7 +210,7 @@ Update the catalog documentation only after the final included records and count
 
 ### V2-F6 - Canonical domain correction
 
-**Status:** PRODUCTION RELEASE VERIFIED 2026-12-17 / FINAL OWNER PUBLIC ACCEPTANCE PENDING. Owner authorized preparation and then staging-only commit/push on 2026-12-17. [F6 implementation, evidence and release runbook](V2_F6_DOMAIN_REVIEW.md) is executable: one canonical root, exact old-root temporary redirect with callback/asset exceptions, retained Preview/provider/account contracts, actual edge and owner acceptance before DONE.
+**Status:** DONE / OWNER-ACCEPTED 2026-12-17. Final public acceptance passed; PR #49 checked closeout publication authorized. Owner authorized preparation and then staging-only commit/push on 2026-12-17. [F6 implementation, evidence and release runbook](V2_F6_DOMAIN_REVIEW.md) is executable: one canonical root, exact old-root temporary redirect with callback/asset exceptions, retained Preview/provider/account contracts, actual edge and owner acceptance before DONE.
 
 ### V2-F7 - Food request and issue intake
 
@@ -327,13 +327,13 @@ This is an execution plan, not approval to implement the later features. Version
 | 0 | Synchronize the existing catalog branch with frozen main | SYNCHRONIZED IN 3327915; STAGING-ONLY PUSH APPROVED | Preserve catalog plans/client requests, retain all released behavior, resolve documentation conflicts and check asset hygiene; no auto commit |
 | 1 | F1 reconciliation and source revalidation | DONE; OWNER-APPROVED 76-TOTAL POOL | Non-commercial FNRI permission recorded; actual source/nutrient/preparation evidence rechecked and matrix reviewed |
 | 2 | F2 structure, F3 verified batches, F4 matching/servings, F5 integrated/staging review | F1-F5 DONE / OWNER STAGING ACCEPTED; PRODUCTION RELEASE VERIFIED | Approved first release is 76 total foods; no invented values; snapshots and regression checks pass; owner accepts before release |
-| 3 | V2-F6: Correct the public domain presentation before community sharing | PRODUCTION RELEASE VERIFIED; FINAL PUBLIC ACCEPTANCE PENDING | GitHub Website link uses the short address; reviewed old-domain redirect and canonical metadata; current and previously issued Auth links tested |
+| 3 | V2-F6: Correct the public domain presentation before community sharing | DONE / OWNER-ACCEPTED; PR #49 CHECKED CLOSEOUT AUTHORIZED | GitHub Website link uses the short address; reviewed old-domain redirect and canonical metadata; current and previously issued Auth links tested |
 | 4 | Request button, support email draft and GitHub issue forms | PROPOSED; IMPLEMENTATION NOT STARTED | Accessible flow and intake/privacy rules approved; no automatic food insertion or false delivery confirmation |
 | 5 | Documented community PR contributions | PROPOSED; IMPLEMENTATION NOT STARTED | Stable catalog schema, contribution instructions, source evidence and validation/review gates; no direct repository write access required |
 
 ### Domain correction - V2-F6
 
-Historical inspection on 2026-12-16 found the old Website field. Fresh F6 inspection on 2026-12-17 confirms GitHub Website already uses `https://caloriecheck.vercel.app/`; no edit needed. Both domains remain verified and have no provider-level redirect. Approved PR #48 now publishes canonical metadata plus a temporary old-root-only rule with callback-query exceptions and unchanged asset paths. Actual edge checks passed; final owner acceptance is pending. [F6 review/runbook](V2_F6_DOMAIN_REVIEW.md) controls acceptance and rollback.
+Historical inspection on 2026-12-16 found the old Website field. Fresh F6 inspection on 2026-12-17 confirms GitHub Website already uses `https://caloriecheck.vercel.app/`; no edit needed. Both domains remain verified and have no provider-level redirect. Approved PR #48 now publishes canonical metadata plus a temporary old-root-only rule with callback-query exceptions and unchanged asset paths. Actual edge checks and owner final public acceptance passed. PR #49 checked documentation closeout publication is authorized. [F6 review/runbook](V2_F6_DOMAIN_REVIEW.md) controls acceptance and rollback.
 
 After the food release and before community sharing, re-read settings, correct the GitHub Website field, and review a host-specific old-to-short-domain redirect. Keep the old hostname and test paths, query parameters, session re-entry, confirmation/recovery and previously issued links before permanent redirect behavior. Do not redirect the stable Preview globally, remove legacy callbacks prematurely, create new accounts, or migrate the database merely to change the website address. Existing accounts/data stay authoritative; sessions on different browser origins may require login again.
 
