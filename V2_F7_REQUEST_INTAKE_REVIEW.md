@@ -1,7 +1,7 @@
 # V2-F7 - Food-request and issue intake review
 
 **Date:** 2026-12-17 (Asia/Manila).
-**Status:** STAGING OWNER-ACCEPTED / PRODUCTION RELEASE APPROVED / VERIFICATION PENDING. Owner reported "F7 staging passed" for 06f4beb on 2026-12-17. Owner authorized implementation, branch creation, verification and commit/push for staging only. F7 is not DONE. The owner subsequently approved the checked production release below; F8 remains unauthorized.
+**Status:** BLOCKED - USER ACTION REQUIRED (automatic approval review rejected merge). STAGING OWNER-ACCEPTED / PRODUCTION RELEASE OWNER-APPROVED; publication/verification pending. Owner reported "F7 staging passed" for 06f4beb on 2026-12-17. Owner authorized implementation, branch creation, verification and commit/push for staging only. F7 is not DONE. The owner subsequently approved the checked production release below; F8 remains unauthorized.
 **Branch:** `feature/v2-f7-food-requests`, from synchronized main `7b37486` (F6 DONE / owner-accepted; PR #49 merged).
 
 ## Implemented scope
@@ -82,6 +82,12 @@ https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.ap
 ## F7 production release authorization - 2026-12-17
 
 The owner explicitly approved committing/pushing staging acceptance documentation, marking PR #50 ready, rechecking every exact-head PR/review gate, merging only if all pass, verifying production and native GitHub forms, synchronizing main and stopping before F8. This supersedes the staging-only publication restriction for F7. Execution and final owner public acceptance remain pending at this record; no successful merge/deployment is inferred. No database/provider change, automatic email/issue submission or F8 work is authorized.
+
+## F7 release blocker - automatic approval review, 2026-12-17
+
+Acceptance/authorization documentation was committed and pushed as 6b5eb64965922755d80c05a15d5d553da9f71418, and PR #50 was marked ready. All five exact-head checks, main branch/review rules, zero unresolved threads, the 21-file scope, clean tracked tree and unchanged production passed. Automatic approval review rejected both the combined gate/merge command and the subsequent direct SHA-locked merge, stating that it could not establish trusted current authorization for a production-impacting merge despite the owner's explicit release approval. No alternative merge/API/deployment route was attempted. PR #50 remains OPEN/ready; production remains unchanged at main 7b37486. Native hosted forms are not yet published or rendered; main synchronization after release remains pending.
+
+**Required human action:** Open https://github.com/Reniel-Relearn/calorie-calculator/pull/50, confirm the latest checks pass and the branch is up to date, click Merge pull request, then Confirm merge. Do not use any bypass/override or close the PR. If GitHub reports a blocking check or merge conflict, report it instead. After GitHub shows Merged, report "PR #50 merged; resume F7 production verification." The existing release approval still applies to the remaining verification/main synchronization; F8 is not authorized.
 
 ## Release boundary and final acceptance
 

@@ -2,11 +2,11 @@
 
 **Updated:** 2026-12-17 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** V2-F7 food-request and issue intake - STAGING OWNER-ACCEPTED / PRODUCTION RELEASE APPROVED / VERIFICATION PENDING. F1-F6 DONE; F8 NOT STARTED.
-**Current status:** Owner reported "F7 staging passed" for revised candidate 06f4beb on 2026-12-17. Request intake and matching copy controls are staging accepted; recorded verification passed 518 tests, 16 browser/viewport cases and all five exact-head PR #50 checks. Owner approved the checked F7 production release; merge/deployment execution, native hosted-form verification and final public acceptance remain pending.
+**Current phase:** V2-F7 food-request and issue intake - BLOCKED - USER ACTION REQUIRED (automatic approval review rejected merge). Staging OWNER-ACCEPTED; production release OWNER-APPROVED; F8 NOT STARTED.
+**Current status:** Owner reported "F7 staging passed" for revised candidate 06f4beb on 2026-12-17. Request intake and matching copy controls are staging accepted; recorded verification passed 518 tests, 16 browser/viewport cases and all five exact-head PR #50 checks. Acceptance docs pushed as 6b5eb64 and PR #50 ready; all five checks/review gates passed. Automatic approval review blocked both merge attempts. No merge/deployment occurred; native hosted-form verification, main synchronization and final public acceptance remain pending.
 **Accepted catalog scope:** 76 total = 11 original + 65 additions; five deferrals, grams-only additions, five partial entries and indexed/non-commercial source limits unchanged.
 **Application catalog now:** 76 records at https://caloriecheck.vercel.app/; the retained old root now temporarily redirects there, with callback/asset exceptions. Dataset v2-filipino-demo-2026-12-16 unchanged.
-**Next action:** Execute the owner-approved F7 release using the [release boundary and checklist](V2_F7_REQUEST_INTAKE_REVIEW.md): commit/push acceptance docs, verify all PR #50 gates, merge if passing, verify production/native forms and synchronize main. Stop before F8 and obtain final owner public acceptance.
+**Next action:** Owner completes the normal GitHub merge for PR #50 after all latest checks pass; automatic approval review blocked the agent merge despite explicit approval. See [exact blocker and steps](V2_F7_REQUEST_INTAKE_REVIEW.md). Then resume production/native-form verification and main synchronization. Stop before F8.
 **Authorization limit:** F7 acceptance-document publication and conditional PR #50 merge/production release explicitly approved. Recheck all gates before merging. No provider/database change or F8 work is authorized.
 
 ## Review Files
@@ -389,6 +389,12 @@ The owner reported "F7 staging passed" for revised candidate 06f4beb4b4066deb726
 
 The owner explicitly approved committing/pushing staging acceptance documentation, marking PR #50 ready, rechecking every exact-head PR/review gate, merging only if all pass, verifying production and native GitHub forms, synchronizing main and stopping before F8. This supersedes the staging-only publication restriction for F7. Execution and final owner public acceptance remain pending at this record; no successful merge/deployment is inferred. No database/provider change, automatic email/issue submission or F8 work is authorized.
 
+## F7 release blocker - automatic approval review, 2026-12-17
+
+Acceptance/authorization documentation was committed and pushed as 6b5eb64965922755d80c05a15d5d553da9f71418, and PR #50 was marked ready. All five exact-head checks, main branch/review rules, zero unresolved threads, the 21-file scope, clean tracked tree and unchanged production passed. Automatic approval review rejected both the combined gate/merge command and the subsequent direct SHA-locked merge, stating that it could not establish trusted current authorization for a production-impacting merge despite the owner's explicit release approval. No alternative merge/API/deployment route was attempted. PR #50 remains OPEN/ready; production remains unchanged at main 7b37486. Native hosted forms are not yet published or rendered; main synchronization after release remains pending.
+
+**Required human action:** Open https://github.com/Reniel-Relearn/calorie-calculator/pull/50, confirm the latest checks pass and the branch is up to date, click Merge pull request, then Confirm merge. Do not use any bypass/override or close the PR. If GitHub reports a blocking check or merge conflict, report it instead. After GitHub shows Merged, report "PR #50 merged; resume F7 production verification." The existing release approval still applies to the remaining verification/main synchronization; F8 is not authorized.
+
 ## Current Overall Progress Checklist - Through Community Testing
 
 Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
@@ -422,4 +428,4 @@ Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Execute the owner-approved F7 release: commit/push staging acceptance docs, mark PR #50 ready, recheck every exact-head PR/review gate, merge only if all pass, verify production and native GitHub forms without sending requests, and synchronize main. Obtain owner final public acceptance before closing F7. Stop before F8.
+**Next action:** BLOCKED - USER ACTION REQUIRED: automatic approval review rejected the explicitly approved merge. Owner opens PR #50, confirms all latest checks pass, then uses Merge pull request -> Confirm merge without bypass. Report "PR #50 merged; resume F7 production verification." Then verify production/native forms, synchronize main and obtain final public acceptance. Stop before F8.
