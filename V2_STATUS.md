@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-17 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** V2-F6 domain correction - STAGING OWNER-ACCEPTED / BLOCKED - USER ACTION REQUIRED (PRODUCTION RELEASE APPROVAL). V2-F1-F5 and owner public smoke DONE.
-**Current status:** PR #46 merged as 97deb1a after five fresh checks and review gates passed at fd2802f. Main CI/CodeQL and exact-source READY Production dpl_5qVyb8VeWHLqSF9T85kQikooKRpL passed. F6 staging-only publication is verified at implementation 88a6a5d in draft PR #48; five checks passed, Preview/stable alias verified. Owner reported staging passed at ca3ade3 on 2026-12-17. Production release approval, actual old-host edge checks and final public acceptance remain pending.
+**Current phase:** V2-F6 domain correction - PRODUCTION RELEASE VERIFIED / BLOCKED - USER ACTION REQUIRED (FINAL PUBLIC ACCEPTANCE). V2-F1-F5 and owner public smoke DONE.
+**Current status:** PR #48 merged as 84da452 after all five exact-head checks and review gates passed at 0da5a0f. READY Production dpl_xsr8ZpNrHcKs9bxGPW8fsMuYEKv6 passed actual edge/artifact checks; main CI/CodeQL passed and local main synchronized. Final owner public acceptance remains pending.
 **Accepted catalog scope:** 76 total = 11 original + 65 additions; five deferrals, grams-only additions, five partial entries and indexed/non-commercial source limits unchanged.
-**Application catalog now:** 76 records at https://caloriecheck.vercel.app/ and the retained old public address; dataset v2-filipino-demo-2026-12-16.
-**Next action:** Owner approves the [F6 production release checklist](V2_F6_DOMAIN_REVIEW.md). PR #48 stays draft/unmerged; no production deployment or F7 implementation is authorized by the staging pass alone.
-**Authorization limit:** Approved PR #46 merge and main synchronization complete. F6 local preparation/review is authorized; staging-only commit/push is now explicitly approved; production release remains separately gated. No tag, hosted migration/provider change or F7 implementation.
+**Application catalog now:** 76 records at https://caloriecheck.vercel.app/; the retained old root now temporarily redirects there, with callback/asset exceptions. Dataset v2-filipino-demo-2026-12-16 unchanged.
+**Next action:** Owner completes the [F6 final public checklist](V2_F6_CLOSEOUT.md), reports results and reviews the documentation-only closeout PR. Stop before F7.
+**Authorization limit:** Approved F6 release and main synchronization complete. Final public acceptance/completion publication remains open. No tag, hosted migration/provider change or F7 implementation.
 
 ## Review Files
 
@@ -363,6 +363,10 @@ The owner reported "F6 staging passed" on 2026-12-17 after the stable review han
 
 Owner explicitly approved F6 production release on 2026-12-17: commit/push staging acceptance docs, mark PR #48 ready, recheck every gate, merge only if all pass, verify actual old-domain redirect/callback/asset/Preview behavior, synchronize main, and stop before F7. This supersedes earlier staging-only restrictions for this release. Execution and final public acceptance remain pending at this authorization record; no successful deployment is inferred. No tag, migration, provider-key change or F7 implementation is authorized.
 
+## F6 production release VERIFIED - 2026-12-17
+
+Approved F6 release passed technical production verification on 2026-12-17. Acceptance commit 0da5a0f passed all five exact-head checks and review/branch gates; PR #48 merged without bypass as 84da452f73e2bde925981a317006b2115890b4e7. READY Production dpl_xsr8ZpNrHcKs9bxGPW8fsMuYEKv6 serves that main source at both aliases. Three actual old-root redirect cases, sixteen callback-query exceptions, canonical/no-loop/query retention, old same-origin modules/CSS/logo, eight security headers, unchanged runtime/catalog/service configuration and retained protected Preview passed. Main Security CI (502 tests, zero failures/skips, audit zero findings, credential scan 249 CI paths) and CodeQL passed; local main synchronized. Final owner public login/history and controlled old-origin recovery acceptance remains pending. F7 NOT STARTED. See [F6 release results and exact owner steps](V2_F6_CLOSEOUT.md).
+
 ## Current Overall Progress Checklist - Through Community Testing
 
 Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
@@ -386,7 +390,7 @@ Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed relea
 - [x] 7. V2-F4 OWNER-APPROVED 2026-12-17: 254 names/aliases, 55-case query matrix, quantities/units/conversions/null handling, source-specific matching fixes and local browser controls. See V2_F4_MATCHING_SERVING_VERIFICATION.md. Source records unchanged.
 - [x] 8. V2-F5 DONE / OWNER STAGING ACCEPTED 2026-12-17: local regression/build/security, database/API, all-76 persistence, four-browser journeys and exact-source Preview checks passed. Owner reported "F5 staging passed" for review head 5642a26; all five PR checks remain green. No extra device coverage is inferred. See V2_F5_STAGING_VERIFICATION.md.
 - [x] 9. Owner-approved catalog release: acceptance docs committed/pushed as 6c95dd7; all five checks and review gates passed; PR #12 merged as 359f0b0; exact-source READY Production verified at both addresses; main CI/CodeQL passed and local main synchronized. Owner public smoke passed by human report on 2026-12-17; see V2_F5_CLOSEOUT.md.
-- [ ] 10. V2-F6 STAGING OWNER-ACCEPTED 2026-12-17 at review head ca3ade3. Draft PR #48 has five passing checks; exact-source Ready Preview/stable alias verified. Await explicit production release approval, actual old-host edge checks and final public acceptance before DONE. See V2_F6_DOMAIN_REVIEW.md.
+- [ ] 10. V2-F6 PRODUCTION RELEASE VERIFIED 2026-12-17: PR #48 merged as 84da452 after five gates; actual root redirect/callback/asset/Preview checks and main CI/CodeQL passed. BLOCKED - USER ACTION REQUIRED: final public login/history and controlled recovery acceptance, then reviewed completion evidence publication before DONE. See V2_F6_CLOSEOUT.md.
 - [ ] 11. V2-F7 (NOT STARTED): Review, implement and test Request this food with an email-draft/GitHub alternative plus food-request and bug-report issue forms; include privacy, spam and honest delivery states. Publish only after review/approval.
 - [ ] 12. V2-F8 (NOT STARTED): Review and publish community contribution rules: source evidence, permitted catalog paths, validation/CI and maintainer approval; no automatic publication of submitted nutrition.
 - [ ] 13. V2-F9 (NOT STARTED): Prepare a public tester guide in README.md: canonical link, supported/unsupported foods, demo-data limitations, mobile/core-flow checklist, expected results, food requests, bug reporting and private security reporting. Review the guide before sharing.
@@ -396,4 +400,4 @@ Updated 2026-12-17 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Execute the explicitly approved F6 production release: publish acceptance docs, mark PR #48 ready, recheck every gate, merge only if all pass, verify actual old-root redirect/query retention and callback/asset/Preview exceptions, synchronize main and stop before F7. Owner final public acceptance follows verified deployment.
+**Next action:** Owner follows V2_F6_CLOSEOUT.md: confirm canonical existing-account data, old bare-root redirect and controlled old-origin password recovery. Report "F6 production checks passed" or defects; review the documentation-only closeout PR before its separately approved merge. F6 remains open for that acceptance/publication. Stop before F7.

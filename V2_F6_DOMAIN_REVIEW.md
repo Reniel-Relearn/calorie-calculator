@@ -2,9 +2,9 @@
 
 **Date:** 2026-12-17 (Asia/Manila).
 
-**Status:** STAGING OWNER-ACCEPTED / PRODUCTION RELEASE AUTHORIZED 2026-12-17. Release execution, actual old-host edge verification and final public acceptance remain pending. F6 is not DONE.
+**Status:** PRODUCTION RELEASE VERIFIED / BLOCKED - USER ACTION REQUIRED (FINAL PUBLIC ACCEPTANCE). PR #48 merge, actual edge checks and main synchronization passed on 2026-12-17. F6 is not DONE; owner public acceptance and reviewed completion publication remain pending.
 
-**Authority:** Owner reported Catalog production smoke passed, approved PR #46 closeout merge after fresh gates, and authorized domain correction preparation for review. Owner subsequently approved F6 commit/push for staging review only on 2026-12-17. Keep the PR draft/unmerged; no production deployment or provider change. Request intake and later phases remain unstarted.
+**Authority:** Owner reported Catalog production smoke passed, approved PR #46 closeout merge after fresh gates, and authorized domain correction preparation for review. Owner subsequently approved F6 commit/push for staging review only on 2026-12-17. The owner subsequently approved production release; PR #48 merged as 84da452 after fresh gates and actual production checks passed. No provider configuration change occurred. Request intake and later phases remain unstarted.
 
 ## Completed baseline and actual inspection
 
@@ -80,7 +80,7 @@ Owner explicitly approved F6 production release on 2026-12-17: commit/push stagi
 - [x] Approved implementation committed/pushed as 88a6a5d; draft PR #48 has five passing checks; exact-source Ready Preview and the configured stable alias verified. No merge/production release. Final documentation-only head is rechecked at handoff.
 - [x] Owner reported F6 staging passed on 2026-12-17 for the supplied review checklist at ca3ade3. Additional device/email coverage is not inferred.
 - [x] Owner explicitly approved production release on 2026-12-17, conditional on every fresh PR/review gate passing. Execution and verification follow; final public acceptance remains open.
-- [ ] Verify the actual deployed edge: old plain root -> one 307 to canonical; canonical -> 200/no loop; non-Auth root query retained; old callback query -> 200 on old origin; old assets -> 200 without cross-origin redirect; Preview still accessible/protected; canonical tag/favicon/headers/backend unchanged as intended.
+- [x] Actual deployed edge verification passed at 84da452: three root/query redirects, sixteen callback exceptions, canonical no-loop, same-origin old module/CSS/logo, eight headers, unchanged backend/runtime and retained protected Preview. See V2_F6_CLOSEOUT.md.
 - [ ] Owner checks existing login/history on canonical and a controlled old-origin recovery flow. Still-valid previously issued callback links should retain their callback path; expired/used tokens are not promised to become valid. Do not delete an existing account to test a hostname change.
 - [ ] Record acceptance, publish reviewed completion evidence through checks, synchronize main, mark F6 DONE. Then request approval for F7; do not start it automatically.
 
@@ -92,7 +92,7 @@ Completed approval:
 
 > Approve F6 local preparation. Commit and push F6 for staging review only. Do not merge or deploy production yet.
 
-Staging is accepted. The exact next release approval is:
+The owner granted the release approval below and execution passed. Current next action is the final public checklist in [F6 closeout](V2_F6_CLOSEOUT.md):
 
 > Approve F6 production release. Commit/push the staging acceptance docs, mark PR #48 ready, recheck every gate, merge if they pass, verify the actual old-domain redirect and callbacks, synchronize main, and stop before F7.
 
@@ -101,6 +101,10 @@ The stable review address remains:
 https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
 
 The review address serves the verified F6 Preview. Existing Vercel protection is retained: sign into your Vercel account if prompted, then into CalorieCheck with your original password. Use only your own controlled test entries because Preview shares the live backend. Because that hostname intentionally does not match the redirect's old-public-host condition, Preview cannot alone prove the production-host redirect. Controlled exact-source edge verification is required after approved release.
+
+## Production release verified - 2026-12-17
+
+Approved F6 release passed technical production verification on 2026-12-17. Acceptance commit 0da5a0f passed all five exact-head checks and review/branch gates; PR #48 merged without bypass as 84da452f73e2bde925981a317006b2115890b4e7. READY Production dpl_xsr8ZpNrHcKs9bxGPW8fsMuYEKv6 serves that main source at both aliases. Three actual old-root redirect cases, sixteen callback-query exceptions, canonical/no-loop/query retention, old same-origin modules/CSS/logo, eight security headers, unchanged runtime/catalog/service configuration and retained protected Preview passed. Main Security CI (502 tests, zero failures/skips, audit zero findings, credential scan 249 CI paths) and CodeQL passed; local main synchronized. Final owner public login/history and controlled old-origin recovery acceptance remains pending. F7 NOT STARTED. See [F6 release results and exact owner steps](V2_F6_CLOSEOUT.md). The old bare public address now redirects; earlier staging-only notes describe their dated checkpoint. No provider-wide redirect was introduced.
 
 ## Following phase: V2-F7 - Food request and issue intake
 
