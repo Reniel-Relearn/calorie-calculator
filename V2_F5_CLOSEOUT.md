@@ -1,6 +1,6 @@
 # Filipino catalog production closeout
 
-**Date:** 2026-12-17 (Asia/Manila).  
+**Date:** 2026-12-17 (Asia/Manila).
 **Status:** APPROVED RELEASE COMPLETE / TECHNICAL PRODUCTION VERIFICATION PASSED. Owner public-site smoke remains pending. Stop before domain correction.
 
 ## Authorization and release
