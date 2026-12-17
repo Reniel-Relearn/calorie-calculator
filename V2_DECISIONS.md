@@ -354,3 +354,11 @@ F4 implementation clarification - 2026-12-16, human phase review pending: preser
 **Reason:** Preserve same-origin legacy callback pages and their module/assets while making ordinary visits use the short public address. Fragment-only implicit callbacks follow standard HTTP fragment inheritance; actual browser behavior is locally verified with synthetic values. Query/host matching is a separate real Vercel deployment gate.
 
 **Consequences:** Existing accounts/backend/allow lists stay intact. Origin-local sessions are not copied; an existing account may need to log in on the canonical origin. No database, identity migration, new provider setup, token forwarding code or path router. F6 remains open until reviewed publication, edge checks and owner acceptance. See [F6 exact scope and gates](V2_F6_DOMAIN_REVIEW.md).
+
+## V2-ADR-042 - Reviewed food-request drafts and public issue intake
+
+**Status:** Implementation and staging-only publication OWNER-APPROVED 2026-12-17; LOCAL VERIFIED, owner staging/production acceptance pending.
+
+**Decision:** Add an inline editable request under the existing NOT_FOUND state, seeded only from parsed food/preparation, with explicit privacy review, bounded fields and fixed email/GitHub destinations. Prepare a draft or copyable details; never auto-send, auto-collect failed searches, attach private application data or auto-insert requested nutrition. Invalidate prepared links on edit and clear them on calculator/session reset. Ignore stale clipboard completion. Keep native issue forms in JSON-compatible YAML without a new dependency. Preview uses ordinary issue drafts until default-branch templates activate; the production branch selects matching template/field IDs after separately approved release.
+
+**Consequences:** No new API, storage, provider, SMTP secret, schema, nutrition method or Auth change. Client validation and chooser configuration are not spam/access-control boundaries. Retain mailbox/provider moderation, duplicate review, private vulnerability reporting and source verification. Native hosted form rendering and phone/mail handoff require their separately recorded human/release checks. F8-F10 remain unstarted. See [F7 review](V2_F7_REQUEST_INTAKE_REVIEW.md).

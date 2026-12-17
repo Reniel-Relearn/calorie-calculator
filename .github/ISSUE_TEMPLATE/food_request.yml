@@ -1,0 +1,14 @@
+{
+  "name": "Food request",
+  "description": "Request one missing food for source and nutrition review.",
+  "title": "[Food request] ",
+  "body": [
+    {"type": "markdown", "attributes": {"value": "Check existing requests first and submit one food per issue. This issue is public: no email addresses, passwords, tokens, reset links or private profile/log data. Food requests require evidence and maintainer review; they are not added automatically. For security issues, use the private reporting link in the template chooser."}},
+    {"type": "input", "id": "food", "attributes": {"label": "Food name", "description": "The exact food, variety or dish you want. Do not supply personal details."}, "validations": {"required": true}},
+    {"type": "input", "id": "preparation", "attributes": {"label": "Preparation", "description": "For example, raw, boiled or fried; include relevant recipe distinctions."}},
+    {"type": "input", "id": "brand", "attributes": {"label": "Brand or variant", "description": "Optional exact product/variant, pack size or market."}},
+    {"type": "input", "id": "source", "attributes": {"label": "Source or product link", "description": "Optional public source link without login information. No nutrient guesses are required."}},
+    {"type": "textarea", "id": "context", "attributes": {"label": "Other food details", "description": "Food information only. Maintainers must verify identity, permitted use, nutrients and serving basis."}},
+    {"type": "checkboxes", "id": "review", "attributes": {"label": "Before submitting", "options": [{"label": "I checked existing issues for duplicates and included only food information I am comfortable posting publicly.", "required": true}]}}
+  ]
+}

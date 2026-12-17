@@ -1,6 +1,6 @@
 # CalorieCheck V2 Filipino-First Food Catalog Expansion Plan
 
-**Status:** F1-F5 / PUBLIC SMOKE / PR #46 CLOSEOUT DONE; V2-F6 DONE / OWNER-ACCEPTED 2026-12-17
+**Status:** F1-F6 DONE / OWNER-ACCEPTED; V2-F7 LOCAL VERIFIED / STAGING REVIEW PENDING 2026-12-17
 
 **Created:** 2026-11-02
 
@@ -12,7 +12,7 @@
 
 **V2-F1 research authorization:** Approved 2026-11-02
 
-**Current authorization:** Owner accepted F4 and authorized F5 integrated verification through staging-review preparation on 2026-12-17. Catalog unchanged at 76. Owner approved phase publication and then conditional production closeout on 2026-12-17; release passed with no provider-key or database change. Owner subsequently accepted public smoke, approved PR #46 merge and authorized F6 domain preparation for review; that closeout passed. The owner subsequently approved F6 production release; checked PR #48 merge, actual edge verification and main synchronization passed. F6 final owner public acceptance passed; PR #49 checked closeout merge/main synchronization are authorized. F7 is separately gated. See [F6 review](V2_F6_DOMAIN_REVIEW.md).
+**Current authorization:** Owner accepted F4 and authorized F5 integrated verification through staging-review preparation on 2026-12-17. Catalog unchanged at 76. Owner approved phase publication and then conditional production closeout on 2026-12-17; release passed with no provider-key or database change. Owner subsequently accepted public smoke, approved PR #46 merge and authorized F6 domain preparation for review; that closeout passed. The owner subsequently approved F6 production release; checked PR #48 merge, actual edge verification and main synchronization passed. F6 final owner public acceptance passed; PR #49 checked closeout merge/main synchronization are authorized. Owner approved F7 implementation and staging-only publication; owner review and production release are separately gated. See [F6 review](V2_F6_DOMAIN_REVIEW.md).
 
 **Catalog F0-F5 branch:** `feature/v2-filipino-catalog-expansion` (PR #12 and closeout #46 merged); F6 publication branch is `maintenance/v2-f6-domain`. Approved release PR #48 merged; this branch now carries documentation-only release evidence for review. Final owner public acceptance passed; checked documentation closeout publication is authorized in PR #49.
 
@@ -214,7 +214,7 @@ Update the catalog documentation only after the final included records and count
 
 ### V2-F7 - Food request and issue intake
 
-**Status:** NOT STARTED. After F6 completion and approval, add Request this food with editable non-sensitive request details, clearly labelled support email draft/copy fallback, GitHub food-request and bug-report forms, privacy/spam/duplicate and private-security guidance. Test encoding/rendering, bounds, accessibility and existing flows; stop for review. No direct submission backend, automatic email or nutrition insertion. Exact checklist: [F6 handoff to F7](V2_F6_DOMAIN_REVIEW.md).
+**Status:** LOCAL VERIFIED / STAGING REVIEW PENDING. Owner approved branch/implementation/verification and commit/push for staging only on 2026-12-17. Editable Request this food, explicit privacy review, email/GitHub draft and copy/manual fallback, Settings bug action, native form files and privacy/spam/private-security guidance are implemented. No submission backend, automatic email or food insertion. Native GitHub forms activate after separately approved default-branch publication; Preview uses an ordinary prefilled draft. See [F7 exact scope, evidence and owner checklist](V2_F7_REQUEST_INTAKE_REVIEW.md).
 
 ### V2-F8 - Community contribution instructions
 
@@ -328,7 +328,7 @@ This is an execution plan, not approval to implement the later features. Version
 | 1 | F1 reconciliation and source revalidation | DONE; OWNER-APPROVED 76-TOTAL POOL | Non-commercial FNRI permission recorded; actual source/nutrient/preparation evidence rechecked and matrix reviewed |
 | 2 | F2 structure, F3 verified batches, F4 matching/servings, F5 integrated/staging review | F1-F5 DONE / OWNER STAGING ACCEPTED; PRODUCTION RELEASE VERIFIED | Approved first release is 76 total foods; no invented values; snapshots and regression checks pass; owner accepts before release |
 | 3 | V2-F6: Correct the public domain presentation before community sharing | DONE / OWNER-ACCEPTED; PR #49 CHECKED CLOSEOUT AUTHORIZED | GitHub Website link uses the short address; reviewed old-domain redirect and canonical metadata; current and previously issued Auth links tested |
-| 4 | Request button, support email draft and GitHub issue forms | PROPOSED; IMPLEMENTATION NOT STARTED | Accessible flow and intake/privacy rules approved; no automatic food insertion or false delivery confirmation |
+| 4 | Request button, support email draft and GitHub issue forms | LOCAL VERIFIED / OWNER STAGING REVIEW PENDING | Accessible flow and intake/privacy rules approved; no automatic food insertion or false delivery confirmation |
 | 5 | Documented community PR contributions | PROPOSED; IMPLEMENTATION NOT STARTED | Stable catalog schema, contribution instructions, source evidence and validation/review gates; no direct repository write access required |
 
 ### Domain correction - V2-F6
@@ -360,7 +360,7 @@ These paths identify the edit surface. F2/F3 files are listed in their reports; 
 | F2/F3 catalog | Implemented `data/foods.js`, `data/foods/legacy-v1.js`, `data/foods/catalog-schema.js`, `data/foods/catalog-validator.js`, `data/foods/freeze-catalog.js`, shared `js/search-normalization.js`; original 11 food objects preserved; generic-banana selection explicitly revised by ADR-040 | `data/foods/staples.js`, `data/foods/proteins.js`, `data/foods/prepared-foods.js`, `data/foods/produce.js`, `data/foods/snacks.js`; implemented shared philfct-record.js provenance helper and food-families.js sidecar |
 | F4/F5 verification | `js/food-search.js` only if needed; `tests/v1-regression.test.js`, `tests/food-log-mapper.test.js`, `tests/food-log-editor.test.js`, `tests/integration/auth-local.mjs`, `TESTING.md`, `README.md`, current catalog/phase documents | Catalog/alias/serving regression suites, with exact filenames finalized in F2 |
 | Domain | GitHub Website field; existing Vercel domain redirect; `index.html` for reviewed canonical metadata; `vercel.json` only if a repository rule is chosen; Auth/origin settings verified rather than blindly reset | None required |
-| Request UI and issue forms | `index.html`, `js/ui.js`, `js/app.js`, existing CSS as needed, `README.md`, `SECURITY.md` | Proposed `js/food-requests/request-links.js`, its tests, `.github/ISSUE_TEMPLATE/food_request.yml`, `.github/ISSUE_TEMPLATE/bug_report.yml`, `.github/ISSUE_TEMPLATE/config.yml` |
+| Request UI and issue forms | `index.html`, `js/ui.js`, `js/app.js`, existing CSS as needed, `README.md`, `SECURITY.md` | Implemented `js/food-requests/request-links.js`, `request-view.js`, `css/food-requests.css`, `tests/food-requests.test.js`, `tests/integration/food-requests-browser.mjs`, `.github/ISSUE_TEMPLATE/food_request.yml`, `bug_report.yml`, `config.yml` and `V2_F7_REQUEST_INTAKE_REVIEW.md` |
 | Community PR instructions | Catalog validation/tests and existing CI only where an additional check is required; `README.md` | `CONTRIBUTING.md`, `.github/pull_request_template.md`; final declarative submission format/path reviewed separately |
 
 ### Scope boundaries and owner actions

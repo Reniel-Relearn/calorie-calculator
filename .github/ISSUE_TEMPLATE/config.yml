@@ -1,0 +1,7 @@
+{
+  "blank_issues_enabled": false,
+  "contact_links": [
+    {"name": "Report a security vulnerability privately", "url": "https://github.com/Reniel-Relearn/calorie-calculator/security/advisories/new", "about": "Do not publish exploit details or secrets in issues. This is not authorization for live penetration testing."},
+    {"name": "Search existing issues", "url": "https://github.com/Reniel-Relearn/calorie-calculator/issues", "about": "Check for duplicate food requests and bugs before opening another report."}
+  ]
+}

@@ -37,6 +37,14 @@ https://github.com/Reniel-Relearn/calorie-calculator/security/advisories/new
 
 Include the affected URL or component, a concise impact description, safe reproduction steps, and whether any credential or personal data may have been exposed. Replace real personal information with synthetic examples and revoke any token that was copied into a report.
 
+## Food-request and public-issue intake
+
+The F7 candidate uses fixed-destination email/GitHub draft links and explicit user review, with copy/manual fallback. It has no request-submission endpoint, automatic email sender, mailbox auto-reply or nutrition-publication path. Draft construction reads only the allowlisted food fields; it does not attach sessions, profile/history, browser identifiers, raw callback URLs or failed-search telemetry. Draft fields are held in the page, invalidated when edited and cleared on calculator/session reset. Clipboard results from an earlier reset cannot repopulate feedback.
+
+Browser validation bounds fields, rejects control/header-injection characters, checks optional source URLs and percent-encodes draft values. These are client safeguards, not a trusted spam or authorization boundary. Public email remains reachable by spammers; use mailbox spam filters, blocking and duplicate triage. GitHub reporting uses its account/moderation controls; disabling the blank-issue chooser is guidance, not access control. Do not auto-fetch submitted source URLs or import submitted nutrient values. Verify source permissions, food/preparation identity, units and maintainer approval before any later catalog update.
+
+A future direct request backend requires separate approval, server validation, verified Turnstile, rate limits, duplicate controls and privacy/retention design. No SMTP credentials or private keys belong in this frontend. Private security reporting remains separate from public food requests/bugs. Preview still shares the live backend; tests use isolated synthetic DOM/service fixtures and do not send real emails/issues.
+
 ## Response expectations
 
 The maintainer will acknowledge a usable report when account access permits, assess severity, contain active exposure, prepare a fix on a review branch, and publish details only after remediation. This free-tier demo does not promise a service-level response time or a bug bounty.

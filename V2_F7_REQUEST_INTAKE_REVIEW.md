@@ -1,0 +1,73 @@
+# V2-F7 - Food-request and issue intake review
+
+**Date:** 2026-12-17 (Asia/Manila).
+**Status:** LOCAL VERIFIED / STAGING REVIEW PENDING. Owner authorized implementation, branch creation, verification and commit/push for staging only. F7 is not DONE. Production merge/deployment and F8 are not authorized.
+**Branch:** `feature/v2-f7-food-requests`, from synchronized main `7b37486` (F6 DONE / owner-accepted; PR #49 merged).
+
+## Implemented scope
+
+- Food not found retains Edit Search and offers Request this food. The request opens inside Analyze, without a new destination, timer or forced keyboard opening.
+- An editable food/preparation seed uses the parsed food fields only, excluding raw query, quantity, account/profile/history/session information. A shortened seed is disclosed. Optional brand/variant, source/product URL and food context do not require guessed nutrients.
+- Explicit privacy review precedes Prepare request. Field-level errors cover required food/consent, types, lengths, control/header injection, malformed Unicode and HTTP(S) source URLs without embedded credentials.
+- Preparation produces reviewable details, a fixed-recipient email draft, and a fixed-repository GitHub alternative. Nothing sends automatically. Draft-request wording cannot confirm delivery. Clipboard success is acknowledged only after resolution; manual selection fallback remains available on denial/missing clipboard.
+- Editing invalidates the prepared links/details; cancel, new analysis and calculator/session initialization clear the draft. A late clipboard result cannot restore cleared feedback. No new storage, API, email service, analytics or failed-search collection.
+- Settings includes a public bug-report action and private security-report alternative. Duplicate, privacy and source-review guidance accompanies intake.
+- JSON-compatible YAML files define native GitHub food-request and bug-report forms plus private-security/duplicate links. They use standard YAML-compatible JSON to allow parsing/structural regression checks with built-in Node, without adding a dependency.
+- Browser draft URLs have a conservative 2,000-character budget. Longer encodings retain full copyable details instead of silent truncation. This is a compatibility fallback, not a universal provider limit.
+
+### Request states and lifecycle
+
+`CLOSED -> EDITING -> VALIDATION ERROR or READY -> EMAIL/GITHUB DRAFT REQUESTED or COPIED/MANUAL COPY`.
+
+Any edit returns to EDITING and removes the old links; cancel/new search/session reset returns to CLOSED. These are local component states under the existing NOT_FOUND state; all seven calculator states remain unchanged. There is no server submission, pending-send spinner or delivery-success state to imply a message was received.
+
+### Staging versus native GitHub forms
+
+GitHub templates become available from the default branch. Preview therefore opens a normal prefilled issue draft while the templates remain unmerged. The production build selects the matching native food/bug template only after the separately approved F7 release, with allowlisted field IDs. No labels, assignees or permissions are automatically assigned. GitHub Issues is enabled; main is the default branch, confirmed read-only.
+
+Local tests verify file structure, draft encoding and production-form URL selection. They do **not** verify GitHub's hosted rendering of an unmerged template. That is a post-merge gate; do not merge merely to test during staging. Both email and GitHub require the user to review and submit externally.
+
+## Verification and limitations
+
+- Baseline before F7: 502 tests passed, zero failed/skipped; 76-food validation, 126-module build, audit zero vulnerabilities and credential-pattern scan passed.
+- Final candidate project check: **518 tests passed, zero failed/skipped; 76-food validation passed; 129-module build passed; audit zero vulnerabilities; credential-pattern scan passed for 261 tracked/build paths**.
+- Focused request tests cover field bounds/consent, private-field exclusion, fixed destinations, delimiter/header injection, Unicode, source schemes/credentials, literal Markdown treatment, long-link fallback, production template selection and issue-form structure.
+- Real local calculator/controller/request UI: Chrome 159.0.8154.60, Edge 159.0.4402.55, Firefox 162.0 and WebKit 27.2; each passed 320/390/768/1280-pixel cases. Request validation/editing/preview, keyboard focus, draft/copy/manual fallback, late copy after reset, hostile text, cancel/Edit Search and original match/banana behavior passed. Zero external requests, page errors, overflow or axe violations; no incomplete request axe rules were reported. Clipboard and authenticated-shell visibility are synthetic fixtures, not a real login/device/mail-app test.
+- An initial browser harness run retained its deliberately pending clipboard fixture between viewport cases; the fixture was reset per case and the full four-engine run subsequently passed. No application test expectation was weakened to conceal a failure.
+- Four additional Chrome cases exercise the production native-form URL branch locally; draft navigation is intercepted. Four existing catalog-browser cases also passed serving/matching/null/context controls; axe has no violations, with its existing incomplete color-contrast review at 320/390 pixels retained.
+- No database, migration, RLS/RPC, nutrition values, target logic, SMTP, Turnstile configuration, Auth origin or production alias change. Existing controller/service tests run in the project check; no new hosted account/email/data mutation is performed by automation.
+- Pattern scanning and automated axe are bounded checks, not exhaustive security/accessibility claims. Real phone keyboard, native mail-client handoff and owner acceptance remain below.
+
+Ignored evidence: `.vercel/f7-review/check.log`, browser reports/screenshots and publication/provider metadata. Unsafe reference PDFs/screenshots and credentials stay excluded from commits and build inputs.
+
+## Exact staging review - owner action
+
+Use the existing stable review address after the verified handoff:
+
+https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
+
+1. Sign into Vercel if prompted, then CalorieCheck with your existing account. Preview shares the live backend; use controlled/synthetic examples.
+2. In Analyze, submit `100g boiled latundan`. Confirm Food not found, Edit Search and Request this food.
+3. Open Request this food. Confirm the food is editable and preparation is boiled; no automatic keyboard opening is required. Try Prepare request before checking the privacy box and with an empty food name: errors should be clear and no delivery action should appear.
+4. Enter food/preparation, optional product/source details and tick the privacy box. Prepare request. Review exactly what will be shared; no account/profile/history data should be attached.
+5. Tap Open email draft. If a mail app opens, confirm recipient `support.caloriecheck@gmail.com`, subject and details, then **discard the draft without sending**. If no mail app opens, use Copy request details/Copy email address or manually select the text. The app must never claim delivery.
+6. Open the GitHub alternative. Confirm the fixed repository, draft contents and public/sign-in explanation. **Do not submit an issue for this review**. A normal draft rather than the unmerged native form is intentional in staging.
+7. Return, edit a field and confirm prepared links disappear until prepared again. Cancel request; open it again, then use Edit Search. Verify a supported food such as `100g boiled egg` and broad `banana` still behave correctly.
+8. In Settings, open Report a bug on GitHub. Confirm the draft asks for reproduction/expected/actual/device details without attaching private data. Return without submitting.
+9. Check phone and desktop layout, text wrapping, focus and scrolling. In particular, on the Realme/Bing setup check that request open/prepare and normal food logging do not unexpectedly summon the keyboard.
+10. Report **F7 staging passed**, or identify a failing step. No real request email/issue submission is required.
+
+## Release boundary and next approval
+
+After staging acceptance, reconcile acceptance docs and recheck every exact-head PR/review gate. Merge/production release requires explicit owner approval. Post-release: verify both public addresses retain F6 behavior, canonical core flows remain available, native food/bug forms render from main with expected field prefill and private-report link, then obtain bounded owner public acceptance. Do not create a real public issue or send email automatically.
+
+F8 contribution documentation, F9 public tester guide and F10 community sharing remain NOT STARTED and separately gated. Request intake never publishes food values or authorizes penetration testing.
+
+## Changed-file map
+
+- `index.html`, `css/food-requests.css`: inline request/review/fallback UI and Settings help, existing mobile design tokens.
+- `js/app.js`, `js/ui.js`: pass parsed unmatched food into the separated request view and reset it with the existing lifecycle.
+- `js/food-requests/request-links.js`, `request-view.js`: pure bounded draft construction and local DOM/clipboard interaction.
+- `.github/ISSUE_TEMPLATE/food_request.yml`, `bug_report.yml`, `config.yml`: public intake forms and private-report links, no privileged workflow.
+- `tests/food-requests.test.js`, `tests/integration/food-requests-browser.mjs`: security/lifecycle/destination and real local UI regression checks.
+- `README.md`, `SECURITY.md`, `TESTING.md`, current V2 plan/status/spec/decisions/research and this report: scope, evidence, limitations and owner gates. No F8/F9 implementation.

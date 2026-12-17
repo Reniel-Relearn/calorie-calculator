@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="./css/navigation.css">
     <link rel="stylesheet" href="./css/primary-flows.css">
     <link rel="stylesheet" href="./css/history-settings.css">
+    <link rel="stylesheet" href="./css/food-requests.css">
     <script type="module" src="./js/main.js"></script>
   </head>
   <body>
@@ -723,6 +724,13 @@
             </form>
           </dialog>
 
+          <section class="settings-feedback" aria-labelledby="settings-feedback-heading">
+            <h3 id="settings-feedback-heading">Help and feedback</h3>
+            <p>Found a problem? Check existing issues first and use synthetic examples. GitHub reports are public and require a GitHub account.</p>
+            <a class="button button--secondary" data-bug-report-link href="https://github.com/Reniel-Relearn/calorie-calculator/issues/new" target="_blank" rel="noopener noreferrer">Report a bug on GitHub (new tab)</a>
+            <p class="field-help">For a missing food, use Request this food after an unmatched search in Analyze. Keep private data out of reports. For security vulnerabilities, <a href="https://github.com/Reniel-Relearn/calorie-calculator/security/advisories/new" target="_blank" rel="noopener noreferrer">report privately (new tab)</a>.</p>
+          </section>
+
           <section class="settings-estimate-disclaimer" aria-labelledby="settings-estimate-disclaimer-heading">
             <h3 id="settings-estimate-disclaimer-heading">About calorie estimates</h3>
             <p>CalorieCheck uses published energy-requirement research, including the 2023 National Academies Dietary Reference Intakes for Energy, to estimate daily calorie needs.</p>
@@ -914,7 +922,36 @@
         <h2 id="not-found-heading" tabindex="-1">Food not found</h2>
         <p>We couldn't find that food in the current demo database.</p>
         <p class="state-guidance">Check the spelling or add more detail to your search.</p>
-        <button class="button button--primary" id="try-another-search" type="button">Edit Search</button>
+        <div class="food-request-actions">
+          <button class="button button--primary" id="try-another-search" type="button">Edit Search</button>
+          <button class="button button--secondary" id="request-food-open" type="button" aria-expanded="false" aria-controls="food-request-panel">Request this food</button>
+        </div>
+        <section class="food-request" id="food-request-panel" aria-labelledby="food-request-heading" hidden>
+          <h3 id="food-request-heading" tabindex="-1">Request a food</h3>
+          <p id="food-request-seed-note" class="field-help"></p>
+          <p class="food-request__privacy">Food details only: no passwords, email addresses, private profile/log data or reset links. GitHub issues are public and require sign-in. An email draft needs a mail app; you choose whether to send it. Requests need source review and do not guarantee inclusion.</p>
+          <form class="food-request__form" id="food-request-form" novalidate aria-label="Food request details">
+            <div class="form-field"><label for="request-food">Food name (required)</label><input id="request-food" name="food" type="text" maxlength="120" required autocomplete="off" aria-describedby="request-food-error"><p class="form-error" id="request-food-error" hidden></p></div>
+            <div class="form-field"><label for="request-preparation">Preparation (optional)</label><input id="request-preparation" name="preparation" type="text" maxlength="80" autocomplete="off" placeholder="For example, boiled or fried" aria-describedby="request-preparation-error"><p class="form-error" id="request-preparation-error" hidden></p></div>
+            <div class="form-field"><label for="request-brand">Brand or variant (optional)</label><input id="request-brand" name="brand" type="text" maxlength="80" autocomplete="off" aria-describedby="request-brand-error"><p class="form-error" id="request-brand-error" hidden></p></div>
+            <div class="form-field"><label for="request-source">Source or product link (optional)</label><input id="request-source" name="source" type="url" maxlength="240" autocomplete="off" inputmode="url" aria-describedby="request-source-error"><p class="form-error" id="request-source-error" hidden></p></div>
+            <div class="form-field"><label for="request-context">Other food details (optional)</label><input id="request-context" name="context" type="text" maxlength="240" autocomplete="off" placeholder="Recipe, product size or market; no personal details" aria-describedby="request-context-error"><p class="form-error" id="request-context-error" hidden></p></div>
+            <div><label class="food-request__consent" for="request-privacyReviewed"><input id="request-privacyReviewed" name="privacyReviewed" type="checkbox" required aria-describedby="request-privacyReviewed-error"><span>I reviewed these details and included only food information I am comfortable sharing.</span></label><p class="form-error" id="request-privacyReviewed-error" hidden></p></div>
+            <div class="food-request-actions"><button class="button button--primary" type="submit">Prepare request</button><button class="button button--text" id="food-request-cancel" type="button">Cancel request</button></div>
+          </form>
+          <section class="food-request__delivery" id="food-request-delivery" aria-labelledby="food-request-delivery-heading" hidden>
+            <h3 id="food-request-delivery-heading" tabindex="-1">Review and choose how to share</h3>
+            <p class="field-help">Nothing has been sent. Edit any field above and prepare again to update these details. Check <a href="https://github.com/Reniel-Relearn/calorie-calculator/issues" target="_blank" rel="noopener noreferrer">existing requests (new tab)</a> before sending one request per food.</p>
+            <div class="food-request-actions"><a class="button button--primary" id="food-request-email">Open email draft</a><a class="button button--secondary" id="food-request-github" target="_blank" rel="noopener noreferrer">Review on GitHub (new tab)</a></div>
+            <p class="field-help" id="food-request-link-note" hidden>Some details are too long for a draft link. Copy them below and paste into an email or GitHub issue instead.</p>
+            <div class="form-field"><label for="food-request-preview">Request details for copying</label><textarea id="food-request-preview" readonly spellcheck="false"></textarea></div>
+            <button class="button button--secondary" id="food-request-copy" type="button">Copy request details</button>
+            <div class="form-field"><label for="food-request-address">Support email address</label><input id="food-request-address" class="food-request__address" type="text" readonly value="support.caloriecheck@gmail.com"></div>
+            <button class="button button--text" id="food-request-copy-address" type="button">Copy email address</button>
+            <p class="field-help">Please send one request per food. Do not send duplicates, account details or security exploits. <a href="https://github.com/Reniel-Relearn/calorie-calculator/security/advisories/new" target="_blank" rel="noopener noreferrer">Report security vulnerabilities privately (new tab)</a>.</p>
+          </section>
+          <p class="food-request__status" id="food-request-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </section>
       </section>
 
       <section class="app-state state-panel state-panel--centered state-panel--invalid" id="state-invalid" data-state="INVALID" aria-labelledby="invalid-heading" hidden>
