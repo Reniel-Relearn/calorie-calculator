@@ -282,7 +282,8 @@ export function createAuthController({
 
     ui.setVerificationEmail(normalizedEmail);
     ui.showState(AUTH_STATES.VERIFICATION_PENDING, {
-      announcement: "Check your email for an account confirmation link.",
+      announcement:
+        "If this address needs confirmation, check your inbox and spam for a link. If you already have an account, log in or use Forgot password.",
     });
   }
 
@@ -303,7 +304,7 @@ export function createAuthController({
 
     ui.showState(AUTH_STATES.RESET_REQUESTED, {
       announcement:
-        "If an account uses that email, a password reset link is on its way.",
+        "If an account uses that address, check your inbox and spam for a reset link.",
     });
   }
 

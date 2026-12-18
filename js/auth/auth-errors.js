@@ -60,10 +60,11 @@ export function getAuthErrorMessage(error, context = "general") {
     return "Choose a password you have not used for this account.";
   }
 
-  if (
-    code === "over_email_send_rate_limit" ||
-    code === "over_request_rate_limit"
-  ) {
+  if (code === "over_email_send_rate_limit") {
+    return "Email requests are temporarily limited. Wait before requesting another link.";
+  }
+
+  if (code === "over_request_rate_limit") {
     return "Too many requests were made. Wait a few minutes, then try again.";
   }
 

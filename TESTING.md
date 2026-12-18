@@ -658,3 +658,11 @@ The owner reviews the stable staging URL on phone/desktop and checks the request
 ### F7 copy-button revision
 
 The request browser suite additionally checks identical idle/success styles and dimensions (rounded to 0.01 CSS pixel to avoid position-dependent floating-point noise), unchanged height during feedback, per-button Copying…/Copied labels and accessible names, specific renewed live-region messages, duplicate pending-click suppression and retained keyboard focus. Verify that a success restores the original label after two seconds and that another success renews the deadline (at 320 pixels in each engine). Exercise denied clipboard and missing API on the two controls without any false Copied claim. Confirm edit/cancel/initialization restores labels and clears feedback, and a delayed old clipboard promise cannot repopulate state. Automated DOM/live-region checks do not claim verification with physical screen readers or phone clipboards.
+
+
+## Auth email feedback and delivery incident ? 2026-12-18
+
+- New/duplicate signup and registered/unknown recovery success responses must retain indistinguishable, conditional guidance; neither visual text nor live announcements may claim a generic 200 proves sending/delivery. Existing-account login/recovery guidance must remain available.
+- Provider email errors (500) and email quotas (429) must stay on the input form as errors, never verification/reset success. Hourly email-cap feedback must not promise it clears after a few minutes. Preserve CAPTCHA, confirmation enforcement and safe error handling.
+- Run `npm.cmd run check`; regression scenarios are in `tests/auth-foundation.test.js`. Focused local controller/UI tests at 320/390/768/1280 verified the changed screens with synthetic provider responses; no live emails or users are created by those checks.
+- Hosted acceptance is separate: one genuinely unused controlled signup, confirmation, and recovery for an exact confirmed-account address. Check sender/provider events, recipient Inbox/Spam and SPF/DKIM/DMARC results. Redact private data; do not publish full headers/tokens. Respect the existing project cap and per-user interval. Phone/laptop-off and cross-provider results require actual owner tests, not local fixture inference. See [incident evidence and provider gates](AUTH_EMAIL_DELIVERY_INCIDENT.md).

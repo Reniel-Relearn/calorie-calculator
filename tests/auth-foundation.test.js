@@ -240,6 +240,54 @@ test("shows the same verification-pending response for new and existing emails",
 
     assert.equal(ui.record.state, AUTH_STATES.VERIFICATION_PENDING);
     assert.equal(ui.record.verificationEmail, "person@example.com");
+    assert.equal(
+      ui.record.announcement,
+      "If this address needs confirmation, check your inbox and spam for a link. If you already have an account, log in or use Forgot password.",
+    );
+  }
+});
+
+test("a successful recovery response gives conditional guidance without claiming delivery", async () => {
+  // Supabase deliberately uses the same success response for an unknown address.
+  // Neither the view nor announcement may interpret that as a delivered email.
+  const requested = [];
+  const { controller, ui } = createController(createFakeService({
+    requestPasswordReset: async (email) => {
+      requested.push(email);
+      return { ok: true };
+    },
+  }));
+  await controller.initialize({ flow: null, hasProviderError: false });
+  for (const email of ["registered@example.test", "unknown@example.test"]) {
+    await controller.forgotPassword({ email });
+    assert.equal(ui.record.state, AUTH_STATES.RESET_REQUESTED);
+    assert.equal(
+      ui.record.announcement,
+      "If an account uses that address, check your inbox and spam for a reset link.",
+    );
+  }
+  assert.deepEqual(requested, ["registered@example.test", "unknown@example.test"]);
+});
+
+test("provider email failures and hourly limits never become success states", async () => {
+  for (const error of [
+    { code: "unexpected_failure", status: 500, message: "Error sending recovery email" },
+    { code: "over_email_send_rate_limit", status: 429 },
+  ]) {
+    const { controller, ui } = createController(createFakeService({
+      signUp: async () => ({ ok: false, error }),
+      requestPasswordReset: async () => ({ ok: false, error }),
+    }));
+    await controller.initialize({ flow: null, hasProviderError: false });
+    await controller.signUp({ email: "person@example.test", password: "password-123", passwordConfirmation: "password-123" });
+    assert.notEqual(ui.record.state, AUTH_STATES.VERIFICATION_PENDING);
+    assert.equal(ui.record.errors.at(-1).form, "signup");
+    await controller.forgotPassword({ email: "person@example.test" });
+    assert.notEqual(ui.record.state, AUTH_STATES.RESET_REQUESTED);
+    assert.equal(ui.record.errors.at(-1).form, "forgot");
+    if (error.status === 429) {
+      assert.equal(ui.record.errors.at(-1).message, "Email requests are temporarily limited. Wait before requesting another link.");
+    }
   }
 });
 
