@@ -51,6 +51,10 @@ Version 2 planning and operational documents:
 
 Version 2 currently adds email/password signup, required email confirmation, login, logout, session restoration, password reset, a protected application shell, private profile/target/log tables, a pure maintenance energy engine, mobile-first profile onboarding and settings, atomic target history, explicit retry-safe food logging, captured-snapshot log correction and deletion, daily and weekly tracking, and protected hard account deletion.
 
+## Food follow-up staging candidate
+
+Production retains the accepted 76-food catalog. The local 80-food candidate adds plain boiled green mung beans, boiled okra, named boiled suwahe shrimp and a clearly labeled kalabasa reference with unspecified preparation, plus explicit munggo/ingredient choices. Ordinary fried Shanghai and the requested mixed home recipe remain unsupported pending suitable nutrition evidence. No guessed cups/pieces or recipe calories. See [candidate scope, evidence and staging checklist](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md).
+
 ## Food requests and bug reports
 
 CalorieCheck offers **Request this food** after an unmatched Analyze search. Review/edit the food name, preparation and optional product/source details, confirm the privacy check, then choose **Prepare request**. It prepares an email draft for `support.caloriecheck@gmail.com` or a GitHub issue draft; it never sends a message or adds nutrition automatically. Copyable details and the email address remain available if no mail app opens or clipboard access fails. Editing a field invalidates the prepared draft. Drafts remain in the current page only and are cleared on calculator/session reset.

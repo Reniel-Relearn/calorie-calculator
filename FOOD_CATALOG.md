@@ -1,7 +1,7 @@
 # CalorieCheck - Complete Local Food Catalog
 
-**Status:** F3 owner-approved; all 76 food records unchanged during F4 matching/serving verification. Local F4 review pending, not deployed.
-**Dataset:** v2-filipino-demo-2026-12-16.
+**Status:** 80-food local follow-up candidate verified; production remains the accepted 76-food release. Staging publication approved; owner review pending.
+**Dataset:** candidate v2-filipino-demo-2026-12-18; current production v2-filipino-demo-2026-12-16.
 **Authoritative export:** [data/foods.js](data/foods.js). Category records: [data/foods/](data/foods/).
 
 ## How to read this list
@@ -131,3 +131,9 @@ Boiled Squid, Boiled Eggplant, Beef Jerky/Tapa, Pork Tocino and Pork Longganisa 
 ## F4 search clarification
 
 Search remains exact-first for named Bibingka and Lugaw. The existing boiled-white-rice alias now works under its source-specific A020 allowance. New Advanced Input choices are Baked, Steamed, Smoked and Barbecued. Unspecified munggo/bean soup and bare shrimp are not substitutes for R077; name both the munggo/mung bean preparation and shrimp. No source values or servings changed. See [F4 findings](V2_F4_MATCHING_SERVING_VERIFICATION.md).
+
+## Follow-up candidate - four additions, 2026-12-18
+
+The preceding 76 rows are preserved. The local candidate appends Boiled Green Mung Beans (C028), Boiled Okra (D140), Boiled Suwahe Shrimp (G120; fiber/sugar/sodium unverified and unavailable) and Kalabasa Squash (D225; preparation explicitly unspecified). All use sourced 100 g edible-portion references and grams only. See the [new food table, source limits and staging checklist](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md).
+
+Mungo spellings and related ingredient names now open explicit supported choices rather than guessing a dish. This supersedes only the generic-query availability portion of the historical F4 note above. The R077 shrimp-soup identity remains unchanged. Ordinary fried Shanghai and the pumpkin/shrimp/okra munggo recipe remain unsupported; no raw/yacon/other recipe substitution is made. Source-backed household measures remain unchanged.
