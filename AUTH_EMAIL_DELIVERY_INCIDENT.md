@@ -1,8 +1,8 @@
 # Authentication email delivery incident — 2026-12-18
 
-**Status:** FUNCTIONAL EMAIL WORKING BY OWNER REPORT; local feedback fix verified and ready for publication review. On 2026-12-18 the owner reported "it's working" after the account/recovery test instructions, then approved proceeding with closeout preparation. The report did not itemize the laptop-off condition, mailbox folder, other user's account status or each test outcome; none is inferred. Retain free Gmail. Spam placement remains a known delivery limitation, not a fixed Inbox guarantee. No reproducible ongoing delivery failure is currently reported.
+**Status:** FUNCTIONAL EMAIL WORKING BY OWNER REPORT; local feedback fix STAGING OWNER-ACCEPTED; production release OWNER-APPROVED; execution and production verification pending. On 2026-12-18 the owner reported "it's working" after the account/recovery test instructions, then approved proceeding with closeout preparation. The report did not itemize the laptop-off condition, mailbox folder, other user's account status or each test outcome; none is inferred. Retain free Gmail. Spam placement remains a known delivery limitation, not a fixed Inbox guarantee. No reproducible ongoing delivery failure is currently reported.
 
-**Authorization:** The owner requested investigation and remediation, then explicitly approved maintenance branch creation, separate F7 documentation and email-fix commits, and push for staging review only. Branch: maintenance/auth-email-feedback. F7 closeout documentation is committed separately as ad4a7d3. No merge or production deployment is authorized; no SMTP/DNS change or provider purchase was performed. F8 remains NOT STARTED.
+**Authorization:** Owner explicitly approved committing/pushing acceptance docs, marking PR #51 ready, rechecking all exact-head PR/review gates, merging only if all pass, verifying production, synchronizing main and stopping before F8. This supersedes the earlier staging-only restriction. F7 documentation is isolated in ad4a7d3; runtime fix in b91df5c. No SMTP/DNS, credential, schema or food-data change is authorized.
 
 ## Findings and evidence
 
@@ -112,6 +112,19 @@ The owner explicitly approved the maintenance branch, separate phase commits and
 3. Check Forgot password's conditional Inbox/Spam guidance. Do not interpret the generic success screen as recipient delivery evidence.
 4. Confirm existing-account login remains usable. No repeat quota-exhaustion tests or intentionally broken SMTP are required on the shared backend; those states are covered locally with synthetic services.
 5. Report staging passed or the precise visible problem. Production release requires separate checked approval; F8 stays NOT STARTED during this maintenance handoff.
+
+## Staging publication and owner acceptance - 2026-12-18
+
+- F7 documentation commit: ad4a7d3; email-maintenance commit: b91df5cba74054ce047b5dedcbca6156ea00d6ee. Both pushed to maintenance/auth-email-feedback.
+- Draft PR #51: https://github.com/Reniel-Relearn/calorie-calculator/pull/51. All five checks PASS at the accepted head.
+- READY Preview: dpl_C1Uyy8Bjp5oPvUEsFJqfDT572BSc. Stable review URL: https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/.
+- Exact-source staging configuration, updated guidance, unchanged public service values, eight security headers, logo and stable alias verified. The stable HTML comparison excludes only the exact provider-injected toolbar script; application HTML matches. Preview protection, main and both production aliases remained unchanged.
+- Owner explicitly reported "Email maintenance staging passed". This records acceptance of the supplied checklist without inventing further browser/device/email results.
+- Acceptance documentation remains local until a separately authorized commit/push. Next gate: explicit production-release approval, fresh exact-head checks/review gates, normal merge, production verification and main synchronization. Stop before F8. No SMTP or provider change is needed.
+
+## Production release authorization - 2026-12-18
+
+Owner approved acceptance-document publication, readying PR #51, fresh exact-head checks/review gates, merge only on success, production verification, main synchronization and stop before F8. The staged runtime accepted at b91df5c is unchanged by this documentation update. Execution and final production verification remain pending here; no SMTP/DNS change or new email tests are authorized or required by this release.
 
 ## Sources checked 2026-12-18
 
