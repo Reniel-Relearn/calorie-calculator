@@ -59,6 +59,8 @@ GitHub reports are public and require a GitHub account. Check existing issues an
 
 The owner accepted the revised staging candidate on 2026-12-17. F7 is released through PR #50 at 624a60c; technical production checks passed and the owner reported "F7 production checks passed" on 2026-12-17. Preview uses normal prefilled GitHub drafts; production selects the published native food/bug form files. The final public/native-form checklist is owner-accepted; signed-in rendering/prefill results are human-reported. Requested foods still require source, permission, identity, serving and maintainer review. See [F7 scope, evidence and owner checklist](V2_F7_REQUEST_INTAKE_REVIEW.md). No public testing/penetration campaign is authorized by this feature.
 
+For account email, use the exact address registered with CalorieCheck and check Inbox and Spam/Junk. Creating an account again with an already registered address does not create a second account or guarantee another confirmation email. A successful request response does not certify delivery. Current investigation and review gates: [Auth email delivery incident](AUTH_EMAIL_DELIVERY_INCIDENT.md).
+
 ## Measurement Model
 
 - Solid foods use grams.
