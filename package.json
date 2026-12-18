@@ -30,7 +30,7 @@
     "test:p11:local": "node tests/integration/p11-browser-local.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "2.117.2"
+    "@supabase/supabase-js": "2.120.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
