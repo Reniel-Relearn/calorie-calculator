@@ -46,14 +46,14 @@ export const followupFoods = freezeCatalog([
     preparation: "boiled",
     nutritionPerReference: {
       caloriesKcal: 84, proteinG: 18.2, carbohydratesG: 1.9, fatG: 0.4,
-      fiberG: null, sugarG: null, sodiumMg: null,
+      fiberG: 0, sugarG: 0, sodiumMg: 94,
     },
     sourceFoodId: "G120",
     sourceDescription: "Shrimp, greasy back, boiled",
     sourceUrl: "https://i.fnri.dost.gov.ph/fct/library/report/4100",
     limitations: [
       "Metapenaeus ensis (suwahe), boiled; not every shrimp species or cooking method. Weigh edible flesh, not whole shell-on shrimp.",
-      "Fiber, sugar and sodium were not verified in the accessible source extract and remain unavailable, not zero.",
+      "The reconciled source explicitly reports fiber 0 g, total sugars 0 g and sodium 94 mg per 100 g edible flesh. Earlier saved snapshots are not revised.",
     ],
   }),
   philfctRecord({

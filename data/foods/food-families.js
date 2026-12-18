@@ -16,16 +16,16 @@ export const foodFamilies = freezeCatalog([
     parentQueries: ["mungo", "munggo", "monggo", "mongo", "mung bean", "mung beans"],
     requireParentChoice: true,
     groups: [{
-      queries: ["ginisang mungo", "ginisang munggo", "ginisang monggo", "ginisang mongo", "mung bean soup", "mungo soup", "munggo soup", "monggo soup", "mongo soup", "mungo bean soup", "munggo bean soup", "mongo bean soup", "monggo bean soup"],
+      queries: ["ginisang mungo", "ginisang munggo", "ginisang monggo", "ginisang mongo", "mung bean soup", "mungo soup", "munggo soup", "monggo soup", "mongo soup", "mungo bean soup", "munggo bean soup", "mongo bean soup", "monggo bean soup",
+        "ginisang mungo with shrimp", "ginisang munggo with shrimp", "ginisang monggo with shrimp", "ginisang mongo with shrimp",
+        "ginisang munggo sa hipon", "ginisang mungo sa hipon", "ginisang monggo sa hipon", "ginisang mongo sa hipon"],
       foodIds: ["mung-bean-soup-with-shrimp"],
     }],
     members: [
       { foodId: "boiled-green-mung-beans", variety: "Plain green beans; no sautéed ingredients", queries: ["boiled mungo", "boiled munggo", "boiled monggo", "boiled mongo", "boiled mung beans"] },
-      { foodId: "mung-bean-soup-with-shrimp", variety: "Shrimp-containing soup; source recipe", queries: [
+      { foodId: "mung-bean-soup-with-shrimp", variety: "Cooked shrimp soup; sautéing, kalabasa and okra not verified", queries: [
         "mungo with shrimp", "munggo with shrimp", "monggo with shrimp", "mongo with shrimp",
-        "ginisang mungo with shrimp", "ginisang munggo with shrimp", "ginisang monggo with shrimp", "ginisang mongo with shrimp",
         "munggo sa hipon", "mungo sa hipon", "monggo sa hipon", "mongo sa hipon",
-        "ginisang munggo sa hipon", "ginisang mungo sa hipon", "ginisang monggo sa hipon", "ginisang mongo sa hipon",
         "mungo bean soup with shrimp", "munggo bean soup with shrimp", "monggo bean soup with shrimp", "mongo bean soup with shrimp", "mung bean soup with hipon",
       ] },
     ],
@@ -47,7 +47,11 @@ export const foodFamilies = freezeCatalog([
     id: "kalabasa",
     parentQueries: ["kalabasa", "kalabasa bunga", "pumpkin", "squash"],
     requireParentChoice: true,
-    members: [{ foodId: "kalabasa-squash-unspecified", variety: "Cucurbita maxima; preparation not specified by source", queries: [] }],
+    requireIdentityChoice: true,
+    members: [
+      { foodId: "kalabasa-squash-unspecified", variety: "Cucurbita maxima; preparation not specified by source", queries: [] },
+      { foodId: "boiled-winter-squash-mext-06049", variety: "Boiled winter squash; Japanese reference, not every kalabasa variety", queries: [] },
+    ],
   },
 ]);
 

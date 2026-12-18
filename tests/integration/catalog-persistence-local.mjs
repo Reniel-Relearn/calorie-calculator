@@ -78,7 +78,7 @@ try {
   assert.equal(persisted.data.length, foods.length);
   assert.equal(persisted.data.filter((row) => row.nutrition_dataset_version === LEGACY_DATASET_VERSION).length, 11);
   assert.equal(persisted.data.filter((row) => row.nutrition_dataset_version === "v2-filipino-demo-2026-12-16").length, 65);
-  assert.equal(persisted.data.filter((row) => row.nutrition_dataset_version === NUTRITION_DATASET_VERSION).length, 4);
+  assert.equal(persisted.data.filter((row) => row.nutrition_dataset_version === NUTRITION_DATASET_VERSION).length, foods.length - 76);
   const targetsAfter = await owner.from("calorie_targets").select("*").order("effective_from");
   assert.deepEqual(targetsAfter, targetsBefore, "Catalog logs do not mutate target history");
   assert.equal(JSON.stringify(foods), snapshotBefore);

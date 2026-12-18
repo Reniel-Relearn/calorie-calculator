@@ -30,7 +30,7 @@ test("generic munggo requires a choice and never silently substitutes the shrimp
     assert.equal(result.applicationState, "NOT_FOUND", query);
     assert.equal(result.nutritionCalculation, null);
   }
-  for (const query of ["munggo with shrimp", "ginisang munggo with shrimp", "mung bean soup with shrimp"]) {
+  for (const query of ["munggo with shrimp", "mung bean soup with shrimp"]) {
     const result = calculateFoodInput(`100g ${query}`);
     assert.equal(result.eligibleForSuccess, true, query);
     assert.deepEqual(result.matches.map(({ id }) => id), ["mung-bean-soup-with-shrimp"]);
@@ -151,7 +151,7 @@ test("household weights remain food-specific; none leak into new foods", () => {
 
 test("partial source fields remain unavailable/partial through calculation, correction and summaries", () => {
   const partials = foods.filter((food) => food.catalogProvenance && NUTRIENT_FIELDS.some((key) => food.nutritionPerReference[key] === null));
-  assert.deepEqual(partials.map(food => food.sourceFoodId).sort(), ["R004", "R005", "F267", "G163", "R019", "G120"].sort());
+  assert.deepEqual(partials.map(food => food.sourceFoodId).sort(), ["R004", "R005", "F267", "G163", "R019", "06049"].sort());
   for (const food of partials) {
     const log = mapFood(food);
     const summary = aggregateDailyLogs([log]);

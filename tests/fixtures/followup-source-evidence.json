@@ -47,16 +47,11 @@
         "protein": 18.2,
         "carbs": 1.9,
         "fat": 0.4,
-        "fiber": null,
-        "sugar": null,
-        "sodium": null
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 94
       },
-      "unverifiedFields": [
-        "fiber",
-        "sugar",
-        "sodium"
-      ],
-      "note": "Accessible official extract did not establish these fields; null does not claim the source itself lacks them."
+      "note": "Reconciled audit verified explicit source zeros for fiber and total sugars, and 94 mg sodium. Earlier candidate snapshots remain unchanged; input is edible boiled flesh, not shell-on weight."
     },
     {
       "id": "D225",
@@ -74,6 +69,29 @@
         "sodium": 8
       },
       "note": "Unqualified source description; do not assert raw or cooked preparation."
+    },
+    {
+      "id": "06049",
+      "foodId": "boiled-winter-squash-mext-06049",
+      "url": "https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06049_7",
+      "description": "Winter squash, fruit, boiled (Cucurbita maxima); Japan reference",
+      "basis100g": true,
+      "accessMethod": "direct-source",
+      "sourceVersion": "MEXT Standard Tables of Food Composition in Japan, 8th edition, Supplement 2023",
+      "fields": {
+        "energy": 80,
+        "protein": 1.6,
+        "carbs": 21.3,
+        "fat": 0.3,
+        "fiber": 4.1,
+        "sugar": null,
+        "sodium": 1
+      },
+      "note": "Independent Japanese boiled/drained edible reference; not a D225 preparation correction. Total carbohydrate differs from available carbohydrate. No verified total sugars or household conversion.",
+      "notesUrl": "https://fooddb.mext.go.jp/details/foodInfo.pl?ITEM_NO=6_06049_7",
+      "carbohydrateUrl": "https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06049_7&MODE=7",
+      "reuseUrl": "https://www.mext.go.jp/a_menu/syokuhinseibun/",
+      "acknowledgement": "出典：日本食品標準成分表（八訂）増補2023年"
     }
   ]
 }
