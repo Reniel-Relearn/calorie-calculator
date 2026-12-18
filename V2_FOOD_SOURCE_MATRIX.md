@@ -1,5 +1,7 @@
 # CalorieCheck V2 Filipino-First Candidate and Source Matrix
 
+**Current controlling amendment:** The owner approved the 81-food data-only reconciliation and separate MEXT addition for staging only. The later reconciliation section below supersedes historical recipe-input holds; Shanghai contracts/estimates remain separate next reviews.
+
 **Phase:** V2-F1 — Candidate Inventory and Source Verification
 
 **Status:** F1-F5 DONE / OWNER-APPROVED; F5 STAGING ACCEPTED 2026-12-17; 76 PRODUCTION RECORDS; PR #12 RELEASE VERIFIED 2026-12-17
@@ -358,3 +360,19 @@ These are representative researched variants and all newly requested food catego
 ### 12.4 Local source-backed checkpoint - 2026-12-18
 
 After owner approval to proceed through staging review, four reference records are implemented locally: C028, D140, G120 (verified energy/protein/carbohydrate/fat only; other app fields null) and D225 (source cooking method unspecified, preserved explicitly). No raw/cooked inference is added for D225. Full table and independent transcription checks are in [follow-up review](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md) and [source fixture](tests/fixtures/followup-source-evidence.json). Earlier candidate rows and blocked recipes remain preserved. Raw okra, ordinary fried Shanghai and undocumented munggo variants are not added. The owner approved proceeding through staging review under the source-backed plan; production stays at 76.
+
+### Historical recipe-estimate hold - superseded by the approved reconciliation below
+
+The owner now requests all foods in staging with estimates based on internet data. This supersedes the earlier subset-only handoff, while preserving the source facts and all historical requests. The four-record/80-total candidate is already committed and pushed (cf58bd0, b8dea71); final staging handoff is held. BLOCKED - USER ACTION REQUIRED: the exact mixed munggo recipe and ordinary fried Shanghai lack a verified cooked serving/yield denominator and quantified recipe/oil basis. Estimates are authorized, but those inputs are still needed to calculate them. See [source audit and exact inputs](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md#latest-authority-and-recipe-estimate-evidence-audit). No new estimate records, arbitrary gram conversions or production change are claimed.
+
+## Approved evidence reconciliation - 2026-12-18
+
+The owner approved immediate data-only reconciliation and a separate MEXT 06049 addition, with commit/push for staging review only. This supersedes the earlier all-recipes hold; it does not claim all requested dishes are implemented. The 81-food candidate uses dataset v2-filipino-demo-2026-12-18-r2: G120 fiber 0 g, total sugars 0 g and sodium 94 mg are explicit source values; D225 remains preparation unspecified; R077 remains the single unchanged cooked shrimp-soup record. MEXT boiled winter squash is a separate Japanese reference with total sugars unavailable and no household conversion. All 76 original records retain their fingerprint except the active dataset-version tag.
+
+Munggo spellings offer explicit supported choices. Ginisang-with-shrimp/hipon queries now require related-soup selection and explain that sauteing, kalabasa and okra are unverified. Pumpkin/kalabasa choices distinguish D225 from MEXT; boiled requests require explicit selection of the Japanese reference. Extra recipe ingredients/exclusions cannot be discarded to force a match. Shanghai remains requestable without guessed calories.
+
+Local verification: 543 tests passed, zero failures/skips; 81-food validation, 131-module build, zero dependency vulnerabilities and credential-pattern scan passed. Chrome 159 at 320/390/768/1280 passed controller/keyboard/quantity/source/matching checks, two result-state axe scans per width, no overflow/page errors/external requests. No Supabase command or mutation ran; the earlier 80-food localhost persistence run is historical, not an 81-food database result. Pure log/snapshot/edit/daily/weekly tests cover current compatibility and preservation of older G120 nulls. Owner staging acceptance is PENDING.
+
+Publication gate: commit the reconciliation and applicable documentation on feature/food-followup-munggo, push only that branch, retain a draft PR, verify exact-head CI/CodeQL/Preview and only retarget the established protected stable Preview. Preserve main 945cbdc, both production aliases and all provider settings. Do not merge or deploy production. Review evidence and the exact user checklist are in [V2_FOOD_FOLLOWUP_STAGING_REVIEW.md](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md).
+
+Next separate reviews: (1) native serving/piece and estimate-provenance/snapshot/database contracts, (2) identified published pork/chicken Shanghai estimates and filling-specific family choices, potentially 83 foods only after approval, (3) complete energy inputs for the exact mixed munggo. The owner explicitly confirmed Shanghai contract/estimates as the next review after this candidate. Neither generic oil-absorption/yield factors nor incomplete ingredient subtotals are approved nutrition. F8/community and unrelated product features remain NOT STARTED.

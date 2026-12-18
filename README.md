@@ -53,7 +53,7 @@ Version 2 currently adds email/password signup, required email confirmation, log
 
 ## Food follow-up staging candidate
 
-Production retains the accepted 76-food catalog. The local 80-food candidate adds plain boiled green mung beans, boiled okra, named boiled suwahe shrimp and a clearly labeled kalabasa reference with unspecified preparation, plus explicit munggo/ingredient choices. Ordinary fried Shanghai and the requested mixed home recipe remain unsupported pending suitable nutrition evidence. No guessed cups/pieces or recipe calories. See [candidate scope, evidence and staging checklist](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md).
+Production retains the accepted 76-food catalog. The 81-food staging candidate adds plain boiled green mung beans, boiled okra, named boiled suwahe shrimp, kalabasa with unspecified preparation, and a separate MEXT boiled winter squash (Japan Reference), plus explicit munggo/ingredient choices. G120 includes explicit source fiber/sugar zeros and sodium 94 mg. D225 remains preparation unspecified. Ordinary fried Shanghai and the requested mixed home recipe remain unsupported; serving/piece contracts and published Shanghai estimates are separate next reviews. No guessed cups/pieces or recipe calories. See [candidate scope, evidence and staging checklist](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md).
 
 ## Food requests and bug reports
 

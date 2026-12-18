@@ -1,11 +1,66 @@
 # Food follow-up - implementation and staging review
 
 **Date:** 2026-12-18 (Asia/Manila).
-**Status:** LOCAL CANDIDATE VERIFIED; staging publication is approved for source-backed records; unsourced recipes remain deferred. No production approval.
+**Status:** 81-FOOD RECONCILIATION: local verification passed; staging publication authorized; owner staging review PENDING. No production approval.
 **Branch:** feature/food-followup-munggo.
 **Authority:** Owner approved the bounded food/source/matching follow-up through staging review. Confirmation UX, dark mode, meal categories and direct past-date logging remain separate; F8 is NOT STARTED.
 
-## Candidate scope
+## Current approved reconciliation - supersedes the 80-food hold below
+
+Owner approved the immediate data-only audit findings and separate MEXT 06049 addition on 2026-12-18. This unblocks the bounded 81-food staging candidate; the former all-recipes hold is historical. Production remains 76 foods at main 945cbdc. Dataset: `v2-filipino-demo-2026-12-18-r2`. No Supabase, migration, SMTP, routing or production changes are included.
+
+### Reconciled source facts (per 100 g edible portion, grams only)
+
+| Record | kcal | Protein g | Carbs g | Fat g | Fiber g | Sugar g | Sodium mg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C028 boiled green mung beans | 155 | 11 | 27.1 | 0.3 | 11.1 | 2.9 | 3 |
+| D140 boiled okra | 30 | 1 | 6.1 | 0.2 | 2.6 | 2.5 | 6 |
+| G120 boiled suwahe flesh (corrected) | 84 | 18.2 | 1.9 | 0.4 | **0** | **0** | **94** |
+| D225 kalabasa fruit, preparation unspecified | 68 | 1.2 | 15.3 | 0.2 | 1.6 | 5.1 | 8 |
+| MEXT 06049 boiled winter squash, Japan reference | 80 | 1.6 | 21.3 | 0.3 | 4.1 | **null** | 1 |
+
+The G120 audit establishes explicit source zeros, not inferred replacements for missing values. Earlier G120 log snapshots retain their original nulls even on quantity edits. D225 is unchanged and never called raw or boiled. MEXT is an additional, clearly labeled Japanese Cucurbita maxima reference, not a preparation correction or universal local squash estimate. Its total carbohydrate is 21.3 g; total sugars are not established by the individual estimated sugar values. Seed cavity, seeds and ends are excluded; do not infer peeled-only food or apply edible-portion percentages twice.
+
+MEXT's [general table](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06049_7), [carbohydrate table](https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06049_7&MODE=7), [preparation/estimate notes](https://fooddb.mext.go.jp/details/foodInfo.pl?ITEM_NO=6_06049_7) and [reuse acknowledgement](https://www.mext.go.jp/a_menu/syokuhinseibun/) were independently checked. Attribution is retained in the record: MEXT Japan, 8th edition, Supplement 2023; 出典：日本食品標準成分表（八訂）増補2023年. PhilFCT values use the preceding independent audit's indexed official evidence and existing FNRI non-commercial attribution permission; fresh live-origin access to G120/R077 failed in this execution and is not claimed.
+
+### Narrow matching safeguards
+
+- R077 remains exactly one original `mung-bean-soup-with-shrimp` record: cooked, 50 kcal/100 g. No duplicate, new sauteed identity or pumpkin/okra claim.
+- Mungo/munggo/monggo/mongo offer the existing shrimp soup and plain boiled beans. Ginisang queries, including qualified shrimp/hipon spellings, require explicit choice of the related cooked soup; the choice explains that sauteing, kalabasa and okra are not verified. Plain exact soup queries retain their specific match.
+- Kalabasa/pumpkin offers D225 and MEXT as distinct references. Boiled kalabasa/pumpkin shows only the labeled Japanese reference and still requires selection. Unsupported fried/raw squash and extra ingredient/exclusion qualifiers do not lose those qualifiers to force a match.
+- Shanghai remains unavailable with the existing Request this food action. The owner explicitly confirmed that the serving/piece contract and published pork/chicken Shanghai estimates are the **next review**, not this candidate's implementation. A family name alone cannot supply invented calories.
+
+### Local verification and limits
+
+Implementation commit: `22bfa0a` (`Reconcile food evidence and add separate MEXT squash reference`). The applicable planning/verification documentation is committed separately. Exact final-head publication evidence belongs in the draft PR and ignored publication report; owner staging acceptance remains pending.
+
+Full `npm.cmd run check` passed: 543 tests, zero failed/skipped; 81-food validation, 131-module build, zero dependency vulnerabilities and credential-pattern scan. Chrome 159 at 320/390/768/1280 passed the real calculator/controller checks, explicit related-reference choices, source display, quantity retention, unknown sugar and unsupported queries. Two result-state axe scans per width found zero violations; no page overflow, page errors or external requests. These are local synthetic-visibility checks, not physical-device or hosted Auth results. Regression coverage protects all 76 earlier record fingerprints, all seven new-record source fields, quantity scaling, explicit source zeros, null handling in daily/weekly summaries, source distinction, exactly one R077 and immutable pre-correction G120 snapshots.
+
+No database suite is run in this reconciliation: the owner explicitly prohibited modifying Supabase. The historical 80-food localhost persistence result below is not relabeled as an 81-food database test. Pure log-command/snapshot/edit/summary tests validate current contract compatibility without remote or local database writes. Physical-device, hosted Auth and signed-in log acceptance belong to the owner checklist.
+
+### Current staging checklist
+
+Use the established stable Preview (protection retained):
+
+https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
+
+1. Analyze `150g munggo` (also mongo/monggo/mungo). Choose plain boiled beans; confirm 150 g and about 233 kcal.
+2. Analyze `100g ginisang munggo with shrimp`. Confirm an explicit related-soup choice and the unverified-sauteing/kalabasa/okra wording before selection; selected R077 is 50 kcal.
+3. Analyze `100g shrimp`; select Boiled Suwahe Shrimp. Confirm 84 kcal, fiber 0 g, sugar 0 g and sodium 94 mg. Use edible flesh weight.
+4. Analyze `100g pumpkin` or `100g kalabasa`. Confirm two distinct choices. D225 must remain Preparation Unspecified (68 kcal).
+5. Analyze `100g boiled kalabasa`. Choose the Japan Reference explicitly; confirm 80 kcal, MEXT source and unavailable sugar. Cups/pieces must not receive invented conversions.
+6. Try `100g munggo with kalabasa hipon and okra`, `100g munggo without shrimp`, `100g fried kalabasa` and `100g shanghai`. No unrelated calculated match; the request action remains available. Shanghai estimates are next for separate review.
+7. With your own account, optionally save/edit/remove a controlled supported entry and check Today/Week and earlier history. Preview shares the live backend; agent verification has not written to it.
+8. Review on phone and desktop; report issues or **81-food reconciliation staging passed**. Do not infer production release approval from staging acceptance.
+
+### Separately reviewed next phases
+
+1. Review the smallest count-based nutrition/provenance/snapshot contract: native serving/piece bases, supported units, input/controls, partial nutrient totals, captured history and database/RPC validation. No universal gram conversion.
+2. Review identified published pork and chicken Shanghai estimates separately, including exact serving/piece denominators, oil/recipe limitations and source/reuse basis. Proposed total would be 83 only if both pass approval. Implement no Shanghai record before this gate.
+3. The exact pumpkin/shrimp/okra munggo remains blocked by incomplete recipe-energy inputs (including oil and other ingredients). A complete serving-energy basis can suffice without cooked grams; the owner need not provide laboratory analysis. R077 is already usable only as its own soup.
+4. Review staged work; production release requires separate explicit authorization and fresh PR/deployment gates. F8/community and all unrelated UX remain NOT STARTED.
+
+## Historical 80-food checkpoint (superseded where corrected above)
 
 80 records = all previous 76, plus four source-backed reference records. Dataset v2-filipino-demo-2026-12-18. The earlier 76-food facts, aliases, serving metadata and provenance are fingerprint-protected, excluding only the active catalog datasetVersion tag. Existing saved snapshots are never rewritten.
 
@@ -54,3 +109,23 @@ Under that staging approval: commit the planning/release-acceptance notes separa
 6. Shanghai, boiled kalabasa and the exact pumpkin/shrimp/okra munggo request must remain unavailable/requestable. Confirm there is no guessed recipe or cooking substitution.
 7. Save a controlled supported entry, verify Today/Week and Edit, then remove only that test entry. Confirm earlier history remains readable. Preview shares the existing hosted backend; use your own account and avoid destructive or load tests.
 8. Check the phone layout and ordinary login. Report acceptance or specific issues. Production merge/release needs separate approval.
+
+## Latest authority and recipe-estimate evidence audit
+
+The owner's subsequent answer explicitly requests staging all foods with assumptions based on internet data. Documented estimates are now an authorized direction for investigation; the earlier subset-only handoff above is superseded. Planning cf58bd0 and implementation b8dea71 are pushed, but no draft food PR, stable-alias update or completed staging handoff is claimed. The earlier checklist is a historical subset checklist, not the final all-food acceptance gate.
+
+### Sources checked for the remaining dishes
+
+- [PhilFCT R064](https://i.fnri.dost.gov.ph/fct/library/report/4484) explicitly describes uncooked Shanghai. Its per-100-g values cannot be copied into a fried record.
+- [PhilFCT R103](https://i.fnri.dost.gov.ph/fct/library/report/4523) names a yacon-containing pork roll. It does not establish ordinary fried Shanghai or an interchangeable filling.
+- [Mama Sita's own Shanghai recipe](https://mamasitas.com/recipes/lumpiang-shanghai) gives ingredient quantities, deep-frying and a yield count, but no finished cooked batch/portion mass or retained oil weight. Frying-medium volume is not consumed oil.
+- [Foxy Folksy's own recipe](https://www.foxyfolksy.com/lumpiang-shanghai-filipino-spring-rolls/) supplies a piece count and nutrition widget but not a cooked gram weight. Piece-based figures cannot be silently normalized to grams.
+- [Author's squash munggo recipe](https://panlasangpinoy.com/ginisang-monggo-with-kalabasa/) and [vegetable munggo recipe](https://panlasangpinoy.com/monggo-pinakbet/) describe related ingredient combinations; neither establishes the client's exact pumpkin/fresh-shrimp/okra recipe and cooked portion basis. Existing R077 remains its specific shrimp soup.
+
+These sources establish recipe identity or limitations; they do not verify a new grams-based estimate. No nutrition widget, arbitrary finished yield, assumed frying retention, generic egg-roll substitution or third-party calorie-site number was inserted. No claim is made that a suitable source cannot exist.
+
+### Exact input needed to finish
+
+For each remaining recipe, provide a reproducible ingredient list with quantities and the finished edible cooked batch weight in grams, or a matching nutrition label/report giving the cooked reference weight. Include Shanghai filling and an explicit added/retained-oil basis. For munggo include water/broth, oil and seasonings as well as beans, squash, edible shrimp and okra. Household quantities may be used only when their food-specific mass is supported; do not guess weights.
+
+Then map ingredients to identified source entries, calculate a documented reference estimate, retain unknown nutrients as unknown, label the recipe and assumptions visibly, test serving scaling/snapshots/matching, and complete the already-authorized staging publication. Estimated nutrition is not a measured universal profile or clinical guarantee. The current 80-food tests remain valid for that candidate only and must not be represented as evidence for unimplemented recipes.
