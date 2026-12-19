@@ -1,6 +1,6 @@
 # CalorieCheck - Complete Local Food Catalog
 
-**Status:** 81-food local reconciliation candidate verified; production remains the accepted 76-food release. Staging publication approved; owner review pending.
+**Status:** 81-food reconciliation staging OWNER-ACCEPTED 2026-12-19; production remains the accepted 76-food release pending separate release approval.
 **Dataset:** candidate v2-filipino-demo-2026-12-18-r2; current production v2-filipino-demo-2026-12-16.
 **Authoritative export:** [data/foods.js](data/foods.js). Category records: [data/foods/](data/foods/).
 

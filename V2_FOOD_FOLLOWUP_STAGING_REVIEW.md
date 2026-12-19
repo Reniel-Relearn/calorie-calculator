@@ -1,9 +1,21 @@
 # Food follow-up - implementation and staging review
 
 **Date:** 2026-12-18 (Asia/Manila).
-**Status:** 81-FOOD RECONCILIATION: local verification passed; staging publication authorized; owner staging review PENDING. No production approval.
+**Status:** STAGING OWNER-ACCEPTED; 81-food production release APPROVED / EXECUTION PENDING 2026-12-19.
 **Branch:** feature/food-followup-munggo.
 **Authority:** Owner approved the bounded food/source/matching follow-up through staging review. Confirmation UX, dark mode, meal categories and direct past-date logging remain separate; F8 is NOT STARTED.
+
+## 81-food reconciliation owner staging acceptance - 2026-12-19
+
+The owner reported "81-food reconciliation staging passed" for the supplied review handoff: branch feature/food-followup-munggo, PR #52, head 25e9773bb796db949eb4f3b124b124af1f0e355d and READY Preview dpl_HwjmGD6bwDNB7MYc2AfsKBCXDdzV at the established stable alias. The preceding technical verification recorded all five PR checks passing, 81 compiled food records, corrected G120, separate MEXT reference, unique R077, eight security headers, retained Preview protection and unchanged production/main. This is owner-reported staging acceptance; no additional device/browser, individual test result or new agent-run hosted test is inferred.
+
+The bounded 81-food reconciliation is STAGING OWNER-ACCEPTED. Acceptance documentation is local and uncommitted. Production release remains NOT AUTHORIZED; main/production retain the recorded 76-food baseline until a separately approved release passes fresh gates. Do not merge PR #52, modify Supabase or start Shanghai implementation on this acceptance alone.
+
+Recommended next action: separately approve the 81-food production release (acceptance-document commit/push, mark PR #52 ready, recheck exact-head gates, merge only if they pass, verify production and synchronize main). Then review the serving/piece and published pork/chicken Shanghai estimate contracts as already prioritized; implementation/migrations require their own approval. F8 remains NOT STARTED.
+
+## 81-food production release authorization - 2026-12-19
+
+The owner explicitly approved the 81-food production release: commit/push acceptance documentation, mark PR #52 ready, recheck all exact-head checks, review/branch rules and the accepted runtime, merge only if every gate passes, verify the actual production artifact and synchronize main. This supersedes staging-only limits for this bounded release. Execution is pending at this entry; no successful merge or production acceptance is inferred. No Supabase modification, Shanghai implementation or F8 work is authorized. Keep reference uploads excluded and existing history/provider settings intact.
 
 ## Current approved reconciliation - supersedes the 80-food hold below
 

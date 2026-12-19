@@ -1,6 +1,6 @@
 # CalorieCheck V2 Filipino-First Food Catalog Expansion Plan
 
-**Current controlling amendment:** The owner approved the 81-food data-only reconciliation and separate MEXT addition for staging only. The later reconciliation section below supersedes historical recipe-input holds; Shanghai contracts/estimates remain separate next reviews.
+**Current controlling amendment:** Owner accepted the 81-food staging candidate and approved bounded PR #52 production release on 2026-12-19 through fresh checks. Execution pending; no Supabase or Shanghai implementation.
 
 **Status:** F1-F7 DONE / OWNER-ACCEPTED 2026-12-17; F7 documentation closeout published through PR #51; F8 NOT STARTED
 
@@ -410,3 +410,15 @@ Next separate reviews: (1) native serving/piece and estimate-provenance/snapshot
 | D: separate Shanghai estimate review | Identify pork/chicken independently; inspect published denominators, nutrient availability, recipe/oil assumptions and reuse. Candidate sources: [Ajinomoto pork Shanghai](https://www.cookmunitybyajinomoto.com/recipes/lumpiang-shanghai/) and [Panlasang Pinoy chicken lumpia](https://panlasangpinoy.com/chicken-lumpia/). Use explicit estimate labels and filling-specific choices, not raw/yacon substitution. | Potential 83 after evidence and contract approval; no Shanghai record implemented in A-B. |
 | E: staged integration/release | Verify source-specific scaling, unknown nutrients, count controls, immutable earlier snapshots, log contracts and owner phone/desktop acceptance. Recheck exact-head PR/Preview gates. | Staging acceptance and production release are separate approvals. No automatic merge. |
 | Later mixed munggo | Complete all ingredient-energy inputs for the identified pumpkin/shrimp/okra recipe, including additional pork/vegetables, oil, paste and stock if present. A complete batch energy and equal-serving count can suffice; cooked grams are required only for a gram-based reference. | No count promised until evidence/recipe scope passes review. R077 remains its own existing soup. |
+
+## 81-food reconciliation owner staging acceptance - 2026-12-19
+
+The owner reported "81-food reconciliation staging passed" for the supplied review handoff: branch feature/food-followup-munggo, PR #52, head 25e9773bb796db949eb4f3b124b124af1f0e355d and READY Preview dpl_HwjmGD6bwDNB7MYc2AfsKBCXDdzV at the established stable alias. The preceding technical verification recorded all five PR checks passing, 81 compiled food records, corrected G120, separate MEXT reference, unique R077, eight security headers, retained Preview protection and unchanged production/main. This is owner-reported staging acceptance; no additional device/browser, individual test result or new agent-run hosted test is inferred.
+
+The bounded 81-food reconciliation is STAGING OWNER-ACCEPTED. Acceptance documentation is local and uncommitted. Production release remains NOT AUTHORIZED; main/production retain the recorded 76-food baseline until a separately approved release passes fresh gates. Do not merge PR #52, modify Supabase or start Shanghai implementation on this acceptance alone.
+
+Recommended next action: separately approve the 81-food production release (acceptance-document commit/push, mark PR #52 ready, recheck exact-head gates, merge only if they pass, verify production and synchronize main). Then review the serving/piece and published pork/chicken Shanghai estimate contracts as already prioritized; implementation/migrations require their own approval. F8 remains NOT STARTED.
+
+## 81-food production release authorization - 2026-12-19
+
+The owner explicitly approved the 81-food production release: commit/push acceptance documentation, mark PR #52 ready, recheck all exact-head checks, review/branch rules and the accepted runtime, merge only if every gate passes, verify the actual production artifact and synchronize main. This supersedes staging-only limits for this bounded release. Execution is pending at this entry; no successful merge or production acceptance is inferred. No Supabase modification, Shanghai implementation or F8 work is authorized. Keep reference uploads excluded and existing history/provider settings intact.
