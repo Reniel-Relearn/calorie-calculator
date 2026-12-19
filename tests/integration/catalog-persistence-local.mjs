@@ -38,7 +38,7 @@ try {
   const snapshotBefore = JSON.stringify(foods);
   let legacyRows = 0, priorCatalogRows = 0, currentRows = 0, partialRows = 0;
   for (const [index, food] of foods.entries()) {
-    const servingInput = { quantity: 100, unit: food.measurementBasis === "volume" ? "milliliters" : "grams", servingDescriptor: null };
+    const servingInput = { quantity: food.referenceAmount, unit: food.measurementBasis === "count" ? (food.referenceUnit === "piece" ? "pieces" : "servings") : food.measurementBasis === "volume" ? "milliliters" : "grams", servingDescriptor: null };
     const conversion = convertServing(food, servingInput);
     const nutritionCalculation = calculateNutrition(food, conversion);
     const mapped = createFoodLogCommand({ requestId: randomUUID(), profile,
@@ -58,11 +58,11 @@ try {
     assert.equal(replay.ok, true);
     assert.equal(replay.idempotent, true);
     assert.equal(replay.log.id, saved.log.id);
-    const edited = createFoodLogEditCommand(saved.log, { quantity: "150", localDate: saved.log.localDate, localTime: "12:00" });
+    const edited = createFoodLogEditCommand(saved.log, { quantity: String(food.referenceAmount * 1.5), localDate: saved.log.localDate, localTime: "12:00" });
     assert.equal(edited.ok, true, food.id);
     const updated = await service.update(edited.command);
     assert.equal(updated.ok, true, `${food.id}: ${updated.error?.code ?? updated.code}`);
-    assert.equal(updated.log.normalizedAmount, 150);
+    assert.equal(updated.log.normalizedAmount, food.referenceAmount * 1.5);
     assert.equal(updated.log.nutritionDatasetVersion, expectedVersion);
     assert.equal(updated.log.calculationSnapshot.dataset.version, expectedVersion);
     assert.deepEqual(updated.log.calculationSnapshot.food.source, saved.log.calculationSnapshot.food.source);

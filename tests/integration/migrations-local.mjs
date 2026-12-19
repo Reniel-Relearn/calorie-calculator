@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFile, readdir } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
+import { verifyRecipeCatalogPersistence } from './recipe-catalog-persistence.mjs';
 
 // Create a disposable DATABASE inside the existing local container. No reset of
 // the developer's database, remote connection, row export or backup is performed.
@@ -34,7 +35,8 @@ try {
     assert.equal(count,Number(plan[1]),`Incomplete pgTAP plan: ${name}`);
     tests+=count;
   }
-  console.log(`P10 clean application-schema replay passed: ${files.length} migrations, ${suites.length} suites, ${tests} pgTAP checks.`);
+  verifyRecipeCatalogPersistence(sql, database);
+  console.log(`Local clean application-schema replay passed: ${files.length} migrations, ${suites.length} suites, ${tests} pgTAP checks.`);
   console.log('Used schema-only local auth/extension baseline; no user rows copied. This is not a hosted restore drill.');
 } finally {
   if(created) sql('postgres',`drop database ${database} with (force);`);

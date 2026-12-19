@@ -1,3 +1,4 @@
+import { getShanghaiDiscoveryIds, shanghaiGroups } from "../data/foods/shanghai-discovery.js";
 import { foods } from "../data/foods.js";
 import { foodFamilies } from "../data/foods/food-families.js";
 import { foodSearchRules, unsupportedGenericQueries } from "../data/foods/search-rules.js";
@@ -61,6 +62,18 @@ export function searchFoods(parsedInput, catalog = foods) {
 
   if (unsupportedGenericQueries.some((phrase) => normalizeSearchPhrase(phrase) === queryText)) {
     return createResult(FOOD_MATCH_STATUSES.NOT_FOUND, [], query);
+  }
+
+  const discoveryIds = getShanghaiDiscoveryIds(queryText);
+  if (discoveryIds) {
+    const matches = discoveryIds.map((id) => catalog.find((food) => food.id === id))
+      .filter((food) => food && (!preparation || food.preparation === preparation));
+    const result = createResult(matches.length ? FOOD_MATCH_STATUSES.AMBIGUOUS : FOOD_MATCH_STATUSES.NOT_FOUND,
+      matches.map((food) => ({ food })), query, "related-discovery");
+    result.matchGroups = shanghaiGroups.map((group) => ({ ...group,
+      foodIds: group.foodIds.filter((id) => matches.some((food) => food.id === id)),
+    })).filter((group) => group.foodIds.length);
+    return result;
   }
 
   // An umbrella name asks the user to choose a supported variety/preparation.

@@ -2,6 +2,8 @@
 
 This document records implemented persistence contracts that later Version 2 phases consume. Database column constraints remain authoritative.
 
+**Approved local extension (2026-12-19):** Native count references and evidence snapshot `1.1.0` are implemented and locally verified. The owner-authorized migration 20261219090000 is now applied and verified on the shared hosted backend. Earlier logs retain their existing snapshots; see [local Shanghai implementation and verification](V2_SHANGHAI_LOCAL_VERIFICATION.md).
+
 ## Energy Target Contract — Version 1.1.0
 
 The profile stores one selected goal: `maintain`, `lose`, or `gain`. Every current target is immutable after creation except for closing its effective range; an explicit target-affecting profile update appends one successor row.
@@ -194,3 +196,15 @@ V2-P9 adds authenticated corrections without rewriting provenance or effective h
 - The privileged credential is supplied by the managed Edge Function environment and is never exposed to frontend code or a `VITE_*` variable.
 - Deleting `auth.users` cascades the profile, calorie-target history, and food logs through reviewed foreign keys.
 - On confirmed success, the browser clears its local session and private application state. Ordinary validation/authentication failures leave the account and data intact and return safe user-facing errors.
+
+## Local native count and published recipe contract - 2026-12-19
+
+- New solid count foods use reference `piece` or `serving`, with direct entered `pieces` or `servings`. Cross-count conversions require positive finite `countPerUnit`, matching `nativeUnit`, source reference and optional boolean `approximate`. They never establish grams/mL/cups.
+- `nutritionEvidence` records publisher estimate kind/version/access date/citation/serving definition/assumptions/limitations. A source count reference must carry this evidence. Dataset candidate: `v2-recipe-demo-2026-12-19`, 84 foods.
+- Mass/volume logs continue to emit `1.0.0`. Count logs emit `1.1.0`, capturing evidence under `food.nutritionEvidence`, the reference nutrition and conversion metadata. Edits preserve source, reference, evidence, units, conversion and schema version, and recalculate solely from the saved reference.
+- The additive migration candidate expands entered units with `servings`, normalized units with `piece`/`serving`, and validates new count snapshot structure/arithmetic/all seven nutrient scalars. Existing RPC signatures, RLS, idempotency, finite values and payload limits remain intact. It has passed disposable local replay only; no hosted contract has changed.
+- Known recipe calories contribute to daily/weekly energy. Null nutrients remain unavailable; mixed totals show known partial totals. Approximate portions and published estimates remain identified in UI/history.
+
+## Hosted count-contract application - 2026-12-19
+
+Only the reviewed 20261219090000 migration was applied after fresh protected application backup/restore and compatibility checks. The nine-version ledger, source-identical validator/RPC bodies, execute privileges/search paths and validated constraints passed read-back; RLS, earlier constraints and table grants are preserved. The schema supports both legacy and count snapshots; public frontend release remains separate. See [hosted verification](V2_SHANGHAI_HOSTED_PREFLIGHT.md).

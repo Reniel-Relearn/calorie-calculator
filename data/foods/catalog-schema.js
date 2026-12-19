@@ -9,7 +9,7 @@ export const NUTRIENT_FIELDS = Object.freeze([
 ]);
 
 export const LEGACY_DATASET_VERSION = "v1-demo-2026-09-25";
-export const NUTRITION_DATASET_VERSION = "v2-filipino-demo-2026-12-18-r2";
+export const NUTRITION_DATASET_VERSION = "v2-recipe-demo-2026-12-19";
 export const CATALOG_PROVENANCE_VERSION = "1.0.0";
 
 export const LEGACY_FOOD_IDS = Object.freeze([

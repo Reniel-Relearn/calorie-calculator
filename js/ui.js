@@ -82,7 +82,7 @@ function formatServing(servingInput, food) {
 function formatNormalizedServing(conversion) {
   if (conversion.conversionType.startsWith("direct-")) return null;
 
-  const unit = conversion.normalizedUnit === "ml" ? "mL" : "g";
+  const unit = { ml: "mL", g: "g", piece: "reference pieces", serving: "recipe servings" }[conversion.normalizedUnit];
   return `${formatNumber(conversion.normalizedAmount, 1)} ${unit} normalized`;
 }
 
@@ -106,7 +106,8 @@ function getServingChoices(food) {
   for (const unit of food.supportedUnits) {
     const isDirectUnit =
       (food.measurementBasis === "mass" && unit === "grams") ||
-      (food.measurementBasis === "volume" && unit === "milliliters");
+      (food.measurementBasis === "volume" && unit === "milliliters") ||
+      (food.measurementBasis === "count" && unit === (food.referenceUnit === "piece" ? "pieces" : "servings"));
     if (!isDirectUnit && !food.servingConversions?.[unit]) continue;
 
     const labels = {
@@ -146,7 +147,7 @@ function getAdjustmentPresentation(servingInput) {
     milliliters: 10,
     pieces: 1,
     cups: 0.25,
-    servings: 1,
+    servings: 0.25,
   };
 
   const unitLabels = {
@@ -264,9 +265,20 @@ export function createUI(handlers) {
     focusTargets[state]?.focus();
   }
 
-  function renderAmbiguous(matches) {
+  function renderAmbiguous(matches, groups = null) {
     elements.matchList.replaceChildren();
 
+    const targets = new Map();
+    for (const group of groups ?? []) {
+      const section = document.createElement("section");
+      section.className = "match-group";
+      const heading = document.createElement("h3");
+      heading.textContent = group.label;
+      const list = document.createElement("ul");
+      for (const id of group.foodIds) targets.set(id, list);
+      section.append(heading, list);
+      elements.matchList.append(section);
+    }
     for (const food of matches) {
       const button = document.createElement("button");
       button.className = "match-card";
@@ -292,16 +304,25 @@ export function createUI(handlers) {
       arrow.setAttribute("aria-hidden", "true");
       arrow.textContent = "›";
 
+      if (food.nutritionEvidence) {
+        description.textContent = `${food.sourceName} - Estimate. ${food.nutritionEvidence.servingDefinition}`;
+      }
       content.append(name, description);
       button.append(marker, content, arrow);
-      elements.matchList.append(button);
+      const target = targets.get(food.id);
+      if (target) {
+        const item = document.createElement("li");
+        item.append(button);
+        target.append(item);
+      } else elements.matchList.append(button);
     }
 
     showState(APP_STATES.AMBIGUOUS);
   }
 
   function renderNeedsAmount(food) {
-    elements.needsAmountFood.textContent = food.name;
+    elements.needsAmountFood.textContent = food.nutritionEvidence
+      ? `${food.name}. ${food.nutritionEvidence.servingDefinition}` : food.name;
     elements.needsAmountValue.value = "";
     clearAmountError();
     elements.needsAmountUnit.replaceChildren();
@@ -324,7 +345,8 @@ export function createUI(handlers) {
     const adjustment = getAdjustmentPresentation(servingInput);
 
     elements.resultFoodName.textContent = food.name;
-    elements.resultDescription.textContent = food.sourceDescription;
+    elements.resultDescription.textContent = food.nutritionEvidence
+      ? `${food.sourceName}: published recipe estimate. ${food.nutritionEvidence.servingDefinition}` : food.sourceDescription;
     elements.resultCalories.textContent = formatNumber(
       Math.round(nutrition.caloriesKcal),
       0,
@@ -363,7 +385,8 @@ export function createUI(handlers) {
       0,
       "mg",
     );
-    elements.resultMatchDescription.textContent = food.sourceDescription;
+    elements.resultMatchDescription.textContent = food.nutritionEvidence
+      ? `${food.sourceDescription} ${food.nutritionEvidence.assumptions.join(" ")}` : food.sourceDescription;
     elements.resultSource.textContent = `${food.sourceName} · ${food.sourceReference}`;
     const missing = [["Protein", "proteinG"], ["Carbohydrates", "carbohydratesG"], ["Fat", "fatG"], ["Fiber", "fiberG"], ["Sugar", "sugarG"], ["Sodium", "sodiumMg"]]
       .filter(([, key]) => nutrition[key] === null || nutrition[key] === undefined).map(([name]) => name);

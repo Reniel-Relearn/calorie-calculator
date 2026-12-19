@@ -130,3 +130,10 @@
 
 .daily-analyze-action { width: 100%; margin-block-start: var(--space-4); }
 #app > .food-log-feedback { margin-block-end: var(--space-5); }
+.match-group {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.match-group h3 { font-size: 1rem; line-height: 1.5; margin: 0 0 0.75rem; }
+.match-group ul { display: grid; gap: 0.75rem; list-style: none; margin: 0; padding: 0; }
+.match-group .match-card { width: 100%; }

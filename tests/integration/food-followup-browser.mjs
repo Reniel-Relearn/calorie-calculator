@@ -128,8 +128,9 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "MEXT page overflow");
     await page.screenshot({ path: fileURLToPath(new URL("mext-"+width+".png", output)), fullPage: true });
     await query("100g ginisang munggo with pumpkin shrimp okra", "NOT_FOUND");
-    await query("100g shanghai", "NOT_FOUND");
     assert.equal(await page.locator("#request-food-open").isVisible(), true);
+    await query("100g shanghai", "AMBIGUOUS");
+    assert.equal(await page.locator("#match-list button").count(), 3);
     await query("1 cup boiled okra", "INVALID");
     assert.match(await page.locator("#invalid-message").innerText(), /grams/);
     checks.push({width, familyKeyboardSelection:true, quantityRetained:150, qualifiedSpelling:true, explicitRelatedSoupChoice:true, ingredientSpeciesChoice:true, g120ExplicitZeroAndSodium:true, mextSeparateReferenceChoice:true, mextSugarUnavailable:true, unspecifiedSquashNotCalledCooked:true, unsupportedRecipesRemainRequestable:true, noInventedCupConversion:true, overflow:false, axeViolations:0});

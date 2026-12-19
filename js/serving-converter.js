@@ -1,3 +1,5 @@
+import { countMeasurement, validCountConversion } from "./count-reference.js";
+
 export const SERVING_ERROR_CODES = Object.freeze({
   INVALID_FOOD: "INVALID_FOOD",
   MISSING_AMOUNT: "MISSING_AMOUNT",
@@ -105,7 +107,7 @@ export function convertServing(food, servingInput = {}) {
     );
   }
 
-  const measurement = MEASUREMENT_DEFINITIONS[food.measurementBasis];
+  const measurement = countMeasurement(food) ?? MEASUREMENT_DEFINITIONS[food.measurementBasis];
   if (!measurement) {
     return createFailure(
       SERVING_ERROR_CODES.MEASUREMENT_BASIS_MISMATCH,
@@ -230,6 +232,16 @@ export function convertServing(food, servingInput = {}) {
         measurement.normalizedUnit,
       )
     );
+  }
+
+  if (food.measurementBasis === "count") {
+    const metadata = food.servingConversions?.[unit];
+    if (!validCountConversion(metadata, food.referenceUnit)) {
+      return createFailure(SERVING_ERROR_CODES.INVALID_CONVERSION_METADATA, "A source-specific count conversion is required.", servingInput);
+    }
+    const amount = quantity * metadata.countPerUnit;
+    return validateNormalizedAmount(amount, servingInput) ??
+      createSuccess(amount, servingInput, "count-unit", "count", food.referenceUnit);
   }
 
   if (food.measurementBasis !== "mass") {
