@@ -1,7 +1,7 @@
 # Shanghai estimates — staging review
 
 **Date:** 2026-12-19 (Asia/Manila).
-**Status:** IMPLEMENTATION PREVIEW VERIFIED / OWNER STAGING ACCEPTANCE PENDING.
+**Status:** OWNER STAGING ACCEPTED — 2026-12-19. Production release approved; execution pending.
 **Branch / PR:** `feature/shanghai-recipe-estimates`; [draft PR #53](https://github.com/Reniel-Relearn/calorie-calculator/pull/53).
 
 Copy-paste review URL:
@@ -39,3 +39,15 @@ Report **Shanghai staging passed**, or the exact input/selection, expected resul
 ## Next gate
 
 Stop for owner staging acceptance. After acceptance, production requires a separate explicit release approval, fresh PR/Preview gates, merge and public verification. No further migration is part of that approval unless separately reviewed. F8 and unrelated backlog features remain pending.
+
+## Final technical handoff and owner acceptance - 2026-12-19
+
+The final documentation head `f4f866f45ca6dff08d1b5dea36587408c2d46bcd` passed all five exact-head checks. READY Preview `dpl_7FYatX63rLYki2KF3vnozTbReDtC` was verified with 84 foods and assigned to the same protected stable hostname. Its content/protection, unchanged public frontend aliases/main and clean tracked tree were verified before handoff; draft PR #53 contains the final check links.
+
+The owner subsequently reported **“Shanghai staging passed”**. This completes the human staging gate within the supplied checklist. Acceptance is owner-reported; no additional device/browser, individual test result or agent-run signed-in coverage is inferred.
+
+The approved count migration is already applied and verified. No further migration is needed for the planned frontend release. Acceptance documentation is local and uncommitted, awaiting explicit production-release/publication approval. PR #53 remains draft; no merge, production frontend deployment or F8 work is authorized by staging acceptance alone.
+
+## Shanghai production release authorization - 2026-12-19
+
+The owner explicitly approved committing/pushing the staging acceptance documentation, marking PR #53 ready, rechecking every exact-head/review/Preview gate, merging only if all pass, verifying the 84-food production release and synchronizing main, then stopping before F8. This supersedes staging-only publication limits for this bounded release. Execution is pending at this entry; no successful merge or public acceptance is inferred. The existing count migration is already applied/verified; no further SQL, provider change or unrelated work is authorized.

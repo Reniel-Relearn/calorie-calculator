@@ -454,3 +454,11 @@ Remaining E gates, in order: owner local/migration review -> explicit hosted pre
 The owner subsequently explicitly authorized only migration 20261219090000 after backup/checks, followed by reviewed staging-only commits/push. Fresh protected application backup/restore, repeated compatibility/dry run, reviewed migration application/read-back, separate commits ddc5687/65df441, five PR #53 checks and exact-source protected Preview verification passed. Main/public frontend aliases remain at the 81-food release; shared backend supports both legacy and count snapshots. See [the owner staging checklist](V2_SHANGHAI_STAGING_REVIEW.md).
 
 E is now at OWNER STAGING REVIEW. Final handoff documentation receives fresh exact-head checks before delivery. Do not merge/release production until a separate owner approval after staging acceptance. No additional migration or F8 work is authorized.
+
+## Shanghai owner staging acceptance - 2026-12-19
+
+Owner reported "Shanghai staging passed" for the verified f4f866f handoff in draft PR #53. E's human staging gate is complete; release is not yet authorized. The migration is already applied/verified, so no additional SQL is required. Next: separate approval for acceptance-document commit/push, mark PR ready, fresh exact-head/review gates, conditional merge, 84-food production verification and main synchronization, then owner public smoke before F8. Acceptance notes remain local/uncommitted. See [accepted staging record](V2_SHANGHAI_STAGING_REVIEW.md).
+
+## Shanghai production release authorization - 2026-12-19
+
+The owner explicitly approved committing/pushing the staging acceptance documentation, marking PR #53 ready, rechecking every exact-head/review/Preview gate, merging only if all pass, verifying the 84-food production release and synchronizing main, then stopping before F8. This supersedes staging-only publication limits for this bounded release. Execution is pending at this entry; no successful merge or public acceptance is inferred. The existing count migration is already applied/verified; no further SQL, provider change or unrelated work is authorized.

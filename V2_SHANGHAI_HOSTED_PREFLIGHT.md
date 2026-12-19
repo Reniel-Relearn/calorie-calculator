@@ -1,7 +1,7 @@
 # Shanghai count references — hosted preflight and dry run
 
 **Date:** 2026-12-19 (Asia/Manila).
-**Status:** REVIEWED HOSTED MIGRATION APPLIED AND VERIFIED / STAGING PUBLICATION IN PROGRESS; OWNER STAGING REVIEW PENDING.
+**Status:** REVIEWED HOSTED MIGRATION APPLIED / VERIFIED; staging published and owner-accepted 2026-12-19. Production frontend release approval pending.
 **Branch:** `feature/shanghai-recipe-estimates`; base `4665abc`.
 
 The owner approved proceeding after local/migration review. This gate executed aggregate-only hosted compatibility queries and a Supabase CLI migration dry run. No migration, account/email test, commit, push, merge or deployment was performed.
