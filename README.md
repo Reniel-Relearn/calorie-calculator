@@ -2,6 +2,8 @@
 
 CalorieCheck is a mobile-first food calorie and nutrition calculator built as a static vanilla HTML, CSS, and JavaScript application.
 
+**Current local candidate:** 84 foods including three approved, labeled Shanghai/spring-roll recipe estimates with source-specific pieces/servings. Production remains 81 foods. Migration and staging publication are pending review; see [local verification and next gates](V2_SHANGHAI_LOCAL_VERIFICATION.md).
+
 ## Version Status
 
 **Version 1 is complete and frozen for the validated demo scope.**
@@ -51,9 +53,9 @@ Version 2 planning and operational documents:
 
 Version 2 currently adds email/password signup, required email confirmation, login, logout, session restoration, password reset, a protected application shell, private profile/target/log tables, a pure maintenance energy engine, mobile-first profile onboarding and settings, atomic target history, explicit retry-safe food logging, captured-snapshot log correction and deletion, daily and weekly tracking, and protected hard account deletion.
 
-## Food follow-up staging candidate
+## Food follow-up release
 
-Production retains the accepted 76-food catalog. The 81-food staging candidate adds plain boiled green mung beans, boiled okra, named boiled suwahe shrimp, kalabasa with unspecified preparation, and a separate MEXT boiled winter squash (Japan Reference), plus explicit munggo/ingredient choices. G120 includes explicit source fiber/sugar zeros and sodium 94 mg. D225 remains preparation unspecified. Ordinary fried Shanghai and the requested mixed home recipe remain unsupported; serving/piece contracts and published Shanghai estimates are separate next reviews. No guessed cups/pieces or recipe calories. See [candidate scope, evidence and staging checklist](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md).
+Production now has 81 foods through verified PR #52 release 4665abc. The five additions are plain boiled green mung beans, boiled okra, named boiled suwahe shrimp, kalabasa with unspecified preparation, and a separate MEXT boiled winter squash (Japan Reference), plus explicit munggo/ingredient choices. G120 includes explicit source fiber/sugar zeros and sodium 94 mg. D225 remains preparation unspecified. Ordinary fried Shanghai and the requested mixed home recipe remain unsupported; serving/piece contracts and published Shanghai estimates are separate next reviews. No guessed cups/pieces or recipe calories. See [candidate scope, evidence and staging checklist](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md).
 
 ## Food requests and bug reports
 

@@ -1,3 +1,5 @@
+import { validCountConversion, validRecipeEvidence } from "../count-reference.js";
+
 const NUTRIENT_FIELDS = Object.freeze([
   "caloriesKcal",
   "proteinG",
@@ -110,6 +112,15 @@ function conversionFactor(snapshot) {
   const type = serving?.conversionType;
   const metadata = serving?.conversionMetadata;
 
+  if (snapshot.schemaVersion === "1.1.0") {
+    if (snapshot.food?.measurementBasis !== "count" || !validRecipeEvidence(snapshot.food.nutritionEvidence) ||
+        !["piece", "serving"].includes(snapshot.reference?.unit) || serving.normalizedUnit !== snapshot.reference.unit ||
+        !["pieces", "servings"].includes(serving.enteredUnit)) return null;
+    const directUnit = snapshot.reference.unit === "piece" ? "pieces" : "servings";
+    if (type === `direct-${directUnit}` && serving.enteredUnit === directUnit && metadata === null) return 1;
+    if (type === "count-unit" && serving.enteredUnit !== directUnit && validCountConversion(metadata, snapshot.reference.unit)) return metadata.countPerUnit;
+    return null;
+  }
   if (type === "direct-grams" && serving.enteredUnit === "grams") return 1;
   if (
     type === "direct-milliliters" &&
@@ -169,7 +180,7 @@ export function createFoodLogEditCommand(log, values) {
   const snapshot = log?.calculationSnapshot;
   if (
     !snapshot ||
-    snapshot.schemaVersion !== "1.0.0" ||
+    !["1.0.0", "1.1.0"].includes(snapshot.schemaVersion) ||
     snapshot.food?.id !== log.foodId ||
     snapshot.reference?.unit !== log.normalizedUnit
   ) {
@@ -188,7 +199,8 @@ export function createFoodLogEditCommand(log, values) {
     !Number.isFinite(referenceAmount) ||
     referenceAmount <= 0 ||
     !referenceNutrition ||
-    typeof referenceNutrition !== "object"
+    typeof referenceNutrition !== "object" ||
+    (snapshot.schemaVersion === "1.1.0" && NUTRIENT_FIELDS.some(field => !Object.hasOwn(referenceNutrition, field)))
   ) {
     return failure(
       "INVALID_SNAPSHOT",

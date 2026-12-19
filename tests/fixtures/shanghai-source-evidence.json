@@ -1,0 +1,25 @@
+{
+  "accessedOn": "2026-12-19",
+  "basis": "Publisher estimates approved in V2_SHANGHAI_REFERENCE_CONTRACT_REVIEW.md; no independently assumed oil uptake or cooked yield.",
+  "records": [
+    {
+      "id": "fried-pork-shanghai-ajinomoto-estimate",
+      "url": "https://www.cookmunitybyajinomoto.com/recipes/lumpiang-shanghai/",
+      "amount": 2, "unit": "piece", "servingPieces": 2,
+      "nutrients": [261, 2.3, 3.6, 26.4, 0.9, null, 458.5]
+    },
+    {
+      "id": "fried-chicken-shanghai-panlasang-estimate",
+      "url": "https://panlasangpinoy.com/chicken-lumpia/",
+      "amount": 1, "unit": "serving", "approximateServingPieces": 5,
+      "nutrients": [241, 18, 7, 16, 1, 2, 108]
+    },
+    {
+      "id": "pork-vegetable-spring-roll-recipetin-estimate",
+      "url": "https://www.recipetineats.com/spring-rolls/",
+      "amount": 1, "unit": "piece", "servingPieces": 1,
+      "nutrients": [176, null, null, null, null, null, null],
+      "publishedOilAssumption": "1 teaspoon absorbed per roll; sauce excluded"
+    }
+  ]
+}

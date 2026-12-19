@@ -1,3 +1,4 @@
+import { countMeasurement } from "./count-reference.js";
 import { NUTRIENT_FIELDS } from "../data/foods.js";
 
 export const CALCULATION_ERROR_CODES = Object.freeze({
@@ -64,7 +65,7 @@ export function calculateNutrition(food, normalizedServing) {
     );
   }
 
-  const expectedReferenceUnit = REFERENCE_UNITS[food.measurementBasis];
+  const expectedReferenceUnit = countMeasurement(food)?.normalizedUnit ?? REFERENCE_UNITS[food.measurementBasis];
   if (!expectedReferenceUnit) {
     return createFailure(
       CALCULATION_ERROR_CODES.INVALID_REFERENCE_METADATA,

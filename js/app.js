@@ -121,7 +121,8 @@ function getSupportedMeasurementMessage(food) {
   for (const unit of food.supportedUnits ?? []) {
     const isDirectUnit =
       (food.measurementBasis === "mass" && unit === "grams") ||
-      (food.measurementBasis === "volume" && unit === "milliliters");
+      (food.measurementBasis === "volume" && unit === "milliliters") ||
+      (food.measurementBasis === "count" && unit === (food.referenceUnit === "piece" ? "pieces" : "servings"));
     if (isDirectUnit || food.servingConversions?.[unit]) labels.push(unit);
   }
 
@@ -179,11 +180,12 @@ function getAdjustmentStep(servingInput) {
     milliliters: 10,
     pieces: 1,
     cups: 0.25,
-    servings: 1,
+    servings: 0.25,
   }[servingInput.unit] ?? 1;
 }
 
-function validateDiscreteServing(servingInput) {
+function validateDiscreteServing(servingInput, food) {
+  if (food?.measurementBasis === "count" && !servingInput.servingDescriptor) return null;
   if (
     (servingInput.servingDescriptor || servingInput.unit === "pieces") &&
     !Number.isInteger(servingInput.quantity)
@@ -248,7 +250,7 @@ export function createApplicationController(
       showInvalid(message, { recovery });
     };
 
-    const discreteServingError = validateDiscreteServing(servingInput);
+    const discreteServingError = validateDiscreteServing(servingInput, session.selectedFood);
     if (discreteServingError) {
       reportValidationError(discreteServingError);
       return false;
@@ -328,7 +330,7 @@ export function createApplicationController(
     }
 
     if (analysis.status === FOOD_MATCH_STATUSES.AMBIGUOUS) {
-      ui.renderAmbiguous(analysis.matches);
+      ui.renderAmbiguous(analysis.matches, analysis.matchGroups);
       return;
     }
 
@@ -409,7 +411,7 @@ export function createApplicationController(
       ...session.servingInput,
       quantity,
     };
-    const discreteServingError = validateDiscreteServing(nextServingInput);
+    const discreteServingError = validateDiscreteServing(nextServingInput, session.selectedFood);
     if (discreteServingError) {
       ui.showServingError(discreteServingError, session.servingInput.quantity);
       return;

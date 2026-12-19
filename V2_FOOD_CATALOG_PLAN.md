@@ -1,6 +1,8 @@
 # CalorieCheck V2 Filipino-First Food Catalog Expansion Plan
 
-**Current controlling amendment:** Owner accepted the 81-food staging candidate and approved bounded PR #52 production release on 2026-12-19 through fresh checks. Execution pending; no Supabase or Shanghai implementation.
+**Current controlling amendment:** 81-food release DONE / OWNER-ACCEPTED 2026-12-19 at 4665abc. Documentation closeout pending; Shanghai reference/contract review remains separate, with no implementation authorized.
+
+**Next review prepared:** [Shanghai/reference count-contract proposal](V2_SHANGHAI_REFERENCE_CONTRACT_REVIEW.md), 2026-12-19. The owner approved one grouped list with Shanghai matches and related spring rolls. Exact published recipe sources, native piece/serving and historical/server contracts, and an optional third related recipe remain review decisions. Current catalog stays 81; no implementation/publication occurred in this review.
 
 **Status:** F1-F7 DONE / OWNER-ACCEPTED 2026-12-17; F7 documentation closeout published through PR #51; F8 NOT STARTED
 
@@ -422,3 +424,27 @@ Recommended next action: separately approve the 81-food production release (acce
 ## 81-food production release authorization - 2026-12-19
 
 The owner explicitly approved the 81-food production release: commit/push acceptance documentation, mark PR #52 ready, recheck all exact-head checks, review/branch rules and the accepted runtime, merge only if every gate passes, verify the actual production artifact and synchronize main. This supersedes staging-only limits for this bounded release. Execution is pending at this entry; no successful merge or production acceptance is inferred. No Supabase modification, Shanghai implementation or F8 work is authorized. Keep reference uploads excluded and existing history/provider settings intact.
+
+## 81-food production release verification - 2026-12-19
+
+Acceptance/release-authority commit 8a561e3 passed all five exact-head PR #52 checks, branch/review rules, zero unresolved review threads, accepted-runtime/file-scope checks and a READY exact-source Preview. The owner-approved normal SHA-locked merge completed without bypass as 4665abcf5a1f69eacf395937fa7c56819cd4de37. READY Production dpl_CnGR2ButwHTxjEBwPvTdybznz5dD serves that exact main source at https://caloriecheck.vercel.app/ and the retained old address. All 81 compiled references, reconciled G120, unique R077, unchanged D225 preparation and separate MEXT reference passed artifact verification. Production runtime matches the owner-accepted Preview beyond declared build metadata and the two existing native-GitHub-form environment flags.
+
+Canonical/old-domain root redirects with query preservation, four confirmation/recovery entry pages, callback assets, eight security headers, unchanged logo/public service settings, anonymous Auth health and retained stable Preview/protection passed bounded read-only checks. No email, account, real-token exchange, database write, migration, SMTP/DNS or provider-setting change occurred. No physical-device or signed-in production acceptance is inferred.
+
+Post-merge Security CI 50435006204 and CodeQL 50435006231 passed at the same source: 543 tests passed, zero failures/skips; build, zero-vulnerability dependency audit and credential scan passed. The merged tree exactly matches the approved head. Local main was fast-forwarded to the same origin/main source; existing untracked research uploads/PDFs remain untouched and excluded. Ignored detailed evidence is in .vercel/food-followup/publication/production-verification.json and main-ci-summary.json.
+
+Technical production release is VERIFIED; final owner public smoke is PENDING. These release-verification notes are local/uncommitted for the subsequent reviewed documentation closeout, not a direct main push. Stop before Shanghai implementation and all Supabase changes. The next human check is the short public catalog/log/history checklist in V2_FOOD_FOLLOWUP_STAGING_REVIEW.md. After that, review the separately prioritized Shanghai serving/piece and published-estimate contracts; F8 remains NOT STARTED.
+
+## 81-food final owner production acceptance - 2026-12-19
+
+The owner reported "81-food production checks passed" after the public handoff for released source 4665abcf5a1f69eacf395937fa7c56819cd4de37 at https://caloriecheck.vercel.app/. This completes the human production-acceptance gate within the supplied catalog/log/history checklist. Results are owner-reported; no additional individual test, device/browser coverage or agent-run signed-in testing is inferred. Technical production verification, 543 passing main tests, CodeQL and main synchronization remain recorded above.
+
+The bounded 81-food release is DONE / OWNER-ACCEPTED. Local verification/acceptance notes still await separately approved documentation closeout publication. The owner asks whether generic spring-roll data could represent all Shanghai; that is analysis only, not approval of a universal recipe substitution, a new food record or serving/piece architecture. Shanghai implementation, Supabase changes and F8 remain NOT STARTED.
+
+## Approved Shanghai implementation C/D - local review 2026-12-19
+
+The owner explicitly approved pork, chicken and the related RecipeTin estimate using source-specific pieces/servings, branch creation and local implementation/verification. This resolves the earlier optional third-record decision: the approved local target is **84**, not 83. Branch `feature/shanghai-recipe-estimates` preserves existing uncommitted closeout notes and reference uploads. Production stays 81.
+
+C/D local gates pass: catalog/engine/grouped choices/count UI; immutable evidence and `1.1.0` count snapshots; compatible `1.0.0` history; additive migration tested only in disposable local databases; daily/weekly partial totals and scoped regression evidence. See [local verification](V2_SHANGHAI_LOCAL_VERIFICATION.md).
+
+Remaining E gates, in order: owner local/migration review -> explicit hosted preflight/dry-run/application approval for the shared backend -> separately authorized phase commits/push and exact-source staging checks -> owner phone/desktop staging acceptance -> separately approved production release/public smoke -> F8?F10. Do not publish a count-logging UI before backend compatibility is established. No hosted migration, commit, push, deployment, F8 or unrelated backlog work is authorized by this local phase.

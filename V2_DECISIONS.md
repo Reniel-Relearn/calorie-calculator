@@ -365,8 +365,26 @@ F4 implementation clarification - 2026-12-16, human phase review pending: preser
 
 ## V2-ADR-043 - Source-backed follow-up foods and explicit family choices
 
-**Status:** Local candidate implementation approved through staging review on 2026-12-18; staging publication covered by the approved source-backed scope. No production approval.
+**Status:** Historical 80-food checkpoint below; superseded by the separately approved 81-food reconciliation and release, owner-accepted 2026-12-19 at `4665abc`.
 
 **Decision:** Append only four verified reference records (C028, D140, G120 with unverified fields null, D225 with preparation unspecified), preserving the earlier 76 record facts/servings and old saved snapshots. Mungo spellings and related ingredient queries use explicit local family groups and ask for a supported preparation/species/reference. A single available dish is not silently chosen for a generic query. Qualified spelling aliases may resolve the existing R077 shrimp soup; never drop extra recipe ingredients. Source-specific grams remain authoritative; no assumed cups, pieces, frying yields or recipe calories.
 
 **Consequences:** Candidate dataset v2-filipino-demo-2026-12-18 contains 80 records. No ordinary fried Shanghai or exact pumpkin/shrimp/okra munggo record is introduced without suitable evidence. Historical F4 query expectations remain preserved with five declared family-discovery overrides, and original 76 record fingerprints remain protected excluding only the active catalog version tag. Local verification and owner staging acceptance precede a separately approved production release. Confirmation UX, dark mode, meal/date additions and F8 remain separate. See [follow-up candidate evidence](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md).
+
+**Subsequent approved outcome:** G120 explicit fiber/sugar zeros and sodium 94 mg were reconciled; D225 remains preparation unspecified; MEXT 06049 was appended separately with unknown total sugars. R077 remains one unchanged cooked soup; ginisang-with-shrimp requires explicit related-soup choice. Dataset `v2-filipino-demo-2026-12-18-r2` has 81 foods. PR #52 released after approved gates, production/main verification and final owner acceptance; no Supabase or historical-snapshot rewrite. The original checkpoint above is retained as history, not current availability.
+
+## V2-ADR-044 - Combined Shanghai and related spring-roll discovery
+
+**Status:** OWNER-APPROVED 2026-12-19; locally implemented/verified together with ADR-045. Hosted migration, publication and staging acceptance remain pending.
+
+**Decision:** A generic Shanghai search may offer supported Shanghai records and supported related spring-roll records on one grouped choice screen. Rank Shanghai matches first, clearly label related alternatives, preserve meaningful filling/preparation/exclusion qualifiers and require explicit selection. Every food keeps its own identified source, recipe/preparation, nutrition and serving basis. Do not reject applicable research solely because it says spring roll; do not give all spring rolls one universal calorie profile.
+
+**Consequences:** Display only approved, implemented records; no enabled Japanese or other placeholder without verified evidence. No raw R064 or yacon R103 substitution for ordinary fried pork Shanghai. New published estimates, count-based units, provenance snapshots and database/RPC changes require the separate [source and contract review](V2_SHANGHAI_REFERENCE_CONTRACT_REVIEW.md). Existing 81-food production and prior saved snapshots remain unchanged. The owner instruction to proceed executes that review gate, not an implicit hosted migration or approval of unreviewed nutrition values.
+
+## V2-ADR-045 - Source-specific recipe count references and captured evidence
+
+**Status:** OWNER-APPROVED 2026-12-19 / LOCAL IMPLEMENTATION VERIFIED. Not hosted or released.
+
+**Decision:** Accept the reviewed Ajinomoto pork, Panlasang Pinoy chicken and related RecipeTin published estimates as three separate records (84 total locally). Keep sourceType `demo`; identify published recipe evidence separately. Use native count/piece or count/serving references with sourced inter-count conversions. Chicken's five-roll serving equivalence is approximate. Do not convert source piece/serving weights into supported grams or apply universal frying factors.
+
+**Consequences:** Emit new count snapshots as `1.1.0`, retaining mass/volume `1.0.0`. Capture immutable evidence/reference/conversion metadata; preserve nulls through calculation, log edits and summaries. Extend database units and RPC validation through one additive migration, verified only in disposable local databases at this phase. Production remains 81 foods; hosted application/publication require separate approval. See [local evidence and release gates](V2_SHANGHAI_LOCAL_VERIFICATION.md).

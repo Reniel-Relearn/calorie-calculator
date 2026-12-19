@@ -2,6 +2,8 @@
 
 **Current controlling amendment:** The owner approved the 81-food data-only reconciliation and separate MEXT addition for staging only. The later reconciliation section below supersedes historical recipe-input holds; Shanghai contracts/estimates remain separate next reviews.
 
+**Latest follow-up (2026-12-19):** The 81-food release is owner-accepted at `4665abc`. Combined Shanghai/related spring-roll discovery is approved in principle. [The new source/contract proposal](V2_SHANGHAI_REFERENCE_CONTRACT_REVIEW.md) records exact publisher observations for pork, chicken and an optional related pork/vegetable recipe, per-reference arithmetic, unknown fields and unresolved policy/measurement choices. These are candidates, not inserted records. Japanese alternatives remain unverified here, not evidence of absence. No historical candidate row is deleted or silently reclassified as a fried source.
+
 **Phase:** V2-F1 — Candidate Inventory and Source Verification
 
 **Status:** F1-F5 DONE / OWNER-APPROVED; F5 STAGING ACCEPTED 2026-12-17; 76 PRODUCTION RECORDS; PR #12 RELEASE VERIFIED 2026-12-17
@@ -376,3 +378,15 @@ Local verification: 543 tests passed, zero failures/skips; 81-food validation, 1
 Publication gate: commit the reconciliation and applicable documentation on feature/food-followup-munggo, push only that branch, retain a draft PR, verify exact-head CI/CodeQL/Preview and only retarget the established protected stable Preview. Preserve main 945cbdc, both production aliases and all provider settings. Do not merge or deploy production. Review evidence and the exact user checklist are in [V2_FOOD_FOLLOWUP_STAGING_REVIEW.md](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md).
 
 Next separate reviews: (1) native serving/piece and estimate-provenance/snapshot/database contracts, (2) identified published pork/chicken Shanghai estimates and filling-specific family choices, potentially 83 foods only after approval, (3) complete energy inputs for the exact mixed munggo. The owner explicitly confirmed Shanghai contract/estimates as the next review after this candidate. Neither generic oil-absorption/yield factors nor incomplete ingredient subtotals are approved nutrition. F8/community and unrelated product features remain NOT STARTED.
+
+## Approved Shanghai / related recipe records - local implementation 2026-12-19
+
+Owner accepted all three sources and native count contracts; the local candidate is 84, production stays 81. See [approved source review](V2_SHANGHAI_REFERENCE_CONTRACT_REVIEW.md), [independent numeric fixture](tests/fixtures/shanghai-source-evidence.json) and [local verification](V2_SHANGHAI_LOCAL_VERIFICATION.md).
+
+| Record | Reference / energy | Status and limits |
+| --- | --- | --- |
+| Ajinomoto fried pork Shanghai | 2 recipe pieces / 261 kcal; 1 serving = 2 pieces | LOCAL VERIFIED; publisher estimate; sugar null; high published fat retained/disclosed; no gram conversion |
+| Panlasang Pinoy fried chicken lumpia | 1 recipe serving / 241 kcal; approximately 5 rolls | LOCAL VERIFIED; publisher estimate; approximate piece equivalence; no cooked gram reference |
+| RecipeTin pork/vegetable spring roll | 1 larger Chinese-style roll / 176 kcal | LOCAL VERIFIED; related alternative; six other nutrients null; publisher assumes 1 tsp absorbed oil/roll, not transferable |
+
+Original R077 remains unique; D225 remains preparation unspecified and G120 retains explicit source zeros. No raw R064/yacon R103/Japanese placeholder or undocumented pumpkin-shrimp-okra mixed dish is added. Hosted compatibility, migration application, staging acceptance and production release are separate pending gates.

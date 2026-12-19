@@ -1,3 +1,4 @@
+import { countMeasurement, validRecipeEvidence } from "../count-reference.js";
 import { NUTRITION_DATASET_VERSION } from "../../data/foods.js";
 
 export const FOOD_LOG_SNAPSHOT_VERSION = "1.0.0";
@@ -51,7 +52,7 @@ function getConversionMetadata(food, servingInput, conversion) {
   if (conversion.conversionType === "descriptor") {
     return copyJson(food.servingDescriptors?.[servingInput.servingDescriptor]);
   }
-  if (conversion.conversionType === "unit") {
+  if (["unit", "count-unit"].includes(conversion.conversionType)) {
     return copyJson(food.servingConversions?.[servingInput.unit]);
   }
   return null;
@@ -87,14 +88,16 @@ export function createFoodLogCommand({
     return failure("INVALID_RESULT", "A complete successful calculation is required.");
   }
 
+  const count = countMeasurement(food);
   const enteredUnit = getEnteredUnit(food, servingInput);
-  const supportedEnteredUnits = ["grams", "cups", "milliliters", "pieces"];
+  const supportedEnteredUnits = ["grams", "cups", "milliliters", "pieces", ...(count ? ["servings"] : [])];
   if (
+    (food.measurementBasis === "count" && !count) ||
     typeof servingInput.quantity !== "number" ||
     !Number.isFinite(servingInput.quantity) ||
     servingInput.quantity <= 0 ||
     !supportedEnteredUnits.includes(enteredUnit) ||
-    !["g", "ml"].includes(conversion.normalizedUnit) ||
+    !(count ? conversion.normalizedUnit === count.normalizedUnit && ["pieces", "servings"].includes(enteredUnit) && validRecipeEvidence(food.nutritionEvidence) : ["g", "ml"].includes(conversion.normalizedUnit)) ||
     typeof conversion.normalizedAmount !== "number" ||
     !Number.isFinite(conversion.normalizedAmount) ||
     conversion.normalizedAmount <= 0
@@ -127,9 +130,9 @@ export function createFoodLogCommand({
     sourceUrl: food.sourceUrl ?? null,
   };
   const calculationSnapshot = {
-    schemaVersion: FOOD_LOG_SNAPSHOT_VERSION,
+    schemaVersion: count ? "1.1.0" : FOOD_LOG_SNAPSHOT_VERSION,
     dataset: {
-      name: "CalorieCheck Version 1 demo nutrition dataset",
+      name: count ? "CalorieCheck curated recipe estimate dataset" : "CalorieCheck Version 1 demo nutrition dataset",
       version: NUTRITION_DATASET_VERSION,
     },
     food: {
@@ -138,6 +141,7 @@ export function createFoodLogCommand({
       preparation: food.preparation,
       foodType: food.foodType,
       measurementBasis: food.measurementBasis,
+      ...(count ? { nutritionEvidence: copyJson(food.nutritionEvidence) } : {}),
       source,
     },
     reference: {

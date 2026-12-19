@@ -1,3 +1,4 @@
+import { countMeasurement, validCountConversion, validRecipeEvidence } from "../../js/count-reference.js";
 import { CANONICAL_UNITS } from "../../js/input-parser.js";
 import { normalizeSearchPhrase } from "../../js/search-normalization.js";
 import {
@@ -50,14 +51,16 @@ function validateNutrients(nutrition, label, errors) {
 function validateServings(food, label, errors) {
   const units = Array.isArray(food.supportedUnits) ? food.supportedUnits : [];
   const isMass = food.measurementBasis === "mass";
-  const directUnit = isMass ? "grams" : "milliliters";
+  const count = countMeasurement(food);
+  const directUnit = count?.directUnit ?? (isMass ? "grams" : "milliliters");
   if (units.length === 0 || units.some((unit) => !CANONICAL_UNITS.includes(unit)) ||
       new Set(units).size !== units.length) {
     errors.push(`${label}: supportedUnits must be a non-empty unique list of canonical units.`);
   }
   if (!units.includes(directUnit)) errors.push(`${label}: ${directUnit} is required for its measurement basis.`);
   if ((isMass && units.includes("milliliters")) ||
-      (!isMass && units.some((unit) => unit !== "milliliters"))) {
+      (!isMass && !count && units.some((unit) => unit !== "milliliters")) ||
+      (count && units.some((unit) => !["pieces", "servings"].includes(unit)))) {
     errors.push(`${label}: supported units cannot cross mass/volume bases.`);
   }
 
@@ -67,6 +70,12 @@ function validateServings(food, label, errors) {
     errors.push(`${label}: servingConversions and servingDescriptors must be records.`);
   }
   for (const [unit, conversion] of Object.entries(conversions)) {
+    if (count) {
+      if (unit === directUnit || !units.includes(unit) || !validCountConversion(conversion, food.referenceUnit)) {
+        errors.push(`${label}: ${unit} requires source-specific count conversion metadata.`);
+      }
+      continue;
+    }
     if (!isMass || !units.includes(unit) || ["grams", "milliliters"].includes(unit) ||
         !isRecord(conversion) || !isPositive(conversion.gramsPerUnit) ||
         !isText(conversion.sourceReference)) {
@@ -203,7 +212,10 @@ export function validateCatalog(catalog, options = {}) {
     if (!isPositive(food.referenceAmount)) errors.push(`${label}: referenceAmount must be positive and finite.`);
     const mass = food.foodType === "solid" && food.measurementBasis === "mass" && food.referenceUnit === "g";
     const volume = food.foodType === "liquid" && food.measurementBasis === "volume" && food.referenceUnit === "ml";
-    if (!mass && !volume) errors.push(`${label}: food type, measurement basis and reference unit disagree.`);
+    const count = countMeasurement(food);
+    if (count && !validRecipeEvidence(food.nutritionEvidence)) errors.push(`${label}: count references require published recipe evidence.`);
+    if (food.nutritionEvidence !== undefined && !validRecipeEvidence(food.nutritionEvidence)) errors.push(`${label}: invalid recipe evidence.`);
+    if (!mass && !volume && !count) errors.push(`${label}: food type, measurement basis and reference unit disagree.`);
     if (Object.hasOwn(food, "referenceWeightGrams") &&
         (!mass || !isPositive(food.referenceWeightGrams) || food.referenceWeightGrams !== food.referenceAmount)) {
       errors.push(`${label}: referenceWeightGrams must match a mass reference.`);

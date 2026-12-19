@@ -1,0 +1,3824 @@
+[
+  {
+    "id": "grilled-chicken-breast",
+    "name": "Grilled Chicken Breast",
+    "aliases": [
+      "grilled chicken breast",
+      "chicken breast grilled",
+      "grilled breast",
+      "chicken breast"
+    ],
+    "preparation": "grilled",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "nutritionPerReference": {
+      "caloriesKcal": 151,
+      "proteinG": 30.54,
+      "carbohydratesG": 0,
+      "fatG": 3.17,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 52
+    },
+    "supportedUnits": [
+      "grams",
+      "pieces"
+    ],
+    "servingConversions": {
+      "pieces": {
+        "gramsPerUnit": 196,
+        "description": "1 cooked breast piece",
+        "sourceReference": "USDA FoodData Central FDC ID 171534 portion data"
+      }
+    },
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "USDA FoodData Central",
+    "sourceReference": "USDA FoodData Central FDC ID 171534; per 100 g",
+    "sourceFoodId": "171534",
+    "sourceDescription": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, grilled",
+    "sourceUrl": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171534/nutrients"
+  },
+  {
+    "id": "fried-chicken",
+    "name": "Fried Chicken",
+    "aliases": [
+      "fried chicken",
+      "battered fried chicken",
+      "battered chicken"
+    ],
+    "preparation": "fried",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "nutritionPerReference": {
+      "caloriesKcal": 289,
+      "proteinG": 22.54,
+      "carbohydratesG": 9.42,
+      "fatG": 17.35,
+      "fiberG": 0.3,
+      "sugarG": 0,
+      "sodiumMg": 292
+    },
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "USDA FoodData Central",
+    "sourceReference": "USDA FoodData Central FDC ID 171448; per 100 g",
+    "sourceFoodId": "171448",
+    "sourceDescription": "Chicken, broilers or fryers, meat and skin, cooked, fried, batter",
+    "sourceUrl": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/171448/nutrients"
+  },
+  {
+    "id": "roasted-chicken-thigh",
+    "name": "Roasted Chicken Thigh",
+    "aliases": [
+      "roasted chicken thigh",
+      "chicken thigh roasted",
+      "roast chicken thigh"
+    ],
+    "preparation": "roasted",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "nutritionPerReference": {
+      "caloriesKcal": 232,
+      "proteinG": 23.26,
+      "carbohydratesG": 0,
+      "fatG": 14.71,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 102
+    },
+    "supportedUnits": [
+      "grams",
+      "pieces"
+    ],
+    "servingConversions": {
+      "pieces": {
+        "gramsPerUnit": 137,
+        "description": "1 roasted thigh with skin",
+        "sourceReference": "USDA FoodData Central FDC ID 173625 portion data"
+      }
+    },
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "USDA FoodData Central",
+    "sourceReference": "USDA FoodData Central FDC ID 173625; per 100 g",
+    "sourceFoodId": "173625",
+    "sourceDescription": "Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted",
+    "sourceUrl": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173625/nutrients"
+  },
+  {
+    "id": "fried-egg",
+    "name": "Fried Egg",
+    "aliases": [
+      "fried egg",
+      "fried eggs",
+      "pan-fried egg"
+    ],
+    "preparation": "fried",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "nutritionPerReference": {
+      "caloriesKcal": 196,
+      "proteinG": 13.61,
+      "carbohydratesG": 0.83,
+      "fatG": 14.84,
+      "fiberG": 0,
+      "sugarG": 0.4,
+      "sodiumMg": 207
+    },
+    "supportedUnits": [
+      "grams",
+      "pieces"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {
+      "large": {
+        "unit": "pieces",
+        "quantity": 1,
+        "grams": 46,
+        "sourceReference": "USDA FoodData Central FDC ID 173423 portion data"
+      }
+    },
+    "sourceType": "demo",
+    "sourceName": "USDA FoodData Central",
+    "sourceReference": "USDA FoodData Central FDC ID 173423; per 100 g",
+    "sourceFoodId": "173423",
+    "sourceDescription": "Egg, whole, cooked, fried",
+    "sourceUrl": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173423/nutrients"
+  },
+  {
+    "id": "boiled-egg",
+    "name": "Boiled Egg",
+    "aliases": [
+      "boiled egg",
+      "hard boiled egg",
+      "hard-boiled egg",
+      "boiled chicken egg",
+      "nilagang itlog"
+    ],
+    "preparation": "boiled",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "nutritionPerReference": {
+      "caloriesKcal": 166,
+      "proteinG": 14,
+      "carbohydratesG": 0.6,
+      "fatG": 12,
+      "fiberG": 0,
+      "sugarG": 0.4,
+      "sodiumMg": 136
+    },
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI Philippine Food Composition Table",
+    "sourceReference": "PhilFCT Food ID H004; per 100 g edible portion",
+    "sourceFoodId": "H004",
+    "sourceDescription": "Egg, chicken, whole, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4216"
+  },
+  {
+    "id": "cooked-white-rice",
+    "name": "Cooked White Rice",
+    "aliases": [
+      "cooked white rice",
+      "white rice",
+      "boiled white rice",
+      "sinaing",
+      "bigas na maputi"
+    ],
+    "preparation": "cooked",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "nutritionPerReference": {
+      "caloriesKcal": 129,
+      "proteinG": 2.1,
+      "carbohydratesG": 29.7,
+      "fatG": 0.2,
+      "fiberG": 0.4,
+      "sugarG": 0.1,
+      "sodiumMg": 3
+    },
+    "supportedUnits": [
+      "grams",
+      "cups"
+    ],
+    "servingConversions": {
+      "cups": {
+        "gramsPerUnit": 158,
+        "description": "1 cup cooked white rice",
+        "sourceReference": "USDA FoodData Central FNDDS 2021-2023, FDC ID 2708408, food code 56205008; 1 cup cooked = 158 g"
+      }
+    },
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI Philippine Food Composition Table",
+    "sourceReference": "PhilFCT Food ID A020; per 100 g edible portion",
+    "sourceFoodId": "A020",
+    "sourceDescription": "Rice, well-milled, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/2982",
+    "measurementSource": "USDA FoodData Central FNDDS 2021-2023",
+    "measurementReference": "FDC ID 2708408, food code 56205008, Rice, white, cooked, no added fat; portion description '1 cup, cooked' = 158 g",
+    "measurementUrls": [
+      "https://fdc.nal.usda.gov/fdc-app.html#/food-details/2708408/nutrients"
+    ]
+  },
+  {
+    "id": "banana",
+    "name": "Banana",
+    "aliases": [
+      "banana",
+      "regular banana"
+    ],
+    "preparation": "raw",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "nutritionPerReference": {
+      "caloriesKcal": 89,
+      "proteinG": 1.09,
+      "carbohydratesG": 22.84,
+      "fatG": 0.33,
+      "fiberG": 2.6,
+      "sugarG": 12.23,
+      "sodiumMg": 1
+    },
+    "supportedUnits": [
+      "grams",
+      "pieces"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {
+      "small": {
+        "unit": "pieces",
+        "quantity": 1,
+        "grams": 101,
+        "sourceReference": "USDA FoodData Central FDC ID 173944 portion data"
+      },
+      "medium": {
+        "unit": "pieces",
+        "quantity": 1,
+        "grams": 118,
+        "sourceReference": "USDA FoodData Central FDC ID 173944 portion data"
+      },
+      "large": {
+        "unit": "pieces",
+        "quantity": 1,
+        "grams": 136,
+        "sourceReference": "USDA FoodData Central FDC ID 173944 portion data"
+      }
+    },
+    "sourceType": "demo",
+    "sourceName": "USDA FoodData Central",
+    "sourceReference": "USDA FoodData Central FDC ID 173944; per 100 g",
+    "sourceFoodId": "173944",
+    "sourceDescription": "Bananas, raw",
+    "sourceUrl": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/173944/nutrients"
+  },
+  {
+    "id": "saba-banana",
+    "name": "Saba Banana",
+    "aliases": [
+      "saba",
+      "saba banana",
+      "saging saba",
+      "saging na saba"
+    ],
+    "preparation": "raw",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "nutritionPerReference": {
+      "caloriesKcal": 110,
+      "proteinG": 1.1,
+      "carbohydratesG": 25.5,
+      "fatG": 0.4,
+      "fiberG": 2.9,
+      "sugarG": 13.6,
+      "sodiumMg": 2
+    },
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI Philippine Food Composition Table",
+    "sourceReference": "PhilFCT Food ID E014; per 100 g edible portion",
+    "sourceFoodId": "E014",
+    "sourceDescription": "Banana, saba",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3596"
+  },
+  {
+    "id": "cheeseburger",
+    "name": "Cheeseburger",
+    "aliases": [
+      "cheeseburger",
+      "cheeseburger sandwich",
+      "burger with cheese"
+    ],
+    "preparation": "prepared",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "nutritionPerReference": {
+      "caloriesKcal": 250,
+      "proteinG": 11.2,
+      "carbohydratesG": 30,
+      "fatG": 9.5,
+      "fiberG": 1.7,
+      "sugarG": 4.2,
+      "sodiumMg": 441
+    },
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI Philippine Food Composition Table",
+    "sourceReference": "PhilFCT Food ID R003; per 100 g edible portion",
+    "sourceFoodId": "R003",
+    "sourceDescription": "Cheeseburger sandwich",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4423"
+  },
+  {
+    "id": "whole-milk",
+    "name": "Whole Milk",
+    "aliases": [
+      "whole milk",
+      "full cream milk",
+      "full-fat milk"
+    ],
+    "preparation": "fluid",
+    "foodType": "liquid",
+    "measurementBasis": "volume",
+    "referenceAmount": 100,
+    "referenceUnit": "ml",
+    "nutritionPerReference": {
+      "caloriesKcal": 62.02,
+      "proteinG": 3.2,
+      "carbohydratesG": 4.86,
+      "fatG": 3.32,
+      "fiberG": 0,
+      "sugarG": 5.13,
+      "sodiumMg": 43.72
+    },
+    "supportedUnits": [
+      "milliliters"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "USDA FoodData Central",
+    "sourceReference": "USDA FoodData Central SR Legacy FDC ID 172217; nutrient values per 100 g, normalized to a 100 mL reference using authoritative cup mass and volume data",
+    "sourceFoodId": "172217",
+    "sourceDescription": "Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",
+    "sourceUrl": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172217/nutrients",
+    "measurementSource": "USDA FoodData Central SR Legacy portion data and U.S. FDA metric household-measure guidance",
+    "measurementReference": "FDC ID 172217: 1 cup = 244 g; FDA household-measure guidance: 1 cup = 240 mL",
+    "measurementUrls": [
+      "https://fdc.nal.usda.gov/fdc-app.html#/food-details/172217/nutrients",
+      "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-guidelines-determining-metric-equivalents-household-measures"
+    ],
+    "derivation": {
+      "originalReferenceAmount": 100,
+      "originalReferenceUnit": "g",
+      "originalNutritionPerReference": {
+        "caloriesKcal": 61,
+        "proteinG": 3.15,
+        "carbohydratesG": 4.78,
+        "fatG": 3.27,
+        "fiberG": 0,
+        "sugarG": 5.05,
+        "sodiumMg": 43
+      },
+      "servingWeightGrams": 244,
+      "servingVolumeMilliliters": 240,
+      "formula": "valuePer100Ml = valuePer100G * servingWeightGrams / servingVolumeMilliliters",
+      "resultingReferenceAmount": 100,
+      "resultingReferenceUnit": "ml"
+    },
+    "quality": "derived-from-authoritative-mass-and-volume-portion-data"
+  },
+  {
+    "id": "orange-juice",
+    "name": "Orange Juice",
+    "aliases": [
+      "orange juice",
+      "oj"
+    ],
+    "preparation": "raw",
+    "foodType": "liquid",
+    "measurementBasis": "volume",
+    "referenceAmount": 100,
+    "referenceUnit": "ml",
+    "nutritionPerReference": {
+      "caloriesKcal": 46.5,
+      "proteinG": 0.72,
+      "carbohydratesG": 10.75,
+      "fatG": 0.21,
+      "fiberG": 0.21,
+      "sugarG": 8.68,
+      "sodiumMg": 1.03
+    },
+    "supportedUnits": [
+      "milliliters"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "USDA FoodData Central",
+    "sourceReference": "USDA FoodData Central SR Legacy FDC ID 169098; nutrient values per 100 g, normalized to a 100 mL reference using authoritative cup mass and volume data",
+    "sourceFoodId": "169098",
+    "sourceDescription": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
+    "sourceUrl": "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169098/nutrients",
+    "measurementSource": "USDA FoodData Central SR Legacy portion data and U.S. FDA metric household-measure guidance",
+    "measurementReference": "FDC ID 169098: 1 cup = 248 g; FDA household-measure guidance: 1 cup = 240 mL",
+    "measurementUrls": [
+      "https://fdc.nal.usda.gov/fdc-app.html#/food-details/169098/nutrients",
+      "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-industry-guidelines-determining-metric-equivalents-household-measures"
+    ],
+    "derivation": {
+      "originalReferenceAmount": 100,
+      "originalReferenceUnit": "g",
+      "originalNutritionPerReference": {
+        "caloriesKcal": 45,
+        "proteinG": 0.7,
+        "carbohydratesG": 10.4,
+        "fatG": 0.2,
+        "fiberG": 0.2,
+        "sugarG": 8.4,
+        "sodiumMg": 1
+      },
+      "servingWeightGrams": 248,
+      "servingVolumeMilliliters": 240,
+      "formula": "valuePer100Ml = valuePer100G * servingWeightGrams / servingVolumeMilliliters",
+      "resultingReferenceAmount": 100,
+      "resultingReferenceUnit": "ml"
+    },
+    "quality": "derived-from-authoritative-mass-and-volume-portion-data"
+  },
+  {
+    "id": "fried-rice",
+    "name": "Fried Rice",
+    "aliases": [
+      "fried rice",
+      "sinangag"
+    ],
+    "preparation": "fried",
+    "nutritionPerReference": {
+      "caloriesKcal": 187,
+      "proteinG": 2.6,
+      "carbohydratesG": 35.2,
+      "fatG": 4,
+      "fiberG": 0.5,
+      "sugarG": 0.1,
+      "sodiumMg": 4
+    },
+    "sourceFoodId": "A021",
+    "sourceDescription": "Rice, well-milled, fried",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/2983",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A021; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Generic fried rice; not a garlic-specific recipe."
+      ]
+    }
+  },
+  {
+    "id": "cooked-purple-glutinous-rice",
+    "name": "Boiled Purple Glutinous Rice",
+    "aliases": [
+      "purple sticky rice",
+      "pirurutong rice",
+      "sinaing na pirurutong"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 124,
+      "proteinG": 2.4,
+      "carbohydratesG": 27.8,
+      "fatG": 0.4,
+      "fiberG": 1.3,
+      "sugarG": 0.1,
+      "sodiumMg": 7
+    },
+    "sourceFoodId": "A016",
+    "sourceDescription": "Rice, undermilled, glutinous, purple, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/2978",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A016; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "boiled-yellow-corn",
+    "name": "Boiled Yellow Corn",
+    "aliases": [
+      "boiled corn",
+      "nilagang mais",
+      "boiled corn on the cob"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 167,
+      "proteinG": 3.3,
+      "carbohydratesG": 35.7,
+      "fatG": 1.2,
+      "fiberG": 3.7,
+      "sugarG": 7,
+      "sodiumMg": 1
+    },
+    "sourceFoodId": "A005",
+    "sourceDescription": "Corn on cob, yellow, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/2967",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A005; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "pandesal",
+    "name": "Pandesal",
+    "aliases": [
+      "pan de sal",
+      "Filipino bread roll"
+    ],
+    "preparation": "baked",
+    "nutritionPerReference": {
+      "caloriesKcal": 330,
+      "proteinG": 10.1,
+      "carbohydratesG": 62.9,
+      "fatG": 4.2,
+      "fiberG": 2.5,
+      "sugarG": 7.6,
+      "sodiumMg": 596
+    },
+    "sourceFoodId": "A042",
+    "sourceDescription": "Bread, pan de sal",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3004",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A042; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "ensaymada",
+    "name": "Ensaymada",
+    "aliases": [
+      "ensaimada",
+      "sweet bread roll"
+    ],
+    "preparation": "baked",
+    "nutritionPerReference": {
+      "caloriesKcal": 326,
+      "proteinG": 8.6,
+      "carbohydratesG": 61.6,
+      "fatG": 5,
+      "fiberG": 1.3,
+      "sugarG": 8.8,
+      "sodiumMg": 383
+    },
+    "sourceFoodId": "A045",
+    "sourceDescription": "Bread, sweet roll",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3007",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A045; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "pan-de-coco",
+    "name": "Pan de Coco",
+    "aliases": [
+      "coconut bread",
+      "pan de coco"
+    ],
+    "preparation": "baked",
+    "nutritionPerReference": {
+      "caloriesKcal": 349,
+      "proteinG": 9.2,
+      "carbohydratesG": 60.9,
+      "fatG": 7.6,
+      "fiberG": 6.6,
+      "sugarG": 16.7,
+      "sodiumMg": 262
+    },
+    "sourceFoodId": "A038",
+    "sourceDescription": "Bread, pan de coco",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3000",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A038; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "cooked-sotanghon-noodles",
+    "name": "Boiled Sotanghon Noodles",
+    "aliases": [
+      "sotanghon",
+      "boiled sotanghon",
+      "glass noodles"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 78,
+      "proteinG": 0,
+      "carbohydratesG": 19.3,
+      "fatG": 0.1,
+      "fiberG": 0.1,
+      "sugarG": 0,
+      "sodiumMg": 2
+    },
+    "sourceFoodId": "A135",
+    "sourceDescription": "Noodles, mung bean starch, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3097",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A135; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "cooked-bihon-noodles",
+    "name": "Boiled Bihon Noodles",
+    "aliases": [
+      "bihon",
+      "boiled bihon",
+      "rice vermicelli"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 115,
+      "proteinG": 0.5,
+      "carbohydratesG": 26.9,
+      "fatG": 0.6,
+      "fiberG": 1.1,
+      "sugarG": 0,
+      "sodiumMg": 4
+    },
+    "sourceFoodId": "A138",
+    "sourceDescription": "Noodles, rice, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3100",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A138; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "cooked-misua-noodles",
+    "name": "Boiled Misua Noodles",
+    "aliases": [
+      "misua",
+      "miswa",
+      "boiled misua"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 100,
+      "proteinG": 0.9,
+      "carbohydratesG": 23.8,
+      "fatG": 0.1,
+      "fiberG": 1.2,
+      "sugarG": 1.4,
+      "sodiumMg": 395
+    },
+    "sourceFoodId": "A145",
+    "sourceDescription": "Noodles, wheat, thin, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3107",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A145; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "cooked-miki-noodles",
+    "name": "Boiled Miki Noodles",
+    "aliases": [
+      "miki",
+      "boiled miki"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 110,
+      "proteinG": 1.7,
+      "carbohydratesG": 19.2,
+      "fatG": 2.9,
+      "fiberG": 0.9,
+      "sugarG": 0.3,
+      "sodiumMg": 4
+    },
+    "sourceFoodId": "A147",
+    "sourceDescription": "Noodles, wheat, miki, dry, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3109",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A147; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Dry miki, boiled; not fresh miki."
+      ]
+    }
+  },
+  {
+    "id": "cooked-spaghetti-noodles",
+    "name": "Boiled Spaghetti Noodles",
+    "aliases": [
+      "boiled spaghetti",
+      "plain spaghetti noodles"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 156,
+      "proteinG": 5.5,
+      "carbohydratesG": 33.3,
+      "fatG": 0.1,
+      "fiberG": 1.9,
+      "sugarG": 0.6,
+      "sodiumMg": 1
+    },
+    "sourceFoodId": "A154",
+    "sourceDescription": "Pasta, spaghetti, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3116",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A154; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "plain-lugaw",
+    "name": "Plain Lugaw",
+    "aliases": [
+      "lugaw",
+      "rice porridge",
+      "thin rice gruel"
+    ],
+    "preparation": "cooked",
+    "nutritionPerReference": {
+      "caloriesKcal": 71,
+      "proteinG": 1.4,
+      "carbohydratesG": 13.9,
+      "fatG": 1.1,
+      "fiberG": 0.1,
+      "sugarG": 0.1,
+      "sodiumMg": 1
+    },
+    "sourceFoodId": "A183",
+    "sourceDescription": "Rice gruel, thin",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3145",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A183; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "boiled-lean-beef-chuck",
+    "name": "Boiled Lean Beef Chuck",
+    "aliases": [
+      "boiled beef chuck",
+      "nilagang baka paypay"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 109,
+      "proteinG": 11.4,
+      "carbohydratesG": 10.4,
+      "fatG": 2.4,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 42
+    },
+    "sourceFoodId": "F007",
+    "sourceDescription": "Beef chuck, lean, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3714",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; F007; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "grilled-lean-beef",
+    "name": "Grilled Lean Beef",
+    "aliases": [
+      "grilled beef",
+      "inihaw na baka"
+    ],
+    "preparation": "grilled",
+    "nutritionPerReference": {
+      "caloriesKcal": 149,
+      "proteinG": 30.4,
+      "carbohydratesG": 0,
+      "fatG": 3,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 67
+    },
+    "sourceFoodId": "F017",
+    "sourceDescription": "Beef lean meat, broiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3724",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; F017; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Source says broiled; catalog uses the reviewed grilled search convention, not a separate cooking-yield estimate."
+      ]
+    }
+  },
+  {
+    "id": "fried-lean-beef",
+    "name": "Fried Lean Beef",
+    "aliases": [
+      "fried beef",
+      "pritong baka"
+    ],
+    "preparation": "fried",
+    "nutritionPerReference": {
+      "caloriesKcal": 183,
+      "proteinG": 30.2,
+      "carbohydratesG": 0,
+      "fatG": 6.9,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 55
+    },
+    "sourceFoodId": "F018",
+    "sourceDescription": "Beef lean meat, fried",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3725",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; F018; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "grilled-pork-belly",
+    "name": "Grilled Pork Belly",
+    "aliases": [
+      "grilled liempo",
+      "inihaw na liempo"
+    ],
+    "preparation": "grilled",
+    "nutritionPerReference": {
+      "caloriesKcal": 213,
+      "proteinG": 14,
+      "carbohydratesG": 0,
+      "fatG": 17.4,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 56
+    },
+    "sourceFoodId": "F148",
+    "sourceDescription": "Pork belly, broiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3855",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; F148; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Source says broiled; catalog uses the reviewed grilled search convention, not a separate cooking-yield estimate."
+      ]
+    }
+  },
+  {
+    "id": "fried-pork-belly",
+    "name": "Fried Pork Belly",
+    "aliases": [
+      "fried liempo",
+      "pritong liempo"
+    ],
+    "preparation": "fried",
+    "nutritionPerReference": {
+      "caloriesKcal": 245,
+      "proteinG": 12.3,
+      "carbohydratesG": 0,
+      "fatG": 21.8,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 61
+    },
+    "sourceFoodId": "F149",
+    "sourceDescription": "Pork belly, fried",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3856",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; F149; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "boiled-chicken-white-meat",
+    "name": "Boiled Chicken White Meat",
+    "aliases": [
+      "boiled chicken meat",
+      "nilagang laman ng manok"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 173,
+      "proteinG": 32.9,
+      "carbohydratesG": 0,
+      "fatG": 4.6,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 81
+    },
+    "sourceFoodId": "F111",
+    "sourceDescription": "Chicken, white meat, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3818",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; F111; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "fried-chicken-white-meat",
+    "name": "Fried Chicken White Meat",
+    "aliases": [
+      "fried chicken meat",
+      "pritong laman ng manok"
+    ],
+    "preparation": "fried",
+    "nutritionPerReference": {
+      "caloriesKcal": 226,
+      "proteinG": 40.3,
+      "carbohydratesG": 0,
+      "fatG": 7.2,
+      "fiberG": 0.1,
+      "sugarG": 0,
+      "sodiumMg": 104
+    },
+    "sourceFoodId": "F112",
+    "sourceDescription": "Chicken, white meat, fried",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3819",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; F112; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "grilled-milkfish",
+    "name": "Grilled Milkfish",
+    "aliases": [
+      "grilled bangus",
+      "inihaw na bangus"
+    ],
+    "preparation": "grilled",
+    "nutritionPerReference": {
+      "caloriesKcal": 137,
+      "proteinG": 23.4,
+      "carbohydratesG": 0,
+      "fatG": 4.8,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 82
+    },
+    "sourceFoodId": "G075",
+    "sourceDescription": "Milkfish, broiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4055",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; G075; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Source says broiled; catalog uses the reviewed grilled search convention, not a separate cooking-yield estimate."
+      ]
+    }
+  },
+  {
+    "id": "fried-milkfish",
+    "name": "Fried Milkfish",
+    "aliases": [
+      "fried bangus",
+      "pritong bangus"
+    ],
+    "preparation": "fried",
+    "nutritionPerReference": {
+      "caloriesKcal": 188,
+      "proteinG": 23.6,
+      "carbohydratesG": 0,
+      "fatG": 10.4,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 106
+    },
+    "sourceFoodId": "G076",
+    "sourceDescription": "Milkfish, fried",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4056",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; G076; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "fried-hasa-hasa",
+    "name": "Fried Hasa-Hasa",
+    "aliases": [
+      "fried short-bodied mackerel",
+      "pritong hasa-hasa"
+    ],
+    "preparation": "fried",
+    "nutritionPerReference": {
+      "caloriesKcal": 221,
+      "proteinG": 21.6,
+      "carbohydratesG": 0,
+      "fatG": 14.9,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 117
+    },
+    "sourceFoodId": "G071",
+    "sourceDescription": "Mackerel, short-bodied, fried",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4051",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; G071; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "smoked-galunggong",
+    "name": "Smoked Galunggong",
+    "aliases": [
+      "tinapang galunggong",
+      "smoked round scad"
+    ],
+    "preparation": "smoked",
+    "nutritionPerReference": {
+      "caloriesKcal": 158,
+      "proteinG": 31.6,
+      "carbohydratesG": 0,
+      "fatG": 3.5,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 1478
+    },
+    "sourceFoodId": "G208",
+    "sourceDescription": "Scad, round, smoked",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4188",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; G208; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "boiled-quail-egg",
+    "name": "Boiled Quail Egg",
+    "aliases": [
+      "boiled quail eggs",
+      "nilagang itlog ng pugo"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 150,
+      "proteinG": 11.8,
+      "carbohydratesG": 2.2,
+      "fatG": 10.4,
+      "fiberG": 0,
+      "sugarG": 0.4,
+      "sodiumMg": 105
+    },
+    "sourceFoodId": "H011",
+    "sourceDescription": "Egg, quail, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4223",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; H011; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "firm-tofu",
+    "name": "Firm Tofu",
+    "aliases": [
+      "tokwa",
+      "hard tofu",
+      "soybean hard curd"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 123,
+      "proteinG": 12.9,
+      "carbohydratesG": 2,
+      "fatG": 7,
+      "fiberG": 0.5,
+      "sugarG": 0.8,
+      "sodiumMg": 114
+    },
+    "sourceFoodId": "C064",
+    "sourceDescription": "Soybean cheese, hard curd",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3274",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; C064; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "mung-bean-siopao",
+    "name": "Mung Bean Siopao",
+    "aliases": [
+      "siopao munggo",
+      "munggo siopao"
+    ],
+    "preparation": "steamed",
+    "nutritionPerReference": {
+      "caloriesKcal": 279,
+      "proteinG": 6.7,
+      "carbohydratesG": 56.4,
+      "fatG": 2.9,
+      "fiberG": null,
+      "sugarG": null,
+      "sodiumMg": null
+    },
+    "sourceFoodId": "R004",
+    "sourceDescription": "Steamed bun, mung bean filling",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4424",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; R004; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Source-unavailable nutrients remain null, not zero."
+      ]
+    }
+  },
+  {
+    "id": "pork-siopao",
+    "name": "Pork Siopao",
+    "aliases": [
+      "siopao baboy",
+      "pork steamed bun"
+    ],
+    "preparation": "steamed",
+    "nutritionPerReference": {
+      "caloriesKcal": 294,
+      "proteinG": 9.2,
+      "carbohydratesG": 39,
+      "fatG": 11.2,
+      "fiberG": null,
+      "sugarG": null,
+      "sodiumMg": null
+    },
+    "sourceFoodId": "R005",
+    "sourceDescription": "Steamed bun, pork filling",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4425",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; R005; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Source-unavailable nutrients remain null, not zero."
+      ]
+    }
+  },
+  {
+    "id": "meat-empanada",
+    "name": "Meat Empanada",
+    "aliases": [
+      "empanada",
+      "meat pie"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 435,
+      "proteinG": 11.9,
+      "carbohydratesG": 41.1,
+      "fatG": 24.8,
+      "fiberG": 2.5,
+      "sugarG": 2.3,
+      "sodiumMg": 555
+    },
+    "sourceFoodId": "R009",
+    "sourceDescription": "Meat pie",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4429",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; R009; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "arroz-caldo",
+    "name": "Arroz Caldo",
+    "aliases": [
+      "chicken rice gruel",
+      "lugaw with chicken"
+    ],
+    "preparation": "cooked",
+    "nutritionPerReference": {
+      "caloriesKcal": 63,
+      "proteinG": 2,
+      "carbohydratesG": 12.8,
+      "fatG": 0.4,
+      "fiberG": 0.5,
+      "sugarG": 0.7,
+      "sodiumMg": 453
+    },
+    "sourceFoodId": "R011",
+    "sourceDescription": "Rice gruel w/ chicken",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4431",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; R011; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "goto",
+    "name": "Goto",
+    "aliases": [
+      "lugaw with tripe",
+      "rice gruel with tripe"
+    ],
+    "preparation": "cooked",
+    "nutritionPerReference": {
+      "caloriesKcal": 53,
+      "proteinG": 2,
+      "carbohydratesG": 8.3,
+      "fatG": 1.3,
+      "fiberG": 0.1,
+      "sugarG": 0.2,
+      "sodiumMg": 179
+    },
+    "sourceFoodId": "R013",
+    "sourceDescription": "Rice gruel w/ tripe",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4433",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; R013; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "mung-bean-soup-with-shrimp",
+    "name": "Mung Bean Soup with Shrimp",
+    "aliases": [
+      "munggo with shrimp",
+      "ginisang munggo with shrimp"
+    ],
+    "preparation": "cooked",
+    "nutritionPerReference": {
+      "caloriesKcal": 50,
+      "proteinG": 3.1,
+      "carbohydratesG": 8.3,
+      "fatG": 0.5,
+      "fiberG": 2.8,
+      "sugarG": 1.4,
+      "sodiumMg": 180
+    },
+    "sourceFoodId": "R077",
+    "sourceDescription": "Soup, mungbean w/ shrimp, ckd",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4497",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; R077; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Shrimp-containing dish; not a generic munggo, pork or vegetarian recipe."
+      ]
+    }
+  },
+  {
+    "id": "pork-siomai",
+    "name": "Pork Siomai",
+    "aliases": [
+      "siomai",
+      "pork dumpling",
+      "pork wonton"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 298,
+      "proteinG": 10.5,
+      "carbohydratesG": 26.4,
+      "fatG": 16.7,
+      "fiberG": 0.6,
+      "sugarG": 1.2,
+      "sodiumMg": 291
+    },
+    "sourceFoodId": "R108",
+    "sourceDescription": "Pork ball, wrapped",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4528",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; R108; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "lechon-manok",
+    "name": "Lechon Manok",
+    "aliases": [
+      "roasted seasoned chicken",
+      "litson manok"
+    ],
+    "preparation": "roasted",
+    "nutritionPerReference": {
+      "caloriesKcal": 226,
+      "proteinG": 24.8,
+      "carbohydratesG": 4.7,
+      "fatG": 12,
+      "fiberG": 0,
+      "sugarG": 1.5,
+      "sodiumMg": 716
+    },
+    "sourceFoodId": "F265",
+    "sourceDescription": "Chicken, whole, seasoned, roasted",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3972",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; F265; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "pork-barbecue",
+    "name": "Pork Barbecue",
+    "aliases": [
+      "pork bbq",
+      "barbekyung baboy"
+    ],
+    "preparation": "barbecued",
+    "nutritionPerReference": {
+      "caloriesKcal": 408,
+      "proteinG": 21.5,
+      "carbohydratesG": 13.5,
+      "fatG": 29.8,
+      "fiberG": 0,
+      "sugarG": null,
+      "sodiumMg": 340
+    },
+    "sourceFoodId": "F267",
+    "sourceDescription": "Pork, bbq",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3974",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; F267; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Source-unavailable nutrients remain null, not zero."
+      ]
+    }
+  },
+  {
+    "id": "fried-fish-ball",
+    "name": "Fried Fish Ball",
+    "aliases": [
+      "fishball",
+      "fried fishball"
+    ],
+    "preparation": "fried",
+    "nutritionPerReference": {
+      "caloriesKcal": 266,
+      "proteinG": 10.3,
+      "carbohydratesG": 33.3,
+      "fatG": 10.2,
+      "fiberG": 0,
+      "sugarG": 0.8,
+      "sodiumMg": 1723
+    },
+    "sourceFoodId": "G162",
+    "sourceDescription": "Fish ball, fried",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4142",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; G162; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "kikiam",
+    "name": "Kikiam",
+    "aliases": [
+      "quekiam",
+      "fish preparation kikiam"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 129,
+      "proteinG": 4.2,
+      "carbohydratesG": 23.4,
+      "fatG": 2.1,
+      "fiberG": null,
+      "sugarG": null,
+      "sodiumMg": null
+    },
+    "sourceFoodId": "G163",
+    "sourceDescription": "Fish preparation, quekiam",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4143",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; G163; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Source-unavailable nutrients remain null, not zero."
+      ]
+    }
+  },
+  {
+    "id": "pork-chicharon",
+    "name": "Pork Chicharon",
+    "aliases": [
+      "chicharon balat",
+      "pork crackling"
+    ],
+    "preparation": "fried",
+    "nutritionPerReference": {
+      "caloriesKcal": 591,
+      "proteinG": 65.6,
+      "carbohydratesG": 0,
+      "fatG": 36.5,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 472
+    },
+    "sourceFoodId": "F242",
+    "sourceDescription": "Pork crackling, skin",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3949",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; F242; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "cooked-chicken-instant-noodles",
+    "name": "Cooked Chicken Instant Noodles",
+    "aliases": [
+      "chicken instant noodles",
+      "cooked chicken noodles"
+    ],
+    "preparation": "cooked",
+    "nutritionPerReference": {
+      "caloriesKcal": 48,
+      "proteinG": 1.3,
+      "carbohydratesG": 6,
+      "fatG": 2.1,
+      "fiberG": 0,
+      "sugarG": 0.8,
+      "sodiumMg": 320
+    },
+    "sourceFoodId": "A205",
+    "sourceDescription": "Instant noodles, chicken flvr, ckd",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3167",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A205; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "halo-halo-with-ice",
+    "name": "Halo-Halo with Ice",
+    "aliases": [
+      "halo halo",
+      "haluhalo"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 82,
+      "proteinG": 1,
+      "carbohydratesG": 18.7,
+      "fatG": 0.3,
+      "fiberG": null,
+      "sugarG": null,
+      "sodiumMg": null
+    },
+    "sourceFoodId": "R019",
+    "sourceDescription": "Halu-halo, w/ ice",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4439",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; R019; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Source-unavailable nutrients remain null, not zero."
+      ]
+    }
+  },
+  {
+    "id": "taho-with-syrup-and-sago",
+    "name": "Taho with Syrup and Sago",
+    "aliases": [
+      "taho",
+      "taho with arnibal"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 62,
+      "proteinG": 2.2,
+      "carbohydratesG": 13.1,
+      "fatG": 0.1,
+      "fiberG": 0.1,
+      "sugarG": 6.2,
+      "sodiumMg": 23
+    },
+    "sourceFoodId": "C066",
+    "sourceDescription": "Soybean pudding/Geerlig's cheese w/ syrup & tapioca starch ball",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3276",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; C066; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "turon",
+    "name": "Turon",
+    "aliases": [
+      "banana turon",
+      "lumpiang saging"
+    ],
+    "preparation": "fried",
+    "nutritionPerReference": {
+      "caloriesKcal": 259,
+      "proteinG": 2.4,
+      "carbohydratesG": 48,
+      "fatG": 6.4,
+      "fiberG": 1.6,
+      "sugarG": 28.8,
+      "sodiumMg": 89
+    },
+    "sourceFoodId": "E102",
+    "sourceDescription": "Banana, saba, w/ sugar, wrapped, fried",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3684",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; E102; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Sweetened, wrapped, fried Saba dish; not plain fried banana or banana cue."
+      ]
+    }
+  },
+  {
+    "id": "ripe-carabao-mango",
+    "name": "Ripe Carabao Mango",
+    "aliases": [
+      "ripe mango",
+      "manggang kalabaw",
+      "hinog na mangga"
+    ],
+    "preparation": "raw",
+    "nutritionPerReference": {
+      "caloriesKcal": 70,
+      "proteinG": 0.6,
+      "carbohydratesG": 16.4,
+      "fatG": 0.2,
+      "fiberG": 1.7,
+      "sugarG": 13.8,
+      "sodiumMg": 4
+    },
+    "sourceFoodId": "E051",
+    "sourceDescription": "Mango, Manila super, ripe",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3633",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; E051; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "ripe-papaya",
+    "name": "Ripe Papaya",
+    "aliases": [
+      "papaya",
+      "hinog na papaya"
+    ],
+    "preparation": "raw",
+    "nutritionPerReference": {
+      "caloriesKcal": 53,
+      "proteinG": 0.5,
+      "carbohydratesG": 12.1,
+      "fatG": 0.3,
+      "fiberG": 1.9,
+      "sugarG": 8.8,
+      "sodiumMg": 3
+    },
+    "sourceFoodId": "E069",
+    "sourceDescription": "Papaya fruit, ripe",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3651",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; E069; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "pineapple",
+    "name": "Pineapple",
+    "aliases": [
+      "pinya",
+      "fresh pineapple"
+    ],
+    "preparation": "raw",
+    "nutritionPerReference": {
+      "caloriesKcal": 55,
+      "proteinG": 0.4,
+      "carbohydratesG": 13,
+      "fatG": 0.2,
+      "fiberG": 1.4,
+      "sugarG": 9.9,
+      "sodiumMg": 2
+    },
+    "sourceFoodId": "E073",
+    "sourceDescription": "Pineapple",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3655",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; E073; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "red-guava",
+    "name": "Red Guava",
+    "aliases": [
+      "guava",
+      "red guava",
+      "bayabas na pula"
+    ],
+    "preparation": "raw",
+    "nutritionPerReference": {
+      "caloriesKcal": 102,
+      "proteinG": 0.9,
+      "carbohydratesG": 23.8,
+      "fatG": 0.4,
+      "fiberG": 7.2,
+      "sugarG": 11.9,
+      "sodiumMg": 5
+    },
+    "sourceFoodId": "E031",
+    "sourceDescription": "Guava, red",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3613",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; E031; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "guyabano",
+    "name": "Guyabano",
+    "aliases": [
+      "soursop",
+      "guyabano fruit"
+    ],
+    "preparation": "raw",
+    "nutritionPerReference": {
+      "caloriesKcal": 70,
+      "proteinG": 1.1,
+      "carbohydratesG": 16.2,
+      "fatG": 0.1,
+      "fiberG": 3.2,
+      "sugarG": 12.9,
+      "sodiumMg": 4
+    },
+    "sourceFoodId": "E083",
+    "sourceDescription": "Soursop",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3665",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; E083; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "chico",
+    "name": "Chico",
+    "aliases": [
+      "sapodilla",
+      "tsiko"
+    ],
+    "preparation": "raw",
+    "nutritionPerReference": {
+      "caloriesKcal": 108,
+      "proteinG": 0.5,
+      "carbohydratesG": 24.5,
+      "fatG": 0.9,
+      "fiberG": 6.3,
+      "sugarG": 16.3,
+      "sodiumMg": 5
+    },
+    "sourceFoodId": "E079",
+    "sourceDescription": "Sapodilla",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3661",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; E079; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "atis",
+    "name": "Atis",
+    "aliases": [
+      "sugar apple",
+      "sweetsop"
+    ],
+    "preparation": "raw",
+    "nutritionPerReference": {
+      "caloriesKcal": 104,
+      "proteinG": 1.3,
+      "carbohydratesG": 23.7,
+      "fatG": 0.4,
+      "fiberG": 4.3,
+      "sugarG": 17.7,
+      "sodiumMg": 4
+    },
+    "sourceFoodId": "E089",
+    "sourceDescription": "Sugar apple/Sweetsop",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/food_content/E",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; E089; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "watermelon",
+    "name": "Watermelon",
+    "aliases": [
+      "pakwan"
+    ],
+    "preparation": "raw",
+    "nutritionPerReference": {
+      "caloriesKcal": 31,
+      "proteinG": 0.1,
+      "carbohydratesG": 7.2,
+      "fatG": 0.2,
+      "fiberG": 0.4,
+      "sugarG": 5.6,
+      "sodiumMg": 1
+    },
+    "sourceFoodId": "E064",
+    "sourceDescription": "Melon, watermelon",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3646",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; E064; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "calamansi",
+    "name": "Calamansi",
+    "aliases": [
+      "kalamansi",
+      "calamondin",
+      "Philippine lemon"
+    ],
+    "preparation": "raw",
+    "nutritionPerReference": {
+      "caloriesKcal": 44,
+      "proteinG": 0.4,
+      "carbohydratesG": 8.3,
+      "fatG": 1,
+      "fiberG": 2.4,
+      "sugarG": 1.5,
+      "sodiumMg": 3
+    },
+    "sourceFoodId": "E023",
+    "sourceDescription": "Calamansi/Philippine lemon",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3605",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; E023; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "boiled-ampalaya",
+    "name": "Boiled Ampalaya",
+    "aliases": [
+      "boiled bitter melon",
+      "nilagang ampalaya"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 19,
+      "proteinG": 0.4,
+      "carbohydratesG": 3.8,
+      "fatG": 0.2,
+      "fiberG": 1.6,
+      "sugarG": 1.5,
+      "sodiumMg": 1
+    },
+    "sourceFoodId": "D019",
+    "sourceDescription": "Bitter melon/gourd fruit, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3298",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; D019; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "boiled-pechay-leaves",
+    "name": "Boiled Pechay Leaves",
+    "aliases": [
+      "boiled pechay",
+      "nilagang petsay"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 21,
+      "proteinG": 1.7,
+      "carbohydratesG": 2.4,
+      "fatG": 0.5,
+      "fiberG": 1.1,
+      "sugarG": 0.8,
+      "sodiumMg": 12
+    },
+    "sourceFoodId": "D161",
+    "sourceDescription": "Pechay lvs, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3440",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; D161; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "boiled-kangkong-leaves",
+    "name": "Boiled Kangkong Leaves",
+    "aliases": [
+      "boiled kangkong",
+      "nilagang kangkong",
+      "boiled water spinach"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 28,
+      "proteinG": 1.5,
+      "carbohydratesG": 4.7,
+      "fatG": 0.4,
+      "fiberG": 2.6,
+      "sugarG": 0.4,
+      "sodiumMg": 78
+    },
+    "sourceFoodId": "D243",
+    "sourceDescription": "Swamp cabbage lvs, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3522",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; D243; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "banana-lakatan",
+    "name": "Banana Lakatan",
+    "aliases": [
+      "lakatan banana",
+      "lakatan",
+      "lacatan banana",
+      "saging lakatan"
+    ],
+    "preparation": "raw",
+    "nutritionPerReference": {
+      "caloriesKcal": 126,
+      "proteinG": 1.4,
+      "carbohydratesG": 29.6,
+      "fatG": 0.2,
+      "fiberG": 3.3,
+      "sugarG": 15.6,
+      "sodiumMg": 2
+    },
+    "sourceFoodId": "E011",
+    "sourceDescription": "Banana, lacatan",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/food_content/E",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; E011; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "bibingkang-malagkit",
+    "name": "Bibingkang Malagkit",
+    "aliases": [
+      "sticky rice bibingka",
+      "glutinous rice bibingka"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 256,
+      "proteinG": 2.8,
+      "carbohydratesG": 59,
+      "fatG": 1,
+      "fiberG": 2.1,
+      "sugarG": 18.2,
+      "sodiumMg": 69
+    },
+    "sourceFoodId": "A167",
+    "sourceDescription": "Rice cake (glutinous), bibingka",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3129",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A167; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "biko",
+    "name": "Biko",
+    "aliases": [
+      "sinukmani",
+      "glutinous rice biko"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 252,
+      "proteinG": 2.2,
+      "carbohydratesG": 58.7,
+      "fatG": 0.9,
+      "fiberG": 2,
+      "sugarG": 22.4,
+      "sodiumMg": 94
+    },
+    "sourceFoodId": "A168",
+    "sourceDescription": "Rice cake (glutinous), biko",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3130",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A168; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "bibingka",
+    "name": "Bibingka",
+    "aliases": [
+      "bibingkang galapong",
+      "rice cake bibingka"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 234,
+      "proteinG": 3.6,
+      "carbohydratesG": 52.9,
+      "fatG": 0.9,
+      "fiberG": 0.8,
+      "sugarG": 10,
+      "sodiumMg": 139
+    },
+    "sourceFoodId": "A173",
+    "sourceDescription": "Rice cake, bibingka",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3135",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A173; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "puto-bumbong",
+    "name": "Puto Bumbong",
+    "aliases": [
+      "purple puto bumbong"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 252,
+      "proteinG": 3.5,
+      "carbohydratesG": 56.5,
+      "fatG": 1.3,
+      "fiberG": 1.7,
+      "sugarG": 16.2,
+      "sodiumMg": 71
+    },
+    "sourceFoodId": "A175",
+    "sourceDescription": "Rice cake, puto bumbong, purple",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3137",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A175; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "puto",
+    "name": "Puto",
+    "aliases": [
+      "puto puti",
+      "white rice cake"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 214,
+      "proteinG": 2.8,
+      "carbohydratesG": 49.9,
+      "fatG": 0.3,
+      "fiberG": 1.5,
+      "sugarG": 19.2,
+      "sodiumMg": 225
+    },
+    "sourceFoodId": "A177",
+    "sourceDescription": "Rice cake, puto, white",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3139",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A177; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "kutsinta",
+    "name": "Kutsinta",
+    "aliases": [
+      "cuchinta",
+      "brown rice cake"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 166,
+      "proteinG": 1.4,
+      "carbohydratesG": 38.4,
+      "fatG": 0.8,
+      "fiberG": 0.7,
+      "sugarG": 18,
+      "sodiumMg": 86
+    },
+    "sourceFoodId": "A179",
+    "sourceDescription": "Rice cake, cuchinta",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3141",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A179; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "palitaw",
+    "name": "Palitaw",
+    "aliases": [
+      "glutinous rice palitaw"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 206,
+      "proteinG": 2.6,
+      "carbohydratesG": 42.5,
+      "fatG": 2.8,
+      "fiberG": 1.4,
+      "sugarG": 0.1,
+      "sodiumMg": 4
+    },
+    "sourceFoodId": "A188",
+    "sourceDescription": "Rice prep (glutinous), palitaw",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3150",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A188; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "suman-sa-ibos",
+    "name": "Suman sa Ibos",
+    "aliases": [
+      "suman ibos",
+      "sticky rice suman"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 171,
+      "proteinG": 3.1,
+      "carbohydratesG": 38,
+      "fatG": 0.7,
+      "fiberG": 2.2,
+      "sugarG": 1.5,
+      "sodiumMg": 367
+    },
+    "sourceFoodId": "A191",
+    "sourceDescription": "Rice prep (glutinous), suman sa ibos",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3153",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; A191; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "cassava-cake",
+    "name": "Cassava Cake",
+    "aliases": [
+      "cassava bibingka",
+      "bibingkang kamoteng kahoy"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 181,
+      "proteinG": 0.4,
+      "carbohydratesG": 44.1,
+      "fatG": 0.3,
+      "fiberG": 1.6,
+      "sugarG": 23.9,
+      "sodiumMg": 26
+    },
+    "sourceFoodId": "B026",
+    "sourceDescription": "Cassava cake, bibingka",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3193",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; B026; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "yema",
+    "name": "Yema",
+    "aliases": [
+      "custard candy",
+      "Filipino yema"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 381,
+      "proteinG": 4.1,
+      "carbohydratesG": 87.6,
+      "fatG": 1.6,
+      "fiberG": 0,
+      "sugarG": 69.3,
+      "sodiumMg": 159
+    },
+    "sourceFoodId": "M004",
+    "sourceDescription": "Candy, custard",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4275",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; M004; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "polvoron",
+    "name": "Polvoron",
+    "aliases": [
+      "pulburon",
+      "powdered milk shortbread"
+    ],
+    "preparation": "prepared",
+    "nutritionPerReference": {
+      "caloriesKcal": 469,
+      "proteinG": 6.8,
+      "carbohydratesG": 73.6,
+      "fatG": 16.4,
+      "fiberG": 1.2,
+      "sugarG": 46.2,
+      "sodiumMg": 194
+    },
+    "sourceFoodId": "M040",
+    "sourceDescription": "Polvoron",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4311",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; M040; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-16. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-16",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-16-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ."
+      ]
+    }
+  },
+  {
+    "id": "boiled-green-mung-beans",
+    "name": "Boiled Green Mung Beans",
+    "aliases": [
+      "plain boiled mung beans",
+      "boiled munggo beans",
+      "nilagang munggo",
+      "nilagang monggo",
+      "nilagang mungo",
+      "green mung beans boiled"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 155,
+      "proteinG": 11,
+      "carbohydratesG": 27.1,
+      "fatG": 0.3,
+      "fiberG": 11.1,
+      "sugarG": 2.9,
+      "sodiumMg": 3
+    },
+    "sourceFoodId": "C028",
+    "sourceDescription": "Mung bean seed, green, dried, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3238",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; C028; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-18. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-18",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-18-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Plain boiled green seeds; not sprouts, a sweet dessert or a sautéed mixed munggo dish."
+      ]
+    }
+  },
+  {
+    "id": "boiled-okra",
+    "name": "Boiled Okra",
+    "aliases": [
+      "nilagang okra",
+      "okra boiled",
+      "boiled ladyfinger"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 30,
+      "proteinG": 1,
+      "carbohydratesG": 6.1,
+      "fatG": 0.2,
+      "fiberG": 2.6,
+      "sugarG": 2.5,
+      "sodiumMg": 6
+    },
+    "sourceFoodId": "D140",
+    "sourceDescription": "Okra, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3419",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; D140; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-18. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-18",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-18-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Boiled edible portion; added oil, sauces and other ingredients are not included."
+      ]
+    }
+  },
+  {
+    "id": "boiled-suwahe-shrimp",
+    "name": "Boiled Suwahe Shrimp",
+    "aliases": [
+      "boiled greasy back shrimp",
+      "boiled suwahe",
+      "nilagang suwahe",
+      "nilagang hipon suwahe",
+      "suwahe shrimp boiled"
+    ],
+    "preparation": "boiled",
+    "nutritionPerReference": {
+      "caloriesKcal": 84,
+      "proteinG": 18.2,
+      "carbohydratesG": 1.9,
+      "fatG": 0.4,
+      "fiberG": 0,
+      "sugarG": 0,
+      "sodiumMg": 94
+    },
+    "sourceFoodId": "G120",
+    "sourceDescription": "Shrimp, greasy back, boiled",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/4100",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; G120; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-18. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-18",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-18-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Metapenaeus ensis (suwahe), boiled; not every shrimp species or cooking method. Weigh edible flesh, not whole shell-on shrimp.",
+        "The reconciled source explicitly reports fiber 0 g, total sugars 0 g and sodium 94 mg per 100 g edible flesh. Earlier saved snapshots are not revised."
+      ]
+    }
+  },
+  {
+    "id": "kalabasa-squash-unspecified",
+    "name": "Kalabasa Squash (Preparation Unspecified)",
+    "aliases": [
+      "kalabasa fruit preparation unspecified",
+      "squash fruit preparation unspecified",
+      "cucurbita maxima fruit"
+    ],
+    "preparation": "unspecified",
+    "nutritionPerReference": {
+      "caloriesKcal": 68,
+      "proteinG": 1.2,
+      "carbohydratesG": 15.3,
+      "fatG": 0.2,
+      "fiberG": 1.6,
+      "sugarG": 5.1,
+      "sodiumMg": 8
+    },
+    "sourceFoodId": "D225",
+    "sourceDescription": "Squash fruit",
+    "sourceUrl": "https://i.fnri.dost.gov.ph/fct/library/report/3504",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "sourceType": "demo",
+    "sourceName": "DOST-FNRI PhilFCT",
+    "sourceReference": "DOST-FNRI. 2026. PhilFCT Online Database, iFNRI; D225; 100 g E.P.; grams only; Release 2019-12-01. Indexed text accessed 2026-12-18. Non-commercial, with attribution. http://i.fnri.dost.gov.ph/fct/library.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-18",
+      "accessMethod": "indexed-official-text",
+      "sourceVersion": "PhilFCT Release 1 December 2019",
+      "referenceBasis": "100 g edible portion; preparation as described by the source",
+      "citation": "Department of Science and Technology–Food and Nutrition Research Institute (DOST-FNRI). 2026. Philippine Food Composition Table (PhilFCT) Online Database. iFNRI Website. Retrieved December-18-2026, from http://i.fnri.dost.gov.ph/fct/library.",
+      "usageScope": "non-commercial use with citation and attribution",
+      "limitations": [
+        "Indexed official text; direct origin access was not successful. Release 1 December 2019; not a live API.",
+        "Grams of edible portion only; no piece, cup, bowl, stick or size conversion. Recipes and brands may differ.",
+        "Cucurbita maxima fruit. The source does not specify a cooking method; this record does not represent boiled, fried, roasted or mixed-dish squash.",
+        "Other pumpkin species, squash leaves, seeds, peel and strained squash are not equivalent to this edible-fruit reference."
+      ]
+    }
+  },
+  {
+    "id": "boiled-winter-squash-mext-06049",
+    "name": "Boiled Winter Squash (Japan Reference)",
+    "aliases": [
+      "boiled winter squash japan reference",
+      "boiled kabocha japan reference",
+      "mext 06049 squash"
+    ],
+    "preparation": "boiled",
+    "foodType": "solid",
+    "measurementBasis": "mass",
+    "referenceAmount": 100,
+    "referenceUnit": "g",
+    "referenceWeightGrams": 100,
+    "supportedUnits": [
+      "grams"
+    ],
+    "servingConversions": {},
+    "servingDescriptors": {},
+    "nutritionPerReference": {
+      "caloriesKcal": 80,
+      "proteinG": 1.6,
+      "carbohydratesG": 21.3,
+      "fatG": 0.3,
+      "fiberG": 4.1,
+      "sugarG": null,
+      "sodiumMg": 1
+    },
+    "sourceType": "demo",
+    "sourceName": "MEXT Japan Food Composition Tables",
+    "sourceFoodId": "06049",
+    "sourceDescription": "Winter squash, fruit, boiled (Cucurbita maxima); Japan reference",
+    "sourceUrl": "https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06049_7",
+    "sourceReference": "MEXT Japan. Standard Tables of Food Composition, 8th ed., Supplement 2023; 06049; boiled winter squash; 100 g edible portion; grams only. Accessed 2026-12-18. Japanese reference, not every kalabasa variety.",
+    "catalogProvenance": {
+      "schemaVersion": "1.0.0",
+      "accessedOn": "2026-12-18",
+      "accessMethod": "direct-source",
+      "sourceVersion": "Standard Tables of Food Composition in Japan, 8th edition, Supplement 2023",
+      "referenceBasis": "100 g edible boiled winter squash; cavity contents, seeds and ends removed; drained",
+      "citation": "MEXT Japan. Standard Tables of Food Composition in Japan (8th edition), Supplement 2023. Food 06049. Accessed December-18-2026. 出典：日本食品標準成分表（八訂）増補2023年. https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06049_7",
+      "usageScope": "MEXT permits food-composition data reuse, including applications, with source acknowledgement; https://www.mext.go.jp/a_menu/syokuhinseibun/",
+      "limitations": [
+        "Japanese winter squash reference (Cucurbita maxima), not a universal Philippine kalabasa profile. Separate from PhilFCT D225, whose preparation remains unspecified.",
+        "Boiled and drained edible fruit; no added oil or sauce. The source does not establish a peeled-only reference. Weigh edible food; do not apply a second edible-portion adjustment.",
+        "Total carbohydrate is 21.3 g, not the 17.6 g available-carbohydrate value. Total sugars remain unavailable; individual estimated sugars are not treated as a verified total.",
+        "The source notes estimates from raw reference 06048 for some components. No cup, piece or serving mass is established."
+      ]
+    }
+  }
+]

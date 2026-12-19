@@ -46,6 +46,7 @@ function unitLabel(unit, quantity) {
   if (unit === "grams") return "g";
   if (unit === "milliliters") return "mL";
   if (unit === "cups") return quantity === 1 ? "cup" : "cups";
+  if (unit === "servings") return quantity === 1 ? "serving" : "servings";
   if (unit === "pieces") return quantity === 1 ? "piece" : "pieces";
   return unit;
 }
@@ -59,9 +60,11 @@ export function formatLoggedServing(log) {
   )}`;
   const directUnit =
     (log.enteredUnit === "grams" && log.normalizedUnit === "g") ||
-    (log.enteredUnit === "milliliters" && log.normalizedUnit === "ml");
+    (log.enteredUnit === "milliliters" && log.normalizedUnit === "ml") ||
+    (log.enteredUnit === "pieces" && log.normalizedUnit === "piece") ||
+    (log.enteredUnit === "servings" && log.normalizedUnit === "serving");
   if (directUnit) return entered;
-  return `${entered} · ${rounded(log.normalizedAmount, 2)} ${log.normalizedUnit}`;
+  return `${entered} · ${rounded(log.normalizedAmount, 2)} ${{ piece: "reference pieces", serving: "recipe servings", ml: "mL", g: "g" }[log.normalizedUnit] ?? log.normalizedUnit}`;
 }
 
 function createLogItem(log, handlers) {
@@ -75,6 +78,11 @@ function createLogItem(log, handlers) {
   const serving = document.createElement("p");
   serving.textContent = `${formatLoggedServing(log)} · ${formatTime(log)}`;
   details.append(name, serving);
+  if (log.calculationSnapshot?.food?.nutritionEvidence) {
+    const estimate = document.createElement("p");
+    estimate.textContent = "Published recipe estimate; portions vary by recipe.";
+    details.append(estimate);
+  }
 
   const calories = document.createElement("p");
   calories.className = "daily-log-item__calories";
