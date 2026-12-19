@@ -41,3 +41,7 @@ The owner explicitly authorized applying only `20261219090000` after backup and 
 - Auth/SMTP/Turnstile, Edge Function deployment, public frontend aliases and main were not changed by this application. Preview shares this now-updated backend with production; the public 81-food frontend remains compatible.
 
 Ignored safe summaries: `.vercel/shanghai/hosted/backup-readiness.json` and `application-verification.json`. No additional migration is authorized. Next is the already-authorized staging-only publication and exact-source verification, then owner review.
+
+## Staging publication checkpoint
+
+The reviewed closeout and implementation were committed separately as `ddc5687` and `65df441`, pushed only to the feature branch, and draft PR #53 opened. All five implementation-head checks and exact-source protected stable Preview verification passed. Owner acceptance is pending; see [the staging checklist](V2_SHANGHAI_STAGING_REVIEW.md). The final documentation-only handoff head is rechecked separately before review delivery. No main merge or production frontend release occurred.

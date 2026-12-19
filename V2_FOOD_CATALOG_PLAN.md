@@ -448,3 +448,9 @@ The owner explicitly approved pork, chicken and the related RecipeTin estimate u
 C/D local gates pass: catalog/engine/grouped choices/count UI; immutable evidence and `1.1.0` count snapshots; compatible `1.0.0` history; additive migration tested only in disposable local databases; daily/weekly partial totals and scoped regression evidence. See [local verification](V2_SHANGHAI_LOCAL_VERIFICATION.md).
 
 Remaining E gates, in order: owner local/migration review -> explicit hosted preflight/dry-run/application approval for the shared backend -> separately authorized phase commits/push and exact-source staging checks -> owner phone/desktop staging acceptance -> separately approved production release/public smoke -> F8?F10. Do not publish a count-logging UI before backend compatibility is established. No hosted migration, commit, push, deployment, F8 or unrelated backlog work is authorized by this local phase.
+
+## Shanghai E staging publication checkpoint - 2026-12-19
+
+The owner subsequently explicitly authorized only migration 20261219090000 after backup/checks, followed by reviewed staging-only commits/push. Fresh protected application backup/restore, repeated compatibility/dry run, reviewed migration application/read-back, separate commits ddc5687/65df441, five PR #53 checks and exact-source protected Preview verification passed. Main/public frontend aliases remain at the 81-food release; shared backend supports both legacy and count snapshots. See [the owner staging checklist](V2_SHANGHAI_STAGING_REVIEW.md).
+
+E is now at OWNER STAGING REVIEW. Final handoff documentation receives fresh exact-head checks before delivery. Do not merge/release production until a separate owner approval after staging acceptance. No additional migration or F8 work is authorized.

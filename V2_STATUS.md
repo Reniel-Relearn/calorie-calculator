@@ -2,11 +2,11 @@
 
 **Updated:** 2026-12-19 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** Shanghai hosted migration APPLIED / VERIFIED; staging-only publication IN PROGRESS; owner staging review pending.
-**Current status:** Local 84-food candidate verified; shared backend has nine reviewed migrations. Production frontend/main remain 81 foods at 4665abc; no production frontend release authorized.
+**Current phase:** Shanghai 84-food Preview VERIFIED / OWNER STAGING REVIEW PENDING. Draft PR #53; final documentation head rechecked before delivery.
+**Current status:** Approved count migration applied/verified; reviewed implementation committed/pushed and protected Preview verified. Production frontend/main remain at the 81-food source 4665abc; no production frontend release.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** Local 84, dataset v2-recipe-demo-2026-12-19; production 81, dataset v2-filipino-demo-2026-12-18-r2 at https://caloriecheck.vercel.app/.
-**Next action:** Complete authorized phase commits/push and exact-source protected Preview verification for the 84-food candidate, then stop for owner phone/desktop staging review. Reviewed shared-backend migration 20261219090000 is applied/verified; no production frontend merge/release or F8 is authorized.
+**Next action:** Owner reviews the 84-food candidate at the established protected stable Preview using V2_SHANGHAI_STAGING_REVIEW.md, then reports Shanghai staging passed or exact issues. PR #53 remains DRAFT; production frontend/main stay at 81 foods. After acceptance, request a separate production release approval; no further migration or F8 is authorized.
 **Authorization limit:** Apply only reviewed 20261219090000 after backup/checks (completed), then commit/push for staging only. No merge, production frontend deployment, further migration or F8.
 
 ## Review Files
@@ -531,6 +531,12 @@ Repeated preflight/dry run passed, then only the reviewed migration was applied.
 
 Staging-only phase commits/push are authorized and in progress. Production frontend merge/release is NOT AUTHORIZED; main/public aliases remain at the 81-food source. Owner phone/desktop staging acceptance follows verified Preview publication; F8 remains NOT STARTED.
 
+## Shanghai 84-food staging publication - 2026-12-19
+
+Owner-authorized closeout and implementation commits ddc5687/65df441 were pushed only to feature/shanghai-recipe-estimates; draft PR #53 is open. All five checks passed on implementation head 65df441b53ce97e595b97c6681f990a92a8e2378. Exact-source READY staging Preview and the established protected stable URL passed compiled 84-food/source/config/header/logo and actual alias/content checks. Main and both public frontend aliases remain at 4665abc. The approved shared-backend migration/read-back is already complete.
+
+Owner phone/desktop staging acceptance is PENDING. See [the exact checklist and copy-paste URL](V2_SHANGHAI_STAGING_REVIEW.md). The final documentation-only handoff head must pass fresh exact-head checks before delivery; final source/check links are retained in PR #53 and ignored handoff evidence. No production frontend merge/release, further migration or F8 is authorized.
+
 ## Current Overall Progress Checklist - Through Community Testing
 
 Updated 2026-12-19 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
@@ -560,12 +566,13 @@ Updated 2026-12-19 (Asia/Manila). This is the current checklist; completed relea
 - [x] 11b. 81-food reconciliation STAGING OWNER-ACCEPTED 2026-12-19: 543 local tests, responsive Chrome/axe checks and five exact-head PR #52 gates passed at 25e9773; owner reported staging passed. G120 corrected, D225 unspecified, R077 unique and separate MEXT reference. See V2_FOOD_FOLLOWUP_STAGING_REVIEW.md.
 - [x] 11b-release. PR #52 production release VERIFIED 2026-12-19: acceptance docs 8a561e3; five exact-head gates and review rules passed; normal merge 4665abc; exact-source READY production, 81-food artifact/redirect/callback/header/config checks and main CI/CodeQL passed; local main synchronized. No Supabase or Shanghai changes.
 - [x] 11b-owner. Final production acceptance reported by owner on 2026-12-19: "81-food production checks passed" at released source 4665abc. No extra device/test coverage inferred.
-- [ ] 11b-closeout. Local release-verification and final owner-acceptance notes await separately reviewed documentation publication.
+- [ ] 11b-closeout. Accepted 81-food closeout notes committed/pushed separately as ddc5687 in draft PR #53; publication to main remains part of the separately gated production merge.
 - [x] 11c. Shanghai source/count proposal OWNER-APPROVED 2026-12-19: pork, chicken and related RecipeTin estimates accepted using source-specific pieces/servings; count/evidence/history/server contract approved for local implementation. The earlier optional third-record decision is resolved; target is 84.
 - [x] 11d. Shanghai C/D LOCAL IMPLEMENTATION VERIFIED: branch feature/shanghai-recipe-estimates; 84-food candidate, original 81 facts preserved; grouped choices, count units, captured evidence/history and partial totals implemented. 555 Node tests, 279 pgTAP checks and all-84 local persistence passed. See V2_SHANGHAI_LOCAL_VERIFICATION.md.
 - [x] 11e. Owner approved proceeding after local/migration review. Hosted read-only compatibility preflight and migration dry run passed on 2026-12-19; only 20261219090000 is pending, earlier RPC/grant/policy fingerprints match, existing rows are compatible. See V2_SHANGHAI_HOSTED_PREFLIGHT.md.
 - [x] 11f-schema. Owner-authorized shared-backend migration 20261219090000 APPLIED / VERIFIED after fresh protected backup/local restore and repeated compatibility/dry-run checks. Nine-version ledger, source-identical RPCs, intended grants/search paths, constraints/RLS and unchanged aggregate counts verified; public frontend still 81. See V2_SHANGHAI_HOSTED_PREFLIGHT.md.
-- [ ] 11f-preview. Authorized phase commits/push and protected exact-source staging checks IN PROGRESS. Owner phone/desktop acceptance pending; production frontend release remains blocked.
+- [x] 11f-preview. Authorized separate commits/push, draft PR #53 and initial exact-source READY 84-food stable Preview verified; all five implementation-head checks passed at 65df441. Final documentation-only head is rechecked before delivery.
+- [ ] 11f-owner. HUMAN STAGING REVIEW: follow V2_SHANGHAI_STAGING_REVIEW.md on phone/desktop, then report Shanghai staging passed or exact issues. No production frontend release yet.
 - [ ] 11g. After owner staging acceptance and separate production authorization, recheck gates, release, verify production and preserve/synchronize history. No automatic release.
 - [ ] 12. V2-F8 (NOT STARTED): Review and publish community contribution rules: source evidence, permitted catalog paths, validation/CI and maintainer approval; no automatic publication of submitted nutrition.
 - [ ] 13. V2-F9 (NOT STARTED): Prepare a public tester guide in README.md: canonical link, supported/unsupported foods, demo-data limitations, mobile/core-flow checklist, expected results, food requests, bug reporting and private security reporting. Review the guide before sharing.
@@ -581,4 +588,4 @@ Updated 2026-12-19 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Complete authorized phase commits/push and exact-source protected Preview verification for the 84-food candidate, then stop for owner phone/desktop staging review. Reviewed shared-backend migration 20261219090000 is applied/verified; no production frontend merge/release or F8 is authorized.
+**Next action:** Owner reviews the 84-food candidate at the established protected stable Preview using V2_SHANGHAI_STAGING_REVIEW.md, then reports Shanghai staging passed or exact issues. PR #53 remains DRAFT; production frontend/main stay at 81 foods. After acceptance, request a separate production release approval; no further migration or F8 is authorized.
