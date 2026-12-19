@@ -1,7 +1,7 @@
 # Food follow-up - implementation and staging review
 
 **Date:** 2026-12-18 (Asia/Manila).
-**Status:** STAGING OWNER-ACCEPTED; 81-food production release APPROVED / EXECUTION PENDING 2026-12-19.
+**Status:** 81-food release DONE / OWNER-ACCEPTED 2026-12-19 at 4665abc. Local verification/acceptance notes await reviewed documentation closeout.
 **Branch:** feature/food-followup-munggo.
 **Authority:** Owner approved the bounded food/source/matching follow-up through staging review. Confirmation UX, dark mode, meal categories and direct past-date logging remain separate; F8 is NOT STARTED.
 
@@ -16,6 +16,30 @@ Recommended next action: separately approve the 81-food production release (acce
 ## 81-food production release authorization - 2026-12-19
 
 The owner explicitly approved the 81-food production release: commit/push acceptance documentation, mark PR #52 ready, recheck all exact-head checks, review/branch rules and the accepted runtime, merge only if every gate passes, verify the actual production artifact and synchronize main. This supersedes staging-only limits for this bounded release. Execution is pending at this entry; no successful merge or production acceptance is inferred. No Supabase modification, Shanghai implementation or F8 work is authorized. Keep reference uploads excluded and existing history/provider settings intact.
+
+## 81-food production release verification - 2026-12-19
+
+Acceptance/release-authority commit 8a561e3 passed all five exact-head PR #52 checks, branch/review rules, zero unresolved review threads, accepted-runtime/file-scope checks and a READY exact-source Preview. The owner-approved normal SHA-locked merge completed without bypass as 4665abcf5a1f69eacf395937fa7c56819cd4de37. READY Production dpl_CnGR2ButwHTxjEBwPvTdybznz5dD serves that exact main source at https://caloriecheck.vercel.app/ and the retained old address. All 81 compiled references, reconciled G120, unique R077, unchanged D225 preparation and separate MEXT reference passed artifact verification. Production runtime matches the owner-accepted Preview beyond declared build metadata and the two existing native-GitHub-form environment flags.
+
+Canonical/old-domain root redirects with query preservation, four confirmation/recovery entry pages, callback assets, eight security headers, unchanged logo/public service settings, anonymous Auth health and retained stable Preview/protection passed bounded read-only checks. No email, account, real-token exchange, database write, migration, SMTP/DNS or provider-setting change occurred. No physical-device or signed-in production acceptance is inferred.
+
+Post-merge Security CI 50435006204 and CodeQL 50435006231 passed at the same source: 543 tests passed, zero failures/skips; build, zero-vulnerability dependency audit and credential scan passed. The merged tree exactly matches the approved head. Local main was fast-forwarded to the same origin/main source; existing untracked research uploads/PDFs remain untouched and excluded. Ignored detailed evidence is in .vercel/food-followup/publication/production-verification.json and main-ci-summary.json.
+
+Technical production release is VERIFIED; final owner public smoke is PENDING. These release-verification notes are local/uncommitted for the subsequent reviewed documentation closeout, not a direct main push. Stop before Shanghai implementation and all Supabase changes. The next human check is the short public catalog/log/history checklist in V2_FOOD_FOLLOWUP_STAGING_REVIEW.md. After that, review the separately prioritized Shanghai serving/piece and published-estimate contracts; F8 remains NOT STARTED.
+
+### Final owner public checklist
+
+At https://caloriecheck.vercel.app/:
+
+1. With your existing account, analyze 100g munggo and confirm supported choices. Check 100g shrimp (suwahe: fiber 0 g, sugar 0 g, sodium 94 mg) and 100g boiled kalabasa (explicit Japan Reference: 80 kcal, sugar unavailable).
+2. Save one controlled supported entry; check Today/Week, edit/remove only that test entry and confirm prior history remains readable. No new signup or email test is required by this data-only release.
+3. Report **81-food production checks passed**, or the exact issue. Shanghai remains deferred until its separate contract/estimate review; no Shanghai calculation is expected in this release.
+
+## 81-food final owner production acceptance - 2026-12-19
+
+The owner reported "81-food production checks passed" after the public handoff for released source 4665abcf5a1f69eacf395937fa7c56819cd4de37 at https://caloriecheck.vercel.app/. This completes the human production-acceptance gate within the supplied catalog/log/history checklist. Results are owner-reported; no additional individual test, device/browser coverage or agent-run signed-in testing is inferred. Technical production verification, 543 passing main tests, CodeQL and main synchronization remain recorded above.
+
+The bounded 81-food release is DONE / OWNER-ACCEPTED. Local verification/acceptance notes still await separately approved documentation closeout publication. The owner asks whether generic spring-roll data could represent all Shanghai; that is analysis only, not approval of a universal recipe substitution, a new food record or serving/piece architecture. Shanghai implementation, Supabase changes and F8 remain NOT STARTED.
 
 ## Current approved reconciliation - supersedes the 80-food hold below
 
