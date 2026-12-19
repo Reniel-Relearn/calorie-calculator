@@ -9,7 +9,8 @@ import { createFoodLogCommand } from "../js/logs/food-log-mapper.js";
 import { foodFamilies, getFoodVariety } from "../data/foods/food-families.js";
 
 const evidence = JSON.parse(readFileSync(new URL("./fixtures/filipino-source-evidence.json", import.meta.url)));
-const additions = foods.slice(11);
+// Retain the original F3 acceptance gate independently of later approved batches.
+const additions = foods.slice(11, 76);
 const sourceFields = ["energy", "protein", "carbs", "fat", "fiber", "sugar", "sodium"];
 const ids = (result) => result.matches.map((food) => food.id);
 const bananaIds = ["banana", "saba-banana", "banana-lakatan"];
@@ -27,8 +28,8 @@ for (const count of [36, 65, 76]) {
   });
 }
 
-test("F3 contains exactly the approved 65 additions; five deferred identities remain absent", () => {
-  assert.equal(foods.length, 76);
+test("F3 prefix retains exactly the approved 65 additions; five deferred identities remain absent", () => {
+  assert.equal(foods.slice(0, 76).length, 76);
   assert.equal(additions.length, 65);
   assert.equal(evidence.records.length, 65);
   assert.equal(new Set(evidence.records.map(({ id }) => id)).size, 65);

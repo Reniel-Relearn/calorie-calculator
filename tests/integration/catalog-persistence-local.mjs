@@ -36,7 +36,7 @@ try {
   assert.equal(targetsBefore.error, null);
   const service = createFoodLogService(owner);
   const snapshotBefore = JSON.stringify(foods);
-  let legacyRows = 0, currentRows = 0, partialRows = 0;
+  let legacyRows = 0, priorCatalogRows = 0, currentRows = 0, partialRows = 0;
   for (const [index, food] of foods.entries()) {
     const servingInput = { quantity: 100, unit: food.measurementBasis === "volume" ? "milliliters" : "grams", servingDescriptor: null };
     const conversion = convertServing(food, servingInput);
@@ -45,7 +45,8 @@ try {
       result: { food, servingInput, conversion, nutritionCalculation }, consumedAt: new Date() });
     assert.equal(mapped.ok, true);
     // Synthetic old-version logs from unchanged legacy facts; no existing user's log is edited.
-    const expectedVersion = index < 11 ? LEGACY_DATASET_VERSION : NUTRITION_DATASET_VERSION;
+    const expectedVersion = index < 11 ? LEGACY_DATASET_VERSION :
+      index < 76 ? "v2-filipino-demo-2026-12-16" : NUTRITION_DATASET_VERSION;
     mapped.command.nutritionDatasetVersion = expectedVersion;
     mapped.command.calculationSnapshot.dataset.version = expectedVersion;
     const saved = await service.create(mapped.command);
@@ -69,19 +70,21 @@ try {
       const value = food.nutritionPerReference[key];
       assert.equal(updated.log[key], value === null ? null : Number((value * 1.5).toPrecision(12)), `${food.id}/${key}`);
     }
-    if (index < 11) legacyRows++; else currentRows++;
+    if (index < 11) legacyRows++; else if (index < 76) priorCatalogRows++; else currentRows++;
     if (NUTRIENT_FIELDS.some((key) => food.nutritionPerReference[key] === null)) partialRows++;
   }
   const persisted = await owner.from("food_logs").select("id,nutrition_dataset_version");
   assert.equal(persisted.error, null);
-  assert.equal(persisted.data.length, 76);
+  assert.equal(persisted.data.length, foods.length);
   assert.equal(persisted.data.filter((row) => row.nutrition_dataset_version === LEGACY_DATASET_VERSION).length, 11);
+  assert.equal(persisted.data.filter((row) => row.nutrition_dataset_version === "v2-filipino-demo-2026-12-16").length, 65);
+  assert.equal(persisted.data.filter((row) => row.nutrition_dataset_version === NUTRITION_DATASET_VERSION).length, foods.length - 76);
   const targetsAfter = await owner.from("calorie_targets").select("*").order("effective_from");
   assert.deepEqual(targetsAfter, targetsBefore, "Catalog logs do not mutate target history");
   assert.equal(JSON.stringify(foods), snapshotBefore);
   for (const { id } of persisted.data) assert.equal((await service.delete(id)).ok, true);
   assert.equal((await owner.from("food_logs").select("id")).data.length, 0);
-  const report = { localOnly: true, foods: 76, legacyRows, currentRows, partialRows,
+  const report = { localOnly: true, foods: foods.length, legacyRows, priorCatalogRows, currentRows, partialRows,
     createReloadReplayEditDelete: "PASS", targetHistoryUnchanged: true, catalogUnchanged: true };
   await mkdir(".vercel/catalog-f5-review", { recursive: true });
   await writeFile(".vercel/catalog-f5-review/persistence.json", JSON.stringify(report, null, 2));

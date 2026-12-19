@@ -14,6 +14,7 @@ import { aggregateDailyLogs } from "../js/dashboard/daily-summary.js";
 import { buildWeeklySummary } from "../js/dashboard/weekly-summary.js";
 
 const matchingMatrix = JSON.parse(readFileSync(new URL("./fixtures/catalog-matching-matrix.json", import.meta.url)));
+const matchingOverrides = JSON.parse(readFileSync(new URL("./fixtures/followup-matching-overrides.json", import.meta.url)));
 const catalogFingerprint = JSON.stringify(foods);
 
 test("the listed boiled-white-rice alias resolves only to its sourced boiled record", () => {
@@ -23,13 +24,13 @@ test("the listed boiled-white-rice alias resolves only to its sourced boiled rec
   assert.equal(calculateFoodInput("100g boiled chicken instant noodles").applicationState, "NOT_FOUND");
 });
 
-test("unspecified munggo never silently substitutes the shrimp-containing dish", () => {
-  for (const query of ["munggo", "mung bean soup", "mung bean", "ginisang munggo", "shrimp", "shrimp soup", "soup with shrimp"]) {
+test("generic munggo requires a choice and never silently substitutes the shrimp-containing dish", () => {
+  for (const query of ["shrimp soup", "soup with shrimp", "ginisang munggo with pork", "munggo with pumpkin shrimp okra"]) {
     const result = calculateFoodInput(`100g ${query}`);
     assert.equal(result.applicationState, "NOT_FOUND", query);
     assert.equal(result.nutritionCalculation, null);
   }
-  for (const query of ["munggo with shrimp", "ginisang munggo with shrimp", "mung bean soup with shrimp"]) {
+  for (const query of ["munggo with shrimp", "mung bean soup with shrimp"]) {
     const result = calculateFoodInput(`100g ${query}`);
     assert.equal(result.eligibleForSuccess, true, query);
     assert.deepEqual(result.matches.map(({ id }) => id), ["mung-bean-soup-with-shrimp"]);
@@ -66,7 +67,8 @@ for (const food of foods) {
   });
 }
 
-for (const entry of matchingMatrix.cases) {
+for (const historical of matchingMatrix.cases) {
+  const entry = matchingOverrides.cases.find(({ query }) => query === historical.query) ?? historical;
   test(`reviewed query matrix: ${entry.query}`, () => {
     const before = JSON.stringify(parseFoodInput(entry.query));
     const result = calculateFoodInput(entry.query);
@@ -149,7 +151,7 @@ test("household weights remain food-specific; none leak into new foods", () => {
 
 test("partial source fields remain unavailable/partial through calculation, correction and summaries", () => {
   const partials = foods.filter((food) => food.catalogProvenance && NUTRIENT_FIELDS.some((key) => food.nutritionPerReference[key] === null));
-  assert.equal(partials.length, 5);
+  assert.deepEqual(partials.map(food => food.sourceFoodId).sort(), ["R004", "R005", "F267", "G163", "R019", "06049"].sort());
   for (const food of partials) {
     const log = mapFood(food);
     const summary = aggregateDailyLogs([log]);

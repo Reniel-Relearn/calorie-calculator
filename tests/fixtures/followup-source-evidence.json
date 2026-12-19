@@ -1,0 +1,97 @@
+{
+  "accessedOn": "2026-12-18",
+  "accessMethod": "indexed-official-text",
+  "sourceVersion": "PhilFCT Release 1 December 2019",
+  "accessLimits": "Official indexed/cached report text; live origin access not established. No copied PDF/image assets.",
+  "records": [
+    {
+      "id": "C028",
+      "foodId": "boiled-green-mung-beans",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3238",
+      "description": "Mung bean seed, green, dried, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 155,
+        "protein": 11,
+        "carbs": 27.1,
+        "fat": 0.3,
+        "fiber": 11.1,
+        "sugar": 2.9,
+        "sodium": 3
+      }
+    },
+    {
+      "id": "D140",
+      "foodId": "boiled-okra",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3419",
+      "description": "Okra, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 30,
+        "protein": 1,
+        "carbs": 6.1,
+        "fat": 0.2,
+        "fiber": 2.6,
+        "sugar": 2.5,
+        "sodium": 6
+      }
+    },
+    {
+      "id": "G120",
+      "foodId": "boiled-suwahe-shrimp",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/4100",
+      "description": "Shrimp, greasy back, boiled",
+      "basis100g": true,
+      "fields": {
+        "energy": 84,
+        "protein": 18.2,
+        "carbs": 1.9,
+        "fat": 0.4,
+        "fiber": 0,
+        "sugar": 0,
+        "sodium": 94
+      },
+      "note": "Reconciled audit verified explicit source zeros for fiber and total sugars, and 94 mg sodium. Earlier candidate snapshots remain unchanged; input is edible boiled flesh, not shell-on weight."
+    },
+    {
+      "id": "D225",
+      "foodId": "kalabasa-squash-unspecified",
+      "url": "https://i.fnri.dost.gov.ph/fct/library/report/3504",
+      "description": "Squash fruit",
+      "basis100g": true,
+      "fields": {
+        "energy": 68,
+        "protein": 1.2,
+        "carbs": 15.3,
+        "fat": 0.2,
+        "fiber": 1.6,
+        "sugar": 5.1,
+        "sodium": 8
+      },
+      "note": "Unqualified source description; do not assert raw or cooked preparation."
+    },
+    {
+      "id": "06049",
+      "foodId": "boiled-winter-squash-mext-06049",
+      "url": "https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06049_7",
+      "description": "Winter squash, fruit, boiled (Cucurbita maxima); Japan reference",
+      "basis100g": true,
+      "accessMethod": "direct-source",
+      "sourceVersion": "MEXT Standard Tables of Food Composition in Japan, 8th edition, Supplement 2023",
+      "fields": {
+        "energy": 80,
+        "protein": 1.6,
+        "carbs": 21.3,
+        "fat": 0.3,
+        "fiber": 4.1,
+        "sugar": null,
+        "sodium": 1
+      },
+      "note": "Independent Japanese boiled/drained edible reference; not a D225 preparation correction. Total carbohydrate differs from available carbohydrate. No verified total sugars or household conversion.",
+      "notesUrl": "https://fooddb.mext.go.jp/details/foodInfo.pl?ITEM_NO=6_06049_7",
+      "carbohydrateUrl": "https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=6_06049_7&MODE=7",
+      "reuseUrl": "https://www.mext.go.jp/a_menu/syokuhinseibun/",
+      "acknowledgement": "出典：日本食品標準成分表（八訂）増補2023年"
+    }
+  ]
+}

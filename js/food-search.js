@@ -64,17 +64,22 @@ export function searchFoods(parsedInput, catalog = foods) {
   }
 
   // An umbrella name asks the user to choose a supported variety/preparation.
-  // A qualified member can never fall through to a different banana dish.
+  // Explicit aliases and groups never discard unrecognized recipe ingredients.
   for (const family of foodFamilies) {
-    const isParent = family.parentQueries.some((phrase) => normalizeSearchPhrase(phrase) === queryText);
+    const group = family.groups?.find((entry) =>
+      entry.queries.some((phrase) => normalizeSearchPhrase(phrase) === queryText));
+    const isParent = Boolean(group) || family.parentQueries.some((phrase) => normalizeSearchPhrase(phrase) === queryText);
     const member = family.members.find((entry) =>
       entry.queries.some((phrase) => normalizeSearchPhrase(phrase) === queryText));
     if (!isParent && !member) continue;
-    const ids = new Set(isParent ? family.members.map((entry) => entry.foodId) : [member.foodId]);
+    const ids = new Set(isParent ? group?.foodIds ?? family.members.map((entry) => entry.foodId) : [member.foodId]);
     const matches = catalog.filter((food) => ids.has(food.id) && (!preparation || food.preparation === preparation));
+    const requiresChoice = isParent && family.requireParentChoice &&
+      (!preparation || family.requireIdentityChoice);
     return createResult(
       matches.length === 0 ? FOOD_MATCH_STATUSES.NOT_FOUND :
-        matches.length === 1 ? FOOD_MATCH_STATUSES.MATCH : FOOD_MATCH_STATUSES.AMBIGUOUS,
+        matches.length === 1 && !requiresChoice
+          ? FOOD_MATCH_STATUSES.MATCH : FOOD_MATCH_STATUSES.AMBIGUOUS,
       matches.map((food) => ({ food })), query, isParent ? "family" : "exact",
     );
   }

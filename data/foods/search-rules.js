@@ -12,9 +12,6 @@ export const foodSearchRules = freezeCatalog({
   },
 });
 
-// These client/ingredient queries have no approved generic soup/bean record.
-// Do not substitute either shrimp soup or a mung-bean-filled bun.
-export const unsupportedGenericQueries = freezeCatalog([
-  "munggo", "mongo", "monggo", "mung bean", "mung bean soup", "munggo soup",
-  "mongo bean soup", "monggo bean soup", "ginisang munggo", "ginisang mongo",
-]);
+// Parent munggo queries now require an explicit family choice. Qualified mixed
+// recipes still need their own source; normal token matching cannot omit words.
+export const unsupportedGenericQueries = freezeCatalog([]);

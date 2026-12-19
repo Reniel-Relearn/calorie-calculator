@@ -1,6 +1,6 @@
 # Authentication email delivery incident — 2026-12-18
 
-**Status:** FUNCTIONAL EMAIL WORKING BY OWNER REPORT; local feedback fix STAGING OWNER-ACCEPTED; production release OWNER-APPROVED; execution and production verification pending. On 2026-12-18 the owner reported "it's working" after the account/recovery test instructions, then approved proceeding with closeout preparation. The report did not itemize the laptop-off condition, mailbox folder, other user's account status or each test outcome; none is inferred. Retain free Gmail. Spam placement remains a known delivery limitation, not a fixed Inbox guarantee. No reproducible ongoing delivery failure is currently reported.
+**Status:** FUNCTIONAL EMAIL WORKING BY OWNER REPORT; local feedback fix STAGING OWNER-ACCEPTED; DONE / OWNER PRODUCTION-ACCEPTED at 945cbdc. On 2026-12-18 the owner reported "it's working" after the account/recovery test instructions, then approved proceeding with closeout preparation. The report did not itemize the laptop-off condition, mailbox folder, other user's account status or each test outcome; none is inferred. Retain free Gmail. Spam placement remains a known delivery limitation, not a fixed Inbox guarantee. No reproducible ongoing delivery failure is currently reported.
 
 **Authorization:** Owner explicitly approved committing/pushing acceptance docs, marking PR #51 ready, rechecking all exact-head PR/review gates, merging only if all pass, verifying production, synchronizing main and stopping before F8. This supersedes the earlier staging-only restriction. F7 documentation is isolated in ad4a7d3; runtime fix in b91df5c. No SMTP/DNS, credential, schema or food-data change is authorized.
 
@@ -125,6 +125,18 @@ The owner explicitly approved the maintenance branch, separate phase commits and
 ## Production release authorization - 2026-12-18
 
 Owner approved acceptance-document publication, readying PR #51, fresh exact-head checks/review gates, merge only on success, production verification, main synchronization and stop before F8. The staged runtime accepted at b91df5c is unchanged by this documentation update. Execution and final production verification remain pending here; no SMTP/DNS change or new email tests are authorized or required by this release.
+
+## Email maintenance production verification - 2026-12-18
+
+Acceptance/release-authority commit c715383 passed all five exact-head PR #51 checks, branch/review rules and zero unresolved review threads. The owner-approved normal SHA-locked merge completed as 945cbdc08e5d6f9ed53b6ff38f7b0dd5d815e519 with no bypass. READY Production dpl_GDXThSB9eSmWrJR4eVcTjCmcgR6g serves that main source at both public aliases. Updated conditional signup/recovery guidance and quota feedback are live; the canonical page, two old-root redirects/query preservation, four canonical/old-origin confirmation/recovery entry pages, callback assets, eight security headers, logo, 76-food catalog, public service values and anonymous Auth health all passed bounded read-only checks. Production runtime matches the staging-accepted bundle beyond declared build metadata and exactly two approved native-GitHub-form environment flags. Preview alias and protection remain intact. No live emails, real-token exchange, private-data writes, SMTP/DNS or schema change was performed.
+
+Post-merge Security CI run 50252270787 and CodeQL run 50252270773 both passed at the same source. Local main fast-forwarded to 945cbdc08e5d6f9ed53b6ff38f7b0dd5d815e519 and matches origin/main. F7 closeout documentation is now published through PR #51. Owner final production review of the maintenance remains pending; staging acceptance is not relabeled as a post-deployment test. This release evidence is local/uncommitted pending review; no follow-up branch/publication or F8 work was started.
+
+## Email maintenance final production acceptance - 2026-12-18
+
+Owner reported "Email maintenance production passed" after the public review handoff. Email maintenance is DONE / OWNER-ACCEPTED within the released feedback scope at 945cbdc; recorded technical production checks and main synchronization remain authoritative. This human acceptance does not imply universal Inbox placement, a new sender configuration or unreported physical-device coverage. Gmail is retained with the documented Spam-placement limitation. Release/acceptance notes remain local for reviewed documentation closeout.
+
+The owner then requested organization and verification of proposed foods, a confirmation-success screen, dark mode, meal categories, easier past-date logging and measurement-unit parity. This authorizes analysis only; no new implementation phase, food record, migration, branch, commit, push or deployment is started. Clarify food identities/recipe scope and review a bounded implementation plan before executing those changes. F8 remains NOT STARTED.
 
 ## Sources checked 2026-12-18
 

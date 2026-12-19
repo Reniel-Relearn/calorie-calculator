@@ -1,0 +1,48 @@
+{
+  "scope": "Approved family discovery supersedes five historical F4 NOT_FOUND expectations. The reconciled ginisang-with-shrimp query now requires explicit related-soup choice instead of automatic success; sauteing is not verified for R077. Original matrix remains intact.",
+  "cases": [
+    {
+      "query": "100g munggo",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "mung-bean-soup-with-shrimp",
+        "boiled-green-mung-beans"
+      ]
+    },
+    {
+      "query": "100g mung bean soup",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "mung-bean-soup-with-shrimp"
+      ]
+    },
+    {
+      "query": "100g mongo bean soup",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "mung-bean-soup-with-shrimp"
+      ]
+    },
+    {
+      "query": "100g ginisang munggo",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "mung-bean-soup-with-shrimp"
+      ]
+    },
+    {
+      "query": "100g ginisang munggo with shrimp",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "mung-bean-soup-with-shrimp"
+      ]
+    },
+    {
+      "query": "100g shrimp",
+      "status": "AMBIGUOUS",
+      "foodIds": [
+        "boiled-suwahe-shrimp"
+      ]
+    }
+  ]
+}

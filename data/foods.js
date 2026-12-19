@@ -5,6 +5,8 @@ import { proteinFoods } from "./foods/proteins.js";
 import { preparedFoods } from "./foods/prepared-foods.js";
 import { produceFoods } from "./foods/produce.js";
 import { snackFoods } from "./foods/snacks.js";
+import { followupFoods } from "./foods/followup-foods.js";
+import { mextFoods } from "./foods/mext-foods.js";
 import { validateCatalog } from "./foods/catalog-validator.js";
 
 export { NUTRIENT_FIELDS, NUTRITION_DATASET_VERSION } from "./foods/catalog-schema.js";
@@ -17,6 +19,8 @@ export const foods = Object.freeze([
   ...preparedFoods,
   ...produceFoods,
   ...snackFoods,
+  ...followupFoods,
+  ...mextFoods,
 ]);
 
 export function validateFoodDataset(catalog = foods, options = {}) {
