@@ -224,11 +224,11 @@ F7 copy-button follow-up: the owner reported initial functionality worked at 0d0
 
 ### V2-F8 - Community contribution instructions
 
-**Status:** OWNER STAGING ACCEPTED / PUBLICATION APPROVED 2026-12-22. Separate closeout/F8 commits 823a952/7b6f976 are in draft PR #60; five exact-head checks and READY protected Preview verification passed. Default-branch publication remains pending. Owner authorized proceeding with pending work; the next bounded implementation phase is F8. [CONTRIBUTING.md](CONTRIBUTING.md) and the PR checklist document permitted catalog paths, evidence/identity/preparation/serving requirements, source-specific count estimates, local validation/CI, privacy and maintainer review. External submissions never publish automatically, and file-scope guidance is not represented as a GitHub editing restriction. Catalog validation passed at 84 foods and all 555 existing Node tests passed; see [F8 review and remaining gates](V2_F8_CONTRIBUTION_REVIEW.md). No new runtime, backend or CI enforcement was introduced. Owner approved maintenance-branch creation, separate closeout/F8 commits and staging-only push on 2026-12-22. Stop for owner staging review; no merge/production deployment. F8 is not default-branch published or DONE.
+**Status:** DONE / PUBLICATION VERIFIED 2026-12-22. Owner staging accepted, then approved publication. Acceptance docs 94914c8 passed all five exact-head/review gates; normal PR #60 merge bd98b8f published CONTRIBUTING.md and the sole native PR template. Exact-source READY production/default-branch byte verification, unchanged 84-food runtime/config/header/redirect checks, main 555-test Security CI/CodeQL and main synchronization passed. No real new PR form was submitted; no backend/provider/data change. See [F8 evidence and verification limits](V2_F8_CONTRIBUTION_REVIEW.md). Post-merge verification notes remain local/uncommitted for reviewed publication. Stop before F9.
 
 ### V2-F9 - Public tester guide
 
-**Status:** NOT STARTED. After F8 acceptance and approval, update README with canonical link, supported data/limitations, phone/desktop test steps and expected results, request/bug/security channels and privacy rules. Stop for owner review before sharing.
+**Status:** OWNER STAGING ACCEPTED / PUBLICATION APPROVED - 2026-12-22. Owner approved acceptance docs, fresh-gated PR #61 merge, production/default-branch verification and main synchronization; execution pending. Draft PR #61 contains separate 6e6a0d0/b3dab03 commits; five implementation-head checks and READY protected Preview/84-food/config/header verification passed. Main/production unchanged at bd98b8f. Owner approved local preparation/verification only. README tester quick start describes canonical URL, current 84 foods/limits, phone/desktop flows, ten verified examples and private/sanitized reporting. Catalog validation and 263 focused tests passed; no new hosted acceptance claimed. See V2_F9_TESTER_GUIDE_REVIEW.md. Owner subsequently approved maintenance-branch creation and separate F8 closeout/F9 commits and staging-only push. Stop for owner staging review; no merge, production release, sharing or redesign. F9 main publication remains separately gated; guide must be refreshed after the separately approved redesign before broad F10 sharing.
 
 ### V2-F10 - Owner-approved community sharing and triage
 
@@ -480,3 +480,13 @@ Owner reported "Shanghai production checks passed" at released source 9a38cc1. T
 ## F8 owner staging acceptance and publication authority - 2026-12-22
 
 Owner accepted final 4bf8898 staging and explicitly approved acceptance-document publication, fresh-gated PR #60 merge, production/default-branch documents/template verification and main synchronization. This supersedes the earlier staging-only restrictions for F8. Execution/verification pending at this entry; stop before F9. No runtime/backend/provider or redesign changes. See V2_F8_CONTRIBUTION_REVIEW.md.
+
+## F9 owner staging acceptance - 2026-12-22
+
+Owner reported F9 staging passed for final handoff e06373756cda594e1112a9fbd28cb900e9dd057b and READY protected Preview dpl_C4zApFAQKzoNmpXhQbcpGHwStQVe in draft PR #61. All five exact-head checks and stable-alias/content/configuration verification had passed before handoff. This records owner acceptance of the supplied guide/unchanged-app checklist; no additional device, individual result or new agent-run hosted test is inferred.
+
+F9 is OWNER STAGING ACCEPTED, not DONE or main-published. Acceptance notes remain local/uncommitted. Production publication requires separate explicit approval, fresh gates and post-merge/default-branch verification. No commit/push, merge, deployment, redesign or F10 action is authorized by this acceptance. See V2_F9_TESTER_GUIDE_REVIEW.md.
+
+## F9 publication approval - 2026-12-22
+
+Owner explicitly approved acceptance-document commit/push, marking PR #61 ready, fresh exact-head/review/Preview gates, conditional normal merge, production/default-branch README verification and main synchronization, then stopping before the redesign. This supersedes the earlier staging-only restrictions for the bounded F9 publication. Execution/verification pending at this entry; no successful release inferred. No runtime/backend/provider/data/redesign/F10 action authorized. See V2_F9_TESTER_GUIDE_REVIEW.md.
