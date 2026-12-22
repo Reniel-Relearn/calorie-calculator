@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-22 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** V2-F9 TECHNICAL STAGING VERIFIED / OWNER STAGING REVIEW PENDING - 2026-12-22. Draft PR #61 unmerged; F8 remains DONE.
+**Current phase:** V2-F9 OWNER STAGING ACCEPTED / PUBLICATION APPROVED - 2026-12-22. Execution/verification in progress; not DONE.
 **Current status:** PR #60 merged as bd98b8f; exact-source READY production, default-branch documents/template, main Security CI/CodeQL and main synchronization verified. Runtime/84 foods/backend unchanged.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Owner reviews README on draft PR #61 and optionally smoke-tests the unchanged app at the protected stable Preview, then reports F9 staging passed or exact issues. Production/default-branch publication requires separate approval afterward. Do not start the redesign or F10.
-**Authorization limit:** Owner approved F9 locally and authorized maintenance branch creation, separate F8 closeout/F9 documentation commits and staging-only push with private references excluded. No merge, production deployment, redesign or F10 execution.
+**Next action:** Execute owner-approved F9 publication: commit/push acceptance docs, mark PR #61 ready, recheck all exact-head/review/Preview gates, merge only if they pass, verify production/default-branch README and synchronize main. Stop before the redesign and F10; no runtime/backend change.
+**Authorization limit:** Owner approved F9 acceptance-doc publication, fresh-gated PR #61 merge, production/default-branch verification and main synchronization. Stop before the redesign; no runtime/backend/provider or F10 change.
 
 ## Review Files
 
@@ -615,6 +615,16 @@ Owner approved F9 locally and authorized maintenance branch creation, separate F
 
 Separate F8 closeout/F9 commits 6e6a0d0/b3dab03 are pushed in OPEN/draft PR #61. All five checks passed at exact implementation head b3dab03. READY Preview dpl_6XrkTu6pqFUAMmSy5sbsm7ZBFGVH and the existing protected stable alias passed staging/84-food/config/header/content verification. Main/public aliases remain at bd98b8f; private uploads/user moves remain unstaged. Final documentation handoff receives fresh exact-head checks before delivery. Owner F9 staging acceptance is PENDING. No merge/production release, redesign or F10 action. See V2_F9_TESTER_GUIDE_REVIEW.md for exact review and after-staging steps.
 
+## F9 owner staging acceptance - 2026-12-22
+
+Owner reported F9 staging passed for final handoff e06373756cda594e1112a9fbd28cb900e9dd057b and READY protected Preview dpl_C4zApFAQKzoNmpXhQbcpGHwStQVe in draft PR #61. All five exact-head checks and stable-alias/content/configuration verification had passed before handoff. This records owner acceptance of the supplied guide/unchanged-app checklist; no additional device, individual result or new agent-run hosted test is inferred.
+
+F9 is OWNER STAGING ACCEPTED, not DONE or main-published. Acceptance notes remain local/uncommitted. Production publication requires separate explicit approval, fresh gates and post-merge/default-branch verification. No commit/push, merge, deployment, redesign or F10 action is authorized by this acceptance. See V2_F9_TESTER_GUIDE_REVIEW.md.
+
+## F9 publication approval - 2026-12-22
+
+Owner explicitly approved acceptance-document commit/push, marking PR #61 ready, fresh exact-head/review/Preview gates, conditional normal merge, production/default-branch README verification and main synchronization, then stopping before the redesign. This supersedes the earlier staging-only restrictions for the bounded F9 publication. Execution/verification pending at this entry; no successful release inferred. No runtime/backend/provider/data/redesign/F10 action authorized. See V2_F9_TESTER_GUIDE_REVIEW.md.
+
 ## Current Overall Progress Checklist - Through Community Testing
 
 Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
@@ -655,7 +665,7 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 - [x] 11g-owner. OWNER PRODUCTION ACCEPTED 2026-12-19: owner reported Shanghai production checks passed at release 9a38cc1. The 84-food release is DONE / OWNER-ACCEPTED; no extra coverage inferred.
 - [x] 11g-closeout. Shanghai closeout commit 823a952 published to main through owner-approved PR #60 merge bd98b8f on 2026-12-22. Original 84-food release remains owner-accepted.
 - [x] 12. V2-F8 DONE / PUBLICATION VERIFIED 2026-12-22: owner staging passed; acceptance docs 94914c8 passed five exact-head/review gates; PR #60 merged as bd98b8f. Exact-source READY production, unchanged 84-food runtime/config/headers/redirects, reviewed default-branch documents and sole native PR template verified. Main 555-test Security CI/CodeQL passed; local main synchronized. No F9 or redesign started. Post-merge verification notes local/uncommitted.
-- [ ] 13. V2-F9 TECHNICAL STAGING VERIFIED / OWNER STAGING REVIEW PENDING 2026-12-22: separate commits 6e6a0d0/b3dab03 in draft PR #61. Local 555 tests/build/security and all five implementation-head checks passed. READY protected stable Preview verified with 84 foods and unchanged config/headers; main/production unchanged at bd98b8f. Final documentation handoff receives fresh checks. Review V2_F9_TESTER_GUIDE_REVIEW.md. Not DONE; merge/production release/redesign not authorized.
+- [ ] 13. V2-F9 OWNER STAGING ACCEPTED / PUBLICATION APPROVED 2026-12-22: final e063737 handoff owner-accepted. Owner approved acceptance-doc commit/push, fresh-gated PR #61 merge, production/default-branch README verification and main synchronization. Execution/verification pending; not DONE. Stop before redesign/F10.
 - [ ] 13a. After F9 review/publication, separately approve and implement the four-tab redesign on its own branch; resolve private-reference paths/exclusions, preserve current work and existing nutrition/auth/history contracts. Owner staging and separately approved production release required. No redesign implementation started.
 - [ ] 13b. Refresh the tester guide for the released redesigned interface, review/publicize the updated wording, then obtain F10 audience/invitation approval. No broad sharing automatically follows F9 preparation.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
@@ -678,4 +688,4 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Owner reviews README on draft PR #61 and optionally smoke-tests the unchanged app at the protected stable Preview, then reports F9 staging passed or exact issues. Production/default-branch publication requires separate approval afterward. Do not start the redesign or F10.
+**Next action:** Execute owner-approved F9 publication: commit/push acceptance docs, mark PR #61 ready, recheck all exact-head/review/Preview gates, merge only if they pass, verify production/default-branch README and synchronize main. Stop before the redesign and F10; no runtime/backend change.

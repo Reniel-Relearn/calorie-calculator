@@ -1,7 +1,7 @@
 # V2-F9 - Public tester guide review
 
 Date: 2026-12-22 (Asia/Manila).
-Status: LOCAL OWNER-APPROVED / TECHNICAL STAGING VERIFIED - 2026-12-22. Owner staging acceptance and default-branch publication pending; not DONE.
+Status: OWNER STAGING ACCEPTED / PUBLICATION APPROVED - 2026-12-22. Fresh-gated merge/default-branch/production verification in progress; not DONE.
 
 ## Authority and deliverable
 
@@ -84,3 +84,13 @@ Review README on the PR branch, then optionally smoke-test the unchanged app:
 https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
 
 Private reference uploads and user reference moves remain unstaged. Detailed evidence is retained in ignored `.vercel/f9-publication/staging-verification.json`. The final documentation-only handoff receives fresh exact-head checks/Preview verification before delivery; final source/check links belong in PR #61. No physical-device/signed-in acceptance is inferred. Owner staging acceptance is PENDING; no merge/production release or redesign is authorized.
+
+## F9 owner staging acceptance - 2026-12-22
+
+Owner reported F9 staging passed for final handoff e06373756cda594e1112a9fbd28cb900e9dd057b and READY protected Preview dpl_C4zApFAQKzoNmpXhQbcpGHwStQVe in draft PR #61. All five exact-head checks and stable-alias/content/configuration verification had passed before handoff. This records owner acceptance of the supplied guide/unchanged-app checklist; no additional device, individual result or new agent-run hosted test is inferred.
+
+F9 is OWNER STAGING ACCEPTED, not DONE or main-published. Acceptance notes remain local/uncommitted. Production publication requires separate explicit approval, fresh gates and post-merge/default-branch verification. No commit/push, merge, deployment, redesign or F10 action is authorized by this acceptance. See V2_F9_TESTER_GUIDE_REVIEW.md.
+
+## F9 publication authority - 2026-12-22
+
+The owner explicitly approved acceptance-document commit/push, marking PR #61 ready, rechecking all exact-head/review/Preview gates, merging only if they pass, verifying production and default-branch README, synchronizing main and stopping before the redesign. This supersedes the staging-only limits for this bounded documentation publication. Execution and post-merge verification are pending at this entry; no successful merge is inferred. No runtime, backend, provider, food-data, redesign or F10 invitation change is authorized.

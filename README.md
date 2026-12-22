@@ -88,7 +88,7 @@ There is no general authorization for scanning, brute force, load testing, acces
 
 ## Contributions
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for source-backed catalog proposals, permitted file scope, local verification and maintainer review. Security reports use the private channel in [SECURITY.md](SECURITY.md). The guide above is prepared for F9 review; F10 community-sharing approval remains pending. Detailed historical release/developer notes follow.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for source-backed catalog proposals, permitted file scope, local verification and maintainer review. Security reports use the private channel in [SECURITY.md](SECURITY.md). Refresh this guide after any separately approved redesign; F10 community-sharing approval remains pending. Detailed historical release/developer notes follow.
 
 **Current food catalog:** 84 foods released through PR #53 at `9a38cc1`, including three labeled Shanghai/spring-roll recipe estimates with source-specific pieces/servings. Production technical verification and final owner public smoke passed on 2026-12-19. See [release evidence and checklist](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
 

@@ -228,7 +228,7 @@ F7 copy-button follow-up: the owner reported initial functionality worked at 0d0
 
 ### V2-F9 - Public tester guide
 
-**Status:** TECHNICAL STAGING VERIFIED / OWNER STAGING REVIEW PENDING - 2026-12-22. Draft PR #61 contains separate 6e6a0d0/b3dab03 commits; five implementation-head checks and READY protected Preview/84-food/config/header verification passed. Main/production unchanged at bd98b8f. Owner approved local preparation/verification only. README tester quick start describes canonical URL, current 84 foods/limits, phone/desktop flows, ten verified examples and private/sanitized reporting. Catalog validation and 263 focused tests passed; no new hosted acceptance claimed. See V2_F9_TESTER_GUIDE_REVIEW.md. Owner subsequently approved maintenance-branch creation and separate F8 closeout/F9 commits and staging-only push. Stop for owner staging review; no merge, production release, sharing or redesign. F9 main publication remains separately gated; guide must be refreshed after the separately approved redesign before broad F10 sharing.
+**Status:** OWNER STAGING ACCEPTED / PUBLICATION APPROVED - 2026-12-22. Owner approved acceptance docs, fresh-gated PR #61 merge, production/default-branch verification and main synchronization; execution pending. Draft PR #61 contains separate 6e6a0d0/b3dab03 commits; five implementation-head checks and READY protected Preview/84-food/config/header verification passed. Main/production unchanged at bd98b8f. Owner approved local preparation/verification only. README tester quick start describes canonical URL, current 84 foods/limits, phone/desktop flows, ten verified examples and private/sanitized reporting. Catalog validation and 263 focused tests passed; no new hosted acceptance claimed. See V2_F9_TESTER_GUIDE_REVIEW.md. Owner subsequently approved maintenance-branch creation and separate F8 closeout/F9 commits and staging-only push. Stop for owner staging review; no merge, production release, sharing or redesign. F9 main publication remains separately gated; guide must be refreshed after the separately approved redesign before broad F10 sharing.
 
 ### V2-F10 - Owner-approved community sharing and triage
 
@@ -480,3 +480,13 @@ Owner reported "Shanghai production checks passed" at released source 9a38cc1. T
 ## F8 owner staging acceptance and publication authority - 2026-12-22
 
 Owner accepted final 4bf8898 staging and explicitly approved acceptance-document publication, fresh-gated PR #60 merge, production/default-branch documents/template verification and main synchronization. This supersedes the earlier staging-only restrictions for F8. Execution/verification pending at this entry; stop before F9. No runtime/backend/provider or redesign changes. See V2_F8_CONTRIBUTION_REVIEW.md.
+
+## F9 owner staging acceptance - 2026-12-22
+
+Owner reported F9 staging passed for final handoff e06373756cda594e1112a9fbd28cb900e9dd057b and READY protected Preview dpl_C4zApFAQKzoNmpXhQbcpGHwStQVe in draft PR #61. All five exact-head checks and stable-alias/content/configuration verification had passed before handoff. This records owner acceptance of the supplied guide/unchanged-app checklist; no additional device, individual result or new agent-run hosted test is inferred.
+
+F9 is OWNER STAGING ACCEPTED, not DONE or main-published. Acceptance notes remain local/uncommitted. Production publication requires separate explicit approval, fresh gates and post-merge/default-branch verification. No commit/push, merge, deployment, redesign or F10 action is authorized by this acceptance. See V2_F9_TESTER_GUIDE_REVIEW.md.
+
+## F9 publication approval - 2026-12-22
+
+Owner explicitly approved acceptance-document commit/push, marking PR #61 ready, fresh exact-head/review/Preview gates, conditional normal merge, production/default-branch README verification and main synchronization, then stopping before the redesign. This supersedes the earlier staging-only restrictions for the bounded F9 publication. Execution/verification pending at this entry; no successful release inferred. No runtime/backend/provider/data/redesign/F10 action authorized. See V2_F9_TESTER_GUIDE_REVIEW.md.
