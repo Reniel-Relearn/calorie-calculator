@@ -4,6 +4,12 @@
 
 The owner approved the authenticated four-tab redesign including Edit Food on `feature/mobile-ui-redesign`. The owner accepted the protected Preview for draft PR #62 at `41668e1`. All five checks passed at staging handoff. The Preview used the staging configuration and retained all 84 foods. Private references were excluded. Device-specific results were not reported. The owner approved publication of acceptance notes and a merge only after fresh checks on the final commit. Acceptance commit 7b84111 passed all five checks. PR #62 merged at dcbe190. Production verification, main synchronization, Security CI, CodeQL and owner production review passed. Confirmation-to-login remains separate.
 
+### Follow-up maintenance for staging review
+
+The header uses the supplied sprout recolor in Dark and in System when the device prefers dark. Light palettes and the favicon retain the original. Check live system changes and reload.
+
+In WebKit a press on Analyze focused the panel and scrolled the button away before release. Focus clearance now skips the panel itself while protecting individual controls. The fixture holds the pointer down across animation frames and checks that the button stays under it, submits and reaches amount entry. Two WebKit runs and Chrome, Edge and Firefox passed locally. Physical phone review remains pending.
+
 ### Start and stop
 
 Use Node 24 and Docker Desktop in Linux container mode. With dependencies installed, run `npm.cmd run review:local` in the repository. Open http://127.0.0.1:5173/ and sign up with a synthetic unused address such as reviewer01@example.com and a unique test password. Open http://127.0.0.1:55324/ for local confirmation. Use the same browser for the confirmation link. Log in if prompted and complete onboarding. Hosted credentials and records are separate. Use synthetic data only.

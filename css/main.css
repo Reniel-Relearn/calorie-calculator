@@ -165,7 +165,7 @@ h3 {
   width: 2.25rem;
   height: 2.25rem;
   flex: 0 0 auto;
-  object-fit: contain;
+  background: center / contain no-repeat url("../assets/brand/caloriecheck-logo.png");
 }
 
 .brand__wordmark {

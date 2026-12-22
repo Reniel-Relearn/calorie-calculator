@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-22 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** Four-tab production review passed.
+**Current phase:** Header logo and WebKit maintenance. Staging review pending.
 **Current status:** PR #62 merged at dcbe190. Production verified and accepted. All 84 foods preserved.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Wait for separate authorization before starting 13b.
-**Authorization limit:** PR #62 production review complete. Stop before the tester guide refresh.
+**Next action:** Review the protected Preview for the logo and Analyze press fix. Production and 13b require separate approval.
+**Authorization limit:** Staging only for the supplied recolor and WebKit fix on `maintenance/dark-header-logo`. Keep private references excluded.
 
 ## Review Files
 
@@ -678,6 +678,8 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 - [x] 13a.1. Owner approved the local redesign including Edit Food and authorized separate commits and a staging-only push.
 - [x] 13a.2. Owner accepted the four-tab staging build at `41668e1` on PR #62.
 - [x] 13a.3. PR #62 merged at dcbe190 after all checks passed. Production verified, main synchronized and owner production acceptance received.
+- [x] 13a.4. Header recolor and Analyze focus fix verified locally. The full browser fixture passed twice on WebKit and once each on Chrome, Edge and Firefox. All 559 tests, build and security checks passed.
+- [ ] 13a.5. Confirm the header in Light, Dark and both System palettes. In Analyze, edit and resubmit an advanced search and change the amount. Record Preview acceptance before any production release.
 - [ ] 13b. Refresh the tester guide for the released redesigned interface, review/publicize the updated wording, then obtain F10 audience/invitation approval. No broad sharing automatically follows F9 preparation.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
 - [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
@@ -699,4 +701,4 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Wait for separate authorization before starting 13b.
+**Next action:** Review the protected Preview for the logo and Analyze press fix. Production and 13b require separate approval.

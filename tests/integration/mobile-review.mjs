@@ -73,6 +73,16 @@ async function run(name) {
     const visible = selector => page.locator(selector).first().waitFor({state:"visible"});
     const tab = which => click("nav [data-navigate="+which+"]");
     await visible("#daily-content");
+    const checkLogo = async dark => {
+      const file = await page.locator(".brand__mark").evaluate(async mark => {
+        const image = new Image();
+        image.src = getComputedStyle(mark).backgroundImage.slice(5,-2);
+        await image.decode();
+        return decodeURIComponent(new URL(image.src).pathname.split("/").pop());
+      });
+      assert.equal(file, dark ? "CalorieCheck Sprout Logo Recolor.png" : "caloriecheck-logo.png");
+    };
+    await checkLogo(false);
     assert.equal(await page.textContent("#daily-percent"), "7%");
     assert.equal(await page.textContent("#daily-proteinG"), "Not available");
     assert.equal(await page.textContent("#daily-fatG"), "0 g");
@@ -138,21 +148,33 @@ async function run(name) {
     assert.equal(await page.evaluate(()=>document.activeElement.id),"advanced-food");
     assert.equal(await page.inputValue("#advanced-food"),"chicken breast");
     assert.equal(await page.inputValue("#advanced-preparation"),"grilled");
-    await click("#advanced-analyze-button");
+    // Hold the pointer across the focus handler's animation frame.
+    const analyze = page.locator("#advanced-analyze-button");
+    await analyze.hover();
+    await page.mouse.down();
+    try {
+      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+      assert.ok(await analyze.evaluate(button => button.matches(":hover")), "Analyze moved during press");
+    } finally {
+      await page.mouse.up();
+    }
     await page.fill("#needs-amount-value","100");
     await page.press("#needs-amount-value","Enter");
     await visible("#state-success");
     assert.match(await page.textContent("#result-food-name"),/chicken breast/i);
     assert.equal(await page.evaluate(()=>writes.length),0);
     await click("#change-amount");
+    await visible("#edit-amount-food");
     await click("#appearance");
     await page.getByRole("button",{name:"Dark",exact:true}).click();
+    await checkLogo(true);
     await axe("amount-dark");
     await click("#edit-amount-food");
     await visible("#advanced-food");
     await page.reload();
     await visible("#daily-content");
     assert.equal(await page.locator("html").getAttribute("data-appearance"),"Dark");
+    await checkLogo(true);
     for(const view of ["today","week","analyze","settings"]) {
       await tab(view); await axe("dark-"+view);
     }
@@ -162,6 +184,7 @@ async function run(name) {
       await page.emulateMedia({colorScheme});
       await page.waitForFunction(c=>getComputedStyle(document.body).backgroundColor===c,
         colorScheme==="dark"?"rgb(11, 17, 32)":"rgb(248, 250, 252)");
+      await checkLogo(colorScheme==="dark");
     }
 
     await page.setViewportSize({width:320,height:480});

@@ -42,6 +42,14 @@ body :focus-visible {outline:3px solid var(--color-focus);outline-offset:2px}
 body .brand__accent {color:var(--color-primary)}
 body .brand {font-size:1.35rem;letter-spacing:-.045em;color:var(--color-text)}
 .brand .brand__mark {width:1.95rem;height:1.95rem}
+:root[data-appearance="Dark"] .brand__mark {
+  background-image:url("../assets/brand/CalorieCheck Sprout Logo Recolor.png");
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-appearance="System"] .brand__mark {
+    background-image:url("../assets/brand/CalorieCheck Sprout Logo Recolor.png");
+  }
+}
 .private-navigation-ready .site-header {
   position:sticky;top:0;z-index:6;background:var(--header);border-bottom:var(--edge);
   padding-block:env(safe-area-inset-top,0px) 0;
