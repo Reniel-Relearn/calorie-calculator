@@ -224,7 +224,7 @@ F7 copy-button follow-up: the owner reported initial functionality worked at 0d0
 
 ### V2-F8 - Community contribution instructions
 
-**Status:** NOT STARTED. After F7 acceptance and approval, document permitted catalog paths, evidence/identity/preparation/serving requirements, local validation/CI and maintainer review. External submissions never publish automatically. Stop for review/publication approval.
+**Status:** LOCAL OWNER-APPROVED 2026-12-22 / STAGING PUBLICATION AUTHORIZED; owner staging acceptance/default-branch publication pending. Owner authorized proceeding with pending work; the next bounded implementation phase is F8. [CONTRIBUTING.md](CONTRIBUTING.md) and the PR checklist document permitted catalog paths, evidence/identity/preparation/serving requirements, source-specific count estimates, local validation/CI, privacy and maintainer review. External submissions never publish automatically, and file-scope guidance is not represented as a GitHub editing restriction. Catalog validation passed at 84 foods and all 555 existing Node tests passed; see [F8 review and remaining gates](V2_F8_CONTRIBUTION_REVIEW.md). No new runtime, backend or CI enforcement was introduced. Owner approved maintenance-branch creation, separate closeout/F8 commits and staging-only push on 2026-12-22. Stop for owner staging review; no merge/production deployment. F8 is not default-branch published or DONE.
 
 ### V2-F9 - Public tester guide
 
