@@ -1,7 +1,7 @@
 # V2-F8 - Community contribution instructions review
 
 Date: 2026-12-19 (Asia/Manila).
-Status: OWNER STAGING ACCEPTED / PUBLICATION APPROVED 2026-12-22. Fresh-gated merge and production/default-branch verification in progress; not DONE.
+Status: DONE / PUBLICATION VERIFIED 2026-12-22. Owner staging accepted; approved merge/default-branch/production verification and main synchronization complete. F9 NOT STARTED.
 
 ## Scope and authority
 
@@ -78,3 +78,13 @@ Private references and user file moves remain unstaged. The branch diff contains
 The owner reported `F8 staging passed` for final staging head `4bf88980d6883d38ab67466351d494cbe9c10163`, READY protected Preview `dpl_6SMyXNcWpUjb6Z9gpYWs6MkG2tNC` and draft PR #60. All five exact-head checks and stable-alias/content/configuration verification passed before handoff. This is owner-reported acceptance of the supplied documentation/unchanged-app review, not evidence of additional devices or agent-run signed-in testing.
 
 The owner explicitly approved committing/pushing acceptance notes, marking PR #60 ready, rechecking every gate, merging only if they pass, verifying production/default-branch documents and the PR template, synchronizing main and stopping before F9. This supersedes the staging-only release limit for this bounded publication. No backend, provider, runtime, food-data, F9 or redesign change is authorized. Execution and post-merge verification are pending at this entry; no successful merge is inferred.
+
+## F8 publication and final verification - 2026-12-22
+
+Acceptance commit 94914c8 passed all five exact-head checks, normal review/branch rules, zero unresolved threads and the exact-source READY Preview/runtime comparison. Owner-authorized PR #60 merged without bypass as bd98b8f5282f5995e11b116121e69fa3a1aab023. READY Production dpl_CFoSmq5VvJT1KE4NPaVyp1EksT77 serves that exact main source at both retained public aliases. Canonical/old-domain redirect, tokenless callback entry pages, eight security headers, unchanged logo/public service configuration, all 84 foods and runtime equivalence beyond declared build metadata/native-form flags passed read-only verification.
+
+CONTRIBUTING.md, README.md, F8 review and the sole .github/PULL_REQUEST_TEMPLATE.md were read from main and match the reviewed bytes. Native template publication/default path is verified; no real new PR form was submitted or signed-in template rendering exercised. Preview protection/stable alias remain intact and private reference uploads were excluded. No account/email/provider/backend/data mutation occurred.
+
+Post-merge main Security CI 50978201079 and CodeQL 50978201197 passed at the same source: 555 tests, zero failures/skips, build, zero dependency vulnerabilities and credential scan. Merged tree equals reviewed head; local main is synchronized with origin/main. User reference moves/uploads remain preserved. F8 is DONE within the approved documentation scope; F9 NOT STARTED. These post-merge verification notes are local/uncommitted for the next approved documentation workflow, not a direct main push.
+
+Next phase: F9 public tester-guide preparation only after separate owner authorization. No new human provider/account action is required for this completed publication.

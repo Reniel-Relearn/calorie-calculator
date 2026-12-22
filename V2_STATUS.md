@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-22 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** V2-F8 OWNER STAGING ACCEPTED / PUBLICATION APPROVED - 2026-12-22. Release execution/verification in progress; not DONE.
+**Current phase:** V2-F8 DONE / PUBLICATION VERIFIED - 2026-12-22. Closeout prepared for approved publication; F9 next.
 **Current status:** PR #53 merged as 9a38cc1; exact-source READY production, post-merge Security CI/CodeQL and main synchronization passed. Approved backend has nine migrations; no additional SQL.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Execute owner-approved F8 publication: commit/push acceptance docs, mark PR #60 ready, recheck all exact-head/review/Preview gates, merge only if they pass, verify production and default-branch documents/template, synchronize main, then stop before F9. No runtime/backend changes or redesign.
-**Authorization limit:** Owner accepted F8 staging and approved acceptance-doc commit/push, fresh-gated PR #60 merge, production/default-branch verification and main synchronization on 2026-12-22. Stop before F9; no backend/runtime/provider changes or redesign.
+**Next action:** F8 publication is complete and verified; its closeout documentation is prepared for the owner-approved maintenance-branch publication. F9 is the next separately recorded phase; no automatic merge or production deployment.
+**Authorization limit:** Owner authorized maintenance branch, separate F8 closeout/F9 documentation commits and push for staging/PR review only. No merge or production deployment; redesign not authorized.
 
 ## Review Files
 
@@ -585,6 +585,14 @@ Separate closeout/F8 commits 823a952/7b6f976 are pushed in OPEN/draft PR #60. Al
 
 Owner reported F8 staging passed at final 4bf8898 handoff and explicitly approved acceptance-doc commit/push, marking PR #60 ready, rechecking all gates, conditional normal merge, production/default-branch documentation/template verification and main synchronization, then stopping before F9. Prior staging-only limits are superseded for this bounded release. Acceptance is attributed; no additional device/test result is inferred. Execution/verification remain pending at this entry. See V2_F8_CONTRIBUTION_REVIEW.md.
 
+## F8 publication and final verification - 2026-12-22
+
+Acceptance commit 94914c8 passed all five exact-head checks, normal review/branch rules, zero unresolved threads and the exact-source READY Preview/runtime comparison. Owner-authorized PR #60 merged without bypass as bd98b8f5282f5995e11b116121e69fa3a1aab023. READY Production dpl_CFoSmq5VvJT1KE4NPaVyp1EksT77 serves that exact main source at both retained public aliases. Canonical/old-domain redirect, tokenless callback entry pages, eight security headers, unchanged logo/public service configuration, all 84 foods and runtime equivalence beyond declared build metadata/native-form flags passed read-only verification.
+
+CONTRIBUTING.md, README.md, F8 review and the sole .github/PULL_REQUEST_TEMPLATE.md were read from main and match the reviewed bytes. Native template publication/default path is verified; no real new PR form was submitted or signed-in template rendering exercised. Preview protection/stable alias remain intact and private reference uploads were excluded. No account/email/provider/backend/data mutation occurred.
+
+Post-merge main Security CI 50978201079 and CodeQL 50978201197 passed at the same source: 555 tests, zero failures/skips, build, zero dependency vulnerabilities and credential scan. Merged tree equals reviewed head; local main is synchronized with origin/main. User reference moves/uploads remain preserved. F8 is DONE within the approved documentation scope; F9 NOT STARTED. These post-merge verification notes are local/uncommitted for the next approved documentation workflow, not a direct main push. See V2_F8_CONTRIBUTION_REVIEW.md.
+
 ## Current Overall Progress Checklist - Through Community Testing
 
 Updated 2026-12-19 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
@@ -623,8 +631,8 @@ Updated 2026-12-19 (Asia/Manila). This is the current checklist; completed relea
 - [x] 11f-owner. OWNER STAGING ACCEPTED 2026-12-19: owner reported Shanghai staging passed for the final f4f866f handoff. Acceptance notes local/uncommitted; no extra coverage inferred. Production release remains separately gated.
 - [x] 11g-release. Owner-authorized PR #53 production release TECHNICALLY VERIFIED at 9a38cc1: five release-head gates, branch/review rules, exact-source READY 84-food production, post-merge 555-test Security CI/CodeQL and main synchronization passed. No additional migration.
 - [x] 11g-owner. OWNER PRODUCTION ACCEPTED 2026-12-19: owner reported Shanghai production checks passed at release 9a38cc1. The 84-food release is DONE / OWNER-ACCEPTED; no extra coverage inferred.
-- [ ] 11g-closeout. Owner-approved Shanghai closeout commit 823a952 pushed separately in draft PR #60; staging/PR publication verified. Default-branch publication remains separately gated; production release itself is owner-accepted.
-- [ ] 12. V2-F8 OWNER STAGING ACCEPTED / PUBLICATION APPROVED 2026-12-22: owner accepted final 4bf8898 Preview/documentation and approved acceptance notes, fresh-gated PR #60 merge, production/default-branch/template verification and main synchronization. Execution/verification pending; not DONE. No F9 or redesign authorization.
+- [x] 11g-closeout. Shanghai closeout commit 823a952 published to main through owner-approved PR #60 merge bd98b8f on 2026-12-22. Original 84-food release remains owner-accepted.
+- [x] 12. V2-F8 DONE / PUBLICATION VERIFIED 2026-12-22: owner staging passed; acceptance docs 94914c8 passed five exact-head/review gates; PR #60 merged as bd98b8f. Exact-source READY production, unchanged 84-food runtime/config/headers/redirects, reviewed default-branch documents and sole native PR template verified. Main 555-test Security CI/CodeQL passed; local main synchronized. No F9 or redesign started. Post-merge verification notes local/uncommitted.
 - [ ] 13. V2-F9 (NOT STARTED): Prepare a public tester guide in README.md: canonical link, supported/unsupported foods, demo-data limitations, mobile/core-flow checklist, expected results, food requests, bug reporting and private security reporting. Review the guide before sharing.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
 - [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
@@ -642,4 +650,4 @@ Updated 2026-12-19 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Execute owner-approved F8 publication: commit/push acceptance docs, mark PR #60 ready, recheck all exact-head/review/Preview gates, merge only if they pass, verify production and default-branch documents/template, synchronize main, then stop before F9. No runtime/backend changes or redesign.
+**Next action:** F8 publication is complete and verified; its closeout documentation is prepared for the owner-approved maintenance-branch publication. F9 is the next separately recorded phase; no automatic merge or production deployment.
