@@ -383,7 +383,7 @@ F4 implementation clarification - 2026-12-16, human phase review pending: preser
 
 ## V2-ADR-045 - Source-specific recipe count references and captured evidence
 
-**Status:** OWNER-APPROVED 2026-12-19 / LOCAL IMPLEMENTATION VERIFIED. Not hosted or released.
+**Status:** OWNER-APPROVED 2026-12-19 / RELEASED through PR #53 at 9a38cc1; count migration applied/verified. Technical production checks and final owner public smoke passed; release owner-accepted 2026-12-19.
 
 **Decision:** Accept the reviewed Ajinomoto pork, Panlasang Pinoy chicken and related RecipeTin published estimates as three separate records (84 total locally). Keep sourceType `demo`; identify published recipe evidence separately. Use native count/piece or count/serving references with sourced inter-count conversions. Chicken's five-roll serving equivalence is approximate. Do not convert source piece/serving weights into supported grams or apply universal frying factors.
 

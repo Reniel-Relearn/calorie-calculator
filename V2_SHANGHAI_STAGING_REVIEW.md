@@ -1,7 +1,7 @@
 # Shanghai estimates — staging review
 
 **Date:** 2026-12-19 (Asia/Manila).
-**Status:** OWNER STAGING ACCEPTED — 2026-12-19. Production release approved; execution pending.
+**Status:** OWNER STAGING ACCEPTED — 2026-12-19; production technical release verified at `9a38cc1`. Final owner public smoke passed on 2026-12-19.
 **Branch / PR:** `feature/shanghai-recipe-estimates`; [draft PR #53](https://github.com/Reniel-Relearn/calorie-calculator/pull/53).
 
 Copy-paste review URL:
@@ -51,3 +51,7 @@ The approved count migration is already applied and verified. No further migrati
 ## Shanghai production release authorization - 2026-12-19
 
 The owner explicitly approved committing/pushing the staging acceptance documentation, marking PR #53 ready, rechecking every exact-head/review/Preview gate, merging only if all pass, verifying the 84-food production release and synchronizing main, then stopping before F8. This supersedes staging-only publication limits for this bounded release. Execution is pending at this entry; no successful merge or public acceptance is inferred. The existing count migration is already applied/verified; no further SQL, provider change or unrelated work is authorized.
+
+## Subsequent technical production release
+
+PR #53 merged as `9a38cc1` after the approved release gates passed. Exact-source 84-food production verification, post-merge Security CI/CodeQL and main synchronization passed. See [production evidence and final owner checklist](V2_SHANGHAI_PRODUCTION_VERIFICATION.md). No final public acceptance is inferred from the earlier staging report.

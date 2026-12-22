@@ -224,7 +224,7 @@ F7 copy-button follow-up: the owner reported initial functionality worked at 0d0
 
 ### V2-F8 - Community contribution instructions
 
-**Status:** NOT STARTED. After F7 acceptance and approval, document permitted catalog paths, evidence/identity/preparation/serving requirements, local validation/CI and maintainer review. External submissions never publish automatically. Stop for review/publication approval.
+**Status:** OWNER STAGING ACCEPTED / PUBLICATION APPROVED 2026-12-22. Separate closeout/F8 commits 823a952/7b6f976 are in draft PR #60; five exact-head checks and READY protected Preview verification passed. Default-branch publication remains pending. Owner authorized proceeding with pending work; the next bounded implementation phase is F8. [CONTRIBUTING.md](CONTRIBUTING.md) and the PR checklist document permitted catalog paths, evidence/identity/preparation/serving requirements, source-specific count estimates, local validation/CI, privacy and maintainer review. External submissions never publish automatically, and file-scope guidance is not represented as a GitHub editing restriction. Catalog validation passed at 84 foods and all 555 existing Node tests passed; see [F8 review and remaining gates](V2_F8_CONTRIBUTION_REVIEW.md). No new runtime, backend or CI enforcement was introduced. Owner approved maintenance-branch creation, separate closeout/F8 commits and staging-only push on 2026-12-22. Stop for owner staging review; no merge/production deployment. F8 is not default-branch published or DONE.
 
 ### V2-F9 - Public tester guide
 
@@ -462,3 +462,21 @@ Owner reported "Shanghai staging passed" for the verified f4f866f handoff in dra
 ## Shanghai production release authorization - 2026-12-19
 
 The owner explicitly approved committing/pushing the staging acceptance documentation, marking PR #53 ready, rechecking every exact-head/review/Preview gate, merging only if all pass, verifying the 84-food production release and synchronizing main, then stopping before F8. This supersedes staging-only publication limits for this bounded release. Execution is pending at this entry; no successful merge or public acceptance is inferred. The existing count migration is already applied/verified; no further SQL, provider change or unrelated work is authorized.
+
+## Shanghai 84-food production technical verification - 2026-12-19
+
+Acceptance/authority commit b8c0633 passed all five exact-head PR #53 checks, branch/review rules, zero unresolved threads, accepted-runtime/file-scope checks and READY exact-source Preview verification. The authorized normal SHA-locked merge completed as 9a38cc1ecfeda56fe37f569635ce48a1293e2bf2. READY Production dpl_3gNFCc6uxMe4vGJJTp7DzfYioczP serves that source at https://caloriecheck.vercel.app/ and the retained old alias, with 84 foods and dataset v2-recipe-demo-2026-12-19.
+
+Exact public source/nutrient values, recipe metadata, runtime equality beyond declared build/native-form flags, old-root query-preserving redirects, callback entry pages/assets, eight headers, unchanged logo/public service configuration, anonymous Auth health and retained Preview protection passed bounded read-only verification. The nine-migration backend and reviewed RPC/RLS/constraint contracts passed read-back. No additional migration, provider change, live email, real-token exchange or hosted test write occurred. No signed-in/physical-device public acceptance is claimed.
+
+Post-merge Security CI 50444139402 passed 555 tests with zero failures/skips, build, zero dependency vulnerabilities and credential scan; CodeQL 50444139337 also passed at that source. Local main was fast-forwarded to origin/main; merged tree equals the approved head and research uploads remain excluded/preserved. See [production evidence](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
+
+Technical release is VERIFIED; final owner public smoke is PENDING. Post-release closeout notes are local/uncommitted; no new direct main push. Stop before F8 and unrelated work. Owner should perform the short public recipe/log/history checklist and report Shanghai production checks passed or exact issues.
+
+## Shanghai final owner production acceptance - 2026-12-19
+
+Owner reported "Shanghai production checks passed" at released source 9a38cc1. The 84-food release is DONE / OWNER-ACCEPTED; local closeout notes await separately approved documentation publication. F8 remains NOT STARTED. The requested Today hero/header improvement is a separate pending UX review in the synchronized V2_PLAN.md / V2_STATUS.md backlog, not catalog implementation authority. See [final acceptance](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
+
+## F8 owner staging acceptance and publication authority - 2026-12-22
+
+Owner accepted final 4bf8898 staging and explicitly approved acceptance-document publication, fresh-gated PR #60 merge, production/default-branch documents/template verification and main synchronization. This supersedes the earlier staging-only restrictions for F8. Execution/verification pending at this entry; stop before F9. No runtime/backend/provider or redesign changes. See V2_F8_CONTRIBUTION_REVIEW.md.

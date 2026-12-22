@@ -1,13 +1,13 @@
 # CalorieCheck - Post-Freeze Food Expansion and Community Flow
 
-**Updated:** 2026-12-19 (Asia/Manila).
+**Updated:** 2026-12-22 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** Shanghai 84-food production release APPROVED / EXECUTION IN PROGRESS; owner staging acceptance complete.
-**Current status:** Approved count migration applied/verified; reviewed implementation committed/pushed and protected Preview verified. Production frontend/main remain at the 81-food source 4665abc; no production frontend release.
+**Current phase:** V2-F8 OWNER STAGING ACCEPTED / PUBLICATION APPROVED - 2026-12-22. Release execution/verification in progress; not DONE.
+**Current status:** PR #53 merged as 9a38cc1; exact-source READY production, post-merge Security CI/CodeQL and main synchronization passed. Approved backend has nine migrations; no additional SQL.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
-**Application catalog now:** Local 84, dataset v2-recipe-demo-2026-12-19; production 81, dataset v2-filipino-demo-2026-12-18-r2 at https://caloriecheck.vercel.app/.
-**Next action:** Execute the owner-approved PR #53 production release: commit/push acceptance docs, mark ready, recheck exact-head/review/Preview/backend-readback gates, merge only if all pass, verify the 84-food public artifact and synchronize main, then stop for owner production smoke before F8. No additional migration or unrelated feature work.
-**Authorization limit:** Owner approved bounded PR #53 acceptance-doc publication, fresh-gated merge, production verification and main synchronization. No further migration, provider change, F8 or unrelated feature work.
+**Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
+**Next action:** Execute owner-approved F8 publication: commit/push acceptance docs, mark PR #60 ready, recheck all exact-head/review/Preview gates, merge only if they pass, verify production and default-branch documents/template, synchronize main, then stop before F9. No runtime/backend changes or redesign.
+**Authorization limit:** Owner accepted F8 staging and approved acceptance-doc commit/push, fresh-gated PR #60 merge, production/default-branch verification and main synchronization on 2026-12-22. Stop before F9; no backend/runtime/provider changes or redesign.
 
 ## Review Files
 
@@ -547,6 +547,44 @@ The count migration is already applied/verified; no further hosted migration is 
 
 The owner explicitly approved committing/pushing the staging acceptance documentation, marking PR #53 ready, rechecking every exact-head/review/Preview gate, merging only if all pass, verifying the 84-food production release and synchronizing main, then stopping before F8. This supersedes staging-only publication limits for this bounded release. Execution is pending at this entry; no successful merge or public acceptance is inferred. The existing count migration is already applied/verified; no further SQL, provider change or unrelated work is authorized.
 
+## Shanghai 84-food production technical verification - 2026-12-19
+
+Acceptance/authority commit b8c0633 passed all five exact-head PR #53 checks, branch/review rules, zero unresolved threads, accepted-runtime/file-scope checks and READY exact-source Preview verification. The authorized normal SHA-locked merge completed as 9a38cc1ecfeda56fe37f569635ce48a1293e2bf2. READY Production dpl_3gNFCc6uxMe4vGJJTp7DzfYioczP serves that source at https://caloriecheck.vercel.app/ and the retained old alias, with 84 foods and dataset v2-recipe-demo-2026-12-19.
+
+Exact public source/nutrient values, recipe metadata, runtime equality beyond declared build/native-form flags, old-root query-preserving redirects, callback entry pages/assets, eight headers, unchanged logo/public service configuration, anonymous Auth health and retained Preview protection passed bounded read-only verification. The nine-migration backend and reviewed RPC/RLS/constraint contracts passed read-back. No additional migration, provider change, live email, real-token exchange or hosted test write occurred. No signed-in/physical-device public acceptance is claimed.
+
+Post-merge Security CI 50444139402 passed 555 tests with zero failures/skips, build, zero dependency vulnerabilities and credential scan; CodeQL 50444139337 also passed at that source. Local main was fast-forwarded to origin/main; merged tree equals the approved head and research uploads remain excluded/preserved. See [production evidence](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
+
+Technical release is VERIFIED; final owner public smoke is PENDING. Post-release closeout notes are local/uncommitted; no new direct main push. Stop before F8 and unrelated work. Owner should perform the short public recipe/log/history checklist and report Shanghai production checks passed or exact issues.
+
+## Shanghai final owner production acceptance and UX backlog - 2026-12-19
+
+The owner reported "Shanghai production checks passed" for the public release at 9a38cc1ecfeda56fe37f569635ce48a1293e2bf2. The bounded 84-food release is DONE / OWNER-ACCEPTED. Human acceptance is attributed; no extra device/browser or individual test result is inferred. Post-release closeout notes remain local/uncommitted for reviewed documentation publication.
+
+The owner also requested pending tracking for improvements to the Today hero and possibly an app header, based on a supplied mobile screenshot. Record this as a separate UX review, including top-section hierarchy/spacing and the calorie number/unit wrapping. An additional header is an option to evaluate, not an approved design. No production UI, calorie logic, database, commit, push, deployment or F8 work is authorized by this request.
+
+## Four-tab mobile redesign sequencing review - 2026-12-19
+
+The owner requested evaluation of the supplied CalorieCheck-Mobile-UI package and execution prompt before implementation. All six references and the full brief were inspected. The recommendation is to close out the accepted release and prepare F8/F9 first, then implement the separately approved redesign before broad F10 sharing; unrelated backlog features need not block it. The embedded implement-now/current-branch instructions were not executed. See [the recorded pending scope and compatibility review](V2_MOBILE_UI_REDESIGN_REVIEW.md). No branch, runtime, reference cleanup, backend or publication change occurred.
+
+## V2-F8 local contribution documentation - 2026-12-19
+
+Owner authorized proceeding with pending work; F8 is the next bounded implementation phase. CONTRIBUTING.md, the native PR checklist and a README discovery section now document source/identity/preparation evidence, explicit zero/null values, food-specific mass/volume/count servings, permitted record paths, preserved history, exact local checks and maintainer release gates. Scope guidance is not a technical GitHub editing restriction. The 84-food validator and 555 Node tests passed; the initial sandbox EPERM was resolved by permitted execution outside the sandbox. See [deliverables, evidence and exact owner actions](V2_F8_CONTRIBUTION_REVIEW.md).
+
+F8 is LOCAL DOCUMENTATION READY / OWNER REVIEW PENDING, not publicly published or DONE. Accepted Shanghai closeout notes and user reference moves remain preserved/uncommitted on main. No branch, commit, push, merge, runtime/backend/provider change, F9 or redesign implementation occurred. F9 follows F8 acceptance and separate authorization; the redesign remains deferred.
+
+## F8 local approval and staging publication authority - 2026-12-22
+
+Owner approved F8 locally and authorized maintenance branch creation, separate Shanghai closeout/F8 documentation commits and staging-only push with private references excluded. Branch maintenance/shanghai-closeout-f8-docs preserves current work; closeout commit 823a952 is isolated. Owner staging review and default-branch publication remain pending. No production merge/deployment, backend changes, F9 or redesign execution is authorized. See V2_F8_CONTRIBUTION_REVIEW.md for exact review and after-staging steps.
+
+## F8 technical staging verification - 2026-12-22
+
+Separate closeout/F8 commits 823a952/7b6f976 are pushed in OPEN/draft PR #60. All five checks passed at exact implementation head 7b6f976; READY Preview dpl_5GfCWTmSrwWLgZqyGrz1H1RH6VSo and the existing protected stable alias passed 84-food/staging/config/header/content verification. Production aliases/main remain at 9a38cc1; no backend, provider or live user action occurred. Private reference uploads and user moves remain unstaged. Owner F8 staging review is PENDING; final documentation handoff receives fresh checks before delivery. No merge/production release, F9 or redesign execution is authorized. Exact owner and after-staging actions: V2_F8_CONTRIBUTION_REVIEW.md.
+
+## F8 owner staging acceptance and publication approval - 2026-12-22
+
+Owner reported F8 staging passed at final 4bf8898 handoff and explicitly approved acceptance-doc commit/push, marking PR #60 ready, rechecking all gates, conditional normal merge, production/default-branch documentation/template verification and main synchronization, then stopping before F9. Prior staging-only limits are superseded for this bounded release. Acceptance is attributed; no additional device/test result is inferred. Execution/verification remain pending at this entry. See V2_F8_CONTRIBUTION_REVIEW.md.
+
 ## Current Overall Progress Checklist - Through Community Testing
 
 Updated 2026-12-19 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
@@ -576,15 +614,17 @@ Updated 2026-12-19 (Asia/Manila). This is the current checklist; completed relea
 - [x] 11b. 81-food reconciliation STAGING OWNER-ACCEPTED 2026-12-19: 543 local tests, responsive Chrome/axe checks and five exact-head PR #52 gates passed at 25e9773; owner reported staging passed. G120 corrected, D225 unspecified, R077 unique and separate MEXT reference. See V2_FOOD_FOLLOWUP_STAGING_REVIEW.md.
 - [x] 11b-release. PR #52 production release VERIFIED 2026-12-19: acceptance docs 8a561e3; five exact-head gates and review rules passed; normal merge 4665abc; exact-source READY production, 81-food artifact/redirect/callback/header/config checks and main CI/CodeQL passed; local main synchronized. No Supabase or Shanghai changes.
 - [x] 11b-owner. Final production acceptance reported by owner on 2026-12-19: "81-food production checks passed" at released source 4665abc. No extra device/test coverage inferred.
-- [ ] 11b-closeout. Accepted 81-food closeout notes committed/pushed separately as ddc5687 in draft PR #53; publication to main remains part of the separately gated production merge.
+- [x] 11b-closeout. Accepted 81-food closeout documentation published to main through merged PR #53 (merge 9a38cc1); original release remains owner-accepted.
 - [x] 11c. Shanghai source/count proposal OWNER-APPROVED 2026-12-19: pork, chicken and related RecipeTin estimates accepted using source-specific pieces/servings; count/evidence/history/server contract approved for local implementation. The earlier optional third-record decision is resolved; target is 84.
 - [x] 11d. Shanghai C/D LOCAL IMPLEMENTATION VERIFIED: branch feature/shanghai-recipe-estimates; 84-food candidate, original 81 facts preserved; grouped choices, count units, captured evidence/history and partial totals implemented. 555 Node tests, 279 pgTAP checks and all-84 local persistence passed. See V2_SHANGHAI_LOCAL_VERIFICATION.md.
 - [x] 11e. Owner approved proceeding after local/migration review. Hosted read-only compatibility preflight and migration dry run passed on 2026-12-19; only 20261219090000 is pending, earlier RPC/grant/policy fingerprints match, existing rows are compatible. See V2_SHANGHAI_HOSTED_PREFLIGHT.md.
 - [x] 11f-schema. Owner-authorized shared-backend migration 20261219090000 APPLIED / VERIFIED after fresh protected backup/local restore and repeated compatibility/dry-run checks. Nine-version ledger, source-identical RPCs, intended grants/search paths, constraints/RLS and unchanged aggregate counts verified; public frontend still 81. See V2_SHANGHAI_HOSTED_PREFLIGHT.md.
 - [x] 11f-preview. Authorized separate commits/push, draft PR #53 and final exact-source READY 84-food stable Preview verified at f4f866f; all five final-head checks and protected-alias/content verification passed. Public frontend/main unchanged.
 - [x] 11f-owner. OWNER STAGING ACCEPTED 2026-12-19: owner reported Shanghai staging passed for the final f4f866f handoff. Acceptance notes local/uncommitted; no extra coverage inferred. Production release remains separately gated.
-- [ ] 11g. After owner staging acceptance and separate production authorization, recheck gates, release, verify production and preserve/synchronize history. No automatic release.
-- [ ] 12. V2-F8 (NOT STARTED): Review and publish community contribution rules: source evidence, permitted catalog paths, validation/CI and maintainer approval; no automatic publication of submitted nutrition.
+- [x] 11g-release. Owner-authorized PR #53 production release TECHNICALLY VERIFIED at 9a38cc1: five release-head gates, branch/review rules, exact-source READY 84-food production, post-merge 555-test Security CI/CodeQL and main synchronization passed. No additional migration.
+- [x] 11g-owner. OWNER PRODUCTION ACCEPTED 2026-12-19: owner reported Shanghai production checks passed at release 9a38cc1. The 84-food release is DONE / OWNER-ACCEPTED; no extra coverage inferred.
+- [ ] 11g-closeout. Owner-approved Shanghai closeout commit 823a952 pushed separately in draft PR #60; staging/PR publication verified. Default-branch publication remains separately gated; production release itself is owner-accepted.
+- [ ] 12. V2-F8 OWNER STAGING ACCEPTED / PUBLICATION APPROVED 2026-12-22: owner accepted final 4bf8898 Preview/documentation and approved acceptance notes, fresh-gated PR #60 merge, production/default-branch/template verification and main synchronization. Execution/verification pending; not DONE. No F9 or redesign authorization.
 - [ ] 13. V2-F9 (NOT STARTED): Prepare a public tester guide in README.md: canonical link, supported/unsupported foods, demo-data limitations, mobile/core-flow checklist, expected results, food requests, bug reporting and private security reporting. Review the guide before sharing.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
 - [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
@@ -592,10 +632,14 @@ Updated 2026-12-19 (Asia/Manila). This is the current checklist; completed relea
 
 ### Separate product backlog - priority/scope review pending
 
+- [ ] Four-tab mobile redesign (PENDING / DEFERRED; planning review 2026-12-19). See [scope, prompt corrections and recommended sequencing](V2_MOBILE_UI_REDESIGN_REVIEW.md). Read the nested CalorieCheck-Mobile-UI brief and all six PNGs; future suggested branch feature/mobile-ui-redesign has NOT been created. Recommend accepted release closeout and F8/F9 preparation first, then redesign and owner staging/production acceptance before broad F10 sharing. Includes shared header/navigation, Light/Dark/System, Today hierarchy, Analyze recents, Week bars and Settings draft/review sheets. Preserve the 84-food count/nutrition/history contracts. Review the existing Today hero/header request within this scope; Edit food/Back and custom targets remain separately pending. Private-reference exclusions and corrected execution paths must be resolved before publication. No implementation or publication is authorized now.
+
+- [ ] Today hero / app-header review (NOT IMPLEMENTED; owner requested pending tracking on 2026-12-19). Use the supplied mobile Today screenshot as review context: assess logo/brand, page title, greeting, Your day/date controls and top spacing as one coherent hierarchy; review calorie number/unit wrapping and consumed/target alignment at small widths. Audit the existing semantic header before proposing an additional or consolidated header; do not assume no header exists or automatically add a duplicate/sticky header. Keep consumed calories dominant, existing date behavior and four-destination navigation, accessible headings, touch targets, large-text readability and no horizontal overflow. Propose mobile-first alternatives and obtain design approval before implementation. Do not copy the screenshot's personal account/health data into public documentation. Documentation/backlog only; exact layout, priority and implementation scope remain unapproved.
+
 - [ ] Edit food / Back action on the Analyze amount-entry screen (NOT IMPLEMENTED; owner requested pending tracking on 2026-12-19). Add a secondary action beside Calculate Nutrition in the NEEDS_AMOUNT state ("How much did you have?") so users can return to search and change the selected food without calculating or logging. Preserve the previous search for editing, restore logical keyboard focus, and keep both actions accessible and touch-friendly on small screens. Final label and responsive layout require review; this entry authorizes documentation only, not implementation, commit, push or deployment.
 
 - [ ] Custom daily calorie target (NOT IMPLEMENTED; owner requested pending tracking on 2026-12-18). Current onboarding/Settings offer calculated Maintain/Lose/Gain targets only; no user-entered kcal/day control exists. Before implementation, review the reported maintenance discrepancy and define an explicit calculated/custom target mode, safeguards and server validation, method/source labeling, effective target history, and a return-to-calculated option. Keep the weight goal separate from the target-entry mode and preserve earlier history. This is a separate proposed phase; no formula, UI, database, commit, push or deployment change is authorized by this backlog entry. Food expansion remains the active task.
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Execute the owner-approved PR #53 production release: commit/push acceptance docs, mark ready, recheck exact-head/review/Preview/backend-readback gates, merge only if all pass, verify the 84-food public artifact and synchronize main, then stop for owner production smoke before F8. No additional migration or unrelated feature work.
+**Next action:** Execute owner-approved F8 publication: commit/push acceptance docs, mark PR #60 ready, recheck all exact-head/review/Preview gates, merge only if they pass, verify production and default-branch documents/template, synchronize main, then stop before F9. No runtime/backend changes or redesign.
