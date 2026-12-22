@@ -1,7 +1,7 @@
 # V2-F8 - Community contribution instructions review
 
 Date: 2026-12-19 (Asia/Manila).
-Status: LOCAL OWNER-APPROVED / TECHNICAL STAGING VERIFIED 2026-12-22. Owner staging acceptance and default-branch publication pending; not DONE.
+Status: OWNER STAGING ACCEPTED / PUBLICATION APPROVED 2026-12-22. Fresh-gated merge and production/default-branch verification in progress; not DONE.
 
 ## Scope and authority
 
@@ -72,3 +72,9 @@ Review using the existing configured stable URL:
 https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
 
 Private references and user file moves remain unstaged. The branch diff contains Markdown only; no application/data/backend/tests/workflows changed. No owner signed-in, physical-device or new visual acceptance is inferred. Detailed technical evidence is retained in ignored `.vercel/f8-publication/staging-verification.json`. This documentation-only handoff receives fresh exact-head checks/Preview verification before delivery; the final head and evidence are recorded in PR #60. Owner staging acceptance is the next gate, not F9 or production release.
+
+## Owner staging acceptance and publication authority - 2026-12-22
+
+The owner reported `F8 staging passed` for final staging head `4bf88980d6883d38ab67466351d494cbe9c10163`, READY protected Preview `dpl_6SMyXNcWpUjb6Z9gpYWs6MkG2tNC` and draft PR #60. All five exact-head checks and stable-alias/content/configuration verification passed before handoff. This is owner-reported acceptance of the supplied documentation/unchanged-app review, not evidence of additional devices or agent-run signed-in testing.
+
+The owner explicitly approved committing/pushing acceptance notes, marking PR #60 ready, rechecking every gate, merging only if they pass, verifying production/default-branch documents and the PR template, synchronizing main and stopping before F9. This supersedes the staging-only release limit for this bounded publication. No backend, provider, runtime, food-data, F9 or redesign change is authorized. Execution and post-merge verification are pending at this entry; no successful merge is inferred.

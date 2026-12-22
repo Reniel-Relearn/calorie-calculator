@@ -1,6 +1,6 @@
 ## Scope
 
-Describe the bounded change and link the request/issue. For catalog work, follow [CONTRIBUTING.md](https://github.com/Reniel-Relearn/calorie-calculator/blob/main/CONTRIBUTING.md) (available after the approved default-branch publication).
+Describe the bounded change and link the request/issue. For catalog work, follow [CONTRIBUTING.md](https://github.com/Reniel-Relearn/calorie-calculator/blob/main/CONTRIBUTING.md).
 
 ## Food evidence (catalog changes)
 
