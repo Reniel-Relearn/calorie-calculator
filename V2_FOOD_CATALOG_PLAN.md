@@ -228,7 +228,7 @@ F7 copy-button follow-up: the owner reported initial functionality worked at 0d0
 
 ### V2-F9 - Public tester guide
 
-**Status:** NOT STARTED. After F8 acceptance and approval, update README with canonical link, supported data/limitations, phone/desktop test steps and expected results, request/bug/security channels and privacy rules. Stop for owner review before sharing.
+**Status:** LOCAL OWNER-APPROVED / STAGING PUBLICATION AUTHORIZED - 2026-12-22. Owner approved local preparation/verification only. README tester quick start describes canonical URL, current 84 foods/limits, phone/desktop flows, ten verified examples and private/sanitized reporting. Catalog validation and 263 focused tests passed; no new hosted acceptance claimed. See V2_F9_TESTER_GUIDE_REVIEW.md. Owner subsequently approved maintenance-branch creation and separate F8 closeout/F9 commits and staging-only push. Stop for owner staging review; no merge, production release, sharing or redesign. F9 main publication remains separately gated; guide must be refreshed after the separately approved redesign before broad F10 sharing.
 
 ### V2-F10 - Owner-approved community sharing and triage
 

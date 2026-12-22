@@ -2,9 +2,93 @@
 
 CalorieCheck is a mobile-first food calorie and nutrition calculator built as a static vanilla HTML, CSS, and JavaScript application.
 
+## Public tester quick start
+
+1. **Open the app:** https://caloriecheck.vercel.app/
+2. **Create an account and verify your email**, then complete your profile. Already registered? Log in instead.
+3. **Explore the app:** Today, Analyze, Week and Settings.
+4. **Found a bug or confusing behavior?** Tell us what happened and how to reproduce it: https://github.com/Reniel-Relearn/calorie-calculator/issues/new?template=bug_report.yml
+5. **Try the food calculator.** If your food is not matched, tap **Request this food**, or request it here: https://github.com/Reniel-Relearn/calorie-calculator/issues/new?template=food_request.yml
+6. **Add a food to today's log** and check Today and Week. Try editing your test entry, refreshing the page and logging back in.
+
+Use your own account and keep passwords, email links and personal data out of reports. For security concerns, use the private route in [SECURITY.md](SECURITY.md).
+
+<details>
+<summary>Optional detailed tester notes</summary>
+
+
+You do not need Docker, Supabase dashboard access, a GitHub checkout or the developer's laptop to use the hosted app. GitHub login is needed only if you choose to submit a GitHub report. Use your own CalorieCheck account; never use another person's credentials or data.
+
+This guide describes the current released interface. Its F9 review/publication and the later community-sharing invitation are tracked separately in [V2_STATUS.md](V2_STATUS.md). It is guidance for ordinary functional/usability testing, not permission to attack the live app or its providers. Hosted Preview shares the live backend and is not an isolated security sandbox.
+
+### What the app supports
+
+- Four destinations: **Today, Analyze, Week, Settings**.
+- **84 curated local demo foods**, with source details and serving limitations in the [complete catalog](FOOD_CATALOG.md). This is not an exhaustive food database, live nutrition API, AI parser or medical service.
+- Single-food analysis with an amount, deterministic matching, explicit choices where needed and explicit confirmation before logging.
+- Food-specific grams, mL and supported household/count units. A unit appearing for one food does not establish that unit for another food.
+- Daily logs, weekly summaries, profile settings, historical targets and captured nutrition snapshots.
+
+Three Shanghai/spring-roll records are **published recipe estimates**, not one universal value: Ajinomoto pork, Panlasang Pinoy chicken and a separately identified RecipeTin pork/vegetable alternative. Their pieces/servings are source-specific; they do not support grams. Missing nutrients remain unavailable. Related recipes are not interchangeable.
+
+The exact munggo recipe containing kalabasa, shrimp and okra remains unsupported as a combined dish. Separate ingredient records and a sourced mung bean soup with shrimp are available, but neither establishes that household recipe. Do not log a different dish merely to obtain a number.
+
+### A short phone or desktop test
+
+Use a small number of clearly identifiable test entries in your own account; remove them afterward if they would confuse your personal tracking. Do not use a test profile's calorie estimate as health advice. Only enter profile information and eligibility confirmations you can truthfully provide; stop if you are outside supported eligibility.
+
+| Step | Action | Expected result |
+| --- | --- | --- |
+| 1. Account access | Log in with an existing account. If new, sign up once with an unused email, complete Turnstile and follow the confirmation email. | Private screens require an authenticated session. Reusing an existing email does not create a second account. Check Inbox and Spam/Junk; request success alone does not prove delivery. |
+| 2. Onboarding | Complete the required profile fields and applicable confirmations, if your account needs onboarding. | Invalid/incomplete input is rejected; an eligible estimated target explains its limitations. There is no custom kcal/day field. |
+| 3. Analyze | Try an input from the table below. Change the amount using direct input and the serving controls. | Correct food/serving, source and available nutrients; unsupported units recover without inventing conversions. Analysis alone adds no log. |
+| 4. Log once | For a successful result, press Add to today's log once, then View today's log. | One entry appears with its serving/calories and totals update. Today is the default logging date; simply browsing an older date does not backdate a new Analyze result. |
+| 5. Correct a test entry | Use the logged food's Edit action to change its amount or permitted date/time; save, then inspect the relevant day/week. | Totals reflect the saved change; previous captured source facts are retained. Confirm Delete only for an entry you intend to remove. |
+| 6. Today and Week | Browse an earlier date/week, then return to the current period. | Dates follow the saved profile timezone; historical targets are used where available. Week is Monday-Sunday, with future dates excluded from current-week averages. Elapsed zero-log dates count; missing logs can understate intake. |
+| 7. Settings and persistence | Inspect your profile and target history, reload, log out and log back in. | Your own saved data remains available; private content clears on sign-out. Saving a target-affecting profile change creates history rather than rewriting old periods. Do not change health inputs solely to test a different target. |
+| 8. Mobile/accessibility | Try normal phone portrait/landscape, browser zoom/large text, and keyboard navigation on a computer. | Controls remain labeled, focus visible, content readable and usable without hover; report clipping, blocked buttons or unwanted keyboard opening. |
+
+Optional account-recovery testing: use Forgot password for your own confirmed account once, check Inbox/Spam, follow the reset link and verify the new password. Do not repeatedly trigger real emails. Account deletion is permanent and not a routine tester requirement; test it only on your own disposable account when deliberately accepting removal of its profile, logs and target history.
+
+Free Gmail sending is retained. Delivery time and Inbox placement are not guaranteed. Never post confirmation/reset links or full email headers in an issue. Public confirmation/recovery links should return to the public app; a Vercel login prompt on the public site is a reportable problem. Authenticated callbacks can sign you in; a dedicated ACCOUNT CONFIRMED page followed by mandatory manual login is not the current contract.
+
+### Repeatable Analyze examples
+
+The numbers below are deterministic checks of the bundled references, not nutrition claims about every real-world meal. Display rounding may differ from the unrounded engine value.
+
+| Input | Expected behavior |
+| --- | --- |
+| `100g cooked white rice` | Successful calculation: 129 kcal. |
+| `1 cup cooked white rice` | This food's sourced cup is 158 g: 203.82 kcal before display rounding. |
+| `250ml whole milk` | Volume calculation: 155.05 kcal before display rounding; no generic gram conversion. |
+| `100g banana` | Ask for generic/unspecified, Saba or Lakatan selection; do not silently choose a variety. |
+| `shanghai` | Show identified pork, chicken and related spring-roll choices. Selecting a choice/serving is required; no universal Shanghai value. |
+| `1 piece recipetin spring roll` | Successful source-specific estimate: 176 kcal. The other six nutrients are unavailable, not zero. |
+| `grilled chicken breast` | Ask how much was eaten; do not invent an amount. |
+| `1 cup boiled okra` | Reject unsupported cup conversion and offer a supported measurement; grams are supported. |
+| `100g munggo with pumpkin shrimp and okra` | No supported exact mixed recipe; retain the request/recovery path. |
+| `0g cooked white rice` | Reject the invalid amount; no food is logged. |
+
+Advanced Input uses the selected food's supported measurement metadata too. Do not expect every food to offer cups, pieces or servings. For a calorie-only entry, daily/weekly calories still count; unavailable nutrient contributions mean nutrient totals are incomplete, not confirmed zero intake.
+
+### Send useful feedback
+
+1. Search existing issues: https://github.com/Reniel-Relearn/calorie-calculator/issues
+2. For a missing food, use **Request this food** after an unmatched search or the food form: https://github.com/Reniel-Relearn/calorie-calculator/issues/new?template=food_request.yml
+3. For a functional/usability defect, use Settings' bug-report action or the bug form: https://github.com/Reniel-Relearn/calorie-calculator/issues/new?template=bug_report.yml
+4. For a security concern, follow [SECURITY.md](SECURITY.md) and report privately: https://github.com/Reniel-Relearn/calorie-calculator/security/advisories/new
+
+Include the affected screen, a synthetic food input, exact reproduction steps, expected versus actual result, sanitized error wording and phone/browser name. One reproducible problem or food per report is easier to review. Do not include email addresses, health/profile/log details, passwords, tokens, Auth callback URLs, full network captures or private correspondence. If you choose to attach an image, remove private content first. Text-only reports are welcome.
+
+The food-request interface can prepare an email draft to `support.caloriecheck@gmail.com`; you review and send it yourself. Copy fallback does not mean an email was sent. Requests and PRs require source/serving evidence and maintainer approval; submission does not add a food automatically. Never send credentials to support.
+
+There is no general authorization for scanning, brute force, load testing, accessing other accounts, bypassing controls or testing third-party infrastructure. Any active security test needs separately agreed scope and an isolated environment. Ordinary bug reports do not require those activities.
+
+</details>
+
 ## Contributions
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for food requests, source-backed catalog proposals, permitted file scope, local verification and maintainer review. Security reports use the private channel in [SECURITY.md](SECURITY.md). The broader F9 public tester guide and F10 community-sharing approval remain pending.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for source-backed catalog proposals, permitted file scope, local verification and maintainer review. Security reports use the private channel in [SECURITY.md](SECURITY.md). The guide above is prepared for F9 review; F10 community-sharing approval remains pending. Detailed historical release/developer notes follow.
 
 **Current food catalog:** 84 foods released through PR #53 at `9a38cc1`, including three labeled Shanghai/spring-roll recipe estimates with source-specific pieces/servings. Production technical verification and final owner public smoke passed on 2026-12-19. See [release evidence and checklist](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
 
@@ -20,7 +104,7 @@ food + amount → deterministic match → serving normalization → nutrition ca
 
 Both post-P10 chores (responsive Turnstile placement and Today-tab current-date reset) passed staging per user confirmation on 2026-12-11 (`be1522d`). **V2-P11 is DONE: the user reported staging review passed on 2026-12-12; iPhone/Safari was unavailable and remains unverified on a physical device.** See [P11 evidence and human checklist](V2_P11_ACCESSIBILITY_VERIFICATION.md).
 
-P12 protected backup/recovery passed within its recorded scope, and the owner accepted hosted confirmation/recovery on 2026-12-15. H4 configured the saved application environments, domain, function origins and exact Auth URLs; the correct-widget Turnstile hostname is owner-confirmed. After final approval, PR #14 merged to `main` as `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4` on 2026-12-15 at 07:42:41 UTC. READY Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` now serves **[caloriecheck.vercel.app](https://caloriecheck.vercel.app/)** and the retained old public alias; main Security CI and CodeQL passed. **P12 is DONE: the owner reported all five final production checks passed on 2026-12-15.** This is human-reported acceptance of the final public journeys, not an agent-run authenticated test. Existing hosted projects remain under ADR-037; separate hosted staging is a pending post-integration follow-up. See [P12 release checklist](V2_P12_RELEASE_VERIFICATION.md). P13 closeout passed on 2026-12-16. PR #43 merged as `2832ba460034d8d66fcb5b477e69fb9e85abcc8b` after all five checks passed at `75dd52f` and no unresolved review threads remained. READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` serves both public aliases at that exact main source; post-merge Security CI/CodeQL and read-only production checks passed. The eight-migration hosted schema and owner-reported staging acceptance remain verified within their recorded scope. See [P13 closeout evidence](V2_P13_CLOSEOUT.md). Version 2 COMPLETE / FROZEN on 2026-12-16. PR #44 merged as `e18bb35902b40f7aac7c609939dffe6486c45816` after five exact-head checks passed. That exact source is verified on READY Production `dpl_GK5KWrLq7M37cwbh5GU4NiTxh8kd` at both public addresses; main Security CI/CodeQL and fresh local checks pass. V2-P14 is DONE; the owner approved freeze documentation publication through the checked PR workflow on 2026-12-16. No tag or later implementation is authorized. See [freeze record](V2_P14_FREEZE.md). No next implementation phase is assigned.
+P12 protected backup/recovery passed within its recorded scope, and the owner accepted hosted confirmation/recovery on 2026-12-15. H4 configured the saved application environments, domain, function origins and exact Auth URLs; the correct-widget Turnstile hostname is owner-confirmed. After final approval, PR #14 merged to `main` as `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4` on 2026-12-15 at 07:42:41 UTC. READY Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` now serves **[caloriecheck.vercel.app](https://caloriecheck.vercel.app/)** and the retained old public alias; main Security CI and CodeQL passed. **P12 is DONE: the owner reported all five final production checks passed on 2026-12-15.** This is human-reported acceptance of the final public journeys, not an agent-run authenticated test. Existing hosted projects remain under ADR-037; separate hosted staging is a pending post-integration follow-up. See [P12 release checklist](V2_P12_RELEASE_VERIFICATION.md). P13 closeout passed on 2026-12-16. PR #43 merged as `2832ba460034d8d66fcb5b477e69fb9e85abcc8b` after all five checks passed at `75dd52f` and no unresolved review threads remained. READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` serves both public aliases at that exact main source; post-merge Security CI/CodeQL and read-only production checks passed. The eight-migration hosted schema and owner-reported staging acceptance remain verified within their recorded scope. See [P13 closeout evidence](V2_P13_CLOSEOUT.md). Version 2 COMPLETE / FROZEN on 2026-12-16. PR #44 merged as `e18bb35902b40f7aac7c609939dffe6486c45816` after five exact-head checks passed. That exact source is verified on READY Production `dpl_GK5KWrLq7M37cwbh5GU4NiTxh8kd` at both public addresses; main Security CI/CodeQL and fresh local checks pass. V2-P14 is DONE; the owner approved freeze documentation publication through the checked PR workflow on 2026-12-16. No tag or later implementation is authorized. See [freeze record](V2_P14_FREEZE.md). Current post-freeze scope and review gates are tracked in [V2_STATUS.md](V2_STATUS.md); no additional phase starts automatically.
 
 Version 2 planning and operational documents:
 
@@ -59,7 +143,7 @@ Version 2 currently adds email/password signup, required email confirmation, log
 
 ## Food follow-up release
 
-Production now has 81 foods through verified PR #52 release 4665abc. The five additions are plain boiled green mung beans, boiled okra, named boiled suwahe shrimp, kalabasa with unspecified preparation, and a separate MEXT boiled winter squash (Japan Reference), plus explicit munggo/ingredient choices. G120 includes explicit source fiber/sugar zeros and sodium 94 mg. D225 remains preparation unspecified. Ordinary fried Shanghai and the requested mixed home recipe remain unsupported; serving/piece contracts and published Shanghai estimates are separate next reviews. No guessed cups/pieces or recipe calories. See [candidate scope, evidence and staging checklist](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md).
+The 81-food reconciliation was released through PR #52, then PR #53 added three approved source-specific Shanghai/spring-roll estimates for **84 foods**. The five preceding ingredient/reference additions are plain boiled green mung beans, boiled okra, named boiled suwahe shrimp, kalabasa with unspecified preparation, and separate MEXT boiled winter squash (Japan Reference). G120 retains explicit source fiber/sugar zeros and sodium 94 mg; D225 remains preparation unspecified. The exact mixed munggo home recipe remains unsupported. No universal cup/piece weights or frying factors are implied. See [ingredient reconciliation](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md) and [released Shanghai scope](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
 
 ## Food requests and bug reports
 
@@ -102,7 +186,7 @@ Nine records use mass references in grams. Whole Milk and Orange Juice use volum
 
 Nutrition values are stored locally with provenance from sources including USDA FoodData Central and the DOST-FNRI Philippine Food Composition Table. The interface identifies the catalog as a **Demo nutrition dataset** because it is a curated local subset rather than a live production nutrition service.
 
-The released catalog contains **76 foods** (11 original + 65 reviewed Filipino-first additions), version v2-filipino-demo-2026-12-16, at https://caloriecheck.vercel.app/. F1-F5 and owner staging acceptance are complete; the approved PR #12 production release passed exact-source technical verification on 2026-12-17. Owner public-site smoke passed by human report on 2026-12-17. See [release evidence](V2_F5_CLOSEOUT.md). See [F5 verification](V2_F5_STAGING_VERIFICATION.md). See the [complete food list, values and search examples](FOOD_CATALOG.md), [F3 evidence/limits](V2_F3_CATALOG_REVIEW.md) and [current progress](V2_STATUS.md). All additions are grams-only; five partial entries retain null nutrients. Broad banana/saging now asks for raw generic, Saba or Lakatan selection; Turon remains separate. FNRI-derived data use is non-commercial with attribution, with indexed-source access limits. [F4 verification](V2_F4_MATCHING_SERVING_VERIFICATION.md) covers aliases, source-specific preparation/context fixes and serving checks; Advanced Input now includes Baked/Steamed/Smoked/Barbecued. Generic munggo soup is unsupported; specify the sourced munggo-with-shrimp dish rather than assuming a recipe match.
+The current catalog contains **84 foods**, dataset `v2-recipe-demo-2026-12-19`: 11 original, 65 initial Filipino-first additions, five later ingredients/references and three published recipe estimates. Earlier 76-food [F5 release evidence](V2_F5_CLOSEOUT.md) is historical. The [complete current food list](FOOD_CATALOG.md) and [current tracker](V2_STATUS.md) describe later releases. The 70 mass-based additions accept grams only; the three recipe estimates use source-specific pieces/servings. Original source-backed cups/descriptors and liquid mL support remain. Unavailable nutrients stay null. Broad banana/saging requires variety selection; Turon remains separate. Munggo and related ingredient choices do not establish arbitrary mixed recipes. FNRI-derived use is non-commercial with attribution and recorded indexed-source access limits. See [F4 matching verification](V2_F4_MATCHING_SERVING_VERIFICATION.md) and [Shanghai release evidence](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
 
 ## Run Locally
 
@@ -175,7 +259,7 @@ The integration script uses an isolated headless Chrome profile and synthetic lo
 
 The initial V2 release retains the existing Supabase and Vercel projects under ADR-037. Hosted Preview and Production share the backend and real accounts; separate hosted staging remains a pending post-integration follow-up. Destructive/security/database suites run only against local Docker. Provider values remain in Vercel environment settings and are intentionally absent from the repository.
 
-The canonical public address is **[https://caloriecheck.vercel.app/](https://caloriecheck.vercel.app/)**. It and the retained `https://calorie-calculator-gamma-ten.vercel.app/` alias now point to READY Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` at merged main commit `a04f6011`. The stable branch preview remains available. Local `main` was fast-forwarded to `origin/main`.
+The canonical public address is **https://caloriecheck.vercel.app/**. The old `https://calorie-calculator-gamma-ten.vercel.app/` root redirects to the canonical address, with reviewed Auth callback/asset exceptions. The latest F8 documentation publication is verified at main `bd98b8f`, READY Production `dpl_CFoSmq5VvJT1KE4NPaVyp1EksT77`; runtime/84-food data are unchanged from the Shanghai release. The stable Preview remains protected and shares the live backend. See [current operational status](V2_STATUS.md).
 
 Saved Vercel configuration has `VITE_APP_ENV=production` for Production and `VITE_APP_ENV=staging` for Preview. The released Node 24 artifact compiles `production` and uses the retained `refqjrqxtgwfgxdbbcgw.supabase.co` backend, a current publishable-key shape and a configured Turnstile site key. The new public root, its confirmation/recovery query entry routes and the old public root returned HTTP 200 without Vercel login, with the expected security headers. Static entry checks do not verify an actual email callback or authenticated session.
 
@@ -262,7 +346,7 @@ The released canonical site passed 16 anonymous Chrome checks covering landing, 
 
 ## Known Limitations
 
-- The public catalog has 76 curated demo foods; it is not an exhaustive/live food database.
+- The public catalog has 84 curated demo foods; it is not an exhaustive/live food database. Recipe estimates retain source-specific assumptions and may have unavailable nutrients.
 - Matching is deterministic and limited to supported names, aliases, and preparations.
 - Optional piece and descriptor metadata varies by food.
 - Generic `2 fried eggs` is unsupported because the record requires the sourced `large` descriptor for piece-based conversion.
@@ -283,4 +367,4 @@ The released canonical site passed 16 anonymous Chrome checks covering landing, 
 - `V2_DATA_CONTRACTS.md` — implemented Version 2 persistence and snapshot contracts
 - `assets/reference/approved-responsive-notes.md` — approved responsive interpretation
 
-Later work is documented in `ROADMAP.md` and requires the applicable phase authorization. P12, P13 and P14 are DONE; Version 2 COMPLETE / FROZEN. No next implementation phase is assigned.
+Later work is documented in `ROADMAP.md` and requires the applicable phase authorization. P12, P13 and P14 are DONE; Version 2 COMPLETE / FROZEN. Current post-freeze scope and review gates are tracked in [V2_STATUS.md](V2_STATUS.md); no additional phase starts automatically.
