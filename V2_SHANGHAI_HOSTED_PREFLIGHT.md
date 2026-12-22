@@ -1,7 +1,7 @@
 # Shanghai count references — hosted preflight and dry run
 
 **Date:** 2026-12-19 (Asia/Manila).
-**Status:** REVIEWED HOSTED MIGRATION APPLIED / VERIFIED; staging published and owner-accepted 2026-12-19. Production frontend release approval pending.
+**Status:** REVIEWED HOSTED MIGRATION APPLIED / VERIFIED; staging published and owner-accepted 2026-12-19. Production frontend released at 9a38cc1 and owner-accepted 2026-12-19.
 **Branch:** `feature/shanghai-recipe-estimates`; base `4665abc`.
 
 The owner approved proceeding after local/migration review. This gate executed aggregate-only hosted compatibility queries and a Supabase CLI migration dry run. No migration, account/email test, commit, push, merge or deployment was performed.
@@ -45,3 +45,13 @@ Ignored safe summaries: `.vercel/shanghai/hosted/backup-readiness.json` and `app
 ## Staging publication checkpoint
 
 The reviewed closeout and implementation were committed separately as `ddc5687` and `65df441`, pushed only to the feature branch, and draft PR #53 opened. All five implementation-head checks and exact-source protected stable Preview verification passed. Owner acceptance is pending; see [the staging checklist](V2_SHANGHAI_STAGING_REVIEW.md). The final documentation-only handoff head is rechecked separately before review delivery. No main merge or production frontend release occurred.
+
+## Shanghai 84-food production technical verification - 2026-12-19
+
+Acceptance/authority commit b8c0633 passed all five exact-head PR #53 checks, branch/review rules, zero unresolved threads, accepted-runtime/file-scope checks and READY exact-source Preview verification. The authorized normal SHA-locked merge completed as 9a38cc1ecfeda56fe37f569635ce48a1293e2bf2. READY Production dpl_3gNFCc6uxMe4vGJJTp7DzfYioczP serves that source at https://caloriecheck.vercel.app/ and the retained old alias, with 84 foods and dataset v2-recipe-demo-2026-12-19.
+
+Exact public source/nutrient values, recipe metadata, runtime equality beyond declared build/native-form flags, old-root query-preserving redirects, callback entry pages/assets, eight headers, unchanged logo/public service configuration, anonymous Auth health and retained Preview protection passed bounded read-only verification. The nine-migration backend and reviewed RPC/RLS/constraint contracts passed read-back. No additional migration, provider change, live email, real-token exchange or hosted test write occurred. No signed-in/physical-device public acceptance is claimed.
+
+Post-merge Security CI 50444139402 passed 555 tests with zero failures/skips, build, zero dependency vulnerabilities and credential scan; CodeQL 50444139337 also passed at that source. Local main was fast-forwarded to origin/main; merged tree equals the approved head and research uploads remain excluded/preserved. See [production evidence](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
+
+Technical release is VERIFIED; final owner public smoke is PENDING. Post-release closeout notes are local/uncommitted; no new direct main push. Stop before F8 and unrelated work. Owner should perform the short public recipe/log/history checklist and report Shanghai production checks passed or exact issues.

@@ -1,7 +1,7 @@
 # CalorieCheck - Complete Local Food Catalog
 
-**Status:** 84 foods in the locally verified candidate; 81 foods released through PR #52 at 4665abc; technical verification and owner production acceptance passed on 2026-12-19.
-**Dataset:** production v2-filipino-demo-2026-12-18-r2; earlier captured log snapshots retain their original versions and nutrient values.
+**Status:** 84 foods released through PR #53 at 9a38cc1; technical verification passed 2026-12-19. Final owner public smoke passed on 2026-12-19; release is owner-accepted.
+**Dataset:** production v2-recipe-demo-2026-12-19; earlier captured log snapshots retain their original versions and nutrient values.
 **Authoritative export:** [data/foods.js](data/foods.js). Category records: [data/foods/](data/foods/).
 
 ## How to read this list
@@ -146,9 +146,9 @@ Mungo spellings and related ingredient names now open explicit supported choices
 
 Per 100 g boiled/drained edible portion, grams only. This Japanese Cucurbita maxima reference is separate from D225 and does not represent every local kalabasa. MEXT Japan, Standard Tables of Food Composition (8th edition), Supplement 2023; 出典：日本食品標準成分表（八訂）増補2023年. Accessed December-18-2026. [Preparation notes](https://fooddb.mext.go.jp/details/foodInfo.pl?ITEM_NO=6_06049_7) and [permitted data reuse with acknowledgement](https://www.mext.go.jp/a_menu/syokuhinseibun/). No verified total sugars or cup/piece conversion. Earlier G120 snapshots retain their captured nulls. Generic kalabasa offers both distinct references; boiled requests require selection of the Japan Reference.
 
-## Approved local recipe estimates - 84-food candidate, not released
+## Approved recipe estimates - 84-food production release
 
-Production remains the accepted 81-food dataset above. Local dataset `v2-recipe-demo-2026-12-19` appends these three publisher estimates; they accept source-specific pieces and servings, not grams, cups or mL. Generic Shanghai/spring-roll searches require selection from grouped Filipino/related choices. No automatic dish substitution.
+Production dataset `v2-recipe-demo-2026-12-19` preserves the earlier 81 records and appends these three publisher estimates; they accept source-specific pieces and servings, not grams, cups or mL. Generic Shanghai/spring-roll searches require selection from grouped Filipino/related choices. No automatic dish substitution.
 
 | Food/source | Nutrition reference | kcal | Protein g | Carbs g | Fat g | Fiber g | Sugar g | Sodium mg |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

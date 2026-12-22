@@ -2,7 +2,7 @@
 
 CalorieCheck is a mobile-first food calorie and nutrition calculator built as a static vanilla HTML, CSS, and JavaScript application.
 
-**Current local candidate:** 84 foods including three approved, labeled Shanghai/spring-roll recipe estimates with source-specific pieces/servings. Production remains 81 foods. Migration and staging publication are pending review; see [local verification and next gates](V2_SHANGHAI_LOCAL_VERIFICATION.md).
+**Current food catalog:** 84 foods released through PR #53 at `9a38cc1`, including three labeled Shanghai/spring-roll recipe estimates with source-specific pieces/servings. Production technical verification and final owner public smoke passed on 2026-12-19. See [release evidence and checklist](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
 
 ## Version Status
 
