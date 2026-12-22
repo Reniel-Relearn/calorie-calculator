@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-22 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** Four-tab mobile redesign on feature/mobile-ui-redesign. Local review passed. Preview acceptance pending.
-**Current status:** The approved redesign preserves the existing 84-food catalog, calculator and backend contracts. Production remains at c80c205.
+**Current phase:** Four-tab mobile redesign on feature/mobile-ui-redesign. Local and staging reviews passed. Production release authorized subject to fresh checks.
+**Current status:** The owner accepted PR #62 Preview at `41668e1`. The redesign preserves the existing 84-food catalog, calculator and backend contracts. Production remains at c80c205.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Verify the protected Preview and review all four tabs including Edit Food on phone and desktop. Record staging feedback before requesting separate production approval.
-**Authorization limit:** Commit and push for staging review only. Exclude private references. No merge, production deployment, backend changes or F10 sharing.
+**Next action:** Publish acceptance notes, mark PR #62 ready and recheck all gates. Merge only if clear, verify production, synchronize main and stop before 13b.
+**Authorization limit:** Owner approved publication of PR #62 after all gates pass. Verify production and synchronize main. Stop before the tester guide refresh.
 
 ## Review Files
 
@@ -676,7 +676,8 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 - [x] 13. V2-F9 DONE / PUBLICATION VERIFIED 2026-12-22: owner staging accepted; acceptance docs 8d14b63 passed five exact-head/review gates; PR #61 merged as c80c205. Exact-source READY production, unchanged 84-food runtime/config/headers/redirects and reviewed six-step README/default-branch documents verified. Main 555-test Security CI/CodeQL passed; local main synchronized. F8 closeout separately published. At F9 closeout the redesign and F10 had not started.
 - [x] 13a. Local four-tab implementation on feature/mobile-ui-redesign. Private design package excluded. 559 Node tests, 279 local SQL checks, four browser runs and production build passed. See [local review and limitations](V2_MOBILE_UI_REDESIGN_REVIEW.md).
 - [x] 13a.1. Owner approved the local redesign including Edit Food and authorized separate commits and a staging-only push.
-- [ ] 13a.2. Phone and desktop Preview acceptance, then separate release approval, gate checks and production verification.
+- [x] 13a.2. Owner accepted the four-tab staging build at `41668e1` on PR #62.
+- [ ] 13a.3. Production release authorized. Publish acceptance notes, mark PR #62 ready, recheck all gates, merge if clear, verify production and synchronize main.
 - [ ] 13b. Refresh the tester guide for the released redesigned interface, review/publicize the updated wording, then obtain F10 audience/invitation approval. No broad sharing automatically follows F9 preparation.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
 - [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
@@ -684,11 +685,11 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 
 ### Separate product backlog - priority/scope review pending
 
-- [ ] Four-tab mobile redesign acceptance. Review the shared header and appearance switch, Today, Analyze recents, Week chart and Settings draft workflow. The earlier Today hero request is covered here. Local review passed. Include Edit Food in staging review. Confirmation-to-login remains separate.
+- [x] Four-tab redesign local and staging acceptance, including the Today header and Edit Food. Production remains open under 13a.3. Confirmation-to-login remains separate.
 
 - [ ] Today hero / app-header review (NOT IMPLEMENTED; owner requested pending tracking on 2026-12-19). Use the supplied mobile Today screenshot as review context: assess logo/brand, page title, greeting, Your day/date controls and top spacing as one coherent hierarchy; review calorie number/unit wrapping and consumed/target alignment at small widths. Audit the existing semantic header before proposing an additional or consolidated header; do not assume no header exists or automatically add a duplicate/sticky header. Keep consumed calories dominant, existing date behavior and four-destination navigation, accessible headings, touch targets, large-text readability and no horizontal overflow. Propose mobile-first alternatives and obtain design approval before implementation. Do not copy the screenshot's personal account/health data into public documentation. Documentation/backlog only; exact layout, priority and implementation scope remain unapproved.
 
-- [x] Edit Food implemented locally on the Analyze amount screen. The secondary action returns to the original search and focuses its food field. It clears the selected serving without calculating or logging. Local review passed. Verify on Preview under 13a.2.
+- [x] Edit Food implemented locally on the Analyze amount screen. The secondary action returns to the original search and focuses its food field. It clears the selected serving without calculating or logging. Local and staging reviews passed.
 
 - [ ] Email confirmation -> confirmation screen -> manual login (NOT IMPLEMENTED; explicitly reconfirmed by owner 2026-12-22). After a valid email confirmation, show Account confirmed with a Return to login action; do not automatically enter the authenticated app. User then enters credentials to log in. Current login/email verification already work and can automatically authenticate after confirmation; this pending item changes that UX, not email delivery. Review callback/session handling so verification completes correctly, unrelated existing sessions are not broadly revoked, recovery remains separate, and invalid/expired links retain truthful recovery states. Define and test the intended session transition before implementation; a visual redirect alone must not be mistaken for signed-out state. Separate bounded auth-UX scope/review required; no runtime/provider/session change is authorized by this tracking update.
 
@@ -698,4 +699,4 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Verify the protected Preview and review all four tabs including Edit Food on phone and desktop. Record staging feedback before requesting separate production approval.
+**Next action:** Publish acceptance notes, mark PR #62 ready and recheck all gates. Merge only if clear, verify production, synchronize main and stop before 13b.
