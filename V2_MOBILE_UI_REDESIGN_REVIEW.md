@@ -8,7 +8,7 @@ The owner approved the authenticated four-tab redesign including Edit Food on `f
 
 The header uses the supplied sprout recolor in Dark and in System when the device prefers dark. Light palettes and the favicon retain the original. Check live system changes and reload.
 
-In WebKit a press on Analyze focused the panel and scrolled the button away before release. Focus clearance now skips the panel itself while protecting individual controls. The fixture holds the pointer down across animation frames and checks that the button stays under it, submits and reaches amount entry. Two WebKit runs and Chrome, Edge and Firefox passed locally. Physical phone review remains pending.
+In WebKit a press on Analyze focused the panel and scrolled the button away before release. Focus clearance now skips the panel itself while protecting individual controls. The fixture holds the pointer down across animation frames and checks that the button stays under it, submits and reaches amount entry. Two WebKit runs and Chrome, Edge and Firefox passed locally. The owner accepted staging at `0fbb8f5` and authorized production release after fresh checks. Device-specific coverage was not reported.
 
 ### Start and stop
 

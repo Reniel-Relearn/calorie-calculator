@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-22 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** Header logo and WebKit maintenance. Staging review pending.
+**Current phase:** Header logo and WebKit maintenance. Staging passed. Production approved subject to release gates.
 **Current status:** PR #62 merged at dcbe190. Production verified and accepted. All 84 foods preserved.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Review the protected Preview for the logo and Analyze press fix. Production and 13b require separate approval.
-**Authorization limit:** Staging only for the supplied recolor and WebKit fix on `maintenance/dark-header-logo`. Keep private references excluded.
+**Next action:** Complete PR #63 release verification and owner production review before the separately approved guide refresh.
+**Authorization limit:** Publish PR #63 after fresh checks pass. Keep private references excluded. Stop before 13b.
 
 ## Review Files
 
@@ -679,7 +679,8 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 - [x] 13a.2. Owner accepted the four-tab staging build at `41668e1` on PR #62.
 - [x] 13a.3. PR #62 merged at dcbe190 after all checks passed. Production verified, main synchronized and owner production acceptance received.
 - [x] 13a.4. Header recolor and Analyze focus fix verified locally. The full browser fixture passed twice on WebKit and once each on Chrome, Edge and Firefox. All 559 tests, build and security checks passed.
-- [ ] 13a.5. Confirm the header in Light, Dark and both System palettes. In Analyze, edit and resubmit an advanced search and change the amount. Record Preview acceptance before any production release.
+- [x] 13a.5. Owner accepted the protected Preview at `0fbb8f5` and approved production release of PR #63.
+- [ ] 13a.6. Recheck the release gates, merge only if clear, verify production, synchronize main and confirm the logo and Analyze workflow on the live app.
 - [ ] 13b. Refresh the tester guide for the released redesigned interface, review/publicize the updated wording, then obtain F10 audience/invitation approval. No broad sharing automatically follows F9 preparation.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
 - [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
@@ -689,16 +690,16 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 
 - [x] Four-tab redesign local and staging acceptance, including the Today header and Edit Food. Production accepted under 13a.3. Confirmation-to-login remains separate.
 
-- [ ] Today hero / app-header review (NOT IMPLEMENTED; owner requested pending tracking on 2026-12-19). Use the supplied mobile Today screenshot as review context: assess logo/brand, page title, greeting, Your day/date controls and top spacing as one coherent hierarchy; review calorie number/unit wrapping and consumed/target alignment at small widths. Audit the existing semantic header before proposing an additional or consolidated header; do not assume no header exists or automatically add a duplicate/sticky header. Keep consumed calories dominant, existing date behavior and four-destination navigation, accessible headings, touch targets, large-text readability and no horizontal overflow. Propose mobile-first alternatives and obtain design approval before implementation. Do not copy the screenshot's personal account/health data into public documentation. Documentation/backlog only; exact layout, priority and implementation scope remain unapproved.
+- [x] Today hero and header covered by the four-tab redesign accepted in production under 13a.3.
 
 - [x] Edit Food implemented locally on the Analyze amount screen. The secondary action returns to the original search and focuses its food field. It clears the selected serving without calculating or logging. Local and staging reviews passed.
 
 - [ ] Email confirmation -> confirmation screen -> manual login (NOT IMPLEMENTED; explicitly reconfirmed by owner 2026-12-22). After a valid email confirmation, show Account confirmed with a Return to login action; do not automatically enter the authenticated app. User then enters credentials to log in. Current login/email verification already work and can automatically authenticate after confirmation; this pending item changes that UX, not email delivery. Review callback/session handling so verification completes correctly, unrelated existing sessions are not broadly revoked, recovery remains separate, and invalid/expired links retain truthful recovery states. Define and test the intended session transition before implementation; a visual redirect alone must not be mistaken for signed-out state. Separate bounded auth-UX scope/review required; no runtime/provider/session change is authorized by this tracking update.
 
-- [ ] Custom daily calorie target (NOT IMPLEMENTED; owner requested pending tracking on 2026-12-18). Current onboarding/Settings offer calculated Maintain/Lose/Gain targets only; no user-entered kcal/day control exists. Before implementation, review the reported maintenance discrepancy and define an explicit calculated/custom target mode, safeguards and server validation, method/source labeling, effective target history, and a return-to-calculated option. Keep the weight goal separate from the target-entry mode and preserve earlier history. This is a separate proposed phase; no formula, UI, database, commit, push or deployment change is authorized by this backlog entry. Food expansion remains the active task.
+- [ ] Custom daily calorie target (NOT IMPLEMENTED; owner requested pending tracking on 2026-12-18). Current onboarding/Settings offer calculated Maintain/Lose/Gain targets only; no user-entered kcal/day control exists. Before implementation, review the reported maintenance discrepancy and define an explicit calculated/custom target mode, safeguards and server validation, method/source labeling, effective target history, and a return-to-calculated option. Keep the weight goal separate from the target-entry mode and preserve earlier history. This is a separate proposed phase; no formula, UI, database, commit, push or deployment change is authorized by this backlog entry.
 
 - [ ] Other user proposals / ongoing coverage (SCOPE/PRIORITY REVIEW PENDING): breakfast/lunch/dinner grouping; choosing a past date for a new Analyze save (existing log date/time edits already work); additional source-backed household units/simple-Advanced consistency; exact mixed kalabasa-shrimp-okra munggo and future evidence-backed foods; home-screen install/PWA scope; remaining iPhone/assistive checks (real iPhone use owner-reported; browser/version/full checklist unspecified); separate hosted staging before any future active community security tests. See V2_F9_TESTER_GUIDE_REVIEW.md for distinctions and completed-work exclusions. These are not automatic prerequisites to F9/F10. Retained free Gmail delivery/Spam limitations and operational monitoring continue; the original security audit/freeze are already completed.
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Review the protected Preview for the logo and Analyze press fix. Production and 13b require separate approval.
+**Next action:** Complete PR #63 release verification and owner production review before the separately approved guide refresh.
