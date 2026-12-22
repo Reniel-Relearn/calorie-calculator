@@ -1,8 +1,8 @@
 # Four-tab mobile redesign - sequencing and compatibility review
 
-## Local and staging reviews passed (2026-12-22)
+## Local, staging and production reviews passed (2026-12-22)
 
-The owner approved the authenticated four-tab redesign including Edit Food on `feature/mobile-ui-redesign`. The owner accepted the protected Preview for draft PR #62 at `41668e1`. All five checks passed at staging handoff. The Preview used the staging configuration and retained all 84 foods. Private references were excluded. Device-specific results were not reported. The owner approved publication of acceptance notes and a merge only after fresh checks on the final commit. Verify production and synchronize main, then stop before refreshing the tester guide. Confirmation-to-login remains separate.
+The owner approved the authenticated four-tab redesign including Edit Food on `feature/mobile-ui-redesign`. The owner accepted the protected Preview for draft PR #62 at `41668e1`. All five checks passed at staging handoff. The Preview used the staging configuration and retained all 84 foods. Private references were excluded. Device-specific results were not reported. The owner approved publication of acceptance notes and a merge only after fresh checks on the final commit. Acceptance commit 7b84111 passed all five checks. PR #62 merged at dcbe190. Production verification, main synchronization, Security CI, CodeQL and owner production review passed. Confirmation-to-login remains separate.
 
 ### Start and stop
 

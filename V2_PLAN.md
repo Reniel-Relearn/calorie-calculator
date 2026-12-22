@@ -1,14 +1,14 @@
 # CalorieCheck Version 2 — Complete Phase Plan
 
-## Four-tab redesign staging passed, 2026-12-22
+## Four-tab redesign production passed, 2026-12-22
 
-The owner approved the four-tab interface and Edit Food locally and accepted staging at `41668e1`. See [scope and verification](V2_MOBILE_UI_REDESIGN_REVIEW.md) and the final progress checklist.
+The owner accepted staging at `41668e1` and production at `dcbe190`. See [scope and verification](V2_MOBILE_UI_REDESIGN_REVIEW.md) and the final progress checklist.
 
 ## Historical Post-Freeze Follow-up - 2026-12-18
 
 Version 2 remains COMPLETE / FROZEN within its original scope at `f6292f1fa77358e9629def8309fa5644e428638c`; separately approved catalog release PR #12 is verified on main at `359f0b06674e313fdcda61541752997b8eed21e9`. The catalog branch has imported frozen main with all conflicts resolved; F2/F3 add the catalog foundation and approved foods; F4 adds scoped matching verification/fixes on top. The synchronization merge is committed as 3327915; staging-only publication and F5 owner acceptance are complete; the owner subsequently approved production closeout and it passed. [Freeze evidence](V2_P14_FREEZE.md) remains authoritative for the released scope. [F1 source revalidation](V2_F1_SOURCE_REVALIDATION.md) records the proposed catalog pool and evidence limits.
 
-**Current authority:** Owner approved publication of PR #62 after all gates pass. Verify production and synchronize main. Stop before the tester guide refresh.
+**Current authority:** PR #62 production review complete. Stop before the tester guide refresh.
 
 **Execution order:** F5 local verification passed -> approved commit/push, Preview verification and owner staging acceptance passed -> separately approved catalog release -> V2-F6 domain correction (DONE / owner-accepted) -> V2-F7 request/email/issue intake (DONE / owner-accepted; documentation closeout published through PR #51) -> priority Auth email delivery maintenance (DONE / owner-accepted; free Gmail retained) -> 81-food reconciliation and separate Shanghai contract/estimate review -> V2-F8 community contributions -> V2-F9 public tester preparation -> four-tab redesign and acceptance -> guide refresh -> V2-F10 owner sharing and triage.
 
@@ -1077,7 +1077,7 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 - [x] 13a. Local four-tab implementation on feature/mobile-ui-redesign. Private design package excluded. 559 Node tests, 279 local SQL checks, four browser runs and production build passed. See [local review and limitations](V2_MOBILE_UI_REDESIGN_REVIEW.md).
 - [x] 13a.1. Owner approved the local redesign including Edit Food and authorized separate commits and a staging-only push.
 - [x] 13a.2. Owner accepted the four-tab staging build at `41668e1` on PR #62.
-- [ ] 13a.3. Production release authorized. Publish acceptance notes, mark PR #62 ready, recheck all gates, merge if clear, verify production and synchronize main.
+- [x] 13a.3. PR #62 merged at dcbe190 after all checks passed. Production verified, main synchronized and owner production acceptance received.
 - [ ] 13b. Refresh the tester guide for the released redesigned interface, review/publicize the updated wording, then obtain F10 audience/invitation approval. No broad sharing automatically follows F9 preparation.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
 - [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
@@ -1085,7 +1085,7 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 
 ### Separate product backlog - priority/scope review pending
 
-- [x] Four-tab redesign local and staging acceptance, including the Today header and Edit Food. Production remains open under 13a.3. Confirmation-to-login remains separate.
+- [x] Four-tab redesign local and staging acceptance, including the Today header and Edit Food. Production accepted under 13a.3. Confirmation-to-login remains separate.
 
 - [ ] Today hero / app-header review (NOT IMPLEMENTED; owner requested pending tracking on 2026-12-19). Use the supplied mobile Today screenshot as review context: assess logo/brand, page title, greeting, Your day/date controls and top spacing as one coherent hierarchy; review calorie number/unit wrapping and consumed/target alignment at small widths. Audit the existing semantic header before proposing an additional or consolidated header; do not assume no header exists or automatically add a duplicate/sticky header. Keep consumed calories dominant, existing date behavior and four-destination navigation, accessible headings, touch targets, large-text readability and no horizontal overflow. Propose mobile-first alternatives and obtain design approval before implementation. Do not copy the screenshot's personal account/health data into public documentation. Documentation/backlog only; exact layout, priority and implementation scope remain unapproved.
 
@@ -1099,4 +1099,4 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Publish acceptance notes, mark PR #62 ready and recheck all gates. Merge only if clear, verify production, synchronize main and stop before 13b.
+**Next action:** Wait for separate authorization before starting 13b.
