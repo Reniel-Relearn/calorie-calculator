@@ -1,7 +1,7 @@
 # V2-F9 - Public tester guide review
 
 Date: 2026-12-22 (Asia/Manila).
-Status: OWNER STAGING ACCEPTED / PUBLICATION APPROVED - 2026-12-22. Fresh-gated merge/default-branch/production verification in progress; not DONE.
+Status: DONE / PUBLICATION VERIFIED - 2026-12-22. Owner staging accepted; approved publication/production/default-branch verification and main synchronization complete. Redesign NOT STARTED.
 
 ## Authority and deliverable
 
@@ -94,3 +94,11 @@ F9 is OWNER STAGING ACCEPTED, not DONE or main-published. Acceptance notes remai
 ## F9 publication authority - 2026-12-22
 
 The owner explicitly approved acceptance-document commit/push, marking PR #61 ready, rechecking all exact-head/review/Preview gates, merging only if they pass, verifying production and default-branch README, synchronizing main and stopping before the redesign. This supersedes the staging-only limits for this bounded documentation publication. Execution and post-merge verification are pending at this entry; no successful merge is inferred. No runtime, backend, provider, food-data, redesign or F10 invitation change is authorized.
+
+## F9 publication and final verification - 2026-12-22
+
+Acceptance commit 8d14b63 passed all five exact-head checks, branch/review rules, zero unresolved threads and exact-source READY Preview/runtime comparison. Owner-authorized normal PR #61 merge completed as c80c2050d2c4fff6fefc0543b3d7a08ec69c7897. READY Production dpl_GvKnVsAwH8gHi9toGkuTrGiFiquR serves that exact main source at both retained public aliases. Canonical/old-domain redirect, tokenless callback entry pages, eight security headers, unchanged logo/public service configuration, all 84 foods and runtime equivalence beyond declared build metadata/native-form flags passed read-only verification.
+
+Default-branch README matches the reviewed bytes: six simple quick-start steps, direct feedback links and balanced optional details. CONTRIBUTING.md, the sole native PR template and F9 review are also published as reviewed. No real PR/issue was submitted; no signed-in rendering/device acceptance is inferred. Protected stable Preview and private-reference exclusions remain intact. No hosted account/email/backend/provider/data mutation occurred.
+
+Post-merge main Security CI 50994274673 and CodeQL 50994274520 passed at the same source: 555 tests, zero failures/skips, production build, zero dependency vulnerabilities and credential scan. Merged tree equals reviewed head; local main is synchronized with origin/main. Existing user reference moves/uploads remain preserved. F9 is DONE within the approved documentation scope. Stop before the redesign and F10. These post-merge verification notes remain local/uncommitted for the next approved documentation workflow, not a direct main push.
