@@ -5,6 +5,7 @@ export function createNavigationView({ onNavigate }) {
   const nav = document.getElementById("primary-navigation");
   const title = document.getElementById("destination-title");
   const skip = document.getElementById("skip-app");
+  const analyzePanel = document.getElementById("app");
   const account = document.getElementById("account-controls");
   const header = document.querySelector(".site-header__content");
   const settingsAccount = document.getElementById("settings-account");
@@ -19,6 +20,9 @@ export function createNavigationView({ onNavigate }) {
 
   // WebKit can focus a field behind the fixed bar without scrolling it clear.
   document.addEventListener("focusin", ({ target }) => {
+    // WebKit may focus the panel on pointer-down. Centering it moves the
+    // pressed button before pointer-up. Keep clearance for its controls.
+    if (target === analyzePanel) return;
     if (nav.hidden || nav.contains(target) || target.closest("dialog[open]")) return;
     requestAnimationFrame(() => {
       if (nav.hidden || document.activeElement !== target || !target.isConnected) return;
