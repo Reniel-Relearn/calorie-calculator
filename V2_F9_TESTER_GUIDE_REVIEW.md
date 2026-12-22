@@ -1,7 +1,7 @@
 # V2-F9 - Public tester guide review
 
 Date: 2026-12-22 (Asia/Manila).
-Status: LOCAL OWNER-APPROVED / STAGING PUBLICATION AUTHORIZED - 2026-12-22. Owner staging acceptance and default-branch publication pending; not DONE.
+Status: LOCAL OWNER-APPROVED / TECHNICAL STAGING VERIFIED - 2026-12-22. Owner staging acceptance and default-branch publication pending; not DONE.
 
 ## Authority and deliverable
 
@@ -74,3 +74,13 @@ After staging passes, separately approve acceptance-document commit/push, markin
 ### Fresh pre-push verification - 2026-12-22
 
 `npm.cmd run check` passed: 84-food validation, 555 Node tests (zero failures/skips), production build, zero dependency vulnerabilities and credential scan across 310 tracked/build files. All ten guide examples, six quick-start steps, balanced optional details, 146 local Markdown links, identical final tracker sections and diff/scope checks passed. Runtime/data/backend/tests/workflows are unchanged. Hosted PR/Preview checks follow publication; no new hosted acceptance is inferred.
+
+## Technical staging handoff - 2026-12-22
+
+Separate F8 closeout `6e6a0d0` and F9 `b3dab03` commits were pushed to `maintenance/f8-closeout-f9-guide`. [PR #61](https://github.com/Reniel-Relearn/calorie-calculator/pull/61) is OPEN/draft. All five checks passed at exact implementation head `b3dab0351c9c3056d9516bf872cda1968f2d1ad9`. READY Preview `dpl_6XrkTu6pqFUAMmSy5sbsm7ZBFGVH` passed staging environment/84-food/dataset checks, unchanged public service configuration, eight security headers and protected stable-alias/content verification. Production aliases and main remain at `bd98b8f`; no production deployment or hosted account/backend/provider change occurred.
+
+Review README on the PR branch, then optionally smoke-test the unchanged app:
+
+https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
+
+Private reference uploads and user reference moves remain unstaged. Detailed evidence is retained in ignored `.vercel/f9-publication/staging-verification.json`. The final documentation-only handoff receives fresh exact-head checks/Preview verification before delivery; final source/check links belong in PR #61. No physical-device/signed-in acceptance is inferred. Owner staging acceptance is PENDING; no merge/production release or redesign is authorized.
