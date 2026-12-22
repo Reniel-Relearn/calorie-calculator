@@ -1,3 +1,4 @@
+import { createRecents } from "./logs/recents.js";
 import { initializeApp } from "./app.js";
 import { createProfileController } from "./profile/profile-controller.js";
 import { createProfileService } from "./profile/profile-service.js";
@@ -26,6 +27,7 @@ export function createPrivateApplication(client, options = {}) {
   let settingsController = null;
   let weeklyController = null;
   let navigation = null;
+  let weekReturn = null;
   let lastSavedLog = null;
   let targetHistory = null;
   const settingsService = createSettingsService(client);
@@ -53,6 +55,10 @@ export function createPrivateApplication(client, options = {}) {
     view: dailyView,
   });
   const weeklyView = createWeeklyView({
+    onDay(date, link) {
+      weekReturn = { link, top: window.scrollY };
+      if (navigation.navigate("today")) dailyController.selectDate(date);
+    },
     onCurrent: () => weeklyController?.current(),
     onNext: () => weeklyController?.next(),
     onPrevious: () => weeklyController?.previous(),
@@ -72,6 +78,7 @@ export function createPrivateApplication(client, options = {}) {
     service: createFoodLogService(client),
     view: logManagementView,
     onChanged: (detail) => {
+      recents.refresh();
       dailyController.handleFoodLogChanged(detail);
       weeklyController.handleFoodLogChanged(detail);
     },
@@ -87,17 +94,25 @@ export function createPrivateApplication(client, options = {}) {
     service: settingsService,
     view: settingsView,
     onAccountDeleted: options.onAccountDeleted,
-    onProfileSaved: (_profile, _target, result) =>
-      profileController?.refresh({
-        announcement: result.targetChanged
-          ? "Settings saved. A new calorie target is now effective."
-          : "Display name updated.",
-        focus: false,
-      }),
+    onProfileSaved: (profile, target, result) => {
+      if (result.targetChanged) {
+        profileController.refresh({announcement: "Settings saved. A new calorie target is now effective.", focus:false});
+      } else {
+        profileView.showHome(profile, target, {announcement: "Display name updated.", focus:false});
+      }
+    },
   });
   navigation = createNavigationController({
     view: navigationView,
     onChange: (destination, { focus, resetToday }) => {
+      if (destination === "week" && weekReturn) {
+        const { link, top } = weekReturn;
+        weekReturn = null;
+        if (link.isConnected) {
+          link.focus({preventScroll:true});
+          window.scrollTo({top, behavior:"instant"});
+        }
+      }
       if (resetToday) dailyController.today();
       if (destination === "settings") {
         if (document.getElementById("settings-panel").hidden) settingsView.resume({ focus });
@@ -124,6 +139,7 @@ export function createPrivateApplication(client, options = {}) {
     },
     onFoodLogSaved: (log) => {
       lastSavedLog = log;
+      recents.refresh();
       if (typeof document === "undefined" || typeof CustomEvent === "undefined") {
         return;
       }
@@ -134,6 +150,7 @@ export function createPrivateApplication(client, options = {}) {
       );
     },
   });
+  const recents = createRecents(client, calculator.reviewRecent);
   const profileView = createProfileView({
     onHomeShown: (options) => navigation.activate(options),
     onRetry: () => profileController?.retry(),
@@ -143,6 +160,7 @@ export function createPrivateApplication(client, options = {}) {
     service: createProfileService(client),
     view: profileView,
     onProfileReady: (profile, target) => {
+      recents.refresh(profile.userId);
       calculator.activateFoodLogging(profile);
       dailyController.activate(profile);
       weeklyController.activate(profile);
@@ -150,6 +168,8 @@ export function createPrivateApplication(client, options = {}) {
       targetHistory.activate(profile);
     },
     onProfileUnavailable: () => {
+      weekReturn = null;
+      recents.refresh(null);
       lastSavedLog = null;
       navigation.suspend();
       calculator.deactivateFoodLogging();
@@ -162,7 +182,10 @@ export function createPrivateApplication(client, options = {}) {
   });
 
   return Object.freeze({
-    activate: (user, options) => profileController.activate(user, options),
+    activate(user, options) {
+      // A repeated same-owner sign-in notification must not destroy a pending edit.
+      if (!settingsView.hasDraft(user.id)) return profileController.activate(user, options);
+    },
     initialize() {
       navigation.reset();
       profileController.reset();

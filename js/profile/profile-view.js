@@ -175,7 +175,11 @@ export function createProfileView(handlers) {
   }
 
   function showHome(profile, target, options = {}) {
-    elements.homeGreeting.textContent = `Welcome, ${profile.displayName}`;
+    const hour = Number(new Intl.DateTimeFormat("en", {
+      timeZone: profile.timezoneName, hour: "numeric", hourCycle: "h23",
+    }).format(new Date()));
+    const period = hour < 12 ? "morning" : hour < 18 ? "afternoon" : "evening";
+    elements.homeGreeting.textContent = "Good " + period + (profile.displayName ? ", " + profile.displayName : "");
     elements.homeTarget.textContent = roundKcalForDisplay(target.targetKcal) ?? "—";
     elements.homeGoal.textContent =
       { maintain: "Maintain Weight", lose: "Lose Weight", gain: "Gain Weight" }[

@@ -25,8 +25,8 @@ export function createNavigationView({ onNavigate }) {
       const rect = target.getBoundingClientRect();
       const bar = nav.getBoundingClientRect();
       const fixed = getComputedStyle(nav).position === "fixed";
-      const top = fixed ? 0 : Math.max(0, bar.bottom);
-      const bottom = fixed ? bar.top : window.innerHeight;
+      const top = Math.max(header.closest("header").getBoundingClientRect().bottom, fixed ? 0 : bar.bottom);
+      const bottom = document.querySelector("#pending-edits:not([hidden])")?.getBoundingClientRect().top ?? (fixed ? bar.top : window.innerHeight);
       if (rect.top < top || rect.bottom > bottom) {
         target.scrollIntoView({ block: "center", behavior: "instant" });
       }
@@ -34,7 +34,16 @@ export function createNavigationView({ onNavigate }) {
   });
 
   return Object.freeze({
+    dismissDialog() {
+      const dialog = document.querySelector("dialog[open]");
+      if (!dialog) return false;
+      if (dialog.requestClose) dialog.requestClose();
+      else if (dialog.dispatchEvent(new Event("cancel", {cancelable:true}))) dialog.close();
+      return true;
+    },
     setReady(ready) {
+      document.getElementById("appearance").hidden = !ready;
+      if (!ready) document.querySelectorAll("dialog.sheet[open]").forEach(dialog => dialog.close());
       shell.hidden = !ready;
       nav.hidden = !ready;
       document.body.classList.toggle("private-navigation-ready", ready);

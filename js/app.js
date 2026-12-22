@@ -1,3 +1,4 @@
+import { getLocalDate } from "./dashboard/daily-summary.js";
 import { foods } from "../data/foods.js";
 import { searchFoods, FOOD_MATCH_STATUSES } from "./food-search.js";
 import { parseFoodInput } from "./input-parser.js";
@@ -516,7 +517,24 @@ export function createApplicationController(
   }
 
   return {
-    activateFoodLogging: (profile) => foodLogController?.activate(profile),
+    reviewRecent(log) {
+      analyzeAnother({focus:false});
+      const food = catalog.find(item => item.id === log.foodId);
+      const serving = { quantity: log.enteredQuantity, unit: log.enteredDescriptor ? null : log.enteredUnit, servingDescriptor: log.enteredDescriptor };
+      const snapshot = log.calculationSnapshot?.food;
+      if (!food || !convertServing(food, serving).ok ||
+          (snapshot && (food.id !== snapshot.id || food.preparation !== snapshot.preparation ||
+            food.measurementBasis !== snapshot.measurementBasis))) {
+        showInvalid("This previous serving is no longer available. Search again and choose a current serving.");
+        return;
+      }
+      session.selectedFood = food;
+      calculateSelectedFood(serving);
+    },
+    activateFoodLogging(profile) {
+      ui.setLogDate?.(() => getLocalDate(new Date(), profile.timezoneName));
+      foodLogController?.activate(profile);
+    },
     addCurrentResultToLog,
     adjustServing,
     analyze,
@@ -533,7 +551,11 @@ export function createApplicationController(
         announceState: false,
       });
     },
-    deactivateFoodLogging: () => foodLogController?.reset(),
+    deactivateFoodLogging() {
+      foodLogController?.reset();
+      analyzeAnother({focus:false});
+      ui.setLogDate?.(null);
+    },
     provideAmount,
     recoverInvalid,
     selectFood,

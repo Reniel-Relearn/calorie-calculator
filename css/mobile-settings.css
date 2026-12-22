@@ -1,0 +1,45 @@
+#settings-panel {display:flex;flex-direction:column;gap:.85rem;overflow-wrap:anywhere}
+#settings-panel .settings-panel__header {margin:0;padding:0}
+#settings-panel .settings-summary,.setting-row,.settings-account {background:var(--color-surface);border:var(--edge);border-radius:.85rem;box-shadow:none}
+#settings-panel .settings-summary {padding:.55rem 1rem 0}
+#settings-summary-heading {font-size:1.1rem;margin:0}
+#settings-current-target {font-size:2.2rem;margin:.25rem 0;color:var(--color-text);letter-spacing:-.035em}
+#settings-current-target+p {font-size:.92rem;color:var(--color-text-muted);margin:.35rem 0 1rem}
+#target-history-toggle {border:none;border-top:var(--edge);border-radius:0;background:none;color:var(--color-primary-dark);width:100%;display:flex;justify-content:space-between;padding:.6rem 0}
+.settings-group h3 {font-size:1.13rem;letter-spacing:-.025em;margin:.4rem 0 .75rem}
+.setting-row {display:flex;align-items:center;gap:.65rem;width:100%;padding:.65rem .9rem;text-align:left;color:var(--color-text);font-size:.97rem;font-weight:650;min-height:48px;overflow-wrap:anywhere}
+.setting-row+.setting-row {border-top:0;border-top-left-radius:0;border-top-right-radius:0}
+.setting-row:has(+.setting-row) {border-bottom-left-radius:0;border-bottom-right-radius:0}
+.setting-value {font-size:.9rem;text-align:right;font-weight:400;margin-left:auto;color:var(--color-text-muted)}
+.identity {font-size:1.1rem}
+.identity:after,.sheet .setting-row strong {margin-left:auto}
+.avatar {display:grid;place-items:center;flex:none;width:2.8rem;height:2.8rem;border-radius:50%;font-size:1.35rem;background:var(--color-primary-soft);color:var(--color-primary-dark)}
+#settings-account {padding:0}
+#settings-account #account-email {display:none}
+#settings-account #logout-button {width:100%;justify-content:flex-start;color:var(--color-text);gap:1rem}
+#settings-panel .delete-account {color:var(--color-danger);width:100%;margin-top:.7rem}
+#pending-edits {position:fixed;bottom:var(--nav-space);left:0;right:0;margin:auto;max-width:42rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem;padding:.5rem;background:var(--header);border-top:var(--edge);font-size:.85rem;z-index:4}
+#pending-edits .button {padding:.5rem;font-size:.9rem;min-height:44px}
+#settings-panel:has(#pending-edits:not([hidden])) {padding-bottom:9rem}
+body:has(dialog[open]) {overflow:hidden}
+.sheet {width:min(100%,34rem);max-width:100%;max-height:92dvh;overflow:auto;overscroll-behavior:contain;margin:auto auto 0;padding:1.25rem 1.2rem calc(1rem + env(safe-area-inset-bottom,0px));border:0;border-radius:1.3rem 1.3rem 0 0;background:var(--color-surface);color:var(--color-text);overflow-wrap:anywhere}
+.sheet.full {height:100dvh;max-height:100dvh;border-radius:0}
+.sheet::backdrop {background:var(--color-backdrop)}
+.sheet h2,#settings-panel .sheet h2 {font-size:1.4rem;margin:0 0 1rem;letter-spacing:-.025em}
+.sheet .button {width:100%;margin-top:.5rem;white-space:normal}
+.sheet a {color:var(--color-primary-dark)}
+.sheet-copy {line-height:1.6}
+#edit-sheet #settings-profile-form {margin:0;border:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.7rem}
+#edit-sheet .settings-form__grid {grid-template-columns:1fr}
+#edit-sheet .profile-choice {display:flex;align-items:center;gap:.8rem}
+#edit-sheet .profile-choice small {display:block}
+#edit-sheet .profile-choice:has(:checked),.setting-row[aria-pressed=true] {background:var(--color-primary-soft);color:var(--color-primary-dark)}
+#edit-sheet input:not([type=checkbox],[type=radio]) {width:100%;min-height:48px}
+@media(min-width:48rem){
+  .sheet,.sheet.full {margin:auto;border-radius:1.25rem;height:auto;max-height:88dvh}
+  #pending-edits {bottom:0}
+  #settings-panel {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  #settings-panel .identity,#settings-panel .settings-summary {grid-column:1}
+  #settings-panel .settings-group:has([data-setting=dateOfBirth]) {grid-column:2;grid-row:2/span 2}
+  #settings-panel .field-help {grid-column:1/-1}
+}

@@ -1,3 +1,4 @@
+import { icon } from "./sheets.js";
 import { APP_STATES } from "./state.js";
 import { getFoodVariety } from "../data/foods/food-families.js";
 import { createFoodRequestView } from "./food-requests/request-view.js";
@@ -241,12 +242,31 @@ export function createUI(handlers) {
     });
   }
 
+  elements.advancedDetails.querySelector("summary").prepend(icon("M2 5h4m4 0h12M2 12h12m4 0h4M2 19h6m4 0h10M10 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M12 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0"));
+  let logDate;
+  const clearQuery = getRequiredElement("clear-query");
+  const syncSearch = () => {
+    clearQuery.hidden = !elements.foodQuery.value;
+    elements.foodSearchForm.hidden = elements.advancedDetails.open;
+  };
+  elements.foodQuery.addEventListener("input", syncSearch);
+  elements.advancedDetails.addEventListener("toggle", syncSearch);
+  clearQuery.addEventListener("click", () => {
+    elements.foodQuery.value = "";
+    elements.foodQuery.focus();
+    syncSearch();
+  });
+
   function showState(
     state,
     { focus = true, announceState = true } = {},
   ) {
     for (const section of Object.values(states)) section.hidden = true;
     states[state].hidden = false;
+    syncSearch();
+    if (state === APP_STATES.SUCCESS && logDate) {
+      getRequiredElement("food-log-heading").textContent = "Save to today’s log · " + logDate();
+    }
     elements.app.dataset.appState = state;
 
     if (announceState) announce(STATE_ANNOUNCEMENTS[state]);
@@ -254,7 +274,7 @@ export function createUI(handlers) {
     if (!focus) return;
 
     const focusTargets = {
-      [APP_STATES.IDLE]: elements.foodQuery,
+      [APP_STATES.IDLE]: elements.advancedDetails.open ? elements.advancedFood : elements.foodQuery,
       [APP_STATES.AMBIGUOUS]: elements.matchList.querySelector("button"),
       [APP_STATES.NEEDS_AMOUNT]: elements.needsAmountValue,
       [APP_STATES.SUCCESS]: elements.resultFoodName,
@@ -552,9 +572,9 @@ export function createUI(handlers) {
     elements.needsAmountForm.reset();
     elements.needsAmountUnit.replaceChildren();
     clearAmountError();
-    elements.advancedForm.reset();
+    if (clearSearch) elements.advancedForm.reset();
     clearAdvancedError();
-    if (elements.advancedDetails) elements.advancedDetails.open = false;
+    if (clearSearch && elements.advancedDetails) elements.advancedDetails.open = false;
     elements.foodQueryError.textContent = "";
     elements.foodQueryError.hidden = true;
     elements.foodQuery.removeAttribute("aria-invalid");
@@ -607,12 +627,15 @@ export function createUI(handlers) {
 
   document.querySelectorAll("[data-example-query]").forEach((button) => {
     button.addEventListener("click", () => {
+      elements.advancedDetails.open = false;
       elements.foodQuery.value = button.dataset.exampleQuery;
+      syncSearch();
       elements.foodQuery.focus();
     });
   });
 
   elements.editAmbiguousSearch.addEventListener("click", handlers.onEditSearch);
+  getRequiredElement("edit-amount-food").addEventListener("click", handlers.onEditSearch);
   elements.tryAnotherSearch.addEventListener("click", handlers.onEditSearch);
   elements.editInvalidSearch.addEventListener("click", () =>
     handlers.onRecoverInvalid(elements.editInvalidSearch.dataset.recovery),
@@ -658,6 +681,7 @@ export function createUI(handlers) {
     showInvalid,
     showFoodLogError,
     showFoodLogSuccess,
+    setLogDate: (getDate) => { logDate = getDate; },
     showNotFound: (parsed) => { foodRequest.reset(parsed); showState(APP_STATES.NOT_FOUND); },
     showServingError,
     showState,

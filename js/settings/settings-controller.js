@@ -70,7 +70,7 @@ export function createSettingsController({
 
       profile = result.profile;
       target = result.target;
-      view.close();
+      view.close({ savedProfile: profile, savedTarget: target });
       onProfileSaved(result.profile, result.target, {
         targetChanged: result.targetChanged,
       });

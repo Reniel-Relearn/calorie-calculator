@@ -237,7 +237,7 @@
     padding: var(--space-3);
     border: 1px solid #e6ebf2;
     border-radius: var(--radius-small);
-    background: #fbfcfe;
+    background: var(--color-background);
   }
 
   .result__actions {

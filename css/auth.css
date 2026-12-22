@@ -140,7 +140,7 @@
 
 .onboarding-notice p:last-child {
   margin: 0;
-  color: #334a70;
+  color: var(--color-text-muted);
 }
 
 @media (min-width: 36rem) {

@@ -7,6 +7,7 @@
     <title>CalorieCheck</title>
     <link rel="canonical" href="https://caloriecheck.vercel.app/">
     <link rel="icon" type="image/png" href="./assets/brand/caloriecheck-logo.png">
+    <script src="/appearance.js"></script>
     <link rel="stylesheet" href="./css/main.css">
     <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/auth.css">
@@ -18,6 +19,7 @@
     <link rel="stylesheet" href="./css/primary-flows.css">
     <link rel="stylesheet" href="./css/history-settings.css">
     <link rel="stylesheet" href="./css/food-requests.css">
+    <link rel="stylesheet" href="./css/mobile.css">
     <script type="module" src="./js/main.js"></script>
   </head>
   <body>
@@ -30,6 +32,7 @@
           <img class="brand__mark" src="./assets/brand/caloriecheck-logo.png" width="1280" height="1280" alt="" decoding="async">
           <span class="brand__wordmark"><span>Calorie</span><span class="brand__accent">Check</span></span>
         </p>
+        <button id="appearance" class="icon-action" aria-label="Appearance" aria-haspopup="dialog" hidden></button>
         <div class="account-controls" id="account-controls" hidden>
           <span class="account-controls__email" id="account-email"></span>
           <button class="button button--text account-controls__logout" id="logout-button" type="button">Log Out</button>
@@ -403,19 +406,20 @@
           <header class="daily-tracker__header">
             <div>
               <p class="eyebrow">Daily tracker</p>
-              <h2 id="daily-heading" tabindex="-1">Your day</h2>
+              <h2 id="daily-heading" tabindex="-1" class="visually-hidden">Daily tracker</h2>
               <p id="daily-date-label">Selected day</p>
             </div>
-            <button class="button button--text" id="daily-today" type="button">Today</button>
+            <button class="button button--text" id="daily-today" type="button">Back to today</button>
           </header>
 
           <div class="daily-date-controls" role="group" aria-label="Choose tracker date">
-            <button class="button button--secondary daily-date-button" id="daily-previous" type="button" aria-label="View previous day">&larr;</button>
+            <button class="button button--secondary daily-date-button" id="daily-previous" type="button" aria-label="View previous day">‹</button>
             <div class="form-field">
-              <label for="daily-date">Date</label>
+              <label for="daily-date" class="visually-hidden">Date</label>
+              <button id="choose-day" class="date-face" type="button">Today</button>
               <input id="daily-date" type="date">
             </div>
-            <button class="button button--secondary daily-date-button" id="daily-next" type="button" aria-label="View next day">&rarr;</button>
+            <button class="button button--secondary daily-date-button" id="daily-next" type="button" aria-label="View next day">›</button>
           </div>
 
           <div class="daily-state" id="daily-loading">
@@ -433,36 +437,39 @@
               <h3 class="visually-hidden" id="daily-summary-heading">Daily calorie summary</h3>
               <dl class="daily-calorie-totals">
                 <div>
-                  <dt>Consumed</dt>
+                  <dt>Daily calories</dt>
                   <dd id="daily-calories">0 kcal</dd>
                 </div>
                 <div>
-                  <dt>of estimated target</dt>
+                  <dt>Estimated target</dt>
                   <dd id="daily-target">Not available</dd>
                 </div>
               </dl>
               <p class="daily-comparison" id="daily-comparison">No calorie target was available for this day.</p>
+              <strong id="daily-percent"></strong>
               <div class="daily-meter" id="daily-meter-group">
-                <span id="daily-meter-label">Calories compared with estimated target</span>
+                <span class="visually-hidden" id="daily-meter-label">Calories compared with estimated target</span>
                 <meter id="daily-calorie-meter" min="0" max="1" value="0" aria-labelledby="daily-meter-label"></meter>
               </div>
             </article>
 
             <section class="daily-nutrients" aria-labelledby="daily-nutrients-heading">
-              <h3 id="daily-nutrients-heading">Nutrition totals</h3>
+              <h3 id="daily-nutrients-heading">Macronutrients</h3>
               <dl class="daily-nutrient-grid">
                 <div><dt>Protein</dt><dd id="daily-proteinG">Not available</dd><dd class="daily-nutrient-note" id="daily-proteinG-note" hidden></dd></div>
-                <div><dt>Carbohydrates</dt><dd id="daily-carbohydratesG">Not available</dd><dd class="daily-nutrient-note" id="daily-carbohydratesG-note" hidden></dd></div>
+                <div><dt>Carbs</dt><dd id="daily-carbohydratesG">Not available</dd><dd class="daily-nutrient-note" id="daily-carbohydratesG-note" hidden></dd></div>
                 <div><dt>Fat</dt><dd id="daily-fatG">Not available</dd><dd class="daily-nutrient-note" id="daily-fatG-note" hidden></dd></div>
+                </dl>
+              <details><summary>More nutrients</summary><dl class="daily-nutrient-grid">
                 <div><dt>Fiber</dt><dd id="daily-fiberG">Not available</dd><dd class="daily-nutrient-note" id="daily-fiberG-note" hidden></dd></div>
                 <div><dt>Sugar</dt><dd id="daily-sugarG">Not available</dd><dd class="daily-nutrient-note" id="daily-sugarG-note" hidden></dd></div>
                 <div><dt>Sodium</dt><dd id="daily-sodiumMg">Not available</dd><dd class="daily-nutrient-note" id="daily-sodiumMg-note" hidden></dd></div>
-              </dl>
+              </dl></details>
             </section>
 
             <section class="daily-foods" aria-labelledby="daily-log-heading">
               <div class="daily-foods__heading">
-                <h3 id="daily-log-heading" tabindex="-1">Logged foods (0)</h3>
+                <h3 id="daily-log-heading" tabindex="-1">Food log (0)</h3>
                 <span>Demo nutrition dataset</span>
               </div>
               <div class="daily-empty" id="daily-empty">
@@ -539,15 +546,16 @@
           <header class="weekly-tracker__header">
             <div>
               <p class="eyebrow">Weekly history</p>
-              <h2 id="weekly-heading">Your week</h2>
-              <p id="weekly-range-label">Selected week</p>
+              <h2 id="weekly-heading">Weekly overview</h2>
+
             </div>
-            <button class="button button--text" id="weekly-current" type="button">Current week</button>
+            <button class="button button--text" id="weekly-current" type="button">Back to this week</button>
           </header>
 
           <div class="weekly-navigation" role="group" aria-label="Choose tracker week">
-            <button class="button button--secondary" id="weekly-previous" type="button">&larr; Previous week</button>
-            <button class="button button--secondary" id="weekly-next" type="button">Next week &rarr;</button>
+            <button class="button button--secondary" id="weekly-previous" type="button" aria-label="Previous week">‹</button>
+            <p id="weekly-range-label">Selected week</p>
+            <button class="button button--secondary" id="weekly-next" type="button" aria-label="Next week">›</button>
           </div>
 
           <div class="weekly-state" id="weekly-loading">
@@ -562,10 +570,10 @@
 
           <div class="weekly-content" id="weekly-content" hidden>
             <article class="weekly-summary" aria-labelledby="weekly-summary-heading">
-              <h3 id="weekly-summary-heading">Average calories</h3>
+              <h3 id="weekly-summary-heading">Average logged calories <button class="icon-action" id="average-info" aria-label="About weekly averages" type="button">ⓘ</button></h3>
               <dl class="weekly-average-values">
                 <div>
-                  <dt>Average intake</dt>
+                  <dt class="visually-hidden">Average intake</dt>
                   <dd id="weekly-average-intake">0 kcal</dd>
                 </div>
                 <div>
@@ -573,20 +581,22 @@
                   <dd id="weekly-average-target">Not available</dd>
                 </div>
               </dl>
-              <p id="weekly-average-note">Average intake uses elapsed days, including zero-log days.</p>
+              <div id="week-chart"></div>
+              <p id="weekly-average-note" hidden>Average intake uses elapsed days, including zero-log days.</p>
             </article>
 
+            <div class="week-stats"><div>Total logged<strong id="week-total"></strong></div><div>Days logged<strong id="week-days"></strong></div></div>
             <div class="weekly-empty" id="weekly-empty" hidden>
               <p><strong>No food logged for this week.</strong></p>
-              <p>The seven-day history still shows elapsed zero-log days and applicable estimated targets.</p>
+              <p><a data-navigate="analyze" href="?view=analyze">Analyze Food</a> to log for today.</p>
             </div>
 
             <section class="weekly-history" aria-labelledby="weekly-history-heading">
               <div class="weekly-history__heading">
-                <h3 id="weekly-history-heading">Monday to Sunday</h3>
+                <h3 id="weekly-history-heading">Daily breakdown</h3>
                 <span>Demo nutrition dataset</span>
               </div>
-              <p class="field-help weekly-bar-key">Bars compare consumed calories across this week. The vertical mark shows each available target. Exact values are listed for every day.</p>
+
               <ol class="weekly-day-list" id="weekly-day-list"></ol>
             </section>
           </div>
@@ -598,15 +608,15 @@
           <header class="settings-panel__header">
             <div>
               <p class="eyebrow">Private account controls</p>
-              <h2 id="settings-heading" tabindex="-1">Profile &amp; Settings</h2>
+              <h2 id="settings-heading" tabindex="-1">Settings</h2>
             </div>
-            <button class="button button--text" id="settings-close" type="button">Back</button>
+            <button class="button button--text" hidden id="settings-close" type="button">Back</button>
           </header>
 
           <section class="settings-account" id="settings-account" aria-label="Signed-in account"></section>
 
           <section class="settings-summary" aria-labelledby="settings-summary-heading">
-            <h3 id="settings-summary-heading">Your current estimate</h3>
+            <h3 id="settings-summary-heading">Estimated daily target <button id="target-info" class="icon-action" aria-label="About this target">ⓘ</button></h3>
             <p class="settings-summary__target" id="settings-current-target">&mdash;</p>
             <p id="settings-current-context"></p>
             <p class="field-help">A starting estimate, not a weight-change prediction. Saving target-related changes starts a new effective period; earlier periods and saved food dates remain intact.</p>
@@ -620,6 +630,9 @@
             </section>
           </section>
 
+          <dialog id="edit-sheet" class="sheet" aria-labelledby="edit-title">
+          <h2 id="edit-title"></h2>
+          <div id="changes"></div>
           <form class="settings-form" id="settings-profile-form" aria-labelledby="settings-edit-heading" novalidate>
             <h3 id="settings-edit-heading">Edit your profile</h3>
             <p class="field-help">Keep your measurements and activity up to date. Review the confirmations when changing your estimated target.</p>
@@ -698,6 +711,8 @@
             <p class="settings-form__note">Changes to birth date, equation category, measurements, activity, goal, or timezone create a new effective target. Earlier target history remains unchanged.</p>
           </form>
 
+          <button id="cancel-field" class="button button--text">Cancel</button>
+          </dialog>
           <section class="settings-danger" aria-labelledby="settings-delete-heading">
             <h3 id="settings-delete-heading">Delete account</h3>
             <p>This permanently deletes your account, profile, target history, and food logs. This action cannot be undone.</p>
@@ -755,7 +770,7 @@
         <div class="hero">
           <p class="eyebrow">A healthier you</p>
           <h2 id="idle-heading">What did you eat?</h2>
-          <p class="hero__description">Enter a food and amount. Choose its preparation when needed, then review the nutrition before logging.</p>
+          <p class="hero__description">Enter a food and its amount.</p>
         </div>
 
         <form class="search-form" id="food-search-form">
@@ -765,14 +780,15 @@
               <circle cx="11" cy="11" r="7"></circle>
               <path d="m16 16 5 5"></path>
             </svg>
-            <input id="food-query" name="food-query" type="search" inputmode="search" autocomplete="off" placeholder="Try: 150g grilled chicken breast" aria-describedby="food-query-error">
+            <input id="food-query" name="food-query" type="search" inputmode="search" autocomplete="off" placeholder="e.g. 150g grilled chicken breast" aria-describedby="food-query-error">
+            <button id="clear-query" type="button" hidden class="icon-action" aria-label="Clear search">×</button>
           </div>
           <p class="form-error search-form__error" id="food-query-error" role="alert" hidden></p>
           <button class="button button--primary" id="analyze-food-button" type="submit">Analyze Food</button>
         </form>
 
         <details class="advanced-input">
-          <summary>Advanced Input</summary>
+          <summary>Advanced input</summary>
           <form class="advanced-input__form" id="advanced-input-form">
             <div class="form-field form-field--full">
               <label for="advanced-food">Food</label>
@@ -813,21 +829,17 @@
           </form>
         </details>
 
-        <aside class="search-help" aria-label="Food matching help">
-          <svg class="search-help__icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24">
-            <path d="M9 18h6M10 22h4"></path>
-            <path d="M8.5 14.5A7 7 0 1 1 15.5 14.5C14.5 15.3 14 16 14 17h-4c0-1-.5-1.7-1.5-2.5Z"></path>
-          </svg>
-          <p>Not sure which food? We'll help you choose the closest match.</p>
-        </aside>
+        <section id="recents" hidden aria-labelledby="recent-heading">
+          <h2 id="recent-heading">Recently logged</h2><div></div>
+        </section>
 
         <section class="popular-searches" aria-labelledby="popular-searches-heading">
-          <h2 id="popular-searches-heading">Popular searches</h2>
+          <h2 id="popular-searches-heading">Quick examples</h2>
           <ul class="chip-list" aria-label="Example food searches">
             <li><button class="example-chip" type="button" data-example-query="150g grilled chicken breast">150g grilled chicken breast</button></li>
             <li><button class="example-chip" type="button" data-example-query="1 cup cooked white rice">1 cup cooked white rice</button></li>
             <li><button class="example-chip" type="button" data-example-query="250ml whole milk">250ml whole milk</button></li>
-            <li><button class="example-chip" type="button" data-example-query="300ml orange juice">300ml orange juice</button></li>
+            <li><button class="example-chip" type="button" data-example-query="100g banana">100g banana</button></li>
           </ul>
         </section>
       </section>
@@ -863,7 +875,10 @@
             <select id="needs-amount-unit" name="unit"></select>
           </div>
           <p class="form-error form-field--full" id="needs-amount-error" role="alert" hidden></p>
-          <button class="button button--primary form-field--full" type="submit">Calculate Nutrition</button>
+          <div class="amount-actions form-field--full">
+            <button class="button button--secondary" id="edit-amount-food" type="button"><span aria-hidden="true">←</span> Edit Food</button>
+            <button class="button button--primary" type="submit">Calculate Nutrition</button>
+          </div>
         </form>
       </section>
 

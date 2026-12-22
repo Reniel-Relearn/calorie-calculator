@@ -26,6 +26,11 @@ export function createNavigationController({ view, browser = window, onChange = 
 
   function handlePopState() {
     if (!ready) return;
+    if (view.dismissDialog?.()) {
+      clearAuthCallbackUrl(browser.location, browser.history);
+      browser.history.pushState({ view: destination }, "", destinationUrl(browser.location.href, destination));
+      return;
+    }
     navigate(readDestination(browser.location.href), { fromHistory: true });
   }
   browser.addEventListener("popstate", handlePopState);

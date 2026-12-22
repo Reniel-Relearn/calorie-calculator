@@ -1,3 +1,5 @@
+import { showWeek } from "./week-chart.js";
+import { sheet, node } from "../sheets.js";
 function requiredElement(id) {
   const element = document.getElementById(id);
   if (!element) throw new Error(`Missing required weekly tracker element: #${id}`);
@@ -21,9 +23,7 @@ function formatWeekRange(startDate, endDate) {
     timeZone: "UTC",
     year: "numeric",
   });
-  return `${formatter.format(dateFromIso(startDate))} – ${formatter.format(
-    dateFromIso(endDate),
-  )}`;
+  return formatter.formatRange(dateFromIso(startDate), dateFromIso(endDate));
 }
 
 function formatDay(value) {
@@ -51,66 +51,6 @@ export function weekBarModel(row, maximum) {
   return { consumed: percent(row.totals.caloriesKcal), target: percent(row.targetKcal) };
 }
 
-function createDayItem(row, maximum) {
-  const item = document.createElement("li");
-  item.className = "weekly-day";
-  if (row.isToday) item.classList.add("weekly-day--today");
-  if (row.isFuture) item.classList.add("weekly-day--future");
-
-  const header = document.createElement("header");
-  const heading = document.createElement("h4");
-  const time = document.createElement("time");
-  time.dateTime = row.localDate;
-  time.textContent = formatDay(row.localDate);
-  heading.append(time);
-  const context = document.createElement("span");
-  context.textContent = row.isToday
-    ? "Today"
-    : row.isFuture
-      ? "Upcoming"
-      : `${row.totals.entryCount} ${row.totals.entryCount === 1 ? "entry" : "entries"}`;
-  header.append(heading, context);
-
-  const values = document.createElement("dl");
-  values.className = "weekly-day__values";
-  const fields = [
-    ["Consumed", row.isFuture ? "Not started" : `${rounded(row.totals.caloriesKcal)} kcal`],
-    ["Estimated target", row.targetKcal === null ? "Not available" : `${rounded(row.targetKcal)} kcal`],
-  ];
-  for (const [label, value] of fields) {
-    const group = document.createElement("div");
-    const term = document.createElement("dt");
-    const description = document.createElement("dd");
-    term.textContent = label;
-    description.textContent = value;
-    group.append(term, description);
-    values.append(group);
-  }
-
-  const comparison = document.createElement("p");
-  comparison.className = "weekly-day__comparison";
-  comparison.textContent = comparisonText(row);
-  item.append(header, values, comparison);
-  const model = weekBarModel(row, maximum);
-  if (model) {
-    const bar = document.createElement("div");
-    bar.className = "weekly-bar";
-    bar.setAttribute("aria-hidden", "true");
-    const fill = document.createElement("span");
-    fill.className = "weekly-bar__fill";
-    fill.style.width = `${model.consumed ?? 0}%`;
-    bar.append(fill);
-    if (model.target !== null) {
-      const marker = document.createElement("span");
-      marker.className = "weekly-bar__target";
-      marker.style.left = `${model.target}%`;
-      bar.append(marker);
-    }
-    item.append(bar);
-  }
-  return item;
-}
-
 export function createWeeklyView(handlers) {
   const elements = {
     announcement: requiredElement("weekly-announcement"),
@@ -131,6 +71,11 @@ export function createWeeklyView(handlers) {
     section: requiredElement("weekly-tracker"),
   };
 
+  requiredElement("average-info").addEventListener("click", () => {
+    sheet("About weekly averages", node("p", elements.averageNote.textContent),
+      node("p", "Missing entries can understate recorded intake. Each day uses its own effective target. Upcoming days are excluded."));
+  });
+
   let announcementToken = 0;
 
   function announce(message) {
@@ -150,6 +95,7 @@ export function createWeeklyView(handlers) {
       selectedWeekStart >= currentWeekStart;
     elements.current.disabled =
       !selectedWeekStart || selectedWeekStart === currentWeekStart;
+    elements.current.hidden = elements.current.disabled;
   }
 
   function hideStates() {
@@ -169,6 +115,7 @@ export function createWeeklyView(handlers) {
       elements.section.hidden = true;
       elements.section.removeAttribute("aria-busy");
       elements.list.replaceChildren();
+      requiredElement("week-chart").replaceChildren();
       elements.announcement.textContent = "";
     },
     showError({
@@ -215,13 +162,11 @@ export function createWeeklyView(handlers) {
       elements.section.hidden = false;
       hideStates();
       setControls(summary.selectedWeekStart, summary.currentWeekStart);
-      elements.rangeLabel.textContent = `${summary.isCurrentWeek ? "Current week · " : ""}${formatWeekRange(
+      elements.rangeLabel.textContent = formatWeekRange(
         summary.selectedWeekStart,
         summary.selectedWeekEnd,
-      )}`;
-      elements.averageIntake.textContent = `${rounded(
-        summary.averageIntakeKcal,
-      )} kcal`;
+      );
+      elements.averageIntake.replaceChildren(rounded(summary.averageIntakeKcal), node("small", " kcal"));
       elements.averageTarget.textContent =
         summary.averageTargetKcal === null
           ? "Not available"
@@ -236,9 +181,7 @@ export function createWeeklyView(handlers) {
             : " Average target covers the same days.";
       elements.averageNote.textContent = `Average intake uses ${summary.elapsedDayCount} elapsed ${dayWord}, including zero-log days.${targetCoverage}`;
 
-      const maximum = Math.max(1, ...summary.rows.filter((row) => !row.isFuture)
-        .flatMap((row) => [row.totals.caloriesKcal, row.targetKcal ?? 0]));
-      elements.list.replaceChildren(...summary.rows.map((row) => createDayItem(row, maximum)));
+      elements.list.replaceChildren(...showWeek(summary, handlers, formatDay, comparisonText, rounded));
       elements.empty.hidden = !summary.hasNoHistory;
       elements.content.hidden = false;
       elements.section.setAttribute("aria-busy", "false");
