@@ -1,7 +1,51 @@
 # Four-tab mobile redesign - sequencing and compatibility review
 
-Date: 2026-12-19 (Asia/Manila).
-Status: PENDING / DEFERRED; planning only. No implementation branch created.
+## Local review passed, staging acceptance pending (2026-12-22)
+
+The owner approved the authenticated four-tab redesign including Edit Food on `feature/mobile-ui-redesign`. Separate commits and a protected Preview are authorized for staging review only. Keep private references excluded. Confirmation-to-login remains separate.
+
+### Start and stop
+
+Use Node 24 and Docker Desktop in Linux container mode. With dependencies installed, run `npm.cmd run review:local` in the repository. Open http://127.0.0.1:5173/ and sign up with a synthetic unused address such as reviewer01@example.com and a unique test password. Open http://127.0.0.1:55324/ for local confirmation. Use the same browser for the confirmation link. Log in if prompted and complete onboarding. Hosted credentials and records are separate. Use synthetic data only.
+
+The launcher copies the existing migration and SQL test files into an ignored, unlinked Docker project under .vercel/mobile-local. It selects local Auth and Mailpit and excludes the Edge runtime. It does not reset any data or require hosted environment values. Stop Vite with Ctrl+C and stop the review project with `npm.cmd run review:stop`. Local test data can persist between runs. The older local stack on port 56321 was left intact.
+
+### Owner review checklist
+
+- [ ] Review at phone widths and desktop. Check sticky header, selected navigation, keyboard focus, scrolling, wrapping, light and dark contrast. Select System, change device appearance and reload.
+- [ ] Today should show the profile greeting and date. Move back, pick a date, return to today and check the forward limit. Compare logged kcal, the meter, remaining or overage and nutrient availability. Expand more nutrients. Edit and cancel removal of a test entry.
+- [ ] Search for fried pork belly without an amount. Enter 20 g, choose Edit Food and check that the query is focused and unchanged. Change foods and verify the old amount is gone. Repeat with Advanced input and a preparation. Check the outlined secondary action beside Calculate Nutrition and the stacked layout at 320 px.
+- [ ] Analyze 100g cooked white rice, verify 129 kcal, adjust it and log once. Check focus after save and View today’s log. Select a recent food and confirm it only opens review. Test Advanced input, Shanghai choices, source-specific portions, an unmatched search and the request form without sending anything.
+- [ ] Compare Week totals with Today, select a column, check averages and historical target coverage, visit a prior week and open a day. Return using Back. Check empty and future dates.
+- [ ] Settings should mask the email and show saved goal, effective method and history. Apply a measurement, cancel another sheet, change tabs, save only a name and verify pending measurements remain unsaved. Discard, revert and review target edits separately. Check confirmations reset. Use only appropriate eligibility statements.
+- [ ] Open support, estimate information, account and deletion dialogs. Cancel destructive actions. No real submissions or deletion are needed.
+
+### Verification scope
+
+Local results on 2026-12-22
+
+- Edit Food follow-up passed in Chrome, Edge, Firefox and WebKit. Simple and Advanced drafts regained focus, the previous serving cleared, Enter still calculated the replacement food and the edit sequence produced no service writes. Controls stacked at 320 px and shared a row with equal heights at the six tested widths from 360 to 1440 px. Chrome axe checked the amount screen in Light and Dark. The repository check passed again.
+
+- Catalog validation passed for 84 records. Node passed 559 tests with no failures or skips. The production build, dependency audit and project security scan passed.
+- All 279 local pgTAP assertions passed across 13 files on the dedicated local project through migration 20261219090000.
+- Chrome, Edge, Firefox and WebKit passed the final DOM suite at 320, 360, 390, 430, 768, 1024 and 1440 CSS px. The suite includes CSS zoom and larger text. A dark-mode contrast failure in food rows was corrected. Early WebKit timing failures prompted explicit scroll and focus settling between test clicks. No physical device test was performed.
+- Vite returned 403 for the private Today image and the distribution contains no reference package. The signup screen opened using the isolated local API, and local Auth settings, mail viewer and root responded successfully. No signup, email transmission or hosted write was performed by the checks.
+
+
+The functional test harness uses synthetic sessions and mocked services with the application views, controllers and calculator. Browser checks include seven widths from 320 through 1440, short heights, enlarged text, long names, navigation, recent review, a simulated save failure and retry, confirmation guards, cancel and account cleanup. Chrome axe checks cover both themes on the four tabs plus selected result and settings states. These do not establish visual acceptance, full accessibility conformance, physical iOS/Android behavior or real hosted transactions. No screenshots, traces, videos or private images are generated.
+
+The existing 84-food catalog, snapshot formats, account policies and calculation modules remain unchanged. The three recent suggestions use the newest 50 owner-filtered entries and current catalog IDs. There may be fewer than three distinct foods in that window. Chart columns can be narrower than 44 px on very small phones to retain all seven dates. The list below offers full-width rows. Dark styling is inferred from the written palette. The old capture-based integration journeys were excluded from this review. Browser tests use mocked account actions and local SQL tests use disposable fixtures.
+
+### Changes by area
+
+- Shared shell and appearance in index.html, public/appearance.js, css/mobile*.css, existing color-token consumers, js/sheets.js and navigation.
+- Daily and weekly views in js/dashboard with profile greeting, private application integration, food log recents, calculator and UI event handling.
+- Settings overview, editor, view and controller, plus logout confirmation in the auth view.
+- Local launcher, npm scripts, Vite and Git/deploy exclusions, focused Node and browser tests, status, plan, decisions and review documentation.
+
+## Historical planning review — 2026-12-19
+
+The following notes record the original assessment before implementation.
 
 ## Recommendation and execution order
 

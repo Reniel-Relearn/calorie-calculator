@@ -190,6 +190,12 @@ The current catalog contains **84 foods**, dataset `v2-recipe-demo-2026-12-19`: 
 
 ## Run Locally
 
+### Local four-tab design review
+
+With Docker Desktop running and Node 24 dependencies installed, run `npm.cmd run review:local`. The command starts an isolated Supabase project with local mail and serves the app on http://127.0.0.1:5173/. Use a disposable local account. Read [the review notes](V2_MOBILE_UI_REDESIGN_REVIEW.md) before testing. Stop Vite with Ctrl+C, then use `npm.cmd run review:stop` to stop that local project.
+
+### Standard setup
+
 The supported Version 2 development workflow requires Node.js 24.x and npm. The release build and Security CI use the same Node major; minor/patch security updates remain permitted. The interface remains vanilla HTML, CSS, and JavaScript; Vite supplies the development server and static production build.
 
 ```powershell
