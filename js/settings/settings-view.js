@@ -1,6 +1,5 @@
 import { goalLabel, methodLabel, formatEffectiveTime } from "./target-history-view.js";
-import { validateProfileInput } from "../profile/profile-validation.js";
-import { hasTargetAffectingProfileChanges } from "./settings-validation.js";
+import { createProfileEditor } from "./profile-editor.js";
 
 const PROFILE_FIELD_IDS = Object.freeze({
   activityCategory: "settings-activity-inactive",
@@ -27,29 +26,6 @@ function requiredElement(id) {
   return element;
 }
 
-function formValues(form) {
-  const data = new FormData(form);
-  return {
-    activityCategory: data.get("activityCategory"),
-    dateOfBirth: data.get("dateOfBirth"),
-    displayName: data.get("displayName"),
-    goalType: data.get("goalType"),
-    heightCm: data.get("heightCm"),
-    lifeStageEligibilityConfirmed: data.has("lifeStageEligibilityConfirmed"),
-    directionalSafetyEligibilityConfirmed: data.has(
-      "directionalSafetyEligibilityConfirmed",
-    ),
-    sexForEnergyEquation: data.get("sexForEnergyEquation"),
-    timezoneName: data.get("timezoneName"),
-    weightKg: data.get("weightKg"),
-  };
-}
-
-function setRadio(form, name, value) {
-  const field = form.querySelector(`[name="${name}"][value="${value}"]`);
-  if (field) field.checked = true;
-}
-
 export function createSettingsView(handlers, captcha) {
   const elements = {
     close: requiredElement("settings-close"),
@@ -68,25 +44,12 @@ export function createSettingsView(handlers, captcha) {
     profileForm: requiredElement("settings-profile-form"),
     profileSubmit: requiredElement("settings-profile-submit"),
   };
-  let currentProfile = null;
+  const editor = createProfileEditor(elements, handlers.onSubmit, () =>
+    clearErrors(elements.profileError, elements.profileForm));
   let profileBusy = false;
   let deleteBusy = false;
 
   function refreshAvailability() {
-    if (profileBusy) {
-      elements.profileSubmit.disabled = true;
-      requiredElement("settings-save-help").textContent = "Saving your settings…";
-    } else {
-      const values = formValues(elements.profileForm);
-      const validation = currentProfile && validateProfileInput(values, {
-        requireEligibilityConfirmation: hasTargetAffectingProfileChanges(currentProfile, values),
-      });
-      const nativeValid = [...elements.profileForm.elements].every(field => !field.validity || field.validity.valid);
-      elements.profileSubmit.disabled = !validation?.ok || !nativeValid;
-      requiredElement("settings-save-help").textContent = !validation?.ok
-        ? (validation?.errors[validation.firstField] ?? "Complete the required profile fields.")
-        : !nativeValid ? "Check the field format and supported range." : "Required fields are complete. Saving revalidates the estimate.";
-    }
     elements.deleteSubmit.disabled = deleteBusy || !elements.deletePassword.value
       || elements.deleteConfirmation.value !== "DELETE";
   }
@@ -96,7 +59,7 @@ export function createSettingsView(handlers, captcha) {
     elements.deleteForm.reset();
     clearErrors(elements.deleteError, elements.deleteForm);
     refreshAvailability();
-    if (focus && !elements.panel.closest("[hidden]")) elements.deleteOpen.focus();
+    if (focus && !elements.panel.closest("[hidden]")) elements.deleteTrigger.focus();
   }
 
   function clearErrors(errorElement, form) {
@@ -117,8 +80,6 @@ export function createSettingsView(handlers, captcha) {
   }
 
   elements.open.addEventListener("click", handlers.onOpen);
-  elements.profileForm.addEventListener("input", refreshAvailability);
-  elements.profileForm.addEventListener("change", refreshAvailability);
   elements.deleteForm.addEventListener("input", refreshAvailability);
   elements.deleteOpen.addEventListener("click", () => {
     if (deleteBusy || profileBusy) return;
@@ -138,10 +99,6 @@ export function createSettingsView(handlers, captcha) {
     if (deleteBusy && event.key === "Escape") event.preventDefault();
   });
   elements.close.addEventListener("click", handlers.onClose);
-  elements.profileForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    handlers.onSubmit(formValues(event.currentTarget));
-  });
   elements.deleteForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -152,11 +109,16 @@ export function createSettingsView(handlers, captcha) {
   });
 
   return Object.freeze({
+    hasDraft: editor.hasDraft,
     clearDeleteErrors: () => clearErrors(elements.deleteError, elements.deleteForm),
     clearProfileErrors: () =>
       clearErrors(elements.profileError, elements.profileForm),
     getDeleteCaptchaToken: () => captcha.getToken("delete"),
-    close() {
+    close({ savedProfile, savedTarget } = {}) {
+      if (savedProfile) {
+        this.setProfile(savedProfile, savedTarget);
+        return;
+      }
       closeDeletion();
       elements.panel.hidden = true;
       elements.open.setAttribute("aria-expanded", "false");
@@ -164,6 +126,7 @@ export function createSettingsView(handlers, captcha) {
       else elements.open.focus();
     },
     hide() {
+      editor.close();
       closeDeletion();
       elements.panel.hidden = true;
       elements.open.setAttribute("aria-expanded", "false");
@@ -182,7 +145,7 @@ export function createSettingsView(handlers, captcha) {
       });
     },
     reset() {
-      currentProfile = null;
+      editor.reset();
       closeDeletion();
       elements.panel.hidden = true;
       elements.open.setAttribute("aria-expanded", "false");
@@ -208,35 +171,21 @@ export function createSettingsView(handlers, captcha) {
     resetDeleteCaptcha: () => captcha.reset("delete"),
     setProfile(profile, target) {
       if (!profile) return;
-      currentProfile = profile;
-      requiredElement("settings-current-target").textContent = Number.isFinite(target?.targetKcal)
-        ? `${Math.round(target.targetKcal).toLocaleString()} kcal/day` : "Target unavailable";
+      editor.setProfile(profile);
+      requiredElement("settings-current-target").textContent = "Target unavailable";
+      if (Number.isFinite(target?.targetKcal)) {
+        const unit = document.createElement("small");
+        unit.textContent = " kcal/day";
+        requiredElement("settings-current-target").replaceChildren(Math.round(target.targetKcal).toLocaleString(), unit);
+      }
       requiredElement("settings-current-context").textContent = `${goalLabel(profile.goalType)} · ${methodLabel(target?.methodology)} · version ${target?.methodologyVersion ?? "unavailable"}. Effective from ${formatEffectiveTime(target?.effectiveFrom, profile.timezoneName)} (${profile.timezoneName}).`;
-      elements.profileForm.elements.displayName.value = profile.displayName;
-      elements.profileForm.elements.dateOfBirth.value = profile.dateOfBirth;
-      elements.profileForm.elements.heightCm.value = profile.heightCm;
-      elements.profileForm.elements.weightKg.value = profile.weightKg;
-      elements.profileForm.elements.timezoneName.value = profile.timezoneName;
-      elements.profileForm.elements.lifeStageEligibilityConfirmed.checked = false;
-      elements.profileForm.elements.directionalSafetyEligibilityConfirmed.checked = false;
-      setRadio(
-        elements.profileForm,
-        "sexForEnergyEquation",
-        profile.sexForEnergyEquation,
-      );
-      setRadio(
-        elements.profileForm,
-        "activityCategory",
-        profile.activityCategory,
-      );
-      setRadio(elements.profileForm, "goalType", profile.goalType);
       refreshAvailability();
     },
     setProfileBusy(isBusy) {
       profileBusy = isBusy;
       for (const field of elements.profileForm.elements) field.disabled = isBusy;
       elements.profileSubmit.setAttribute("aria-busy", String(isBusy));
-      elements.profileSubmit.textContent = isBusy ? "Saving…" : "Save Settings";
+      editor.busy(isBusy);
       refreshAvailability();
     },
     showDeleteError(message) {

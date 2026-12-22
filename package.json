@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "vite",
+    "review:stop": "node scripts/review-local.mjs --stop",
+    "review:local": "node scripts/review-local.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test",

@@ -236,6 +236,23 @@
   min-width: 0;
 }
 
+.amount-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.amount-actions .button {
+  flex: 1 0 6.5rem;
+  min-height: var(--control-height);
+  padding-inline: var(--space-2);
+  font-size: 0.9375rem;
+}
+
+.amount-actions .button--primary {
+  flex: 2 0 10rem;
+}
+
 .form-field--full {
   grid-column: 1 / -1;
 }
@@ -308,7 +325,7 @@
   border: 1px solid var(--color-border-strong);
   border-radius: 999px;
   background: rgb(255 255 255 / 72%);
-  color: #33405c;
+  color: var(--color-label);
   font-size: 0.92rem;
   text-align: start;
 }
@@ -432,7 +449,7 @@
 }
 
 .match-card__arrow {
-  color: #63718c;
+  color: var(--color-text-muted);
   font-size: 1.8rem;
 }
 
@@ -536,20 +553,20 @@
 
 .nutrient-card--protein {
   border-color: #bad6fb;
-  background: #f2f7ff;
-  color: #1d63c7;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
 }
 
 .nutrient-card--carbs {
   border-color: #f1d7a1;
-  background: #fff9ed;
-  color: #8a5500;
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
 }
 
 .nutrient-card--fat {
   border-color: #f2c5bf;
-  background: #fff5f3;
-  color: #bd4437;
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
 }
 
 .result-card {
@@ -563,7 +580,7 @@
   display: grid;
   gap: var(--space-3);
   border-color: #cbd9f3;
-  background: #f7f9ff;
+  background: var(--color-primary-soft);
 }
 
 .result-card--log h3,
@@ -586,7 +603,7 @@
 }
 
 .food-log-status[data-status="success"] {
-  color: #236846;
+  color: var(--color-success);
 }
 
 .food-log-status[data-status="error"] {
@@ -604,7 +621,7 @@
   min-height: 3.25rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-small);
-  background: #f8faff;
+  background: var(--color-background);
   font-size: 1.4rem;
   display: grid;
   place-items: center;
@@ -629,7 +646,7 @@
   padding-inline: var(--space-2);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-small);
-  background: #f8faff;
+  background: var(--color-background);
   color: var(--color-text-muted);
   font-size: 0.9rem;
   font-weight: 700;

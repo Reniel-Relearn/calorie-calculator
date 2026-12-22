@@ -1,3 +1,4 @@
+import { icon } from "../sheets.js";
 const NUTRIENT_PRESENTATION = Object.freeze({
   proteinG: { label: "Protein", unit: "g", digits: 1 },
   carbohydratesG: { label: "Carbohydrates", unit: "g", digits: 1 },
@@ -141,6 +142,14 @@ export function createDailyView(handlers) {
     ]),
   );
 
+  const choose = requiredElement("choose-day");
+  choose.addEventListener("click", () => {
+    try { elements.date.showPicker(); }
+    catch { choose.hidden = true; elements.date.tabIndex = 0; elements.date.focus(); elements.date.click(); }
+  });
+  if (elements.date.showPicker) elements.date.tabIndex = -1;
+  else choose.hidden = true;
+
   let announcementToken = 0;
 
   function announce(message) {
@@ -158,6 +167,9 @@ export function createDailyView(handlers) {
     if (today) elements.date.max = today;
     elements.next.disabled = !selectedDate || !today || selectedDate >= today;
     elements.today.disabled = !selectedDate || selectedDate === today;
+    elements.today.hidden = elements.today.disabled;
+    choose.textContent = selectedDate && selectedDate !== today ? "Change date" : "Today";
+    choose.append(icon("M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1m3 0h1"));
   }
 
   function hideStates() {
@@ -188,7 +200,9 @@ export function createDailyView(handlers) {
   }
 
   function renderTarget(summary) {
-    if (summary.comparison.status === "unavailable") {
+    const percent = requiredElement("daily-percent");
+    percent.textContent = "";
+    if (!(summary.targetKcal > 0) || summary.comparison.status === "unavailable") {
       elements.target.textContent = "Not available";
       elements.comparison.textContent =
         "No calorie target was available for this day.";
@@ -204,6 +218,8 @@ export function createDailyView(handlers) {
       summary.comparison.status === "remaining"
         ? `${amount} kcal remaining`
         : `${amount} kcal above target`;
+    if (summary.totals.caloriesKcal === summary.targetKcal) elements.comparison.textContent = "Target reached";
+    percent.textContent = rounded(100 * summary.totals.caloriesKcal / summary.targetKcal) + "%";
     elements.meter.max = summary.targetKcal;
     elements.meter.value = Math.min(
       summary.totals.caloriesKcal,
@@ -267,11 +283,11 @@ export function createDailyView(handlers) {
       hideStates();
       setDateControls(summary.selectedDate, summary.today);
       elements.dateLabel.textContent = formatDate(summary.selectedDate, {
-        includeToday: summary.isToday,
+        includeToday: false,
       });
-      elements.totalCalories.textContent = `${rounded(
-        summary.totals.caloriesKcal,
-      )} kcal`;
+      const unit = document.createElement("small");
+      unit.textContent = " kcal";
+      elements.totalCalories.replaceChildren(rounded(summary.totals.caloriesKcal), unit);
       renderTarget(summary);
       renderNutrients(summary.totals.nutrients);
 
@@ -280,7 +296,7 @@ export function createDailyView(handlers) {
       );
       elements.empty.hidden = summary.logs.length !== 0;
       elements.list.hidden = summary.logs.length === 0;
-      elements.listHeading.textContent = `Logged foods (${summary.logs.length})`;
+      elements.listHeading.textContent = `Food log (${summary.logs.length})`;
       elements.content.hidden = false;
       elements.section.setAttribute("aria-busy", "false");
       announce(

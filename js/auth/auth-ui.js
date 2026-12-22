@@ -1,3 +1,4 @@
+import { sheet, action, node } from "../sheets.js";
 import { AUTH_STATES } from "./auth-state.js";
 
 const AUTH_SECTION_IDS = Object.freeze({
@@ -198,7 +199,15 @@ export function createAuthUI(handlers, captcha) {
   );
 
   requiredElement("logout-button").addEventListener("click", () => {
-    handlers.onLogout();
+    const dirty = document.querySelector("#pending-edits:not([hidden])");
+    const dialog = sheet("Log out?", node("p", dirty
+      ? "Your unsaved profile changes will be discarded if you log out."
+      : "You will need to sign in again to access your private log."),
+      action("Cancel", () => dialog.close()), action("Log out", () => {
+        dialog.close();
+        handlers.onLogout();
+      }, "button button--primary"));
+    dialog.lastChild.remove();
   });
 
   return Object.freeze({
