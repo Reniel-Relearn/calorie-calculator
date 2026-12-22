@@ -1,7 +1,7 @@
 # V2-F8 - Community contribution instructions review
 
 Date: 2026-12-19 (Asia/Manila).
-Status: LOCAL OWNER-APPROVED 2026-12-22 / STAGING PUBLICATION AUTHORIZED. Owner staging acceptance and default-branch publication pending; not DONE.
+Status: LOCAL OWNER-APPROVED / TECHNICAL STAGING VERIFIED 2026-12-22. Owner staging acceptance and default-branch publication pending; not DONE.
 
 ## Scope and authority
 
@@ -62,3 +62,13 @@ Record acceptance, then obtain separate approval to commit/push acceptance notes
 ### Fresh pre-push verification - 2026-12-22
 
 `npm.cmd run check` passed: 84-food validation, 555 Node tests (zero failures/skips), production build, dependency audit with zero findings and credential scan across 309 staged/tracked/build files. The exact eight-file F8 staging allowlist, local document links, final tracker equality and `git diff --check` passed. Runtime/data/backend/tests/workflows match the production baseline. Hosted PR and Preview checks follow publication; no hosted pass is claimed at this checkpoint.
+
+### Technical staging handoff - 2026-12-22
+
+Closeout commit `823a952` and F8 commit `7b6f976` were pushed to the approved maintenance branch. Draft [PR #60](https://github.com/Reniel-Relearn/calorie-calculator/pull/60) is OPEN/unmerged. All five checks passed at exact implementation head `7b6f976473f9c64536816cbdcb1504569d0cd893`. Its READY Preview `dpl_5GfCWTmSrwWLgZqyGrz1H1RH6VSo` passed compiled staging/84-food/dataset checks, unchanged public service configuration, eight security headers and protected stable-alias content verification. Both production aliases and main remain at `9a38cc1`; no hosted mutation or production deployment was performed.
+
+Review using the existing configured stable URL:
+
+https://calorie-calculator-git-feature-0dd8a4-reniel-relearn-qg-x-plai.vercel.app/
+
+Private references and user file moves remain unstaged. The branch diff contains Markdown only; no application/data/backend/tests/workflows changed. No owner signed-in, physical-device or new visual acceptance is inferred. Detailed technical evidence is retained in ignored `.vercel/f8-publication/staging-verification.json`. This documentation-only handoff receives fresh exact-head checks/Preview verification before delivery; the final head and evidence are recorded in PR #60. Owner staging acceptance is the next gate, not F9 or production release.

@@ -2,11 +2,11 @@
 
 **Updated:** 2026-12-22 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** V2-F8 LOCAL OWNER-APPROVED 2026-12-22 / STAGING PUBLICATION IN PROGRESS. Shanghai production remains owner-accepted.
+**Current phase:** V2-F8 TECHNICAL STAGING VERIFIED / OWNER STAGING REVIEW PENDING - 2026-12-22. Shanghai production remains owner-accepted; draft PR #60 unmerged.
 **Current status:** PR #53 merged as 9a38cc1; exact-source READY production, post-merge Security CI/CodeQL and main synchronization passed. Approved backend has nine migrations; no additional SQL.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Publish the owner-approved Shanghai closeout and F8 documents as separate commits on maintenance/shanghai-closeout-f8-docs for staging/PR review only. Verify exact-head checks and protected stable Preview, then stop for owner F8 staging acceptance. No merge, production deployment or F9/redesign work.
+**Next action:** Owner reviews draft PR #60 contribution documents and the existing protected stable Preview, then reports F8 staging passed or exact issues. After acceptance, production/default-branch publication requires separate explicit approval. F9 and the deferred redesign have not started.
 **Authorization limit:** Maintenance branch, separate Shanghai closeout/F8 documentation commits and push for staging/PR review only. No merge, production deployment, backend change, F9 or redesign implementation.
 
 ## Review Files
@@ -577,6 +577,10 @@ F8 is LOCAL DOCUMENTATION READY / OWNER REVIEW PENDING, not publicly published o
 
 Owner approved F8 locally and authorized maintenance branch creation, separate Shanghai closeout/F8 documentation commits and staging-only push with private references excluded. Branch maintenance/shanghai-closeout-f8-docs preserves current work; closeout commit 823a952 is isolated. Owner staging review and default-branch publication remain pending. No production merge/deployment, backend changes, F9 or redesign execution is authorized. See V2_F8_CONTRIBUTION_REVIEW.md for exact review and after-staging steps.
 
+## F8 technical staging verification - 2026-12-22
+
+Separate closeout/F8 commits 823a952/7b6f976 are pushed in OPEN/draft PR #60. All five checks passed at exact implementation head 7b6f976; READY Preview dpl_5GfCWTmSrwWLgZqyGrz1H1RH6VSo and the existing protected stable alias passed 84-food/staging/config/header/content verification. Production aliases/main remain at 9a38cc1; no backend, provider or live user action occurred. Private reference uploads and user moves remain unstaged. Owner F8 staging review is PENDING; final documentation handoff receives fresh checks before delivery. No merge/production release, F9 or redesign execution is authorized. Exact owner and after-staging actions: V2_F8_CONTRIBUTION_REVIEW.md.
+
 ## Current Overall Progress Checklist - Through Community Testing
 
 Updated 2026-12-19 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
@@ -615,8 +619,8 @@ Updated 2026-12-19 (Asia/Manila). This is the current checklist; completed relea
 - [x] 11f-owner. OWNER STAGING ACCEPTED 2026-12-19: owner reported Shanghai staging passed for the final f4f866f handoff. Acceptance notes local/uncommitted; no extra coverage inferred. Production release remains separately gated.
 - [x] 11g-release. Owner-authorized PR #53 production release TECHNICALLY VERIFIED at 9a38cc1: five release-head gates, branch/review rules, exact-source READY 84-food production, post-merge 555-test Security CI/CodeQL and main synchronization passed. No additional migration.
 - [x] 11g-owner. OWNER PRODUCTION ACCEPTED 2026-12-19: owner reported Shanghai production checks passed at release 9a38cc1. The 84-food release is DONE / OWNER-ACCEPTED; no extra coverage inferred.
-- [ ] 11g-closeout. Owner authorized maintenance-branch publication of Shanghai closeout on 2026-12-22; isolated commit 823a952 is prepared. Staging/PR review and separately approved default-branch merge remain pending.
-- [ ] 12. V2-F8 LOCAL OWNER-APPROVED 2026-12-22 / STAGING PUBLICATION IN PROGRESS: CONTRIBUTING.md and PR checklist ready; catalog validation and 555 tests passed at local review. Separate documentation commits and staging-only push authorized. Verify exact-head PR/Preview gates and stop for owner staging acceptance; main publication remains separately gated. See V2_F8_CONTRIBUTION_REVIEW.md. Not DONE.
+- [ ] 11g-closeout. Owner-approved Shanghai closeout commit 823a952 pushed separately in draft PR #60; staging/PR publication verified. Default-branch publication remains separately gated; production release itself is owner-accepted.
+- [ ] 12. V2-F8 TECHNICAL STAGING VERIFIED / OWNER STAGING REVIEW PENDING 2026-12-22: F8 commit 7b6f976 pushed separately after 555 tests/build/security checks. All five exact-head PR #60 checks and READY protected stable Preview/84-food/config/header/content verification passed. Final documentation handoff receives fresh checks before delivery. Main/production unchanged at 9a38cc1; private assets excluded. Review V2_F8_CONTRIBUTION_REVIEW.md. Not DONE; no merge/production authorization.
 - [ ] 13. V2-F9 (NOT STARTED): Prepare a public tester guide in README.md: canonical link, supported/unsupported foods, demo-data limitations, mobile/core-flow checklist, expected results, food requests, bug reporting and private security reporting. Review the guide before sharing.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
 - [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
@@ -634,4 +638,4 @@ Updated 2026-12-19 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Publish the owner-approved Shanghai closeout and F8 documents as separate commits on maintenance/shanghai-closeout-f8-docs for staging/PR review only. Verify exact-head checks and protected stable Preview, then stop for owner F8 staging acceptance. No merge, production deployment or F9/redesign work.
+**Next action:** Owner reviews draft PR #60 contribution documents and the existing protected stable Preview, then reports F8 staging passed or exact issues. After acceptance, production/default-branch publication requires separate explicit approval. F9 and the deferred redesign have not started.
