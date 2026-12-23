@@ -150,3 +150,12 @@ test("rejects malformed snapshots, invalid quantities, and nonexistent local tim
     "INVALID_DATE_TIME",
   );
 });
+
+test("edit validates the original unit without changing the saved snapshot", () => {
+  const log = savedLog();
+  const before = structuredClone(log);
+  const values = { localDate: "2026-10-07", localTime: "12:00" };
+  assert.ok(createFoodLogEditCommand(log, { ...values, quantity: 50 }).ok);
+  assert.match(createFoodLogEditCommand(log, { ...values, quantity: 51 }).message, /50 cups/);
+  assert.deepEqual(log, before);
+});

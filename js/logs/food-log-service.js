@@ -8,6 +8,18 @@ function isAuthenticationError(error) {
   return error?.code === "42501" || error?.status === 401 || error?.status === 403;
 }
 
+function writeFailure(error, fallback) {
+  if (isAuthenticationError(error)) return failure("SESSION_REQUIRED", error);
+  if (error?.code === "22003") return failure("LOG_OUT_OF_RANGE", error);
+  if (error?.code === "23514" || error?.code === "22023") {
+    return failure("LOG_INVALID_ENTRY", error);
+  }
+  if (/failed to fetch|networkerror|network request failed|connection interrupted|load failed/i.test(error?.message)) {
+    return failure("LOG_NETWORK_ERROR", error);
+  }
+  return failure(fallback, error);
+}
+
 function savedNutrient(value) {
   return value === null ? null : Number(value);
 }
@@ -46,14 +58,11 @@ export function createFoodLogService(client) {
           p_timezone_at_entry: command.timezoneAtEntry,
         });
       } catch (error) {
-        return failure("LOG_SAVE_FAILED", error);
+        return writeFailure(error, "LOG_SAVE_FAILED");
       }
 
       if (result.error) {
-        return failure(
-          isAuthenticationError(result.error) ? "SESSION_REQUIRED" : "LOG_SAVE_FAILED",
-          result.error,
-        );
+        return writeFailure(result.error, "LOG_SAVE_FAILED");
       }
       if (!result.data?.log) return failure("LOG_SAVE_FAILED");
 
@@ -87,16 +96,11 @@ export function createFoodLogService(client) {
           p_timezone_at_entry: command.timezoneAtEntry,
         });
       } catch (error) {
-        return failure("LOG_UPDATE_FAILED", error);
+        return writeFailure(error, "LOG_UPDATE_FAILED");
       }
 
       if (result.error) {
-        return failure(
-          isAuthenticationError(result.error)
-            ? "SESSION_REQUIRED"
-            : "LOG_UPDATE_FAILED",
-          result.error,
-        );
+        return writeFailure(result.error, "LOG_UPDATE_FAILED");
       }
       if (!result.data?.log) return failure("LOG_UPDATE_FAILED");
 

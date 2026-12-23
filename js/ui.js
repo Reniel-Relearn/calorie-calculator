@@ -1,4 +1,8 @@
-import { supportedUnitKeys } from "./serving-options.js";
+import { quantityError } from "./quantity.js";
+import { fieldQuantityError, renderQuantityError } from "./quantity-field.js";
+import { parseFoodInput } from "./input-parser.js";
+import { convertServing } from "./serving-converter.js";
+import { supportedUnitKeys, getAdjustmentStep, parseServingChoice, validateDiscreteServing } from "./serving-options.js";
 import { icon } from "./sheets.js";
 import { APP_STATES } from "./state.js";
 import { getFoodVariety } from "../data/foods/food-families.js";
@@ -138,14 +142,6 @@ function getAdjustmentPresentation(servingInput) {
     };
   }
 
-  const steps = {
-    grams: 10,
-    milliliters: 10,
-    pieces: 1,
-    cups: 0.25,
-    servings: 0.25,
-  };
-
   const unitLabels = {
     grams: "g",
     milliliters: "mL",
@@ -154,7 +150,7 @@ function getAdjustmentPresentation(servingInput) {
     servings: servingInput.quantity === 1 ? "serving" : "servings",
   };
 
-  const step = steps[servingInput.unit] ?? 1;
+  const step = getAdjustmentStep(servingInput);
 
   return {
     context: `adjusts by ${formatQuantity(step)}`,
@@ -167,6 +163,8 @@ export function createUI(handlers) {
   const foodRequest = createFoodRequestView();
   let announcementToken = 0;
   let committedServingValue = "";
+  let selectedFood = null;
+  let resultServing = null;
   const states = Object.fromEntries(
     Object.entries(STATE_ELEMENT_IDS).map(([state, id]) => [
       state,
@@ -240,6 +238,64 @@ export function createUI(handlers) {
   elements.advancedDetails.querySelector("summary").prepend(icon("M2 5h4m4 0h12M2 12h12m4 0h4M2 19h6m4 0h10M10 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M12 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0"));
   let logDate;
   const clearQuery = getRequiredElement("clear-query");
+  const calculateButton = elements.needsAmountForm.querySelector("button[type=submit]");
+  const advancedAmountError = getRequiredElement("advanced-amount-error");
+
+  function validateQuery() {
+    const parsed = parseFoodInput(elements.foodQuery.value);
+    const message = parsed.quantity === null ? null
+      : quantityError(parsed.quantity, parsed.servingDescriptor ? "pieces" : parsed.unit);
+    renderQuantityError(elements.foodQuery, elements.foodQueryError, message);
+    elements.analyzeFoodButton.disabled = Boolean(message) || elements.foodSearchForm.getAttribute("aria-busy") === "true";
+    return !elements.analyzeFoodButton.disabled;
+  }
+
+  function validateAdvanced() {
+    const message = fieldQuantityError(elements.advancedAmount, elements.advancedUnit.value, true);
+    renderQuantityError(elements.advancedAmount, advancedAmountError, message);
+    elements.advancedAnalyzeButton.disabled = Boolean(message) || elements.advancedForm.getAttribute("aria-busy") === "true";
+    return !elements.advancedAnalyzeButton.disabled;
+  }
+
+  function servingError(field, choice) {
+    const message = fieldQuantityError(field, choice.servingDescriptor ? "pieces" : choice.unit);
+    if (message) return message;
+    const input = { ...choice, quantity: field.valueAsNumber };
+    const discreteError = validateDiscreteServing(input, selectedFood);
+    if (discreteError) return discreteError;
+    const conversion = convertServing(selectedFood, input);
+    return conversion.ok ? null : conversion.message;
+  }
+
+  function validateAmount() {
+    const choice = parseServingChoice(elements.needsAmountUnit.value);
+    const message = servingError(elements.needsAmountValue, choice);
+    renderQuantityError(elements.needsAmountValue, elements.needsAmountError, message);
+    calculateButton.disabled = Boolean(message);
+    return !message;
+  }
+
+  function validateAdjustment() {
+    if (!resultServing) return false;
+    const field = elements.servingAdjustment;
+    const message = servingError(field, resultServing);
+    renderQuantityError(field, elements.servingAdjustmentError, message);
+    const step = getAdjustmentStep(resultServing);
+    elements.decreaseServing.disabled = Boolean(message) || field.valueAsNumber - step <= 0;
+    elements.increaseServing.disabled = Boolean(message) || Boolean(quantityError(
+      field.valueAsNumber + step, resultServing.servingDescriptor ? "pieces" : resultServing.unit,
+    ));
+    elements.addToLog.disabled = Boolean(message) || elements.addToLog.getAttribute("aria-busy") === "true";
+    return !message;
+  }
+
+  elements.foodQuery.addEventListener("input", validateQuery);
+  elements.advancedAmount.addEventListener("input", validateAdvanced);
+  elements.advancedUnit.addEventListener("change", validateAdvanced);
+  elements.needsAmountValue.addEventListener("input", validateAmount);
+  elements.needsAmountUnit.addEventListener("change", validateAmount);
+  elements.servingAdjustment.addEventListener("input", validateAdjustment);
+
   const syncSearch = () => {
     clearQuery.hidden = !elements.foodQuery.value;
     elements.foodSearchForm.hidden = elements.advancedDetails.open;
@@ -248,6 +304,7 @@ export function createUI(handlers) {
   elements.advancedDetails.addEventListener("toggle", syncSearch);
   clearQuery.addEventListener("click", () => {
     elements.foodQuery.value = "";
+    validateQuery();
     elements.foodQuery.focus();
     syncSearch();
   });
@@ -336,6 +393,8 @@ export function createUI(handlers) {
   }
 
   function renderNeedsAmount(food) {
+    selectedFood = food;
+    calculateButton.disabled = true;
     elements.needsAmountFood.textContent = food.nutritionEvidence
       ? `${food.name}. ${food.nutritionEvidence.servingDefinition}` : food.name;
     elements.needsAmountValue.value = "";
@@ -356,6 +415,8 @@ export function createUI(handlers) {
     { food, servingInput, conversion, nutritionCalculation },
     { focus = true } = {},
   ) {
+    selectedFood = food;
+    resultServing = servingInput;
     const nutrition = nutritionCalculation.nutrition;
     const adjustment = getAdjustmentPresentation(servingInput);
 
@@ -412,11 +473,7 @@ export function createUI(handlers) {
     elements.servingAdjustment.step = "any";
     elements.servingAdjustmentContext.textContent = `(${adjustment.context})`;
     elements.servingAdjustmentUnit.textContent = adjustment.unitLabel;
-    elements.decreaseServing.disabled =
-      servingInput.quantity - adjustment.step <= 0;
-    elements.servingAdjustmentError.hidden = true;
-    elements.servingAdjustmentError.textContent = "";
-    elements.servingAdjustment.removeAttribute("aria-invalid");
+    validateAdjustment();
 
     showState(APP_STATES.SUCCESS, {
       focus,
@@ -497,6 +554,8 @@ export function createUI(handlers) {
       output.textContent = MISSING_VALUE;
     }
     elements.servingAdjustment.value = "";
+    resultServing = null;
+    selectedFood = null;
     committedServingValue = "";
     elements.servingAdjustmentUnit.textContent = "unit";
     elements.decreaseServing.disabled = false;
@@ -519,7 +578,7 @@ export function createUI(handlers) {
   }
 
   function setFoodLogBusy(isBusy, { saved = false } = {}) {
-    elements.addToLog.disabled = isBusy || saved;
+    elements.addToLog.disabled = isBusy || saved || !elements.servingAdjustmentError.hidden;
     elements.addToLog.setAttribute("aria-busy", String(isBusy));
     if (isBusy) {
       elements.addToLog.textContent = "Adding…";
@@ -536,7 +595,7 @@ export function createUI(handlers) {
     elements.foodLogFeedback.hidden = false;
     elements.foodLogFeedback.dataset.status = "error";
     elements.viewTodayLog.hidden = true;
-    elements.addToLog.disabled = false;
+    elements.addToLog.disabled = !elements.servingAdjustmentError.hidden;
     elements.addToLog.textContent = "Try Adding Again";
     elements.foodLogStatus.dataset.status = "error";
     elements.foodLogStatus.textContent = message;
@@ -578,14 +637,18 @@ export function createUI(handlers) {
     elements.editInvalidSearch.textContent = "Edit Search";
     clearResult();
 
-    if (clearSearch) elements.foodSearchForm.reset();
+    if (clearSearch) {
+      elements.foodSearchForm.reset();
+      validateQuery();
+      validateAdvanced();
+    }
   }
 
   function setAnalysisBusy(isBusy) {
     elements.foodSearchForm.setAttribute("aria-busy", String(isBusy));
     elements.advancedForm.setAttribute("aria-busy", String(isBusy));
-    elements.analyzeFoodButton.disabled = isBusy;
-    elements.advancedAnalyzeButton.disabled = isBusy;
+    validateQuery();
+    validateAdvanced();
     const label = isBusy ? "Analyzing…" : "Analyze Food";
     elements.analyzeFoodButton.textContent = label;
     elements.advancedAnalyzeButton.textContent = label;
@@ -593,12 +656,13 @@ export function createUI(handlers) {
 
   elements.foodSearchForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    handlers.onAnalyze(elements.foodQuery.value);
+    if (validateQuery()) handlers.onAnalyze(elements.foodQuery.value);
   });
 
   elements.advancedForm.addEventListener("submit", (event) => {
     event.preventDefault();
     clearAdvancedError();
+    if (!validateAdvanced()) return;
     handlers.onAdvancedAnalyze({
       food: elements.advancedFood.value,
       amount: elements.advancedAmount.value,
@@ -614,6 +678,7 @@ export function createUI(handlers) {
 
   elements.needsAmountForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (!validateAmount()) return;
     handlers.onProvideAmount({
       amount: elements.needsAmountValue.value,
       servingChoice: elements.needsAmountUnit.value,
@@ -624,6 +689,7 @@ export function createUI(handlers) {
     button.addEventListener("click", () => {
       elements.advancedDetails.open = false;
       elements.foodQuery.value = button.dataset.exampleQuery;
+      validateQuery();
       syncSearch();
       elements.foodQuery.focus();
     });
@@ -642,9 +708,11 @@ export function createUI(handlers) {
     handlers.onAdjustServing(1),
   );
   function commitServingAdjustment() {
+    if (!validateAdjustment()) return;
     const value = elements.servingAdjustment.value;
-    if (value === committedServingValue) return;
-    handlers.onSetServingAmount(value);
+    if (Number(value) !== Number(committedServingValue)) handlers.onSetServingAmount(value);
+    return Number(elements.servingAdjustment.value) === Number(committedServingValue)
+      && elements.servingAdjustmentError.hidden;
   }
 
   elements.servingAdjustment.addEventListener("change", commitServingAdjustment);
@@ -655,7 +723,9 @@ export function createUI(handlers) {
   });
   elements.analyzeAnother.addEventListener("click", handlers.onAnalyzeAnother);
   elements.changeAmount.addEventListener("click", handlers.onChangeAmount);
-  elements.addToLog.addEventListener("click", handlers.onAddToLog);
+  elements.addToLog.addEventListener("click", () => {
+    if (commitServingAdjustment()) handlers.onAddToLog();
+  });
   elements.viewTodayLog.addEventListener("click", () => handlers.onViewTodayLog?.());
 
   return {

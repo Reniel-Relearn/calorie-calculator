@@ -1,3 +1,4 @@
+import { fieldQuantityError, renderQuantityError } from "../quantity-field.js";
 import { formatLoggedServing } from "../dashboard/daily-view.js";
 
 function requiredElement(id) {
@@ -48,8 +49,18 @@ export function createLogManagementView(handlers) {
     editTime: requiredElement("log-edit-time"),
   };
 
+  let editUnit;
+  const quantityRegion = requiredElement("log-quantity-error");
+  function validateEditQuantity() {
+    const message = fieldQuantityError(elements.editQuantity, editUnit);
+    renderQuantityError(elements.editQuantity, quantityRegion, message);
+    elements.editSubmit.disabled = Boolean(message) || elements.editQuantity.disabled;
+    return !elements.editSubmit.disabled;
+  }
+  elements.editQuantity.addEventListener("input", validateEditQuantity);
   elements.editForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (!validateEditQuantity()) return;
     handlers.onSubmitEdit({
       localDate: elements.editDate.value,
       localTime: elements.editTime.value,
@@ -93,7 +104,9 @@ export function createLogManagementView(handlers) {
       this.clearEditError();
       elements.editName.textContent = log.foodNameSnapshot;
       elements.editServing.textContent = `Saved serving basis: ${formatLoggedServing(log)}. The unit and source snapshot stay fixed.`;
+      editUnit = log.enteredUnit;
       elements.editQuantity.value = String(log.enteredQuantity);
+      validateEditQuantity();
       elements.editDate.value = localFields.localDate;
       elements.editTime.value = localFields.localTime;
       openDialog(elements.editDialog);
@@ -104,6 +117,8 @@ export function createLogManagementView(handlers) {
       closeDialog(elements.editDialog);
       closeDialog(elements.deleteDialog);
       elements.editForm.reset();
+      editUnit = null;
+      renderQuantityError(elements.editQuantity, quantityRegion, null);
       elements.editName.textContent = "";
       elements.editServing.textContent = "";
       elements.deleteName.textContent = "";
@@ -123,6 +138,7 @@ export function createLogManagementView(handlers) {
       elements.editDialog.setAttribute("closedby", isBusy ? "none" : "closerequest");
       elements.editDialog.setAttribute("aria-busy", String(isBusy));
       for (const field of elements.editForm.elements) field.disabled = isBusy;
+      if (!isBusy && elements.editDialog.open) validateEditQuantity();
       elements.editSubmit.setAttribute("aria-busy", String(isBusy));
       elements.editSubmit.textContent = isBusy ? "Saving…" : "Save Changes";
     },

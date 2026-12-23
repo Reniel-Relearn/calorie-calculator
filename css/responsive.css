@@ -182,20 +182,6 @@
     min-width: 0;
   }
 
-  .advanced-input__form {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .advanced-input__form .form-field--full {
-    grid-column: auto;
-  }
-
-  .advanced-input__form .form-field:first-child,
-  .advanced-input__form .form-field:nth-child(4),
-  .advanced-input__form .button {
-    grid-column: span 2;
-  }
-
   .result {
     grid-template-columns: minmax(18rem, 0.8fr) minmax(28rem, 1.2fr);
     grid-template-areas:

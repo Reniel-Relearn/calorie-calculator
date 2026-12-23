@@ -1,3 +1,4 @@
+import { quantityError, normalizedQuantityError } from "../quantity.js";
 import { formatLocalDateParts } from "../local-date.js";
 import { countMeasurement, validRecipeEvidence } from "../count-reference.js";
 import { NUTRITION_DATASET_VERSION } from "../../data/foods.js";
@@ -92,6 +93,10 @@ export function createFoodLogCommand({
   ) {
     return failure("INVALID_SERVING", "The calculated serving cannot be logged safely.");
   }
+
+  const message = quantityError(servingInput.quantity, enteredUnit)
+    ?? normalizedQuantityError(conversion.normalizedAmount);
+  if (message) return failure("INVALID_QUANTITY", message);
 
   for (const nutrient of Object.keys(NUTRIENT_COLUMNS)) {
     if (!isNonNegativeFiniteOrNull(nutrition[nutrient])) {

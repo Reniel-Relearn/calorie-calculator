@@ -710,3 +710,13 @@ Compare each renamed image with its original Git blob. Run `npm run check:paths`
 ## P2-00.5 application contracts
 
 Run `npm run check` and the mobile fixture above. Compare offered units with independent conversions for every catalog record, including descriptor-only choices. Verify existing application exports and injected catalogs. Check numeric log fields against explicit expected values in both readers, including missing fields, zero, null and historical metadata. Exercise late saves after a profile switch through both adapters. Test device-zone fallback for display and rejection of a missing profile zone for saves.
+
+## Quantity validation maintenance
+
+Run `npm run check` and the four-browser mobile fixture above. Use the isolated review app for manual checks.
+
+1. Enter `203143314g fried rice`. Verify a 10,000 g limit beside the input, disabled analysis and no log write. Correct to `203g fried rice` and verify 380 kcal displayed (379.61 before rounding).
+2. Check Advanced input with 51 cups. The message should read "Maximum amount is 50 cups per entry." below both fields until corrected. Switch to grams. Leaving the optional amount blank must still allow food identification.
+3. Identify fried pork belly. Try an empty, negative, zero and excessive amount before correcting it. Verify Edit Food remains available.
+4. On a valid result enter an oversized adjustment. Confirm the value stays editable, saving is disabled and no previous result can be saved. At the maximum check the plus control. Correct the value and save once.
+5. Edit the saved entry above the limit. Verify Save Changes is disabled. Cancel and confirm the original totals. Repeat with a valid correction. Check supported source-specific fractional portions, exact caps, missing nutrients and retries.
