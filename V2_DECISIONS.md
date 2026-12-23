@@ -392,3 +392,9 @@ F4 implementation clarification - 2026-12-16, human phase review pending: preser
 ## V2-ADR-046 - Post-freeze four-tab appearance and profile review
 
 Approved for local implementation on 2026-12-22. The original freeze and its dark-mode deferral remain historical. Use Light by default, Dark or System on request. Only the appearance enum is stored locally. Use native dialogs, local SVGs and responsive CSS without new packages. Keep target edits in memory and submit a single reviewed change through the existing validated settings command. Display-name updates use saved measurements. Recents are optional, owner-filtered suggestions for review against the current catalog. They never replace captured history. No new target mode, email redirect behavior or backend contract.
+
+## V2-ADR-047 — Defer community testing and plan user requests first
+
+**2026-12-23 · Owner-approved sequencing decision only.** Keep 13b published and F10 on hold. Preserve invitations, organized feedback, triage and outcome review for explicit resumption. Existing support, reporting and routine incident response continue. Active security testing remains a separate isolated-environment decision.
+
+The owner approved the [Phase 2 plan](PHASE_2_USER_REQUESTED_FEATURES.md) and documentation branch `maintenance/phase-2-plan` for draft PR review. This leaves all seven features, target policy, data contracts, migrations, provider changes, outreach and version decisions pending. No merge or P2-01 work is authorized.
