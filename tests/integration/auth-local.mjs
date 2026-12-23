@@ -918,8 +918,8 @@ async function run() {
     await verifyPrimaryReflow('d4-needs-amount');
     await page.capture('d4-needs-amount');
     await setForm(page, { '#needs-amount-value': '0' });
-    await click(page, '#needs-amount-form button[type=submit]');
     await waitForVisible(page, '#needs-amount-error');
+    assert.equal(await page.evaluate('document.querySelector("#needs-amount-form button[type=submit]").disabled'), true);
     await setForm(page, { '#needs-amount-value': '150' });
     await click(page, '#needs-amount-form button[type=submit]');
     await waitForVisible(page, '#state-success');
@@ -931,13 +931,19 @@ async function run() {
     assert.equal(await page.evaluate('document.querySelector("#serving-adjustment").value'), '150');
     await setForm(page, { '#serving-adjustment': '0' });
     await waitForVisible(page, '#serving-adjustment-error');
-    assert.equal(await page.evaluate('document.querySelector("#serving-adjustment").value'), '150');
+    assert.equal(await page.evaluate('document.querySelector("#serving-adjustment").value'), '0');
+    assert.equal(await page.evaluate('document.querySelector("#add-to-log").disabled'), true);
+    await setForm(page, { '#serving-adjustment': '150' });
+    assert.equal(await page.evaluate('document.querySelector("#add-to-log").disabled'), false);
     await verifyPrimaryReflow('d4-result');
     await page.capture('d4-result');
     await click(page, '#analyze-another');
+    await setForm(page, { '#food-query': '0g rice' });
+    await waitForVisible(page, '#food-query-error');
+    assert.equal(await page.evaluate('document.querySelector("#analyze-food-button").disabled'), true);
     for (const [query, state, recovery] of [
       ['150g unknownfoodxyz', 'not-found', '#try-another-search'],
-      ['0g rice', 'invalid', '#edit-invalid-search'],
+      ['1..5g rice', 'invalid', '#edit-invalid-search'],
     ]) {
       await setForm(page, { '#food-query': query });
       await click(page, '#analyze-food-button');
@@ -1078,8 +1084,8 @@ async function run() {
     await verifyPrimaryReflow('d5-log-edit');
     await page.capture('d5-log-edit');
     await setForm(page, { '#log-edit-quantity': '0' });
-    await click(page, '#log-edit-submit');
-    await waitForVisible(page, '#log-edit-error');
+    await waitForVisible(page, '#log-quantity-error');
+    assert.equal(await page.evaluate('document.querySelector("#log-edit-submit").disabled'), true);
     await page.evaluate(`(() => {
       const original = window.fetch;
       window.__d5FailEditOnce = true;

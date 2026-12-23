@@ -171,3 +171,12 @@ test("a missing zone uses the dashboard default but cannot create a snapshot", (
   assert.equal(getLocalDate(instant), getLocalDate(instant, deviceZone));
   assert.equal(mapResult(null, { profile: {} }).code, "INVALID_PROFILE");
 });
+
+test("a stale or modified result cannot bypass quantity checks at save time", () => {
+  const result = resultFor("203g fried rice");
+  result.servingInput.quantity = 203143314;
+  assert.equal(mapResult(result).code, "INVALID_QUANTITY");
+  result.servingInput.quantity = 203;
+  result.conversion = { ...result.conversion, normalizedAmount: 100000000 };
+  assert.equal(mapResult(result).code, "INVALID_QUANTITY");
+});

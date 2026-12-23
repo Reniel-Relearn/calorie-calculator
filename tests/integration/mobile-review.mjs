@@ -6,6 +6,33 @@ import AxeBuilder from "@axe-core/playwright";
 
 const server = await createServer({ envDir:false, server:{host:"127.0.0.1",port:5196,strictPort:true},logLevel:"error" });
 const origin = "http://127.0.0.1:5196";
+// Check the controls themselves while the live error occupies its own grid row.
+async function checkAmountLayout(page, advanced) {
+  const ids = advanced
+    ? ["advanced-amount", "advanced-unit", "advanced-amount-error"]
+    : ["needs-amount-value", "needs-amount-unit", "needs-amount-error"];
+  for (const width of [320, 360, 385, 390, 430, 568, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 690 });
+    for (const fontSize of ["", "150%"]) {
+      const [amount, unit, error, overflow] = await page.evaluate(({ids, fontSize}) => {
+        document.documentElement.style.fontSize = fontSize;
+        const rects = ids.map(id => document.getElementById(id).getBoundingClientRect().toJSON());
+        return [...rects, document.documentElement.scrollWidth > innerWidth];
+      }, {ids, fontSize});
+      const context = JSON.stringify({width, advanced, fontSize, amount, unit, error});
+      assert.ok(!overflow && error.height > 0 && error.top >= unit.bottom, context);
+      assert.ok(Math.abs(error.left - amount.left) < 1 && Math.abs(error.right - unit.right) < 1, context);
+      if (advanced && width <= 384) {
+        assert.ok(unit.top >= amount.bottom, context);
+      } else {
+        assert.ok(Math.abs(amount.top - unit.top) < 1 && Math.abs(amount.height - unit.height) < 1, context);
+      }
+    }
+  }
+  await page.evaluate(() => document.documentElement.style.fontSize = "");
+  await page.setViewportSize({width:390, height:690});
+}
+
 async function mount() {
   const {createPrivateApplication} = await import("/js/private-app.js");
   const {createAuthUI} = await import("/js/auth/auth-ui.js");
@@ -130,10 +157,23 @@ async function run(name) {
     }
     await page.setViewportSize({width:390,height:690});
     await tab("analyze");
+    await page.fill("#food-query","203143314g fried rice");
+    assert.ok(await page.isDisabled("#analyze-food-button"));
+    assert.match(await page.textContent("#food-query-error"), /10,000 g/);
+    await page.press("#food-query","Enter");
+    await visible("#state-idle");
     await page.fill("#food-query","fried pork belly");
     await page.press("#food-query","Enter");
     await visible("#edit-amount-food");
+    const calculate = "#needs-amount-form button[type=submit]";
+    assert.ok(await page.isDisabled(calculate));
+    await page.fill("#needs-amount-value","203143314");
+    assert.ok(await page.isDisabled(calculate));
+    assert.match(await page.textContent("#needs-amount-error"), /10,000 g/);
+    await checkAmountLayout(page, false);
     await page.fill("#needs-amount-value","20");
+    assert.ok(await page.isHidden("#needs-amount-error"));
+    assert.ok(await page.isEnabled(calculate));
     for (const width of [320,360,390,430,768,1024,1440]) {
       await page.setViewportSize({width,height:690});
       const [edit, calculate] = await page.locator(".amount-actions button").evaluateAll(buttons =>
@@ -153,6 +193,15 @@ async function run(name) {
     assert.equal(await page.evaluate(()=>document.activeElement.id),"food-query");
     await click(".advanced-input summary");
     await page.fill("#advanced-food","chicken breast");
+    await page.fill("#advanced-amount","51");
+    await page.selectOption("#advanced-unit","cups");
+    assert.ok(await page.isDisabled("#advanced-analyze-button"));
+    assert.match(await page.textContent("#advanced-amount-error"), /50 cups/);
+    await checkAmountLayout(page, true);
+    await page.selectOption("#advanced-unit","grams");
+    assert.ok(await page.isHidden("#advanced-amount-error"));
+    assert.ok(await page.isEnabled("#advanced-analyze-button"));
+    await page.fill("#advanced-amount","");
     await page.selectOption("#advanced-preparation","grilled");
     await click("#advanced-analyze-button");
     await visible("#edit-amount-food");
@@ -175,6 +224,19 @@ async function run(name) {
     await page.press("#needs-amount-value","Enter");
     await visible("#state-success");
     assert.match(await page.textContent("#result-food-name"),/chicken breast/i);
+    assert.equal(await page.evaluate(()=>writes.length),0);
+    await page.fill("#serving-adjustment","203143314");
+    await page.press("#serving-adjustment","Enter");
+    assert.ok(await page.isDisabled("#add-to-log"));
+    assert.equal(await page.inputValue("#serving-adjustment"), "203143314");
+    assert.match(await page.textContent("#serving-adjustment-error"), /10,000 g/);
+    await page.fill("#serving-adjustment","10000");
+    await page.press("#serving-adjustment","Enter");
+    assert.ok(await page.isDisabled("#increase-serving"));
+    assert.ok(await page.isEnabled("#add-to-log"));
+    await page.fill("#serving-adjustment","100");
+    await page.press("#serving-adjustment","Enter");
+    assert.ok(await page.isEnabled("#increase-serving"));
     assert.equal(await page.evaluate(()=>writes.length),0);
     await click("#change-amount");
     await visible("#edit-amount-food");
@@ -246,11 +308,21 @@ async function run(name) {
     await page.evaluate(()=>document.body.style.zoom="");
     await page.setViewportSize({width:390,height:690});
     await tab("analyze");
+    await tab("today");
+    await click('#daily-log-list button[aria-label^="Edit "]');
+    await page.fill("#log-edit-quantity","10001");
+    assert.ok(await page.isDisabled("#log-edit-submit"));
+    assert.match(await page.textContent("#log-quantity-error"), /10,000 g/);
+    await page.fill("#log-edit-quantity","200");
+    assert.ok(await page.isEnabled("#log-edit-submit"));
+    await click("#log-edit-cancel");
+    await tab("analyze");
     await click(".recent");
     await visible("#state-success");
     assert.match(await page.textContent("#result-calories"),/129/);
     assert.equal(await page.evaluate(()=>writes.length),0);
     await axe("result");
+    await page.fill("#serving-adjustment", "100.0");
     await click("#add-to-log");
     await visible("#view-today-log");
     assert.equal(await page.evaluate(()=>document.activeElement.id==="food-query"),false);
