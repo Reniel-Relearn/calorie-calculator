@@ -10,11 +10,11 @@ The planning baseline is main at `7d3c99b` (PR #65), including 84 foods, the fou
 
 The owner deferred F10 on 2026-12-23. Keep invitations, organized community testing, campaign feedback collection, triage and follow-up review on hold. Existing reporting and support channels stay available. Continue ordinary incident handling. This plan requires no community outreach. No dependency upgrades, provider changes, schema changes, remote tests or deployments are approved.
 
-**Sequencing update.** PR #65 published the seven-feature plan. The owner now requires P2-00 before those features. The owner accepted the audit, guidance and WebKit release and accepted the documentation and naming releases. The owner accepted PR #69 in production.
+**Sequencing update.** PR #65 published the seven-feature plan. The owner now requires P2-00 before those features. The owner accepted the audit, guidance and WebKit release and accepted the documentation and naming releases. The owner accepted PR #69 in production and authorized local quantity validation maintenance.
 
 ## P2-00 — Architecture, readability and repository organization
 
-**Current step · P2-00.5 production accepted.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
+**Current step · Quantity validation maintenance.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
 
 ### Execution order and review points
 
@@ -249,3 +249,15 @@ The isolated Docker stack passed 279 database assertions and 19 security groups.
 **Staging acceptance.** The owner accepted PR #69 at `ae4b558`. All five checks passed, the protected Preview served the reviewed revision and both stylesheets loaded. All gates passed again at `90a04e4`. PR #69 merged at `7249a90`. The production bundle matched the merge revision, assets loaded, main synchronized and the owner confirmed production.
 
 **Separate maintenance finding.** A very large fried rice amount was accepted by the calculator but exceeded the database quantity precision. The existing save error suggested a connection failure. This pre-existing behavior was outside the refactoring release.
+
+### Quantity validation maintenance
+
+The owner approved a separate local correction on `maintenance/quantity-validation` from `7249a90`. [ADR 051](../engineering/V2_DECISIONS.md#v2-adr-051---quantity-validation) records the entered-unit policy. [Local review steps](../engineering/TESTING.md#quantity-validation-maintenance) cover simple and advanced queries, identified-food amount, result adjustment and saved-log edits.
+
+[Quantity rules](../../js/quantity.js) protect conversion, log creation and edits. [Field feedback](../../js/quantity-field.js) preserves the entered amount for correction. The log adapter distinguishes session, numeric range, rejected values and recognizable transport errors. Unknown failures use neutral retry wording. No catalog, nutrient, snapshot, migration, hosted configuration or RPC contract changes. P2-05 still owns broader unit parity.
+
+**Local evidence.** The 572-test baseline grew to 582 passing Node tests with no failures or skips. The 84-food validation, build, dependency audit and scanner passed. The mobile fixture passed Chrome, Edge, Firefox and WebKit, including disabled actions, unit changes, stale-result prevention and corrected values. Docker passed 279 database assertions and 19 security groups using the isolated review stack. The legacy screenshot-based auth journey was updated but not run. Physical devices, assistive technology and hosted testing remain unverified for this candidate.
+
+**Responsive feedback.** Advanced input and the identified-food form give the persistent error its own row beneath Amount and Unit. At narrow phone widths Advanced input stacks the fields. A valid quantity or unit correction clears the error. The shared maximum message states the per-entry limit. The limits and conversion rules remain unchanged.
+
+The owner approved quantity validation and responsive feedback locally. Verify the protected Preview and draft PR, then stop before merge or production deployment. P2-00.6 has not started.

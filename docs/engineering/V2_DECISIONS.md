@@ -412,3 +412,9 @@ The owner accepted PR #66 in production and approved local P2-00.3. Keep README,
 ## V2-ADR-050 — File and directory names
 
 After PR #67 production acceptance the owner approved local P2-00.4. Use [the repository naming rules](../../AGENTS.md#file-and-folder-names) and keep externally consumed paths stable. Name the two logos by the theme in which they appear. System reuses the matching logo and the favicon stays constant. The [inventory](../planning/PHASE_2_USER_REQUESTED_FEATURES.md#p2-004-layout-and-naming) records exceptions and the rationale for retaining existing directories. No application logic refactoring in this phase.
+
+## V2-ADR-051 - Quantity validation
+
+Locally approved for staging review. Apply inclusive per-entry limits to the entered unit. Allow up to 10,000 g or mL, 50 cups, 100 pieces (including size descriptors) or 100 servings. Keep the existing 10,000 g and mL regression cases. The household limits accommodate large portions while catching runaway input. They are typo safeguards, with no dietary meaning or universal equivalence between units.
+
+Use a minimum entered amount of 0.000001, consistent with the existing edit input. Independently guard converted amounts against rounding to zero or overflowing numeric(14,6). Keep existing conversion evidence and fractional recipe support. Previously saved entries remain readable and unchanged. Editing an out-of-range entry requires correcting its amount. These client rules do not impose new database limits on older clients. Preserve server validation and avoid inferring a connectivity problem from a generic write failure.
