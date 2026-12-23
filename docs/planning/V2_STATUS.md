@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-23 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** Quantity-validation maintenance on `maintenance/quantity-validation`. Locally approved. Staging review pending.
+**Current phase:** Quantity-validation maintenance on `maintenance/quantity-validation`. Owner accepted staging. Publication approved subject to final checks.
 **Current status:** Owner accepted PR #69 in production. Per-entry limits and save feedback passed local checks (582 Node tests, four browser fixtures, 279 database assertions and 19 security groups). P2-00.6 and the seven features remain pending.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Review [quantity safeguards](PHASE_2_USER_REQUESTED_FEATURES.md#quantity-validation-maintenance) on the protected Preview and draft PR. P2-00.6 is pending and F10 remains deferred.
-**Authorization limit:** Separate commits, branch push and staging review only. No merge, production release or P2-00.6.
+**Next action:** Recheck PR #70 at the acceptance commit before merging. Verify [quantity safeguards](PHASE_2_USER_REQUESTED_FEATURES.md#quantity-validation-maintenance) on production and synchronize main. P2-00.6 is pending and F10 remains deferred.
+**Authorization limit:** Recheck PR #70 and merge only after all gates pass. Verify production and synchronize main. Stop before P2-00.6.
 
 ## Review Files
 
@@ -709,7 +709,7 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 - [x] **P2-00.3 publication.** PR #67 merged at `dedeea3`. Production and default-branch navigation verified, main synchronized and owner checks passed.
 - [x] **P2-00.4 Repository layout and naming.** PR #68 merged at `1824561`. Production theme assets, favicon and owner checks passed.
 - [x] **P2-00.5 Refactoring.** PR #69 merged at `7249a90`. Production bundle, assets and owner checks passed.
-- [ ] **Quantity validation maintenance.** [Review per-entry safeguards and save feedback](PHASE_2_USER_REQUESTED_FEATURES.md#quantity-validation-maintenance) on staging.
+- [ ] **Quantity validation maintenance.** Owner accepted [per-entry safeguards and save feedback](PHASE_2_USER_REQUESTED_FEATURES.md#quantity-validation-maintenance) at `9dc4b82` on PR #70. Production verification pending.
 - [ ] **P2-00.6 Closeout.** Reconcile every file, verify tests and navigation, complete owner and release reviews for approved changes and record acceptance before requesting P2-01.
 
 ### Features after P2-00 acceptance
@@ -748,4 +748,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Review [quantity safeguards](PHASE_2_USER_REQUESTED_FEATURES.md#quantity-validation-maintenance) on the protected Preview and draft PR. P2-00.6 is pending and F10 remains deferred.
+**Next action:** Recheck PR #70 at the acceptance commit before merging. Verify [quantity safeguards](PHASE_2_USER_REQUESTED_FEATURES.md#quantity-validation-maintenance) on production and synchronize main. P2-00.6 is pending and F10 remains deferred.

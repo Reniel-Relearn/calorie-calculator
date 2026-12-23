@@ -260,4 +260,4 @@ The owner approved a separate local correction on `maintenance/quantity-validati
 
 **Responsive feedback.** Advanced input and the identified-food form give the persistent error its own row beneath Amount and Unit. At narrow phone widths Advanced input stacks the fields. A valid quantity or unit correction clears the error. The shared maximum message states the per-entry limit. The limits and conversion rules remain unchanged.
 
-The owner approved quantity validation and responsive feedback locally. Verify the protected Preview and draft PR, then stop before merge or production deployment. P2-00.6 has not started.
+**Staging acceptance.** The owner accepted quantity validation and responsive feedback on PR #70 at `9dc4b82`. All five checks passed. The protected Preview served the reviewed revision, maximum message, full-width error row and stylesheets. Recheck the acceptance commit before merging, then verify production and synchronize main. P2-00.6 has not started.
