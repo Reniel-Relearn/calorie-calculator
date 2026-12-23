@@ -1,17 +1,15 @@
 # CalorieCheck
 
-CalorieCheck is a mobile-first food calorie and nutrition calculator built as a static vanilla HTML, CSS, and JavaScript application.
-
 ## Public tester quick start
 
-1. **Open the app:** https://caloriecheck.vercel.app/
-2. **Create an account and verify your email**, then complete your profile. Already registered? Log in instead.
-3. **Explore the app:** Today, Analyze, Week and Settings.
-4. **Found a bug or confusing behavior?** Tell us what happened and how to reproduce it: https://github.com/Reniel-Relearn/calorie-calculator/issues/new?template=bug_report.yml
-5. **Try the food calculator.** If your food is not matched, tap **Request this food**, or request it here: https://github.com/Reniel-Relearn/calorie-calculator/issues/new?template=food_request.yml
-6. **Add a food to today's log** and check Today and Week. Try editing your test entry, refreshing the page and logging back in.
+1. **Open CalorieCheck** at https://caloriecheck.vercel.app/
+2. **Create an account**, verify your email and complete your profile. Already registered? Log in.
+3. **Explore Today, Analyze, Week and Settings.** Try switching between Light, Dark and System in Settings → Appearance.
+4. **Found a bug?** [Report it here](https://github.com/Reniel-Relearn/calorie-calculator/issues/new?template=bug_report.yml) or open Settings → Report a problem. Tell us what you tried and what happened.
+5. **Try Analyze.** Enter `100g cooked white rice` and check for **129 kcal**. If your own food has no match, tap **Request this food** or [request it here](https://github.com/Reniel-Relearn/calorie-calculator/issues/new?template=food_request.yml).
+6. **Add the rice to today's log** once. Tap **View today's log**, then check the entry in Today and the day's total in Week.
 
-Use your own account and keep passwords, email links and personal data out of reports. For security concerns, use the private route in [SECURITY.md](SECURITY.md).
+Use your own account. Keep personal data, passwords and email links out of public reports. [Report security concerns privately](SECURITY.md).
 
 <details>
 <summary>Optional detailed tester notes</summary>
@@ -19,7 +17,7 @@ Use your own account and keep passwords, email links and personal data out of re
 
 You do not need Docker, Supabase dashboard access, a GitHub checkout or the developer's laptop to use the hosted app. GitHub login is needed only if you choose to submit a GitHub report. Use your own CalorieCheck account; never use another person's credentials or data.
 
-This guide describes the current released interface. Its F9 review/publication and the later community-sharing invitation are tracked separately in [V2_STATUS.md](V2_STATUS.md). It is guidance for ordinary functional/usability testing, not permission to attack the live app or its providers. Hosted Preview shares the live backend and is not an isolated security sandbox.
+This guide covers everyday use and usability feedback. The live app and hosted Preview share a backend. Please limit testing to your own data and normal app actions.
 
 ### What the app supports
 
@@ -41,16 +39,20 @@ Use a small number of clearly identifiable test entries in your own account; rem
 | --- | --- | --- |
 | 1. Account access | Log in with an existing account. If new, sign up once with an unused email, complete Turnstile and follow the confirmation email. | Private screens require an authenticated session. Reusing an existing email does not create a second account. Check Inbox and Spam/Junk; request success alone does not prove delivery. |
 | 2. Onboarding | Complete the required profile fields and applicable confirmations, if your account needs onboarding. | Invalid/incomplete input is rejected; an eligible estimated target explains its limitations. There is no custom kcal/day field. |
-| 3. Analyze | Try an input from the table below. Change the amount using direct input and the serving controls. | Correct food/serving, source and available nutrients; unsupported units recover without inventing conversions. Analysis alone adds no log. |
-| 4. Log once | For a successful result, press Add to today's log once, then View today's log. | One entry appears with its serving/calories and totals update. Today is the default logging date; simply browsing an older date does not backdate a new Analyze result. |
-| 5. Correct a test entry | Use the logged food's Edit action to change its amount or permitted date/time; save, then inspect the relevant day/week. | Totals reflect the saved change; previous captured source facts are retained. Confirm Delete only for an entry you intend to remove. |
-| 6. Today and Week | Browse an earlier date/week, then return to the current period. | Dates follow the saved profile timezone; historical targets are used where available. Week is Monday-Sunday, with future dates excluded from current-week averages. Elapsed zero-log dates count; missing logs can understate intake. |
-| 7. Settings and persistence | Inspect your profile and target history, reload, log out and log back in. | Your own saved data remains available; private content clears on sign-out. Saving a target-affecting profile change creates history rather than rewriting old periods. Do not change health inputs solely to test a different target. |
-| 8. Mobile/accessibility | Try normal phone portrait/landscape, browser zoom/large text, and keyboard navigation on a computer. | Controls remain labeled, focus visible, content readable and usable without hover; report clipping, blocked buttons or unwanted keyboard opening. |
+| 3. Edit a search | In Analyze, enter `fried pork belly` without an amount. Choose **Edit Food** beside **Calculate Nutrition**. | The search field regains focus with your original text. Nothing was logged. |
+| 4. Try Advanced input | Enter `chicken breast`, choose grilled preparation and analyze. Try **Edit Food**, submit again, enter 100 g and calculate. Try **Change Amount** on the result. | The search keeps your food and preparation. The amount screen lets you correct the serving. Check that the button stays in place while you press it. |
+| 5. Log once | Tap **Add to today's log** once, then **View today's log**. Check calories and nutrition totals. | One entry appears. Browsing an older day does not backdate a new save. If **Recently logged** appears in Analyze, picking a suggestion lets you review it before saving again. |
+| 6. Correct a log | Use **Edit** on your test entry to change its amount or permitted date and time. Save and check the affected dates. | Totals reflect the edit. The entry keeps its original nutrition reference. Delete only test entries you intend to remove. |
+| 7. Explore Week | Select a chart column to inspect the day. Open a past day from **Daily breakdown**, then tap the **Today** tab. | The breakdown opens that date. Today returns to the current date in your profile timezone. Weeks start Monday. Current-week averages include elapsed days with no logs and exclude future days. |
+| 8. Check appearance | Use the header appearance button or **Settings → Appearance**. Try Light, Dark and System. Reload the page. | The logo changes with the palette. System follows your device. The choice persists in this browser when local storage is available. |
+| 9. Review Settings | Inspect your profile and target history. If you have a genuine measurement update, use **Apply**, then **Review changes**. | Review before saving with **Confirm changes**, or use **Discard** to abandon pending edits. Earlier target history remains available. Sign out and back in to check saved data. |
+| 10. Check accessibility | Try landscape, larger text, keyboard navigation or a screen reader. | Report hidden controls, lost focus, unexpected keyboard opening, clipped totals or unreadable chart details. Include the device, browser and affected tab. |
 
-Optional account-recovery testing: use Forgot password for your own confirmed account once, check Inbox/Spam, follow the reset link and verify the new password. Do not repeatedly trigger real emails. Account deletion is permanent and not a routine tester requirement; test it only on your own disposable account when deliberately accepting removal of its profile, logs and target history.
+### Account email checks
 
-Free Gmail sending is retained. Delivery time and Inbox placement are not guaranteed. Never post confirmation/reset links or full email headers in an issue. Public confirmation/recovery links should return to the public app; a Vercel login prompt on the public site is a reportable problem. Authenticated callbacks can sign you in; a dedicated ACCOUNT CONFIRMED page followed by mandatory manual login is not the current contract.
+Check Inbox and Spam/Junk. A confirmation link may sign you in automatically. If the public link asks for a Vercel login, report where it happened without including the link. Delivery time and inbox placement can vary.
+
+If testing recovery, request one reset for your own account, follow the newest email and try your new password. Never share links or email headers. Account deletion permanently removes your profile, logs and target history. Skip it in routine testing.
 
 ### Repeatable Analyze examples
 
@@ -75,7 +77,7 @@ Advanced Input uses the selected food's supported measurement metadata too. Do n
 
 1. Search existing issues: https://github.com/Reniel-Relearn/calorie-calculator/issues
 2. For a missing food, use **Request this food** after an unmatched search or the food form: https://github.com/Reniel-Relearn/calorie-calculator/issues/new?template=food_request.yml
-3. For a functional/usability defect, use Settings' bug-report action or the bug form: https://github.com/Reniel-Relearn/calorie-calculator/issues/new?template=bug_report.yml
+3. For a functional/usability defect, use **Settings → Report a problem** or the bug form: https://github.com/Reniel-Relearn/calorie-calculator/issues/new?template=bug_report.yml
 4. For a security concern, follow [SECURITY.md](SECURITY.md) and report privately: https://github.com/Reniel-Relearn/calorie-calculator/security/advisories/new
 
 Include the affected screen, a synthetic food input, exact reproduction steps, expected versus actual result, sanitized error wording and phone/browser name. One reproducible problem or food per report is easier to review. Do not include email addresses, health/profile/log details, passwords, tokens, Auth callback URLs, full network captures or private correspondence. If you choose to attach an image, remove private content first. Text-only reports are welcome.
@@ -88,11 +90,13 @@ There is no general authorization for scanning, brute force, load testing, acces
 
 ## Contributions
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for source-backed catalog proposals, permitted file scope, local verification and maintainer review. Security reports use the private channel in [SECURITY.md](SECURITY.md). Refresh this guide after any separately approved redesign; F10 community-sharing approval remains pending. Detailed historical release/developer notes follow.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for source-backed catalog proposals, permitted file scope, local verification and maintainer review. Security reports use the private channel in [SECURITY.md](SECURITY.md). The sections below cover release history and developer setup.
 
 **Current food catalog:** 84 foods released through PR #53 at `9a38cc1`, including three labeled Shanghai/spring-roll recipe estimates with source-specific pieces/servings. Production technical verification and final owner public smoke passed on 2026-12-19. See [release evidence and checklist](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
 
 ## Version Status
+
+The released four-tab interface includes Edit Food, recently logged suggestions, a weekly chart, profile review and Light, Dark and System appearance. PR #63 added the dark header logo and corrected Analyze button movement in WebKit. See [interface verification](V2_MOBILE_UI_REDESIGN_REVIEW.md).
 
 **Version 1 is complete and frozen for the validated demo scope.**
 
@@ -139,7 +143,7 @@ Version 2 planning and operational documents:
 - Seven explicit states: IDLE, ANALYZING, AMBIGUOUS, NEEDS_AMOUNT, SUCCESS, NOT_FOUND, and INVALID
 - Mobile-first layouts with tablet and desktop enhancements
 
-Version 2 currently adds email/password signup, required email confirmation, login, logout, session restoration, password reset, a protected application shell, private profile/target/log tables, a pure maintenance energy engine, mobile-first profile onboarding and settings, atomic target history, explicit retry-safe food logging, captured-snapshot log correction and deletion, daily and weekly tracking, and protected hard account deletion.
+Version 2 currently adds email/password signup, required email confirmation, login, logout, session restoration, password reset, a protected application shell, private profile/target/log tables, calculated Maintain, Lose and Gain estimates for eligible profiles, mobile-first profile onboarding and settings, atomic target history, explicit retry-safe food logging, captured-snapshot log correction and deletion, daily and weekly tracking, and protected hard account deletion.
 
 ## Food follow-up release
 
@@ -149,7 +153,7 @@ The 81-food reconciliation was released through PR #52, then PR #53 added three 
 
 CalorieCheck offers **Request this food** after an unmatched Analyze search. Review/edit the food name, preparation and optional product/source details, confirm the privacy check, then choose **Prepare request**. It prepares an email draft for `support.caloriecheck@gmail.com` or a GitHub issue draft; it never sends a message or adds nutrition automatically. Copyable details and the email address remain available if no mail app opens or clipboard access fails. Editing a field invalidates the prepared draft. Drafts remain in the current page only and are cleared on calculator/session reset.
 
-GitHub reports are public and require a GitHub account. Check existing issues and send one request per food or one report per reproducible bug. Include food information or synthetic examples only; omit email addresses, private profile/log data, passwords, tokens and reset links. Settings offers **Report a bug on GitHub**. Report security vulnerabilities through the [private security channel](https://github.com/Reniel-Relearn/calorie-calculator/security/advisories/new), not public issues.
+GitHub reports are public and require a GitHub account. Check existing issues and send one request per food or one report per reproducible bug. Include food information or synthetic examples only; omit email addresses, private profile/log data, passwords, tokens and reset links. Open **Settings → Report a problem** to find the GitHub reporting option. Report security vulnerabilities through the [private security channel](https://github.com/Reniel-Relearn/calorie-calculator/security/advisories/new), not public issues.
 
 The owner accepted the revised staging candidate on 2026-12-17. F7 is released through PR #50 at 624a60c; technical production checks passed and the owner reported "F7 production checks passed" on 2026-12-17. Preview uses normal prefilled GitHub drafts; production selects the published native food/bug form files. The final public/native-form checklist is owner-accepted; signed-in rendering/prefill results are human-reported. Requested foods still require source, permission, identity, serving and maintainer review. See [F7 scope, evidence and owner checklist](V2_F7_REQUEST_INTAKE_REVIEW.md). No public testing/penetration campaign is authorized by this feature.
 

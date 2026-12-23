@@ -1,7 +1,16 @@
 # V2-F9 - Public tester guide review
 
-Date: 2026-12-22 (Asia/Manila).
-Status: DONE / PUBLICATION VERIFIED - 2026-12-22. Owner staging accepted; approved publication/production/default-branch verification and main synchronization complete. Redesign NOT STARTED.
+## 13b — Local documentation review, 2026-12-23
+
+F9 shipped in PR #61. The owner accepted the redesigned app and subsequent logo maintenance in production. The owner approved local 13b documentation and separate commits for staging review only. The draft updates [README.md](README.md#public-tester-quick-start) for PRs #62 and #63. The public guide has not been republished yet.
+
+1. Review the six quick steps for a first-time phone tester and the direct bug and food forms.
+2. Expand the detailed notes. Check Edit Food, Advanced input, recent suggestions, chart versus day navigation, appearance, profile review and reporting privacy.
+3. Review the [remaining work](V2_STATUS.md#current-overall-progress-checklist---through-community-testing). Check the draft PR and protected Preview before reporting staging acceptance. Publication and F10 sharing each need subsequent approval.
+
+Local checks validated all 84 records, ten example inputs, unavailable nutrients and the configured report routes. Six focused suites passed 283 tests with no failures or skips. Local Markdown links and anchors resolve, and both tracker checklists match. No live accounts, email sends, issue submissions, deployment, new device runs or full release checks were part of this documentation review.
+
+## Historical F9 record, 2026-12-22
 
 ## Authority and deliverable
 
@@ -23,40 +32,9 @@ README's stale current 76/81-food statements, unsupported-Shanghai statement and
 
 Local results: catalog validation passed at 84 records; all ten documented engine examples and six unavailable RecipeTin nutrients were verified. Existing issue/private-report destinations were checked against repository configuration. The focused catalog/matching, Shanghai estimate, weekly-summary and auth-foundation suites passed 263 tests, zero failures/skips. Local Markdown targets, synchronized final tracker sections and diff/scope checks were checked before handoff. Build, full-suite/dependency/security scans and hosted PR gates were not rerun for this prose-only scope. This phase does not perform new hosted login, signup, mail delivery, browser/device, deletion or security testing. Example engine calculations do not demonstrate a new real-user journey. No screenshots or new nutrition values are created.
 
-## Remaining work, in recommended order
+## Follow-up after F9
 
-1. **F9 ongoing:** finish local verification and owner review of the guide. Then obtain explicit approval for a maintenance branch, separate pending F8 closeout/F9 documentation commits and staging-only publication. F9 staging/PR review and a separately authorized main publication remain gates; no publication is automatic.
-2. **Redesign scope approval:** after F9 preparation/publication, approve the four-tab brief and its own proposed `feature/mobile-ui-redesign` branch. Reconcile the actual nested reference paths, protect private references from Git/build/serving, and preserve current user work. These are preparations, not new app features.
-3. **Redesign implementation/review:** shared shell/header and Light/Dark/System, Today hierarchy, Analyze/recents, Week bars and Settings sheets/draft-review behavior; preserve all existing nutrition/auth/history contracts. Review locally or through separately approved staging publication, then separately approve production release and verify it. The earlier Today hero/header request belongs within this scope. Edit food/Back must be explicitly included if desired; it is not assumed implemented.
-4. **Guide refresh:** revise F9 screenshots-free instructions/labels and expected states to match the released redesigned UI. Obtain review/publication approval before inviting a broad audience.
-5. **F10 community sharing:** owner approves the audience, invitation and ordinary functional/usability scope, then shares the canonical URL. No automatic messages are sent by the agent. Active penetration testing requires separate targets/limits/authorization and isolated infrastructure first.
-6. **Feedback triage:** reproduce and prioritize bugs, sanitize public reports, review fixes, and repeat staging/production gates. Review new food requests in bounded evidence-backed batches; there is no promise to add every food or a finite endpoint for all future requests.
-
-### Separately pending product requests - require scope/priority approval
-
-These are not additional prerequisites for finishing F9 or F10, and their order has not been approved:
-
-- **Custom kcal/day target:** currently absent; review safeguards, labeling, server validation, effective history and return-to-calculated behavior before implementation.
-- **Edit food/Back beside Calculate Nutrition:** pending amount-entry recovery action; preserve query/focus and confirm its scope within or outside the redesign.
-- **Dedicated confirmation-success screen with return-to-login (NOT IMPLEMENTED; owner reconfirmed 2026-12-22):** desired journey is valid email confirmation -> Account confirmed -> Return to login -> manually enter credentials, without automatic entry to the private app. Current verification/login work and callbacks can authenticate directly. Review/test actual callback-session transitions, existing-session impact, expired links and separation from recovery; changing only the displayed route does not establish signed-out state. This is a separate proposed auth-UX scope, not an email-delivery failure or implementation approval.
-- **Breakfast/lunch/dinner grouping and direct past-date entry:** meal categories and choosing a past date before a new Analyze save remain separate proposals. Existing log editing already supports permitted date/time corrections; do not describe all past-date support as absent.
-- **Additional household units and simple/Advanced consistency:** the existing paths use food-specific supported metadata. Broader pieces/cups/servings need per-food evidence and cross-mode verification, not a universal conversion. Shanghai native counts have already shipped.
-- **Exact kalabasa-shrimp-okra munggo and additional foods:** current ingredient/reference records are not the exact combined recipe. Complete recipe evidence and a separately reviewed estimation scope remain necessary. Future source corrections/additions go through F8 rules.
-- **Home-screen install experience/PWA:** favicon/logo is already shipped. Installation metadata, standalone launch and any offline behavior need their own approved scope; no PWA/service worker is implemented by F9 or this redesign brief.
-- **Physical-device/accessibility coverage (PARTIAL):** owner reports an actual user is using the app on an iPhone (2026-12-22). Model, iOS/browser and individual test outcomes were not supplied. Real iPhone usage is owner-confirmed; a complete iPhone/Safari flow/accessibility checklist remains unverified. Do not turn this report or automated WebKit into exhaustive device acceptance.
-- **Operational/security follow-ups:** separate hosted staging remains deferred; any future active community security campaign needs isolated authorized targets. Continue ordinary dependency/provider/quota monitoring. The previous security audit and V2 freeze are completed records, not newly pending entire phases. Retained free Gmail has delivery/Spam limitations; no universal Inbox guarantee is promised.
-
-The original Version 2 is already frozen. This post-freeze flow does not automatically start a new version or require claiming another freeze milestone. Any later version or release/freeze scope needs explicit agreement.
-
-## Owner review and next approval
-
-Read [README.md](README.md), especially the new quick start and the example/feedback tables. Confirm the scope and wording reflect the testers you intend to invite. No hosted test or account action is required to review these local Markdown changes.
-
-Suggested next approval after review:
-
-> Approve F9 locally. Create the maintenance branch while preserving existing work, commit F8 closeout and F9 documentation separately, exclude private references, and push for staging/PR review only. Do not merge, deploy production or start the redesign.
-
-Suggested F9 commit message: `Document public tester workflow and reporting guide`.
+The original follow-up sequence through redesign and Edit Food is complete. The current 13b review and separate proposals are tracked in [V2_PLAN.md](V2_PLAN.md#current-overall-progress-checklist---through-community-testing). The following dated entries document F9 publication.
 
 ## Local approval and staging-publication authority - 2026-12-22
 
