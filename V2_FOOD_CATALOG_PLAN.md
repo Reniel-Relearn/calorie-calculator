@@ -1,10 +1,8 @@
 # CalorieCheck V2 Filipino-First Food Catalog Expansion Plan
 
-**Current controlling amendment:** 81-food release DONE / OWNER-ACCEPTED 2026-12-19 at 4665abc. Documentation closeout pending; Shanghai reference/contract review remains separate, with no implementation authorized.
+**Current position, 2026-12-23.** F1–F9 are complete. Production has 84 foods including the three Shanghai and related spring-roll estimates. The four-tab and logo releases passed owner review. The 13b tester guide passed staging review and is approved for gated publication. F10 has not started. See the [operational checklist](V2_STATUS.md#current-overall-progress-checklist---through-community-testing).
 
-**Next review prepared:** [Shanghai/reference count-contract proposal](V2_SHANGHAI_REFERENCE_CONTRACT_REVIEW.md), 2026-12-19. The owner approved one grouped list with Shanghai matches and related spring rolls. Exact published recipe sources, native piece/serving and historical/server contracts, and an optional third related recipe remain review decisions. Current catalog stays 81; no implementation/publication occurred in this review.
-
-**Status:** F1-F7 DONE / OWNER-ACCEPTED 2026-12-17; F7 documentation closeout published through PR #51; F8 NOT STARTED
+The original program and dated milestones follow. Use F8 evidence rules for future food proposals, including the unresolved combined munggo recipe.
 
 **Created:** 2026-11-02
 
@@ -16,7 +14,7 @@
 
 **V2-F1 research authorization:** Approved 2026-11-02
 
-**Current authorization:** Owner accepted F4 and authorized F5 integrated verification through staging-review preparation on 2026-12-17. Catalog unchanged at 76. Owner approved phase publication and then conditional production closeout on 2026-12-17; release passed with no provider-key or database change. Owner subsequently accepted public smoke, approved PR #46 merge and authorized F6 domain preparation for review; that closeout passed. The owner subsequently approved F6 production release; checked PR #48 merge, actual edge verification and main synchronization passed. F6 final owner public acceptance passed; PR #49 checked closeout merge/main synchronization are authorized. Owner approved F7 implementation and staging-only publication, then reported "F7 staging passed" for revised candidate 06f4beb. The owner subsequently approved release and completed PR #50 merge as 624a60c; exact-source production checks/main CI/CodeQL and main synchronization passed. The owner subsequently reported "F7 production checks passed" for the final public/native-form checklist. F7 is DONE / OWNER-ACCEPTED; documentation closeout was published through PR #51 on 2026-12-18. See [F6 review](V2_F6_DOMAIN_REVIEW.md).
+**Historical authorization through intake and email maintenance:** Owner accepted F4 and authorized F5 integrated verification through staging-review preparation on 2026-12-17. Catalog unchanged at 76. Owner approved phase publication and then conditional production closeout on 2026-12-17; release passed with no provider-key or database change. Owner subsequently accepted public smoke, approved PR #46 merge and authorized F6 domain preparation for review; that closeout passed. The owner subsequently approved F6 production release; checked PR #48 merge, actual edge verification and main synchronization passed. F6 final owner public acceptance passed; PR #49 checked closeout merge/main synchronization are authorized. Owner approved F7 implementation and staging-only publication, then reported "F7 staging passed" for revised candidate 06f4beb. The owner subsequently approved release and completed PR #50 merge as 624a60c; exact-source production checks/main CI/CodeQL and main synchronization passed. The owner subsequently reported "F7 production checks passed" for the final public/native-form checklist. F7 is DONE / OWNER-ACCEPTED; documentation closeout was published through PR #51 on 2026-12-18. See [F6 review](V2_F6_DOMAIN_REVIEW.md).
 
 **Catalog F0-F5 branch:** `feature/v2-filipino-catalog-expansion` (PR #12 and closeout #46 merged); F6 publication branch is `maintenance/v2-f6-domain`. Approved release PR #48 merged; this branch now carries documentation-only release evidence for review. Final owner public acceptance passed; checked documentation closeout publication is authorized in PR #49.
 
@@ -224,13 +222,15 @@ F7 copy-button follow-up: the owner reported initial functionality worked at 0d0
 
 ### V2-F8 - Community contribution instructions
 
-**Status:** DONE / PUBLICATION VERIFIED 2026-12-22. Owner staging accepted, then approved publication. Acceptance docs 94914c8 passed all five exact-head/review gates; normal PR #60 merge bd98b8f published CONTRIBUTING.md and the sole native PR template. Exact-source READY production/default-branch byte verification, unchanged 84-food runtime/config/header/redirect checks, main 555-test Security CI/CodeQL and main synchronization passed. No real new PR form was submitted; no backend/provider/data change. See [F8 evidence and verification limits](V2_F8_CONTRIBUTION_REVIEW.md). Post-merge verification notes remain local/uncommitted for reviewed publication. Stop before F9.
+**Status:** DONE / PUBLICATION VERIFIED 2026-12-22. Owner staging accepted, then approved publication. Acceptance docs 94914c8 passed all five exact-head/review gates; normal PR #60 merge bd98b8f published CONTRIBUTING.md and the sole native PR template. Exact-source READY production/default-branch byte verification, unchanged 84-food runtime/config/header/redirect checks, main 555-test Security CI/CodeQL and main synchronization passed. No real new PR form was submitted; no backend/provider/data change. See [F8 evidence and verification limits](V2_F8_CONTRIBUTION_REVIEW.md). F8 closeout notes shipped through PR #61.
 
 ### V2-F9 - Public tester guide
 
-**Status:** DONE / PUBLICATION VERIFIED 2026-12-22. Owner staging accepted; approved acceptance docs 8d14b63 passed all five exact-head/review gates. Normal PR #61 merge c80c205 published the six-step README quick start and optional details. Exact-source READY production/default-branch byte/content checks, unchanged 84-food runtime/config/header/redirect checks, main 555-test Security CI/CodeQL and main synchronization passed. See [F9 evidence and verification limits](V2_F9_TESTER_GUIDE_REVIEW.md). Post-merge verification notes local/uncommitted for reviewed publication. Stop before the separately approved redesign; refresh the guide after that redesign before F10 sharing.
+**Status:** DONE / PUBLICATION VERIFIED 2026-12-22. Owner staging accepted; approved acceptance docs 8d14b63 passed all five exact-head/review gates. Normal PR #61 merge c80c205 published the six-step README quick start and optional details. Exact-source READY production/default-branch byte/content checks, unchanged 84-food runtime/config/header/redirect checks, main 555-test Security CI/CodeQL and main synchronization passed. See [F9 evidence and verification limits](V2_F9_TESTER_GUIDE_REVIEW.md). F9 closeout notes shipped through PR #62. The updated guide still requires review and publication before F10.
 
 ### V2-F10 - Owner-approved community sharing and triage
+
+Pending publication of 13b and owner approval of audience, invitation and scope.
 
 **Status:** NOT STARTED. Owner approves audience/scope and shares canonical link; maintainers triage/reproduce functional feedback, remove private information and review fixes or source-backed next batches. Active penetration testing remains a separate isolated-environment/authorization gate.
 

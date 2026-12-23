@@ -1,14 +1,15 @@
 # CalorieCheck Version 2 — Complete Phase Plan
 
-## Four-tab redesign production passed, 2026-12-22
+## 13b — Public tester guide refresh, 2026-12-23
 
-The owner accepted staging at `41668e1` and production at `dcbe190`. See [scope and verification](V2_MOBILE_UI_REDESIGN_REVIEW.md) and the final progress checklist.
+PR #63 shipped at `330bde9` and passed owner production review. The [six-step guide](README.md#public-tester-quick-start) passed local and staging review. See [13b evidence](V2_F9_TESTER_GUIDE_REVIEW.md) and the [current checklist](#current-overall-progress-checklist---through-community-testing) at the end of this plan.
+
+**Current authority:** Owner authorized PR #64 publication after fresh gates pass. Verify production and the default-branch README, synchronize main and stop before F10.
 
 ## Historical Post-Freeze Follow-up - 2026-12-18
 
 Version 2 remains COMPLETE / FROZEN within its original scope at `f6292f1fa77358e9629def8309fa5644e428638c`; separately approved catalog release PR #12 is verified on main at `359f0b06674e313fdcda61541752997b8eed21e9`. The catalog branch has imported frozen main with all conflicts resolved; F2/F3 add the catalog foundation and approved foods; F4 adds scoped matching verification/fixes on top. The synchronization merge is committed as 3327915; staging-only publication and F5 owner acceptance are complete; the owner subsequently approved production closeout and it passed. [Freeze evidence](V2_P14_FREEZE.md) remains authoritative for the released scope. [F1 source revalidation](V2_F1_SOURCE_REVALIDATION.md) records the proposed catalog pool and evidence limits.
 
-**Current authority:** Publish PR #63 after fresh checks pass. Keep private references excluded. Stop before 13b.
 
 **Execution order:** F5 local verification passed -> approved commit/push, Preview verification and owner staging acceptance passed -> separately approved catalog release -> V2-F6 domain correction (DONE / owner-accepted) -> V2-F7 request/email/issue intake (DONE / owner-accepted; documentation closeout published through PR #51) -> priority Auth email delivery maintenance (DONE / owner-accepted; free Gmail retained) -> 81-food reconciliation and separate Shanghai contract/estimate review -> V2-F8 community contributions -> V2-F9 public tester preparation -> four-tab redesign and acceptance -> guide refresh -> V2-F10 owner sharing and triage.
 
@@ -29,7 +30,7 @@ The phase specifications below now come from frozen main, including completed de
 
 This plan is executable without a new detailed prompt. After human review of a completed phase, the instruction **“Proceed with the next V2 phase.”** authorizes Codex to read the control documents and execute only the next unfinished phase.
 
-## Current execution checkpoint - 2026-12-15
+## Historical execution checkpoint - 2026-12-15
 
 - V2-P10 is DONE: local/technical staging verification passed; hosted checklist accepted by the user for `a6a5bb5`.
 - Post-P10 Turnstile layout and Today-navigation chores are DONE: user confirmed staging acceptance for `be1522d`. Implementation commits are `36c8b01` and `5c441ef`; all five PR checks and Ready preview smoke passed.
@@ -1035,7 +1036,7 @@ Post-merge main Security CI 50994274673 and CodeQL 50994274520 passed at the sam
 
 ## Current Overall Progress Checklist - Through Community Testing
 
-Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
+Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed release statuses above do not reopen those phases. Checked means completed with recorded evidence. Unchecked means pending, even when its plan is written. Later implementation and release steps require separate approval.
 
 ### Completed baseline
 
@@ -1080,26 +1081,35 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 - [x] 13a.3. PR #62 merged at dcbe190 after all checks passed. Production verified, main synchronized and owner production acceptance received.
 - [x] 13a.4. Header recolor and Analyze focus fix verified locally. The full browser fixture passed twice on WebKit and once each on Chrome, Edge and Firefox. All 559 tests, build and security checks passed.
 - [x] 13a.5. Owner accepted the protected Preview at `0fbb8f5` and approved production release of PR #63.
-- [ ] 13a.6. Recheck the release gates, merge only if clear, verify production, synchronize main and confirm the logo and Analyze workflow on the live app.
-- [ ] 13b. Refresh the tester guide for the released redesigned interface, review/publicize the updated wording, then obtain F10 audience/invitation approval. No broad sharing automatically follows F9 preparation.
+- [x] 13a.6. PR #63 merged at `330bde9` after five checks passed on `d79dee3`. Production assets, headers, redirects, callback entry pages, main Security CI and CodeQL verified. Main synchronized. Owner confirmed production on 2026-12-23.
+- [x] 13b.1. Refresh the six-step README and optional walkthrough for the released four tabs. Reconcile the remaining work in the trackers.
+- [x] 13b.2. Owner approved the local README and trackers on 2026-12-23 and authorized separate commits for staging review only.
+- [x] 13b.3. Owner accepted the staged guide at `4a2784d` on PR #64. All five checks passed, six steps rendered and both form targets matched. Publication authorized subject to fresh checks.
+- [ ] 13b.4. After staging acceptance and separate publication approval, recheck gates, merge if clear, verify the default-branch guide and unchanged production app, then synchronize main.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
 - [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
 - [ ] 16. Review community-test outcomes and agree the next bounded catalog batch or follow-up; requested foods remain pending until their sources and records pass review.
 
-### Separate product backlog - priority/scope review pending
+### Separate product backlog
 
-- [x] Four-tab redesign local and staging acceptance, including the Today header and Edit Food. Production accepted under 13a.3. Confirmation-to-login remains separate.
+The following list is for scope and priority review. These items do not block ordinary F10 usability feedback. No feature implementation or new version is authorized by 13b.
 
-- [x] Today hero and header covered by the four-tab redesign accepted in production under 13a.3.
+- [x] Released in PRs #62 and #63. Today hero and header, four-tab navigation, Edit Food, recent suggestions, weekly chart, profile review, Light/Dark/System, theme-specific logo and WebKit press fix.
+- [ ] **Email confirmation and manual login.** Define the session transition for a verified link. Show Account confirmed and Return to login. Preserve unrelated sessions, handle expired links and test recovery separately. Existing email verification works and can sign the user in.
+- [ ] **Custom daily calorie target.** Review the reported discrepancy and safeguards. Define calculated/custom modes independent of weight goals, server validation, source labels, effective dates, historical targets and returning to calculated mode.
+- [ ] **Direct past-date logging.** Allow a date before saving from Analyze. Define timezone boundaries and historical target behavior. Existing entries already support date and time corrections.
+- [ ] **Meal groups.** Define breakfast, lunch and dinner, decide whether to include snacks, and preserve older ungrouped entries and totals.
+- [ ] **Serving units.** Compare simple and Advanced input, then add supported pieces, cups and other measures per food. Require evidence for each conversion. Preserve native Shanghai counts and unavailable nutrients.
+- [ ] **Food evidence.** Verify the combined munggo with kalabasa, shrimp and okra. Document the actual recipe, yield or servings, and estimate limitations. Keep existing ingredient and soup records distinct. Apply F8 review to further additions.
+- [ ] **Home screen.** Review a shortcut and branded icon first. Scope installable PWA, standalone launch and any offline data handling separately.
 
-- [x] Edit Food implemented locally on the Analyze amount screen. The secondary action returns to the original search and focuses its food field. It clears the selected serving without calculating or logging. Local and staging reviews passed.
+### Operations and verification
 
-- [ ] Email confirmation -> confirmation screen -> manual login (NOT IMPLEMENTED; explicitly reconfirmed by owner 2026-12-22). After a valid email confirmation, show Account confirmed with a Return to login action; do not automatically enter the authenticated app. User then enters credentials to log in. Current login/email verification already work and can automatically authenticate after confirmation; this pending item changes that UX, not email delivery. Review callback/session handling so verification completes correctly, unrelated existing sessions are not broadly revoked, recovery remains separate, and invalid/expired links retain truthful recovery states. Define and test the intended session transition before implementation; a visual redirect alone must not be mistaken for signed-out state. Separate bounded auth-UX scope/review required; no runtime/provider/session change is authorized by this tracking update.
+- [ ] **Physical devices and accessibility.** Record iPhone model, iOS and Safari versions. Check signup, recovery, all tabs, Analyze presses and appearance. Include screen readers, large text, keyboard focus and zoom. Reported iPhone use and automated WebKit runs provide partial coverage.
+- [ ] **Email delivery.** Monitor Gmail SMTP limits, bounces, Inbox and Spam for confirmation and recovery. Review a transactional provider if needed. Keep credentials and message links private.
+- [ ] **Environment isolation.** Review separate hosted staging before high-impact remote changes. Isolate test data, secrets, redirects, mail and Turnstile from production before any active community security testing.
+- [ ] **Security maintenance.** Review dependencies, provider settings, remaining verification gaps in [the audit](SECURITY_AUDIT.md) and quotas for repeated authenticated writes. Preserve legitimate retries and test any changes in isolation. The initial audit and V2 freeze are complete.
+- [ ] **Separate security-testing approval.** Agree on isolated targets, permitted techniques, limits, reporting and stop conditions before inviting security testers. Preview shares the live backend. No production or third-party testing is authorized.
+- [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-- [ ] Custom daily calorie target (NOT IMPLEMENTED; owner requested pending tracking on 2026-12-18). Current onboarding/Settings offer calculated Maintain/Lose/Gain targets only; no user-entered kcal/day control exists. Before implementation, review the reported maintenance discrepancy and define an explicit calculated/custom target mode, safeguards and server validation, method/source labeling, effective target history, and a return-to-calculated option. Keep the weight goal separate from the target-entry mode and preserve earlier history. This is a separate proposed phase; no formula, UI, database, commit, push or deployment change is authorized by this backlog entry.
-
-- [ ] Other user proposals / ongoing coverage (SCOPE/PRIORITY REVIEW PENDING): breakfast/lunch/dinner grouping; choosing a past date for a new Analyze save (existing log date/time edits already work); additional source-backed household units/simple-Advanced consistency; exact mixed kalabasa-shrimp-okra munggo and future evidence-backed foods; home-screen install/PWA scope; remaining iPhone/assistive checks (real iPhone use owner-reported; browser/version/full checklist unspecified); separate hosted staging before any future active community security tests. See V2_F9_TESTER_GUIDE_REVIEW.md for distinctions and completed-work exclusions. These are not automatic prerequisites to F9/F10. Retained free Gmail delivery/Spam limitations and operational monitoring continue; the original security audit/freeze are already completed.
-
-**Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
-
-**Next action:** Complete PR #63 release verification and owner production review before the separately approved guide refresh.
+**Next action:** Publish PR #64 after rechecking gates. Verify the default-branch guide and production, synchronize main and stop before F10.
