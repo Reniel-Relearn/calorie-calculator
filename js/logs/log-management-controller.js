@@ -1,3 +1,4 @@
+import { logWriteMessage } from "./log-write-message.js";
 import {
   createFoodLogEditCommand,
   getFoodLogLocalFields,
@@ -39,11 +40,7 @@ export function createLogManagementController({
       const result = await service.update(mapped.command);
       if (token !== generation) return;
       if (!result.ok) {
-        view.showEditError(
-          result.code === "SESSION_REQUIRED"
-            ? "Your session has ended. Log in again before editing this entry."
-            : "We couldn't update this entry. Nothing was partially saved.",
-        );
+        view.showEditError(logWriteMessage(result.code, true));
         return;
       }
 

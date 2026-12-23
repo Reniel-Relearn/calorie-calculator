@@ -1,3 +1,4 @@
+import { quantityError, normalizedQuantityError } from "./quantity.js";
 import { countMeasurement, validCountConversion } from "./count-reference.js";
 
 export const SERVING_ERROR_CODES = Object.freeze({
@@ -35,14 +36,8 @@ function toSafePrecision(value) {
 }
 
 function validateNormalizedAmount(amount, servingInput) {
-  if (!Number.isFinite(amount) || amount <= 0) {
-    return createFailure(
-      SERVING_ERROR_CODES.INVALID_QUANTITY,
-      "The serving amount could not be normalized to a finite value greater than zero.",
-      servingInput,
-    );
-  }
-
+  const message = normalizedQuantityError(amount);
+  if (message) return createFailure(SERVING_ERROR_CODES.INVALID_QUANTITY, message, servingInput);
   return null;
 }
 
@@ -95,17 +90,8 @@ export function convertServing(food, servingInput = {}) {
     );
   }
 
-  if (
-    typeof quantity !== "number" ||
-    !Number.isFinite(quantity) ||
-    quantity <= 0
-  ) {
-    return createFailure(
-      SERVING_ERROR_CODES.INVALID_QUANTITY,
-      "Amount must be a finite number greater than zero.",
-      servingInput,
-    );
-  }
+  const message = quantityError(quantity, descriptor ? "pieces" : unit);
+  if (message) return createFailure(SERVING_ERROR_CODES.INVALID_QUANTITY, message, servingInput);
 
   const measurement = countMeasurement(food) ?? MEASUREMENT_DEFINITIONS[food.measurementBasis];
   if (!measurement) {

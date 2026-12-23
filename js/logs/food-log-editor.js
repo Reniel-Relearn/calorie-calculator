@@ -1,3 +1,4 @@
+import { quantityError, normalizedQuantityError } from "../quantity.js";
 import { validCountConversion, validRecipeEvidence } from "../count-reference.js";
 
 const NUTRIENT_FIELDS = Object.freeze([
@@ -12,7 +13,6 @@ const NUTRIENT_FIELDS = Object.freeze([
 
 const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 const TIME_PATTERN = /^(\d{2}):(\d{2})$/;
-const MAX_STORED_QUANTITY = 99_999_999.999999;
 
 function failure(code, message) {
   return { ok: false, code, message };
@@ -168,14 +168,11 @@ export function getFoodLogLocalFields(log) {
 }
 
 export function createFoodLogEditCommand(log, values) {
-  const quantity = Number(values?.quantity);
-  if (
-    !Number.isFinite(quantity) ||
-    quantity <= 0 ||
-    quantity > MAX_STORED_QUANTITY
-  ) {
-    return failure("INVALID_QUANTITY", "Enter a serving amount greater than zero.");
-  }
+  const raw = values?.quantity;
+  const quantity = typeof raw === "number" ? raw
+    : typeof raw === "string" && raw.trim() ? Number(raw) : null;
+  const message = quantityError(quantity, log?.enteredUnit);
+  if (message) return failure("INVALID_QUANTITY", message);
 
   const snapshot = log?.calculationSnapshot;
   if (
@@ -221,9 +218,8 @@ export function createFoodLogEditCommand(log, values) {
   }
 
   const normalizedAmount = safePrecision(quantity * factor);
-  if (!Number.isFinite(normalizedAmount) || normalizedAmount <= 0) {
-    return failure("INVALID_QUANTITY", "The serving amount cannot be normalized safely.");
-  }
+  const normalizedError = normalizedQuantityError(normalizedAmount);
+  if (normalizedError) return failure("INVALID_QUANTITY", normalizedError);
 
   const scaleFactor = safePrecision(normalizedAmount / referenceAmount);
   const nutrition = {};

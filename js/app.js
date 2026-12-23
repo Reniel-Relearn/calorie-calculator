@@ -1,4 +1,9 @@
-import { supportedUnitKeys } from "./serving-options.js";
+import {
+  getAdjustmentStep,
+  parseServingChoice,
+  supportedUnitKeys,
+  validateDiscreteServing,
+} from "./serving-options.js";
 import { getLocalDate } from "./dashboard/daily-summary.js";
 import { foods } from "../data/foods.js";
 import { FOOD_MATCH_STATUSES } from "./food-search.js";
@@ -51,7 +56,6 @@ function getUserMessage(failure, food = null) {
 
   const messages = {
     MISSING_AMOUNT: "Enter an amount before calculating nutrition.",
-    INVALID_QUANTITY: "Enter an amount greater than zero.",
     INVALID_NORMALIZED_AMOUNT: "Enter an amount greater than zero.",
     INVALID_CONVERSION_METADATA:
       "Serving information is unavailable for this food.",
@@ -66,40 +70,6 @@ function getUserMessage(failure, food = null) {
   };
 
   return messages[failure.code] ?? failure.message;
-}
-
-function parseServingChoice(value) {
-  const [type, name] = value.split(":");
-
-  if (type === "descriptor") {
-    return { unit: null, servingDescriptor: name };
-  }
-
-  return { unit: name ?? null, servingDescriptor: null };
-}
-
-function getAdjustmentStep(servingInput) {
-  if (servingInput.servingDescriptor) return 1;
-
-  return {
-    grams: 10,
-    milliliters: 10,
-    pieces: 1,
-    cups: 0.25,
-    servings: 0.25,
-  }[servingInput.unit] ?? 1;
-}
-
-function validateDiscreteServing(servingInput, food) {
-  if (food?.measurementBasis === "count" && !servingInput.servingDescriptor) return null;
-  if (
-    (servingInput.servingDescriptor || servingInput.unit === "pieces") &&
-    !Number.isInteger(servingInput.quantity)
-  ) {
-    return "Use a whole number for pieces or described servings.";
-  }
-
-  return null;
 }
 
 export function createApplicationController(
@@ -283,7 +253,10 @@ export function createApplicationController(
       return;
     }
 
-    const serving = amount.trim() ? `${amount.trim()} ${unit}` : "";
+    // Number inputs can contain exponent notation. The text parser expects decimal notation.
+    const value = amount.trim();
+    const decimal = /e/i.test(value) ? Number(value).toString() : value;
+    const serving = value ? `${decimal} ${unit}` : "";
     const rawInput = [serving, preparation, food.trim()]
       .filter(Boolean)
       .join(" ");

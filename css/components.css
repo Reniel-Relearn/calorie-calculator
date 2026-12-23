@@ -666,8 +666,10 @@
 }
 
 .search-form__error,
+.advanced-input__form .form-error,
 .amount-form .form-error {
   margin: 0;
+  overflow-wrap: anywhere;
 }
 
 input[aria-invalid="true"],

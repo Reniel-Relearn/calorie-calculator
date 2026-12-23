@@ -1,3 +1,4 @@
+import { logWriteMessage } from "./log-write-message.js";
 import { createFoodLogCommand } from "./food-log-mapper.js";
 
 function createDefaultRequestId() {
@@ -63,7 +64,8 @@ export function createFoodLogController({
         consumedAt: now(),
       });
       if (!mapped.ok) {
-        view.showFoodLogError("This result could not be prepared for saving.");
+        view.showFoodLogError(mapped.code === "INVALID_QUANTITY"
+          ? mapped.message : "This result could not be prepared for saving.");
         return;
       }
       pendingCommand = mapped.command;
@@ -83,10 +85,7 @@ export function createFoodLogController({
 
       if (profile !== owner) return;
       if (!result.ok) {
-        const message =
-          result.code === "SESSION_REQUIRED"
-            ? "Your session has ended. Log in again before saving."
-            : "We couldn't add this food. Check your connection and try again.";
+        const message = logWriteMessage(result.code);
         if (currentResult === savedResult) view.showFoodLogError(message);
         return;
       }
