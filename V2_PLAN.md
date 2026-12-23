@@ -8,7 +8,7 @@ The owner accepted staging at `41668e1` and production at `dcbe190`. See [scope 
 
 Version 2 remains COMPLETE / FROZEN within its original scope at `f6292f1fa77358e9629def8309fa5644e428638c`; separately approved catalog release PR #12 is verified on main at `359f0b06674e313fdcda61541752997b8eed21e9`. The catalog branch has imported frozen main with all conflicts resolved; F2/F3 add the catalog foundation and approved foods; F4 adds scoped matching verification/fixes on top. The synchronization merge is committed as 3327915; staging-only publication and F5 owner acceptance are complete; the owner subsequently approved production closeout and it passed. [Freeze evidence](V2_P14_FREEZE.md) remains authoritative for the released scope. [F1 source revalidation](V2_F1_SOURCE_REVALIDATION.md) records the proposed catalog pool and evidence limits.
 
-**Current authority:** Publish PR #63 after fresh checks pass. Keep private references excluded. Stop before 13b.
+**Current authority:** Production acceptance recorded for PR #63.
 
 **Execution order:** F5 local verification passed -> approved commit/push, Preview verification and owner staging acceptance passed -> separately approved catalog release -> V2-F6 domain correction (DONE / owner-accepted) -> V2-F7 request/email/issue intake (DONE / owner-accepted; documentation closeout published through PR #51) -> priority Auth email delivery maintenance (DONE / owner-accepted; free Gmail retained) -> 81-food reconciliation and separate Shanghai contract/estimate review -> V2-F8 community contributions -> V2-F9 public tester preparation -> four-tab redesign and acceptance -> guide refresh -> V2-F10 owner sharing and triage.
 
@@ -1080,7 +1080,7 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 - [x] 13a.3. PR #62 merged at dcbe190 after all checks passed. Production verified, main synchronized and owner production acceptance received.
 - [x] 13a.4. Header recolor and Analyze focus fix verified locally. The full browser fixture passed twice on WebKit and once each on Chrome, Edge and Firefox. All 559 tests, build and security checks passed.
 - [x] 13a.5. Owner accepted the protected Preview at `0fbb8f5` and approved production release of PR #63.
-- [ ] 13a.6. Recheck the release gates, merge only if clear, verify production, synchronize main and confirm the logo and Analyze workflow on the live app.
+- [x] 13a.6. PR #63 merged at `330bde9` after five checks passed on `d79dee3`. Production assets, headers, redirects, callback entry pages, main Security CI and CodeQL verified. Main synchronized. Owner confirmed production on 2026-12-23.
 - [ ] 13b. Refresh the tester guide for the released redesigned interface, review/publicize the updated wording, then obtain F10 audience/invitation approval. No broad sharing automatically follows F9 preparation.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
 - [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
@@ -1102,4 +1102,4 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Complete PR #63 release verification and owner production review before the separately approved guide refresh.
+**Next action:** PR #63 is complete. The next separate step is the 13b tester guide refresh.

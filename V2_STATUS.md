@@ -1,13 +1,13 @@
 # CalorieCheck - Post-Freeze Food Expansion and Community Flow
 
-**Updated:** 2026-12-22 (Asia/Manila).
+**Updated:** 2026-12-23 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** Header logo and WebKit maintenance. Staging passed. Production approved subject to release gates.
-**Current status:** PR #62 merged at dcbe190. Production verified and accepted. All 84 foods preserved.
+**Current phase:** Header logo and WebKit maintenance completed.
+**Current status:** PR #63 merged at `330bde9`. Production and owner checks passed. All 84 foods preserved.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Complete PR #63 release verification and owner production review before the separately approved guide refresh.
-**Authorization limit:** Publish PR #63 after fresh checks pass. Keep private references excluded. Stop before 13b.
+**Next action:** PR #63 is complete. The next separate step is the 13b tester guide refresh.
+**Authorization limit:** Production acceptance recorded for PR #63.
 
 ## Review Files
 
@@ -680,7 +680,7 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 - [x] 13a.3. PR #62 merged at dcbe190 after all checks passed. Production verified, main synchronized and owner production acceptance received.
 - [x] 13a.4. Header recolor and Analyze focus fix verified locally. The full browser fixture passed twice on WebKit and once each on Chrome, Edge and Firefox. All 559 tests, build and security checks passed.
 - [x] 13a.5. Owner accepted the protected Preview at `0fbb8f5` and approved production release of PR #63.
-- [ ] 13a.6. Recheck the release gates, merge only if clear, verify production, synchronize main and confirm the logo and Analyze workflow on the live app.
+- [x] 13a.6. PR #63 merged at `330bde9` after five checks passed on `d79dee3`. Production assets, headers, redirects, callback entry pages, main Security CI and CodeQL verified. Main synchronized. Owner confirmed production on 2026-12-23.
 - [ ] 13b. Refresh the tester guide for the released redesigned interface, review/publicize the updated wording, then obtain F10 audience/invitation approval. No broad sharing automatically follows F9 preparation.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
 - [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
@@ -702,4 +702,4 @@ Updated 2026-12-22 (Asia/Manila). This is the current checklist; completed relea
 
 **Separate security-testing gate:** Any active community penetration testing requires explicitly agreed targets, techniques, limits and an isolated test environment before it is invited. The existing Preview shares the live backend. This checklist does not authorize attacks on production, real-user data or providers.
 
-**Next action:** Complete PR #63 release verification and owner production review before the separately approved guide refresh.
+**Next action:** PR #63 is complete. The next separate step is the 13b tester guide refresh.

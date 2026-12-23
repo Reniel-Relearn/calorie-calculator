@@ -4,11 +4,11 @@
 
 The owner approved the authenticated four-tab redesign including Edit Food on `feature/mobile-ui-redesign`. The owner accepted the protected Preview for draft PR #62 at `41668e1`. All five checks passed at staging handoff. The Preview used the staging configuration and retained all 84 foods. Private references were excluded. Device-specific results were not reported. The owner approved publication of acceptance notes and a merge only after fresh checks on the final commit. Acceptance commit 7b84111 passed all five checks. PR #62 merged at dcbe190. Production verification, main synchronization, Security CI, CodeQL and owner production review passed. Confirmation-to-login remains separate.
 
-### Follow-up maintenance for staging review
+### Header and WebKit maintenance released
 
 The header uses the supplied sprout recolor in Dark and in System when the device prefers dark. Light palettes and the favicon retain the original. Check live system changes and reload.
 
-In WebKit a press on Analyze focused the panel and scrolled the button away before release. Focus clearance now skips the panel itself while protecting individual controls. The fixture holds the pointer down across animation frames and checks that the button stays under it, submits and reaches amount entry. Two WebKit runs and Chrome, Edge and Firefox passed locally. The owner accepted staging at `0fbb8f5` and authorized production release after fresh checks. Device-specific coverage was not reported.
+In WebKit a press on Analyze focused the panel and scrolled the button away before release. Focus clearance now skips the panel itself while protecting individual controls. The fixture holds the pointer down across animation frames and checks that the button stays under it, submits and reaches amount entry. Two WebKit runs and Chrome, Edge and Firefox passed locally. The owner accepted staging at `0fbb8f5`. All five checks passed at `d79dee3`. PR #63 merged at `330bde9`. Both production logo files matched the supplied assets, main CI and CodeQL passed, and the owner confirmed production on 2026-12-23. Device-specific coverage was not reported.
 
 ### Start and stop
 
