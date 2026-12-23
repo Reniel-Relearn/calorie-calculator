@@ -197,9 +197,33 @@ async function run(name) {
       await tab(view);
       if (await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)) errors.push(["large",view]);
     }
+    // Reproduce the focus transition WebKit can issue between pointer-down
+    // and pointer-up. The whole shell is taller than this viewport.
+    const shellScroll = await page.evaluate(async () => {
+      const shell = document.getElementById("private-shell");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const before = window.scrollY;
+      shell.focus({ preventScroll: true });
+      await new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+      return { focused: document.activeElement === shell, before, after: window.scrollY };
+    });
+    assert.ok(shellScroll.focused);
+    assert.equal(shellScroll.after, shellScroll.before, "Shell focus moved Settings during a press");
+    // A real control below the fixed navigation still needs focus clearance.
+    const goal = page.locator('[data-setting="goalType"]');
+    await goal.evaluate(button => button.focus({ preventScroll: true }));
+    await page.waitForFunction(() => {
+      const button = document.querySelector('[data-setting="goalType"]');
+      const rect = button.getBoundingClientRect();
+      return document.activeElement === button &&
+        rect.top >= document.querySelector(".site-header").getBoundingClientRect().bottom &&
+        rect.bottom <= document.getElementById("primary-navigation").getBoundingClientRect().top;
+    });
     await click('[data-setting="goalType"]');
+    await visible("#edit-sheet[open]");
     await page.locator("#cancel-field").scrollIntoViewIfNeeded();
     await page.keyboard.press("Escape");
+    await page.locator("#edit-sheet").waitFor({ state: "hidden" });
     await page.evaluate(()=>{document.documentElement.style.fontSize="";document.body.style.zoom="2"});
     await page.setViewportSize({width:780,height:850});
     for (const view of ["today","week","analyze","settings"]) {
@@ -235,6 +259,7 @@ async function run(name) {
     await visible("#weekly-empty");
     await tab("settings");
     await click('[data-setting="weightKg"]');
+    await visible("#settings-weight-kg");
     await axe("weight");
     await page.fill("#settings-weight-kg","75");
     await click("#settings-profile-submit");
@@ -243,6 +268,7 @@ async function run(name) {
     await tab("settings");
     await visible("#pending-edits");
     await click('[data-setting="heightCm"]');
+    await visible("#settings-height-cm");
     await page.fill("#settings-height-cm","180");
     await page.goBack();
     await page.waitForFunction(()=>!document.querySelector("dialog[open]"));

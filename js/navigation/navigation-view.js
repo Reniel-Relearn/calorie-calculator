@@ -20,9 +20,9 @@ export function createNavigationView({ onNavigate }) {
 
   // WebKit can focus a field behind the fixed bar without scrolling it clear.
   document.addEventListener("focusin", ({ target }) => {
-    // WebKit may focus the panel on pointer-down. Centering it moves the
+    // WebKit may focus a container on pointer-down. Centering it moves the
     // pressed button before pointer-up. Keep clearance for its controls.
-    if (target === analyzePanel) return;
+    if (target === shell || target === analyzePanel) return;
     if (nav.hidden || nav.contains(target) || target.closest("dialog[open]")) return;
     requestAnimationFrame(() => {
       if (nav.hidden || document.activeElement !== target || !target.isConnected) return;

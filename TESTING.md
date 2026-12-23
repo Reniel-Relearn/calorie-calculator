@@ -698,3 +698,7 @@ Run `npm run check:paths` from the repository root before and after each move, t
 Keep independent expectations for direct and descriptor-only units, date boundaries and invalid zones, historical log snapshots and idempotent RPC retries. An omitted nutrient column currently yields NaN through the save adapter and null through dashboard normalization. This characterizes a malformed response for review. Explicit SQL null and zero remain distinct.
 
 Run `node tests/integration/mobile-review.mjs chrome msedge firefox webkit` separately with the corresponding browsers installed. Record every failure. Verify Settings opens the intended editor on a single press, including at large text sizes, and check Escape, cancel and focus clearance. Synthetic browser runs do not cover physical devices, hosted authentication or database policy tests.
+
+### WebKit focus regression
+
+At 320 × 480 with 150% text, focus the private shell using `preventScroll`. Wait two animation frames and verify the page stays at its original position. Focus the offscreen goal button and verify it clears the header and fixed navigation. A single click must open the editor. Escape must close it. Check weight and height fields become visible after one click, including with pending edits. Preserve pointer, keyboard and browser Back coverage. Run the full mobile fixture across Chrome, Edge, Firefox and WebKit, repeating WebKit twice more to check for intermittency.
