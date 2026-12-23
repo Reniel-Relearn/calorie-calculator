@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-23 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** P2-00.5 application refactoring approved locally, awaiting staging review.
+**Current phase:** P2-00.5 application refactoring accepted on staging. Publication approved subject to final checks.
 **Current status:** Owner accepted PR #68 in production. Local checks passed for 84 foods, 572 Node tests, four browser fixtures, 279 database assertions and 19 local security groups. Review the linked limitations before publication. All seven feature briefs remain pending.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Review the [P2-00.5 changes and verification](PHASE_2_USER_REQUESTED_FEATURES.md#p2-005-local-refactoring) on staging and in the draft PR. Production needs owner approval. P2-00.6 is pending and F10 remains deferred.
-**Authorization limit:** Separate commits, push and protected Preview review on `refactor/shared-rules` only. No merge, production release or P2-00.6.
+**Next action:** Verify PR #69 at the acceptance commit before merge, then confirm the production bundle and synchronize main. P2-00.6 is pending and F10 remains deferred.
+**Authorization limit:** Recheck PR #69, merge only if all gates pass, verify production and synchronize main. Stop before P2-00.6.
 
 ## Review Files
 
@@ -708,7 +708,7 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 - [x] **P2-00.3 documentation and staging.** Owner accepted the [index and move register](../README.md), PR branch navigation and protected Preview at `9f13ee9`.
 - [x] **P2-00.3 publication.** PR #67 merged at `dedeea3`. Production and default-branch navigation verified, main synchronized and owner checks passed.
 - [x] **P2-00.4 Repository layout and naming.** PR #68 merged at `1824561`. Production theme assets, favicon and owner checks passed.
-- [ ] **P2-00.5 Refactoring.** Shared unit rules, pure analysis, local dates, saved log mapping and the narrower log view passed local review. [Review the boundaries and evidence](PHASE_2_USER_REQUESTED_FEATURES.md#p2-005-local-refactoring) before publication.
+- [ ] **P2-00.5 Refactoring.** Shared unit rules, pure analysis, local dates, saved log mapping and the narrower log view passed [staging review](PHASE_2_USER_REQUESTED_FEATURES.md#p2-005-local-refactoring) at `ae4b558`. Production verification pending.
 - [ ] **P2-00.6 Closeout.** Reconcile every file, verify tests and navigation, complete owner and release reviews for approved changes and record acceptance before requesting P2-01.
 
 ### Features after P2-00 acceptance
@@ -747,4 +747,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Review the [P2-00.5 changes and verification](PHASE_2_USER_REQUESTED_FEATURES.md#p2-005-local-refactoring) on staging and in the draft PR. Production needs owner approval. P2-00.6 is pending and F10 remains deferred.
+**Next action:** Verify PR #69 at the acceptance commit before merge, then confirm the production bundle and synchronize main. P2-00.6 is pending and F10 remains deferred.

@@ -1,6 +1,6 @@
 # CalorieCheck Phase 2 — User-requested features
 
-**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 production accepted · P2-00.3 production accepted · P2-00.4 production accepted / P2-00.5 staging review**
+**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 production accepted · P2-00.3 production accepted · P2-00.4 production accepted / P2-00.5 staging accepted**
 
 Phase 2 is a post-freeze workstream. The frozen V2 scope, published 13b guide and existing account, data and food contracts remain in force. P2-01 through P2-07 are new planning IDs independent of the historical V2-P2 milestone. No new product version or freeze is implied.
 
@@ -10,11 +10,11 @@ The planning baseline is main at `7d3c99b` (PR #65), including 84 foods, the fou
 
 The owner deferred F10 on 2026-12-23. Keep invitations, organized community testing, campaign feedback collection, triage and follow-up review on hold. Existing reporting and support channels stay available. Continue ordinary incident handling. This plan requires no community outreach. No dependency upgrades, provider changes, schema changes, remote tests or deployments are approved.
 
-**Sequencing update.** PR #65 published the seven-feature plan. The owner now requires P2-00 before those features. The owner accepted the audit, guidance and WebKit release and accepted the documentation and naming releases. The owner approved local refactoring for staging review.
+**Sequencing update.** PR #65 published the seven-feature plan. The owner now requires P2-00 before those features. The owner accepted the audit, guidance and WebKit release and accepted the documentation and naming releases. The owner accepted staging and approved conditional publication of PR #69.
 
 ## P2-00 — Architecture, readability and repository organization
 
-**Current step · P2-00.5 staging review.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
+**Current step · P2-00.5 staging accepted.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
 
 ### Execution order and review points
 
@@ -228,7 +228,7 @@ Both files retain their original bytes. The suffix identifies the background the
 
 ### P2-00.5 local refactoring
 
-The owner approved local changes for staging and PR review on `refactor/shared-rules` from `1824561`. Production publication and P2-00.6 require separate approval.
+The owner approved local changes for staging and PR review on `refactor/shared-rules` from `1824561`. The owner subsequently approved publication after verification. P2-00.6 remains pending.
 
 | Feature | Ownership after refactoring |
 | --- | --- |
@@ -245,3 +245,7 @@ The log controller receives four view operations. Tests cover real and simulated
 **Local evidence.** The original 566 Node tests passed. Four additional characterization cases passed before extraction. Both public analysis outputs matched the baseline across 387 inputs including names, aliases, unit queries and invalid cases. The final 572 tests passed with no skips. All 84 foods validated, Vite built, npm audit reported zero vulnerabilities and the scanner passed. Chrome, Edge, Firefox and WebKit passed the synthetic mobile fixture.
 
 The isolated Docker stack passed 279 database assertions and 19 security groups. The two security runners used in-memory local configuration and the review database container name for the cascade check. A disposable local SDK account passed sign-in, identity, logout and session clearing. This excludes the legacy screenshot-producing auth journey, hosted email, physical devices and screen readers. No migration changed. Private references and their existing local deletion remain excluded.
+
+**Staging acceptance.** The owner accepted PR #69 at `ae4b558`. All five checks passed, the protected Preview served the reviewed revision and both stylesheets loaded. Recheck the acceptance commit before merging.
+
+**Separate maintenance finding.** A very large fried rice amount was accepted by the calculator but exceeded the database quantity precision. The existing save error suggested a connection failure. Review input limits and error wording separately. This release leaves validation and database constraints unchanged.
