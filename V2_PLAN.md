@@ -2,9 +2,9 @@
 
 ## 13b — Public tester guide refresh, 2026-12-23
 
-PR #63 shipped at `330bde9` and passed owner production review. The [six-step guide](README.md#public-tester-quick-start) passed local and staging review. See [13b evidence](V2_F9_TESTER_GUIDE_REVIEW.md) and the [current checklist](#current-overall-progress-checklist---through-community-testing) at the end of this plan.
+PR #63 shipped at `330bde9` and passed owner production review. The [six-step guide](README.md#public-tester-quick-start) passed local and staging review and was published through PR #64. See [13b evidence](V2_F9_TESTER_GUIDE_REVIEW.md) and the [current checklist](#current-overall-progress-checklist---through-community-testing) at the end of this plan.
 
-**Current authority:** Owner authorized PR #64 publication after fresh gates pass. Verify production and the default-branch README, synchronize main and stop before F10.
+**Current authority:** 13b publication completed and verified. No F10 activity authorized.
 
 ## Historical Post-Freeze Follow-up - 2026-12-18
 
@@ -1085,7 +1085,7 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 - [x] 13b.1. Refresh the six-step README and optional walkthrough for the released four tabs. Reconcile the remaining work in the trackers.
 - [x] 13b.2. Owner approved the local README and trackers on 2026-12-23 and authorized separate commits for staging review only.
 - [x] 13b.3. Owner accepted the staged guide at `4a2784d` on PR #64. All five checks passed, six steps rendered and both form targets matched. Publication authorized subject to fresh checks.
-- [ ] 13b.4. After staging acceptance and separate publication approval, recheck gates, merge if clear, verify the default-branch guide and unchanged production app, then synchronize main.
+- [x] 13b.4. PR #64 merged at `60ad635` after five checks passed on `c57bc94`. Default-branch README, form targets and unchanged production runtime verified. Main synchronized. Security CI and CodeQL passed.
 - [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
 - [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
 - [ ] 16. Review community-test outcomes and agree the next bounded catalog batch or follow-up; requested foods remain pending until their sources and records pass review.
@@ -1112,4 +1112,4 @@ The following list is for scope and priority review. These items do not block or
 - [ ] **Separate security-testing approval.** Agree on isolated targets, permitted techniques, limits, reporting and stop conditions before inviting security testers. Preview shares the live backend. No production or third-party testing is authorized.
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Publish PR #64 after rechecking gates. Verify the default-branch guide and production, synchronize main and stop before F10.
+**Next action:** Stop after 13b publication. F10 requires separate owner approval.

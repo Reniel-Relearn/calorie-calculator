@@ -1,5 +1,9 @@
 # V2-F9 - Public tester guide review
 
+## 13b publication verified, 2026-12-23
+
+PR #64 merged at `60ad635` after all five checks passed on `c57bc94`. The published guide matches staging. Six steps, optional notes and both form targets rendered on the default branch. Production matched the accepted runtime with expected environment differences. All 84 foods, both logo files, redirect and tokenless callback pages verified. Main synchronized, Security CI and CodeQL passed. No submissions, new account tests or F10 outreach.
+
 ## 13b — Staging accepted and publication approved, 2026-12-23
 
 F9 shipped in PR #61. The owner accepted the redesigned app and subsequent logo maintenance in production. The owner approved local 13b documentation and separate commits for staging review only. The draft updates [README.md](README.md#public-tester-quick-start) for PRs #62 and #63. The owner accepted staging at `4a2784d` and approved PR #64 publication after fresh checks. The rendered guide, both form targets and the protected Preview passed staging verification. No F10 invitation is authorized.
