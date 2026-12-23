@@ -2,7 +2,7 @@
 
 ## Supported release
 
-CalorieCheck Version 2 is publicly deployed. Security fixes apply to the current `main` branch and reviewed release candidates. Preview and Production share a live backend under ADR-037; neither is an isolated penetration-test environment. P13 passed within its documented scope on 2026-12-16 after approved hosted remediation, owner-reported staging acceptance, PR #43 merge and exact-source production verification. Version 2 COMPLETE / FROZEN on 2026-12-16; see [freeze record](V2_P14_FREEZE.md) and [P13 closeout](V2_P13_CLOSEOUT.md).
+CalorieCheck Version 2 is publicly deployed. Security fixes apply to the current `main` branch and reviewed release candidates. Preview and Production share a live backend under ADR-037; neither is an isolated penetration-test environment. P13 passed within its documented scope on 2026-12-16 after approved hosted remediation, owner-reported staging acceptance, PR #43 merge and exact-source production verification. Version 2 COMPLETE / FROZEN on 2026-12-16; see [freeze record](docs/releases/V2_P14_FREEZE.md) and [P13 closeout](docs/security/V2_P13_CLOSEOUT.md).
 
 ## Architecture and authorization
 
@@ -23,9 +23,9 @@ The browser is untrusted. Route guards, hidden controls and CORS do not replace 
 
 Review the exact PR head/checks, dependencies, public bundle, CSP/headers, redirect/origin allowlists, RLS/RPC grants and migrations before release. Do not disable CAPTCHA/JWT/RLS/preview protection to pass a test. Apply only reviewed migrations after explicit approval; run count-only compatibility checks, retain protected recovery evidence, and stop if existing rows violate a proposed constraint. Do not silently rewrite history or delete records.
 
-After deployment, verify the released artifact/ledger and bounded owner-controlled core flows. A frontend rollback does not roll back SQL/provider configuration. Keep provider accounts/MFA recovery secured and follow the monitoring/incident actions in [V2_SECURITY_OPERATIONS.md](V2_SECURITY_OPERATIONS.md). Review Auth/API/Function/Firewall usage and GitHub alerts regularly; free plans do not guarantee availability or prevent every quota-exhaustion attack.
+After deployment, verify the released artifact/ledger and bounded owner-controlled core flows. A frontend rollback does not roll back SQL/provider configuration. Keep provider accounts/MFA recovery secured and follow the monitoring/incident actions in [V2_SECURITY_OPERATIONS.md](docs/security/V2_SECURITY_OPERATIONS.md). Review Auth/API/Function/Firewall usage and GitHub alerts regularly; free plans do not guarantee availability or prevent every quota-exhaustion attack.
 
-Current findings, evidence limits and pending human actions: [SECURITY_AUDIT.md](SECURITY_AUDIT.md) and [SECURITY_TEST_REPORT.md](SECURITY_TEST_REPORT.md). These reports do not claim formal compliance, clinical certification or complete penetration-test coverage.
+Current findings, evidence limits and pending human actions: [SECURITY_AUDIT.md](docs/security/SECURITY_AUDIT.md) and [SECURITY_TEST_REPORT.md](docs/security/SECURITY_TEST_REPORT.md). These reports do not claim formal compliance, clinical certification or complete penetration-test coverage.
 
 ## Report a vulnerability privately
 

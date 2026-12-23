@@ -22,7 +22,7 @@ This guide covers everyday use and usability feedback. The live app and hosted P
 ### What the app supports
 
 - Four destinations: **Today, Analyze, Week, Settings**.
-- **84 curated local demo foods**, with source details and serving limitations in the [complete catalog](FOOD_CATALOG.md). This is not an exhaustive food database, live nutrition API, AI parser or medical service.
+- **84 curated local demo foods**, with source details and serving limitations in the [complete catalog](docs/catalog/FOOD_CATALOG.md). This is not an exhaustive food database, live nutrition API, AI parser or medical service.
 - Single-food analysis with an amount, deterministic matching, explicit choices where needed and explicit confirmation before logging.
 - Food-specific grams, mL and supported household/count units. A unit appearing for one food does not establish that unit for another food.
 - Daily logs, weekly summaries, profile settings, historical targets and captured nutrition snapshots.
@@ -92,11 +92,11 @@ There is no general authorization for scanning, brute force, load testing, acces
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for source-backed catalog proposals, permitted file scope, local verification and maintainer review. Security reports use the private channel in [SECURITY.md](SECURITY.md). The sections below cover release history and developer setup.
 
-**Current food catalog:** 84 foods released through PR #53 at `9a38cc1`, including three labeled Shanghai/spring-roll recipe estimates with source-specific pieces/servings. Production technical verification and final owner public smoke passed on 2026-12-19. See [release evidence and checklist](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
+**Current food catalog:** 84 foods released through PR #53 at `9a38cc1`, including three labeled Shanghai/spring-roll recipe estimates with source-specific pieces/servings. Production technical verification and final owner public smoke passed on 2026-12-19. See [release evidence and checklist](docs/catalog/V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
 
 ## Version Status
 
-The released four-tab interface includes Edit Food, recently logged suggestions, a weekly chart, profile review and Light, Dark and System appearance. PR #63 added the dark header logo and corrected Analyze button movement in WebKit. See [interface verification](V2_MOBILE_UI_REDESIGN_REVIEW.md).
+The released four-tab interface includes Edit Food, recently logged suggestions, a weekly chart, profile review and Light, Dark and System appearance. PR #63 added the dark header logo and corrected Analyze button movement in WebKit. See [interface verification](docs/design/V2_MOBILE_UI_REDESIGN_REVIEW.md).
 
 **Version 1 is complete and frozen for the validated demo scope.**
 
@@ -104,30 +104,30 @@ The release proves the core workflow:
 
 food + amount → deterministic match → serving normalization → nutrition calculation → result
 
-**Version 2 COMPLETE / FROZEN — 2026-12-16.** See [freeze record](V2_P14_FREEZE.md). V2-P2 through V2-P9 and V2-S0 are complete and verified locally and on staging, covering authentication, private persistence, onboarding, explicit food logging, daily and weekly history, profile settings, target history, captured-snapshot log correction, protected account deletion, Turnstile, abuse throttling, deployment headers, and repository security controls. V2-D0 closed with visual approval on 2026-11-03. V2-G0 now authorizes Maintain plus adult NASEM directional Lose/Gain starting estimates; G1 through G3 pass local unit, database/RLS, lint, browser, build, and security verification. The reviewed staging migration is applied; the full G3 staging checklist passed per user confirmation on 2026-11-23. V2-D1 is user-approved and pushed; V2-D2 visual foundations passed local/staging user review on 2026-11-23. V2-D3 navigation passed staging per user confirmation on 2026-12-01. V2-D4 primary flows passed staging per user confirmation on 2026-12-03. V2-D5 adds the weekly visual, grouped Settings, owner-only read-only target history, and revised edit/delete/account controls; staging passed per user confirmation on 2026-12-05 (`d9f020d`). V2-D6 passed final staging per user confirmation on 2026-12-11 (`6610cee`). V2-P10 is DONE: local/technical staging security/privacy/RLS verification passed and the user confirmed hosted staging acceptance on 2026-12-11 (`a6a5bb5`); see [V2_P10_SECURITY_VERIFICATION.md](V2_P10_SECURITY_VERIFICATION.md).
+**Version 2 COMPLETE / FROZEN — 2026-12-16.** See [freeze record](docs/releases/V2_P14_FREEZE.md). V2-P2 through V2-P9 and V2-S0 are complete and verified locally and on staging, covering authentication, private persistence, onboarding, explicit food logging, daily and weekly history, profile settings, target history, captured-snapshot log correction, protected account deletion, Turnstile, abuse throttling, deployment headers, and repository security controls. V2-D0 closed with visual approval on 2026-11-03. V2-G0 now authorizes Maintain plus adult NASEM directional Lose/Gain starting estimates; G1 through G3 pass local unit, database/RLS, lint, browser, build, and security verification. The reviewed staging migration is applied; the full G3 staging checklist passed per user confirmation on 2026-11-23. V2-D1 is user-approved and pushed; V2-D2 visual foundations passed local/staging user review on 2026-11-23. V2-D3 navigation passed staging per user confirmation on 2026-12-01. V2-D4 primary flows passed staging per user confirmation on 2026-12-03. V2-D5 adds the weekly visual, grouped Settings, owner-only read-only target history, and revised edit/delete/account controls; staging passed per user confirmation on 2026-12-05 (`d9f020d`). V2-D6 passed final staging per user confirmation on 2026-12-11 (`6610cee`). V2-P10 is DONE: local/technical staging security/privacy/RLS verification passed and the user confirmed hosted staging acceptance on 2026-12-11 (`a6a5bb5`); see [V2_P10_SECURITY_VERIFICATION.md](docs/security/V2_P10_SECURITY_VERIFICATION.md).
 
-Both post-P10 chores (responsive Turnstile placement and Today-tab current-date reset) passed staging per user confirmation on 2026-12-11 (`be1522d`). **V2-P11 is DONE: the user reported staging review passed on 2026-12-12; iPhone/Safari was unavailable and remains unverified on a physical device.** See [P11 evidence and human checklist](V2_P11_ACCESSIBILITY_VERIFICATION.md).
+Both post-P10 chores (responsive Turnstile placement and Today-tab current-date reset) passed staging per user confirmation on 2026-12-11 (`be1522d`). **V2-P11 is DONE: the user reported staging review passed on 2026-12-12; iPhone/Safari was unavailable and remains unverified on a physical device.** See [P11 evidence and human checklist](docs/releases/V2_P11_ACCESSIBILITY_VERIFICATION.md).
 
-P12 protected backup/recovery passed within its recorded scope, and the owner accepted hosted confirmation/recovery on 2026-12-15. H4 configured the saved application environments, domain, function origins and exact Auth URLs; the correct-widget Turnstile hostname is owner-confirmed. After final approval, PR #14 merged to `main` as `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4` on 2026-12-15 at 07:42:41 UTC. READY Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` now serves **[caloriecheck.vercel.app](https://caloriecheck.vercel.app/)** and the retained old public alias; main Security CI and CodeQL passed. **P12 is DONE: the owner reported all five final production checks passed on 2026-12-15.** This is human-reported acceptance of the final public journeys, not an agent-run authenticated test. Existing hosted projects remain under ADR-037; separate hosted staging is a pending post-integration follow-up. See [P12 release checklist](V2_P12_RELEASE_VERIFICATION.md). P13 closeout passed on 2026-12-16. PR #43 merged as `2832ba460034d8d66fcb5b477e69fb9e85abcc8b` after all five checks passed at `75dd52f` and no unresolved review threads remained. READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` serves both public aliases at that exact main source; post-merge Security CI/CodeQL and read-only production checks passed. The eight-migration hosted schema and owner-reported staging acceptance remain verified within their recorded scope. See [P13 closeout evidence](V2_P13_CLOSEOUT.md). Version 2 COMPLETE / FROZEN on 2026-12-16. PR #44 merged as `e18bb35902b40f7aac7c609939dffe6486c45816` after five exact-head checks passed. That exact source is verified on READY Production `dpl_GK5KWrLq7M37cwbh5GU4NiTxh8kd` at both public addresses; main Security CI/CodeQL and fresh local checks pass. V2-P14 is DONE; the owner approved freeze documentation publication through the checked PR workflow on 2026-12-16. No tag or later implementation is authorized. See [freeze record](V2_P14_FREEZE.md). Current post-freeze scope and review gates are tracked in [V2_STATUS.md](V2_STATUS.md); no additional phase starts automatically.
+P12 protected backup/recovery passed within its recorded scope, and the owner accepted hosted confirmation/recovery on 2026-12-15. H4 configured the saved application environments, domain, function origins and exact Auth URLs; the correct-widget Turnstile hostname is owner-confirmed. After final approval, PR #14 merged to `main` as `a04f6011f1b44b113b4d04c99bbfc4171e13e4d4` on 2026-12-15 at 07:42:41 UTC. READY Production `dpl_HUBuXF4cTUsA8hLriwjeXexsrCiY` now serves **[caloriecheck.vercel.app](https://caloriecheck.vercel.app/)** and the retained old public alias; main Security CI and CodeQL passed. **P12 is DONE: the owner reported all five final production checks passed on 2026-12-15.** This is human-reported acceptance of the final public journeys, not an agent-run authenticated test. Existing hosted projects remain under ADR-037; separate hosted staging is a pending post-integration follow-up. See [P12 release checklist](docs/releases/V2_P12_RELEASE_VERIFICATION.md). P13 closeout passed on 2026-12-16. PR #43 merged as `2832ba460034d8d66fcb5b477e69fb9e85abcc8b` after all five checks passed at `75dd52f` and no unresolved review threads remained. READY Production `dpl_9m9P1nFuzmUBVNpc3rZu7gdgBy5v` serves both public aliases at that exact main source; post-merge Security CI/CodeQL and read-only production checks passed. The eight-migration hosted schema and owner-reported staging acceptance remain verified within their recorded scope. See [P13 closeout evidence](docs/security/V2_P13_CLOSEOUT.md). Version 2 COMPLETE / FROZEN on 2026-12-16. PR #44 merged as `e18bb35902b40f7aac7c609939dffe6486c45816` after five exact-head checks passed. That exact source is verified on READY Production `dpl_GK5KWrLq7M37cwbh5GU4NiTxh8kd` at both public addresses; main Security CI/CodeQL and fresh local checks pass. V2-P14 is DONE; the owner approved freeze documentation publication through the checked PR workflow on 2026-12-16. No tag or later implementation is authorized. See [freeze record](docs/releases/V2_P14_FREEZE.md). Current post-freeze scope and review gates are tracked in [V2_STATUS.md](docs/planning/V2_STATUS.md); no additional phase starts automatically.
 
 Version 2 planning and operational documents:
 
-- [Master specification](V2_MASTER_SPEC.md)
-- [Phase plan](V2_PLAN.md)
-- [Current status](V2_STATUS.md)
-- [Frozen release and handoff](V2_P14_FREEZE.md)
-- [Architecture decisions](V2_DECISIONS.md)
-- [Research record](V2_RESEARCH.md)
-- [Lose/Gain target methodology plan](V2_LOSE_GAIN_TARGET_PLAN.md)
-- [Design revision audit](V2_DESIGN_REVISION_AUDIT.md)
-- [Design revision plan](V2_DESIGN_REVISION_PLAN_PROPOSAL.md)
-- [Design reference register](V2_DESIGN_REFERENCES.md)
-- [D1 interface traceability and implementation slices](V2_DESIGN_TRACEABILITY.md)
-- [D2 visual foundations and component review](V2_VISUAL_FOUNDATIONS.md)
-- [D3 navigation and local review](V2_NAVIGATION_REVISION.md)
-- [D4 primary flows, review, and temporary Windows local-port workaround](V2_PRIMARY_FLOWS_REVISION.md)
-- [D5 Week, Settings, target history, and data-control review](V2_HISTORY_SETTINGS_REVISION.md)
-- [Low-fidelity wireframe baseline](V2_DESIGN_WIREFRAMES.md)
+- [Master specification](docs/product/V2_MASTER_SPEC.md)
+- [Phase plan](docs/planning/V2_PLAN.md)
+- [Current status](docs/planning/V2_STATUS.md)
+- [Frozen release and handoff](docs/releases/V2_P14_FREEZE.md)
+- [Architecture decisions](docs/engineering/V2_DECISIONS.md)
+- [Research record](docs/product/V2_RESEARCH.md)
+- [Lose/Gain target methodology plan](docs/product/V2_LOSE_GAIN_TARGET_PLAN.md)
+- [Design revision audit](docs/design/V2_DESIGN_REVISION_AUDIT.md)
+- [Design revision plan](docs/design/V2_DESIGN_REVISION_PLAN_PROPOSAL.md)
+- [Design reference register](docs/design/V2_DESIGN_REFERENCES.md)
+- [D1 interface traceability and implementation slices](docs/design/V2_DESIGN_TRACEABILITY.md)
+- [D2 visual foundations and component review](docs/design/V2_VISUAL_FOUNDATIONS.md)
+- [D3 navigation and local review](docs/design/V2_NAVIGATION_REVISION.md)
+- [D4 primary flows, review, and temporary Windows local-port workaround](docs/design/V2_PRIMARY_FLOWS_REVISION.md)
+- [D5 Week, Settings, target history, and data-control review](docs/design/V2_HISTORY_SETTINGS_REVISION.md)
+- [Low-fidelity wireframe baseline](docs/design/V2_DESIGN_WIREFRAMES.md)
 
 ## Core Functionality
 
@@ -147,7 +147,7 @@ Version 2 currently adds email/password signup, required email confirmation, log
 
 ## Food follow-up release
 
-The 81-food reconciliation was released through PR #52, then PR #53 added three approved source-specific Shanghai/spring-roll estimates for **84 foods**. The five preceding ingredient/reference additions are plain boiled green mung beans, boiled okra, named boiled suwahe shrimp, kalabasa with unspecified preparation, and separate MEXT boiled winter squash (Japan Reference). G120 retains explicit source fiber/sugar zeros and sodium 94 mg; D225 remains preparation unspecified. The exact mixed munggo home recipe remains unsupported. No universal cup/piece weights or frying factors are implied. See [ingredient reconciliation](V2_FOOD_FOLLOWUP_STAGING_REVIEW.md) and [released Shanghai scope](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
+The 81-food reconciliation was released through PR #52, then PR #53 added three approved source-specific Shanghai/spring-roll estimates for **84 foods**. The five preceding ingredient/reference additions are plain boiled green mung beans, boiled okra, named boiled suwahe shrimp, kalabasa with unspecified preparation, and separate MEXT boiled winter squash (Japan Reference). G120 retains explicit source fiber/sugar zeros and sodium 94 mg; D225 remains preparation unspecified. The exact mixed munggo home recipe remains unsupported. No universal cup/piece weights or frying factors are implied. See [ingredient reconciliation](docs/catalog/V2_FOOD_FOLLOWUP_STAGING_REVIEW.md) and [released Shanghai scope](docs/catalog/V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
 
 ## Food requests and bug reports
 
@@ -155,9 +155,9 @@ CalorieCheck offers **Request this food** after an unmatched Analyze search. Rev
 
 GitHub reports are public and require a GitHub account. Check existing issues and send one request per food or one report per reproducible bug. Include food information or synthetic examples only; omit email addresses, private profile/log data, passwords, tokens and reset links. Open **Settings → Report a problem** to find the GitHub reporting option. Report security vulnerabilities through the [private security channel](https://github.com/Reniel-Relearn/calorie-calculator/security/advisories/new), not public issues.
 
-The owner accepted the revised staging candidate on 2026-12-17. F7 is released through PR #50 at 624a60c; technical production checks passed and the owner reported "F7 production checks passed" on 2026-12-17. Preview uses normal prefilled GitHub drafts; production selects the published native food/bug form files. The final public/native-form checklist is owner-accepted; signed-in rendering/prefill results are human-reported. Requested foods still require source, permission, identity, serving and maintainer review. See [F7 scope, evidence and owner checklist](V2_F7_REQUEST_INTAKE_REVIEW.md). No public testing/penetration campaign is authorized by this feature.
+The owner accepted the revised staging candidate on 2026-12-17. F7 is released through PR #50 at 624a60c; technical production checks passed and the owner reported "F7 production checks passed" on 2026-12-17. Preview uses normal prefilled GitHub drafts; production selects the published native food/bug form files. The final public/native-form checklist is owner-accepted; signed-in rendering/prefill results are human-reported. Requested foods still require source, permission, identity, serving and maintainer review. See [F7 scope, evidence and owner checklist](docs/catalog/V2_F7_REQUEST_INTAKE_REVIEW.md). No public testing/penetration campaign is authorized by this feature.
 
-For account email, use the exact address registered with CalorieCheck and check Inbox and Spam/Junk. Creating an account again with an already registered address does not create a second account or guarantee another confirmation email. A successful request response does not certify delivery. Current investigation and review gates: [Auth email delivery incident](AUTH_EMAIL_DELIVERY_INCIDENT.md).
+For account email, use the exact address registered with CalorieCheck and check Inbox and Spam/Junk. Creating an account again with an already registered address does not create a second account or guarantee another confirmation email. A successful request response does not certify delivery. Current investigation and review gates: [Auth email delivery incident](docs/security/AUTH_EMAIL_DELIVERY_INCIDENT.md).
 
 ## Measurement Model
 
@@ -190,13 +190,13 @@ Nine records use mass references in grams. Whole Milk and Orange Juice use volum
 
 Nutrition values are stored locally with provenance from sources including USDA FoodData Central and the DOST-FNRI Philippine Food Composition Table. The interface identifies the catalog as a **Demo nutrition dataset** because it is a curated local subset rather than a live production nutrition service.
 
-The current catalog contains **84 foods**, dataset `v2-recipe-demo-2026-12-19`: 11 original, 65 initial Filipino-first additions, five later ingredients/references and three published recipe estimates. Earlier 76-food [F5 release evidence](V2_F5_CLOSEOUT.md) is historical. The [complete current food list](FOOD_CATALOG.md) and [current tracker](V2_STATUS.md) describe later releases. The 70 mass-based additions accept grams only; the three recipe estimates use source-specific pieces/servings. Original source-backed cups/descriptors and liquid mL support remain. Unavailable nutrients stay null. Broad banana/saging requires variety selection; Turon remains separate. Munggo and related ingredient choices do not establish arbitrary mixed recipes. FNRI-derived use is non-commercial with attribution and recorded indexed-source access limits. See [F4 matching verification](V2_F4_MATCHING_SERVING_VERIFICATION.md) and [Shanghai release evidence](V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
+The current catalog contains **84 foods**, dataset `v2-recipe-demo-2026-12-19`: 11 original, 65 initial Filipino-first additions, five later ingredients/references and three published recipe estimates. Earlier 76-food [F5 release evidence](docs/catalog/V2_F5_CLOSEOUT.md) is historical. The [complete current food list](docs/catalog/FOOD_CATALOG.md) and [current tracker](docs/planning/V2_STATUS.md) describe later releases. The 70 mass-based additions accept grams only; the three recipe estimates use source-specific pieces/servings. Original source-backed cups/descriptors and liquid mL support remain. Unavailable nutrients stay null. Broad banana/saging requires variety selection; Turon remains separate. Munggo and related ingredient choices do not establish arbitrary mixed recipes. FNRI-derived use is non-commercial with attribution and recorded indexed-source access limits. See [F4 matching verification](docs/catalog/V2_F4_MATCHING_SERVING_VERIFICATION.md) and [Shanghai release evidence](docs/catalog/V2_SHANGHAI_PRODUCTION_VERIFICATION.md).
 
 ## Run Locally
 
 ### Local four-tab design review
 
-With Docker Desktop running and Node 24 dependencies installed, run `npm.cmd run review:local`. The command starts an isolated Supabase project with local mail and serves the app on http://127.0.0.1:5173/. Use a disposable local account. Read [the review notes](V2_MOBILE_UI_REDESIGN_REVIEW.md) before testing. Stop Vite with Ctrl+C, then use `npm.cmd run review:stop` to stop that local project.
+With Docker Desktop running and Node 24 dependencies installed, run `npm.cmd run review:local`. The command starts an isolated Supabase project with local mail and serves the app on http://127.0.0.1:5173/. Use a disposable local account. Read [the review notes](docs/design/V2_MOBILE_UI_REDESIGN_REVIEW.md) before testing. Stop Vite with Ctrl+C, then use `npm.cmd run review:stop` to stop that local project.
 
 ### Standard setup
 
@@ -225,7 +225,7 @@ On Windows systems where PowerShell blocks `npm.ps1`, use `npm.cmd` in place of 
 
 For the D2 shared-component review, open `/prototypes/v2-foundations/` on the Vite server. This specimen requires no account or running Supabase stack. After building, the same path is included in `dist` and can be served by `npm run preview` or a Vercel preview.
 
-With the local server running, `npm run test:design:local` checks component reflow, contrast, semantics, keyboard behavior, reduced motion, and assets in isolated Chrome/Chromium. See [visual foundations](V2_VISUAL_FOUNDATIONS.md) for the complete review and verification record.
+With the local server running, `npm run test:design:local` checks component reflow, contrast, semantics, keyboard behavior, reduced motion, and assets in isolated Chrome/Chromium. See [visual foundations](docs/design/V2_VISUAL_FOUNDATIONS.md) for the complete review and verification record.
 
 ### Public environment configuration
 
@@ -269,7 +269,7 @@ The integration script uses an isolated headless Chrome profile and synthetic lo
 
 The initial V2 release retains the existing Supabase and Vercel projects under ADR-037. Hosted Preview and Production share the backend and real accounts; separate hosted staging remains a pending post-integration follow-up. Destructive/security/database suites run only against local Docker. Provider values remain in Vercel environment settings and are intentionally absent from the repository.
 
-The canonical public address is **https://caloriecheck.vercel.app/**. The old `https://calorie-calculator-gamma-ten.vercel.app/` root redirects to the canonical address, with reviewed Auth callback/asset exceptions. The latest F8 documentation publication is verified at main `bd98b8f`, READY Production `dpl_CFoSmq5VvJT1KE4NPaVyp1EksT77`; runtime/84-food data are unchanged from the Shanghai release. The stable Preview remains protected and shares the live backend. See [current operational status](V2_STATUS.md).
+The canonical public address is **https://caloriecheck.vercel.app/**. The old `https://calorie-calculator-gamma-ten.vercel.app/` root redirects to the canonical address, with reviewed Auth callback/asset exceptions. The latest F8 documentation publication is verified at main `bd98b8f`, READY Production `dpl_CFoSmq5VvJT1KE4NPaVyp1EksT77`; runtime/84-food data are unchanged from the Shanghai release. The stable Preview remains protected and shares the live backend. See [current operational status](docs/planning/V2_STATUS.md).
 
 Saved Vercel configuration has `VITE_APP_ENV=production` for Production and `VITE_APP_ENV=staging` for Preview. The released Node 24 artifact compiles `production` and uses the retained `refqjrqxtgwfgxdbbcgw.supabase.co` backend, a current publishable-key shape and a configured Turnstile site key. The new public root, its confirmation/recovery query entry routes and the old public root returned HTTP 200 without Vercel login, with the expected security headers. Static entry checks do not verify an actual email callback or authenticated session.
 
@@ -280,9 +280,9 @@ Current canonical confirmation/recovery callbacks, with the ten earlier entries 
 - `https://caloriecheck.vercel.app/?auth=confirm`
 - `https://caloriecheck.vercel.app/?auth=recovery`
 
-Remote email confirmation must remain enabled and the remote minimum password length must be at least eight characters. The owner configured dedicated Gmail SMTP on the retained shared backend and accepted confirmation/recovery on 2026-12-15, including the final public-origin sender/callback checks in the five-part H5 acceptance. This is a low-volume hobby sender with no delivery guarantee; the owner-confirmed Auth email cap is 10/hour and the per-user interval is 60 seconds. Hosted Preview and Production share these quotas. Wait for the provider quota to reset after a rate-limit error instead of repeatedly requesting messages. Human evidence and its limits are recorded in the P12 report; current phase status is maintained in `V2_STATUS.md`.
+Remote email confirmation must remain enabled and the remote minimum password length must be at least eight characters. The owner configured dedicated Gmail SMTP on the retained shared backend and accepted confirmation/recovery on 2026-12-15, including the final public-origin sender/callback checks in the five-part H5 acceptance. This is a low-volume hobby sender with no delivery guarantee; the owner-confirmed Auth email cap is 10/hour and the per-user interval is 60 seconds. Hosted Preview and Production share these quotas. Wait for the provider quota to reset after a rate-limit error instead of repeatedly requesting messages. Human evidence and its limits are recorded in the P12 report; current phase status is maintained in `docs/planning/V2_STATUS.md`.
 
-V2-S0 adds Turnstile, deployment headers, one database throttle migration, and a hardened `delete-account` Edge Function. Follow `V2_SECURITY_OPERATIONS.md` before applying remote changes. Reproduce reviewed database/function deployment to a linked environment with:
+V2-S0 adds Turnstile, deployment headers, one database throttle migration, and a hardened `delete-account` Edge Function. Follow `docs/security/V2_SECURITY_OPERATIONS.md` before applying remote changes. Reproduce reviewed database/function deployment to a linked environment with:
 
 ```powershell
 npx.cmd supabase db push --linked
@@ -326,7 +326,7 @@ Supabase supplies the function's project URL and privileged server credential in
 - `supabase/functions/delete-account/` — authenticated current-password verification and server-only hard deletion
 - `vercel.json` — enforced browser security headers and cache policy
 - `.github/` — Security CI, CodeQL, and Dependabot configuration
-- `V2_SECURITY_THREAT_MODEL.md` and `V2_SECURITY_OPERATIONS.md` — public-exposure risks, provider controls, incident actions, and human blockers
+- `docs/security/V2_SECURITY_THREAT_MODEL.md` and `docs/security/V2_SECURITY_OPERATIONS.md` — public-exposure risks, provider controls, incident actions, and human blockers
 - `supabase/tests/database/` — pgTAP schema, constraint, ownership, and cascade checks
 - `tests/` — auth unit/integration checks plus environment and frozen V1 regressions
 
@@ -340,7 +340,7 @@ V2-P2 passes signup validation, confirmation, existing/new signup response parit
 
 V2-P3 is implemented and verified locally and on staging. Its migration creates private profiles, effective target history, and food-log snapshots with least-privilege grants and owner-only RLS. The repository and staging migration histories match, the linked schema linter reports no errors, and no seed data was applied.
 
-V2-P4 maintenance calculations pass fixed references for all 16 supported age/sex/activity branches plus the National Academies worked example. Exact age 18/19 routing, canonical finite inputs, life-stage exclusions, unsupported categories, nonmutation, determinism, source uncertainty, and separate display rounding are covered. P4's original Maintain-only restriction was subsequently superseded by the approved V2-G0-G3 directional Lose/Gain method and safeguards; see `V2_LOSE_GAIN_TARGET_PLAN.md`.
+V2-P4 maintenance calculations pass fixed references for all 16 supported age/sex/activity branches plus the National Academies worked example. Exact age 18/19 routing, canonical finite inputs, life-stage exclusions, unsupported categories, nonmutation, determinism, source uncertainty, and separate display rounding are covered. P4's original Maintain-only restriction was subsequently superseded by the approved V2-G0-G3 directional Lose/Gain method and safeguards; see `docs/product/V2_LOSE_GAIN_TARGET_PLAN.md`.
 
 V2-P5 passes 55 Node tests, the production build, 115 local pgTAP assertions, and the local authenticated browser flow. These checks cover RPC atomicity, idempotence, snapshots, grants, owner isolation, rollback, onboarding, and session restoration. The reviewed migration is applied to staging, local and remote migration histories match, the linked schema linter reports no errors, and the signed-in staging onboarding, refresh, and login-restoration flow passed human verification.
 
@@ -350,7 +350,7 @@ V2-P7 passes 81 Node tests, the production build, 131 database authorization ass
 
 V2-P8 passes 94 Node tests, the production build, 131 database authorization assertions, local schema lint, and the authenticated browser flow. The weekly dashboard uses fixed Monday-through-Sunday local dates, exactly seven semantic rows, historical target resolution, disclosed current/completed-week average denominators, zero-log and upcoming states, and previous/next/current-week navigation. The required deployed phone-size information-density and language review passed on 2026-10-07.
 
-The phase-specific counts above are historical checkpoints. Current P11 local browser automation covers installed Chrome 159/Edge 158 and managed Firefox 162/WebKit 27.2; full versions and evidence boundaries are in `V2_P11_ACCESSIBILITY_VERIFICATION.md`. The owner accepted available staging checks on 2026-12-12. A physical iPhone/Safari was unavailable; automated WebKit is not an iPhone pass. Exact human device/screen-reader combinations were not supplied. The project does not claim formal WCAG certification or exhaustive assistive-technology certification.
+The phase-specific counts above are historical checkpoints. Current P11 local browser automation covers installed Chrome 159/Edge 158 and managed Firefox 162/WebKit 27.2; full versions and evidence boundaries are in `docs/releases/V2_P11_ACCESSIBILITY_VERIFICATION.md`. The owner accepted available staging checks on 2026-12-12. A physical iPhone/Safari was unavailable; automated WebKit is not an iPhone pass. Exact human device/screen-reader combinations were not supplied. The project does not claim formal WCAG certification or exhaustive assistive-technology certification.
 
 The released canonical site passed 16 anonymous Chrome checks covering landing, login, signup and recovery displays at 320/390/768/1280px: no page overflow, visible keyboard focus, labeled controls, comfortable targets and unclipped challenge frames. No forms were submitted and no Supabase requests were made. Auxiliary Cloudflare DNS requests failed in the runner; iframe presence does not verify challenge completion or clean third-party networking. Separately, the owner reported all five final public production checks passed on 2026-12-15, closing H5/P12 with human-reported signed-in, email/CAPTCHA, core-flow and disposable-account deletion acceptance.
 
@@ -362,19 +362,21 @@ The released canonical site passed 16 anonymous Chrome checks covering landing, 
 - Generic `2 fried eggs` is unsupported because the record requires the sourced `large` descriptor for piece-based conversion.
 - No production nutrition API is connected.
 - Monthly or yearly analytics, barcode scanning, image recognition, restaurant search, and AI nutrition generation are not included. Profile settings and captured-snapshot log editing/deletion are implemented.
-- Approved directional Lose/Gain starting estimates are available only for eligible adults under the implemented safeguards. They are approximate intake estimates, not a weight-change forecast or clinical prescription; see `V2_LOSE_GAIN_TARGET_PLAN.md` for exclusions.
+- Approved directional Lose/Gain starting estimates are available only for eligible adults under the implemented safeguards. They are approximate intake estimates, not a weight-change forecast or clinical prescription; see `docs/product/V2_LOSE_GAIN_TARGET_PLAN.md` for exclusions.
 - Dedicated Gmail SMTP confirmation/recovery and final public-origin delivery/callback checks passed owner review on 2026-12-15. This is human-reported acceptance; free email delivery and capacity are not guaranteed.
 
 ## Project Documentation
 
-- `PROJECT.md` — product requirements and frozen Version 1 scope
-- `ROADMAP.md` — completed Version 1 and future versions
-- `DESIGN.md` — mobile-first interface requirements
-- `ARCHITECTURE.md` — technical boundaries and data flow
-- `DECISIONS.md` — architecture and product decision records
-- `TESTING.md` — maintained acceptance criteria and freeze status
-- `PROMPTS.md` — implementation history
-- `V2_DATA_CONTRACTS.md` — implemented Version 2 persistence and snapshot contracts
+[Browse the documentation index](docs/README.md) for current work, engineering guides, release evidence and the former root filenames.
+
+- [Project](docs/product/PROJECT.md) — product requirements and frozen Version 1 scope
+- [Roadmap](docs/planning/ROADMAP.md) — completed Version 1 and future versions
+- [Design](docs/design/DESIGN.md) — mobile-first interface requirements
+- [Architecture](docs/engineering/ARCHITECTURE.md) — technical boundaries and data flow
+- [Decisions](docs/engineering/DECISIONS.md) — architecture and product decision records
+- [Testing](docs/engineering/TESTING.md) — maintained acceptance criteria and freeze status
+- [Prompts](docs/history/PROMPTS.md) — implementation history
+- [V2 data contracts](docs/engineering/V2_DATA_CONTRACTS.md) — implemented Version 2 persistence and snapshot contracts
 - `assets/reference/approved-responsive-notes.md` — approved responsive interpretation
 
-Later work is documented in `ROADMAP.md` and requires the applicable phase authorization. P12, P13 and P14 are DONE; Version 2 COMPLETE / FROZEN. Current post-freeze scope and review gates are tracked in [V2_STATUS.md](V2_STATUS.md); no additional phase starts automatically.
+Later work is documented in `docs/planning/ROADMAP.md` and requires the applicable phase authorization. P12, P13 and P14 are DONE; Version 2 COMPLETE / FROZEN. Current post-freeze scope and review gates are tracked in [V2_STATUS.md](docs/planning/V2_STATUS.md); no additional phase starts automatically.

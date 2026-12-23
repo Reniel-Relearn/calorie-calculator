@@ -1,6 +1,6 @@
 # Contributing to CalorieCheck
 
-CalorieCheck uses a curated local demo catalog. A food request or pull request is a proposal, not automatic publication or a guarantee of nutritional accuracy. The current catalog and source limitations are in [FOOD_CATALOG.md](FOOD_CATALOG.md). Read [AGENTS.md](AGENTS.md) before editing.
+CalorieCheck uses a curated local demo catalog. A food request or pull request is a proposal, not automatic publication or a guarantee of nutritional accuracy. The current catalog and source limitations are in [FOOD_CATALOG.md](docs/catalog/FOOD_CATALOG.md). Read [AGENTS.md](AGENTS.md) before editing.
 
 ## Choose a contribution route
 
@@ -46,7 +46,7 @@ Keep each PR narrowly scoped. These are review guidelines, not a technical restr
 | `data/foods/followup-foods.js`, `mext-foods.js` | Source-specific follow-up records; preserve their distinct identities and attribution. |
 | `data/foods/recipe-estimates.js` | Already supported published recipe estimates with count references and evidence metadata; not a universal recipe calculator. |
 | `data/foods.js` | Stable aggregation facade. Existing category additions normally need no facade edit; adding a module needs review. |
-| `FOOD_CATALOG.md` and the applicable evidence/plan document | Readable source/serving limitations and reconciled count, updated after verification. |
+| `docs/catalog/FOOD_CATALOG.md` and the applicable evidence/plan document | Readable source/serving limitations and reconciled count, updated after verification. |
 | `tests/fixtures/` and relevant catalog/matching tests | Evidence for the approved change and regression cases; do not overwrite accepted baseline fixtures to hide differences. |
 
 These files require explicit scope review rather than incidental edits in a data PR:

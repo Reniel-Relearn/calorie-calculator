@@ -1,6 +1,6 @@
 {
   "accessedOn": "2026-12-19",
-  "basis": "Publisher estimates approved in V2_SHANGHAI_REFERENCE_CONTRACT_REVIEW.md; no independently assumed oil uptake or cooked yield.",
+  "basis": "Publisher estimates approved in docs/catalog/V2_SHANGHAI_REFERENCE_CONTRACT_REVIEW.md; no independently assumed oil uptake or cooked yield.",
   "records": [
     {
       "id": "fried-pork-shanghai-ajinomoto-estimate",

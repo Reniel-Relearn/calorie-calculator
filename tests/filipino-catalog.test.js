@@ -36,7 +36,7 @@ test("F3 prefix retains exactly the approved 65 additions; five deferred identit
   for (const id of ["boiled-squid", "boiled-eggplant", "beef-jerky-tapa", "pork-tocino", "pork-longganisa"]) {
     assert.equal(foods.some((food) => food.id === id), false, id);
   }
-  const reviewed = readFileSync(new URL("../V2_F1_SOURCE_REVALIDATION.md", import.meta.url), "utf8")
+  const reviewed = readFileSync(new URL("../docs/catalog/V2_F1_SOURCE_REVALIDATION.md", import.meta.url), "utf8")
     .split("\n").filter((line) => /^\| (?:\d+|Client) \|/.test(line))
     .map((line) => line.split("|").map((cell) => cell.trim()))
     .filter((row) => !row[11].includes("DEFER"));
