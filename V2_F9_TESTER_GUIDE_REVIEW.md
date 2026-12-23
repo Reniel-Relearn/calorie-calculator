@@ -1,5 +1,9 @@
 # V2-F9 - Public tester guide review
 
+## Community testing deferred, 2026-12-23
+
+The published guide and reporting channels remain available. The owner deferred F10 preparation, invitations and campaign follow-up in favor of the [Phase 2 implementation plan](PHASE_2_USER_REQUESTED_FEATURES.md). Recheck guide accuracy after feature releases and before any separately authorized community sharing. The sections below are dated publication records.
+
 ## 13b publication verified, 2026-12-23
 
 PR #64 merged at `60ad635` after all five checks passed on `c57bc94`. The published guide matches staging. Six steps, optional notes and both form targets rendered on the default branch. Production matched the accepted runtime with expected environment differences. All 84 foods, both logo files, redirect and tokenless callback pages verified. Main synchronized, Security CI and CodeQL passed. No submissions, new account tests or F10 outreach.

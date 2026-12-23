@@ -1,6 +1,6 @@
 # CalorieCheck V2 Filipino-First Food Catalog Expansion Plan
 
-**Current position, 2026-12-23.** F1–F9 are complete. Production has 84 foods including the three Shanghai and related spring-roll estimates. The four-tab and logo releases passed owner review. The 13b tester guide was published through PR #64 at `60ad635`. F10 has not started. See the [operational checklist](V2_STATUS.md#current-overall-progress-checklist---through-community-testing).
+**Current position, 2026-12-23.** F1–F9 are complete. Production has 84 foods including the three Shanghai and related spring-roll estimates. The four-tab and logo releases passed owner review. The 13b tester guide was published through PR #64 at `60ad635`. F10 and community follow-up are deferred by owner decision. See the [operational checklist](V2_STATUS.md#current-overall-progress-checklist---through-community-testing).
 
 The original program and dated milestones follow. Use F8 evidence rules for future food proposals, including the unresolved combined munggo recipe.
 
@@ -230,9 +230,9 @@ F7 copy-button follow-up: the owner reported initial functionality worked at 0d0
 
 ### V2-F10 - Owner-approved community sharing and triage
 
-13b is published. Audience, invitation and scope still need owner approval.
+13b is published. On 2026-12-23 the owner deferred the entire F10 campaign, including invitations, feedback collection, triage and follow-up. Existing requests may be researched separately under P2-06 after approval. See the [Phase 2 implementation plan](PHASE_2_USER_REQUESTED_FEATURES.md).
 
-**Status:** NOT STARTED. Owner approves audience/scope and shares canonical link; maintainers triage/reproduce functional feedback, remove private information and review fixes or source-backed next batches. Active penetration testing remains a separate isolated-environment/authorization gate.
+**Status:** DEFERRED. On explicit resumption, the owner approves audience/scope and shares canonical link; maintainers triage/reproduce functional feedback, remove private information and review fixes or source-backed next batches. Active penetration testing remains a separate isolated-environment/authorization gate.
 
 ## 9. Required Verification
 

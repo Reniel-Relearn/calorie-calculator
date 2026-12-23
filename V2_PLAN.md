@@ -1,17 +1,23 @@
 # CalorieCheck Version 2 — Complete Phase Plan
 
+## Phase 2 — User requests, 2026-12-23
+
+**Next action:** Review the [Phase 2 plan](PHASE_2_USER_REQUESTED_FEATURES.md) in the draft PR. Merge and P2-01 each need separate approval. F10 remains deferred.
+
+The owner moved community testing behind the user-requested work. Use the [final checklist](#current-overall-progress-checklist---through-community-testing) for live status. Earlier sequence notes describe historical approvals. No new version has started.
+
+**Current authority:** Documentation commits and draft PR review only. No merge, implementation, provider changes or outreach.
+
 ## 13b — Public tester guide refresh, 2026-12-23
 
 PR #63 shipped at `330bde9` and passed owner production review. The [six-step guide](README.md#public-tester-quick-start) passed local and staging review and was published through PR #64. See [13b evidence](V2_F9_TESTER_GUIDE_REVIEW.md) and the [current checklist](#current-overall-progress-checklist---through-community-testing) at the end of this plan.
-
-**Current authority:** 13b publication completed and verified. No F10 activity authorized.
 
 ## Historical Post-Freeze Follow-up - 2026-12-18
 
 Version 2 remains COMPLETE / FROZEN within its original scope at `f6292f1fa77358e9629def8309fa5644e428638c`; separately approved catalog release PR #12 is verified on main at `359f0b06674e313fdcda61541752997b8eed21e9`. The catalog branch has imported frozen main with all conflicts resolved; F2/F3 add the catalog foundation and approved foods; F4 adds scoped matching verification/fixes on top. The synchronization merge is committed as 3327915; staging-only publication and F5 owner acceptance are complete; the owner subsequently approved production closeout and it passed. [Freeze evidence](V2_P14_FREEZE.md) remains authoritative for the released scope. [F1 source revalidation](V2_F1_SOURCE_REVALIDATION.md) records the proposed catalog pool and evidence limits.
 
 
-**Execution order:** F5 local verification passed -> approved commit/push, Preview verification and owner staging acceptance passed -> separately approved catalog release -> V2-F6 domain correction (DONE / owner-accepted) -> V2-F7 request/email/issue intake (DONE / owner-accepted; documentation closeout published through PR #51) -> priority Auth email delivery maintenance (DONE / owner-accepted; free Gmail retained) -> 81-food reconciliation and separate Shanghai contract/estimate review -> V2-F8 community contributions -> V2-F9 public tester preparation -> four-tab redesign and acceptance -> guide refresh -> V2-F10 owner sharing and triage.
+**Historical execution order:** F5 local verification passed -> approved commit/push, Preview verification and owner staging acceptance passed -> separately approved catalog release -> V2-F6 domain correction (DONE / owner-accepted) -> V2-F7 request/email/issue intake (DONE / owner-accepted; documentation closeout published through PR #51) -> priority Auth email delivery maintenance (DONE / owner-accepted; free Gmail retained) -> 81-food reconciliation and separate Shanghai contract/estimate review -> V2-F8 community contributions -> V2-F9 public tester preparation -> four-tab redesign and acceptance -> guide refresh -> V2-F10 owner sharing and triage.
 
 The executable catalog details, delivery gates and planned file manifest are in [V2_FOOD_CATALOG_PLAN.md](V2_FOOD_CATALOG_PLAN.md). The source inventory/correspondence is in [V2_FOOD_SOURCE_MATRIX.md](V2_FOOD_SOURCE_MATRIX.md); actual progress and next authorization are in [V2_STATUS.md](V2_STATUS.md).
 
@@ -1086,30 +1092,45 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 - [x] 13b.2. Owner approved the local README and trackers on 2026-12-23 and authorized separate commits for staging review only.
 - [x] 13b.3. Owner accepted the staged guide at `4a2784d` on PR #64. All five checks passed, six steps rendered and both form targets matched. Publication authorized subject to fresh checks.
 - [x] 13b.4. PR #64 merged at `60ad635` after five checks passed on `c57bc94`. Default-branch README, form targets and unchanged production runtime verified. Main synchronized. Security CI and CodeQL passed.
-- [ ] 14. V2-F10 (NOT STARTED): Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
-- [ ] 15. Triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
-- [ ] 16. Review community-test outcomes and agree the next bounded catalog batch or follow-up; requested foods remain pending until their sources and records pass review.
 
-### Separate product backlog
+### Phase 2 — User-requested features
 
-The following list is for scope and priority review. These items do not block ordinary F10 usability feedback. No feature implementation or new version is authorized by 13b.
+- [x] P2 plan prepared. See the [Phase 2 implementation plan](PHASE_2_USER_REQUESTED_FEATURES.md) for branch proposals, contracts, tests, approval points and rollback.
+- [x] Owner approved the Phase 2 plan and a documentation-only draft PR on 2026-12-23.
+- [ ] Review the planning PR. Wait for separate merge approval and explicit P2-01 authorization.
+
+Each feature below is proposed. Check it off only after implementation, verification and owner acceptance. Record intermediate evidence alongside the feature. Use a separate approved branch and PR per feature.
 
 - [x] Released in PRs #62 and #63. Today hero and header, four-tab navigation, Edit Food, recent suggestions, weekly chart, profile review, Light/Dark/System, theme-specific logo and WebKit press fix.
-- [ ] **Email confirmation and manual login.** Define the session transition for a verified link. Show Account confirmed and Return to login. Preserve unrelated sessions, handle expired links and test recovery separately. Existing email verification works and can sign the user in.
-- [ ] **Custom daily calorie target.** Review the reported discrepancy and safeguards. Define calculated/custom modes independent of weight goals, server validation, source labels, effective dates, historical targets and returning to calculated mode.
-- [ ] **Direct past-date logging.** Allow a date before saving from Analyze. Define timezone boundaries and historical target behavior. Existing entries already support date and time corrections.
-- [ ] **Meal groups.** Define breakfast, lunch and dinner, decide whether to include snacks, and preserve older ungrouped entries and totals.
-- [ ] **Serving units.** Compare simple and Advanced input, then add supported pieces, cups and other measures per food. Require evidence for each conversion. Preserve native Shanghai counts and unavailable nutrients.
-- [ ] **Food evidence.** Verify the combined munggo with kalabasa, shrimp and okra. Document the actual recipe, yield or servings, and estimate limitations. Keep existing ingredient and soup records distinct. Apply F8 review to further additions.
-- [ ] **Home screen.** Review a shortcut and branded icon first. Scope installable PWA, standalone launch and any offline data handling separately.
+- [ ] **P2-01 · Email confirmation and manual login.** Define the session transition for a verified link. Show Account confirmed and Return to login. Preserve unrelated sessions, handle expired links and test recovery separately. Existing email verification works and can sign the user in.
+- [ ] **P2-02 · Custom daily calorie target.** Review the reported discrepancy and safeguards. Define calculated/custom modes independent of weight goals, server validation, source labels, effective dates, historical targets and returning to calculated mode.
+- [ ] **P2-03 · Direct past-date logging.** Allow a date before saving from Analyze. Define timezone boundaries and historical target behavior. Existing entries already support date and time corrections.
+- [ ] **P2-04 · Meal groups.** Define breakfast, lunch and dinner, decide whether to include snacks, and preserve older ungrouped entries and totals.
+- [ ] **P2-05 · Serving units.** Compare simple and Advanced input, then add supported pieces, cups and other measures per food. Require evidence for each conversion. Preserve native Shanghai counts and unavailable nutrients.
+- [ ] **P2-06 · Food evidence.** Verify the combined munggo with kalabasa, shrimp and okra. Document the actual recipe, yield or servings, and estimate limitations. Keep existing ingredient and soup records distinct. Apply F8 review to further additions.
+- [ ] **P2-07 · Home screen.** Review a shortcut and branded icon first. Scope installable PWA, standalone launch and any offline data handling separately.
 
-### Operations and verification
+### Phase 3 — Operations and verification
+
+Continue routine monitoring. Bring environment isolation or device checks forward when required by a Phase 2 change.
 
 - [ ] **Physical devices and accessibility.** Record iPhone model, iOS and Safari versions. Check signup, recovery, all tabs, Analyze presses and appearance. Include screen readers, large text, keyboard focus and zoom. Reported iPhone use and automated WebKit runs provide partial coverage.
 - [ ] **Email delivery.** Monitor Gmail SMTP limits, bounces, Inbox and Spam for confirmation and recovery. Review a transactional provider if needed. Keep credentials and message links private.
 - [ ] **Environment isolation.** Review separate hosted staging before high-impact remote changes. Isolate test data, secrets, redirects, mail and Turnstile from production before any active community security testing.
 - [ ] **Security maintenance.** Review dependencies, provider settings, remaining verification gaps in [the audit](SECURITY_AUDIT.md) and quotas for repeated authenticated writes. Preserve legitimate retries and test any changes in isolation. The initial audit and V2 freeze are complete.
+
+### Phase 4 — Deferred community testing and follow-up
+
+Owner deferred F10 and the related campaign on 2026-12-23. No invitation drafting, distribution, organized intake or campaign triage until explicitly resumed. Recheck the 13b guide against the released app first. Existing support channels and normal incident response remain available. The numbers below retain the original checklist IDs.
+
+- [ ] 14. V2-F10 (DEFERRED). Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
+- [ ] 15. (DEFERRED) Collect and triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
+- [ ] 16. (DEFERRED) Review community-test outcomes and agree the next bounded catalog batch or follow-up; requested foods remain pending until their sources and records pass review.
+
 - [ ] **Separate security-testing approval.** Agree on isolated targets, permitted techniques, limits, reporting and stop conditions before inviting security testers. Preview shares the live backend. No production or third-party testing is authorized.
+
+### Phase 5 — Release consolidation
+
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Stop after 13b publication. F10 requires separate owner approval.
+**Next action:** Review the [Phase 2 plan](PHASE_2_USER_REQUESTED_FEATURES.md) in the draft PR. Merge and P2-01 each need separate approval. F10 remains deferred.
