@@ -37,3 +37,26 @@ test("baseline difference for an omitted nutrient column stays visible during re
   assert.equal(normalizeDashboardLog(partial).proteinG, null);
   assert.ok(Number.isNaN((await normalizeSaved(partial)).proteinG));
 });
+
+test("both log readers preserve the complete mass snapshot and numeric strings", async () => {
+  const row = {
+    id: "sample", consumed_at: "2026-12-20T16:00:00Z", timezone_at_entry: "Asia/Manila",
+    local_date: "2026-12-21", food_id: "test", food_name_snapshot: "Saved name",
+    entered_quantity: "1.5", entered_unit: "cups", entered_descriptor: null,
+    normalized_amount: "300", normalized_unit: "g", calories_kcal: "311.5",
+    protein_g: "12.1", carbohydrates_g: "50", fat_g: "7", fiber_g: "0",
+    sugar_g: null, sodium_mg: "37", nutrition_dataset_version: "old",
+    source_reference: "test-source", calculation_snapshot: { version: 1 },
+  };
+  const expected = {
+    id: "sample", consumedAt: row.consumed_at, timezoneAtEntry: "Asia/Manila",
+    localDate: "2026-12-21", foodId: "test", foodNameSnapshot: "Saved name",
+    enteredQuantity: 1.5, enteredUnit: "cups", enteredDescriptor: null,
+    normalizedAmount: 300, normalizedUnit: "g", caloriesKcal: 311.5,
+    proteinG: 12.1, carbohydratesG: 50, fatG: 7, fiberG: 0, sugarG: null,
+    sodiumMg: 37, nutritionDatasetVersion: "old", sourceReference: "test-source",
+    calculationSnapshot: { version: 1 },
+  };
+  assert.deepEqual(normalizeDashboardLog(row), expected);
+  assert.deepEqual(await normalizeSaved(row), expected);
+});

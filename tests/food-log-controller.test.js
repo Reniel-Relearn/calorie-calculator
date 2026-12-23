@@ -222,3 +222,23 @@ test("a late successful save does not discard a newer unsaved analysis", async (
   assert.equal(resets.length,count);
   assert.deepEqual(receipts.at(-1),{saved:false,ready:false});
 });
+
+for (const adapter of ["real", "double"]) {
+  test(adapter + " save ignores a late response after the active profile changes", async () => {
+    const pending = Promise.withResolvers();
+    const service = adapter === "real"
+      ? createFoodLogService({ rpc: () => pending.promise })
+      : { create: () => pending.promise };
+    const { controller, saved, view } = createController(service);
+    controller.setResult(resultFor());
+    const request = controller.save();
+    controller.activate({ timezoneName: "UTC" });
+    const log = { id: "old-owner" };
+    pending.resolve(adapter === "real" ? { data: { log } } : { ok: true, log });
+    assert.equal(await request, undefined);
+    assert.deepEqual(saved, []);
+    assert.deepEqual(view.successes, []);
+    assert.deepEqual(view.errors, []);
+    assert.deepEqual(view.busy, [{ value: true, options: undefined }]);
+  });
+}

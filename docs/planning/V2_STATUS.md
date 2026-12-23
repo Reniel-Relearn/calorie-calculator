@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-23 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** P2-00.4 repository layout and naming accepted on staging. Publication approved.
-**Current status:** PR #67 production accepted. Reviewed 226 non-Markdown paths at `dedeea3`. Two brand files renamed on the reviewed branch, no directories moved. All four automated browsers, 566 Node tests and 279 local database assertions passed. Existing reference uploads and the local reference deletion remain outside this work. All seven features remain pending.
+**Current phase:** P2-00.5 application refactoring accepted on staging. Publication approved subject to final checks.
+**Current status:** Owner accepted PR #68 in production. Local checks passed for 84 foods, 572 Node tests, four browser fixtures, 279 database assertions and 19 local security groups. Review the linked limitations before publication. All seven feature briefs remain pending.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Recheck PR #68 at the acceptance commit before merge. Verify [P2-00.4 brand assets](PHASE_2_USER_REQUESTED_FEATURES.md#p2-004-layout-and-naming) in production and synchronize main. P2-00.5 has not started. F10 remains deferred.
-**Authorization limit:** Owner approved PR #68 publication after all gates pass, production verification and main synchronization. Stop before P2-00.5.
+**Next action:** Verify PR #69 at the acceptance commit before merge, then confirm the production bundle and synchronize main. P2-00.6 is pending and F10 remains deferred.
+**Authorization limit:** Recheck PR #69, merge only if all gates pass, verify production and synchronize main. Stop before P2-00.6.
 
 ## Review Files
 
@@ -707,8 +707,8 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 - [x] **P2-00.2 publication.** PR #66 merged at `97e05d4`. Production verified, main synchronized and owner production checks passed.
 - [x] **P2-00.3 documentation and staging.** Owner accepted the [index and move register](../README.md), PR branch navigation and protected Preview at `9f13ee9`.
 - [x] **P2-00.3 publication.** PR #67 merged at `dedeea3`. Production and default-branch navigation verified, main synchronized and owner checks passed.
-- [ ] **P2-00.4 Repository layout and naming.** Owner accepted staging at `a6330f5` on PR #68. [Production verification](PHASE_2_USER_REQUESTED_FEATURES.md#p2-004-layout-and-naming) pending.
-- [ ] **P2-00.5 Refactoring.** Resolve approved findings with focused, behavior-preserving changes. Compare against baseline and update the feature path map.
+- [x] **P2-00.4 Repository layout and naming.** PR #68 merged at `1824561`. Production theme assets, favicon and owner checks passed.
+- [ ] **P2-00.5 Refactoring.** Shared unit rules, pure analysis, local dates, saved log mapping and the narrower log view passed [staging review](PHASE_2_USER_REQUESTED_FEATURES.md#p2-005-local-refactoring) at `ae4b558`. Production verification pending.
 - [ ] **P2-00.6 Closeout.** Reconcile every file, verify tests and navigation, complete owner and release reviews for approved changes and record acceptance before requesting P2-01.
 
 ### Features after P2-00 acceptance
@@ -747,4 +747,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Recheck PR #68 at the acceptance commit before merge. Verify [P2-00.4 brand assets](PHASE_2_USER_REQUESTED_FEATURES.md#p2-004-layout-and-naming) in production and synchronize main. P2-00.5 has not started. F10 remains deferred.
+**Next action:** Verify PR #69 at the acceptance commit before merge, then confirm the production bundle and synchronize main. P2-00.6 is pending and F10 remains deferred.

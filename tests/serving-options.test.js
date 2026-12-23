@@ -1,3 +1,4 @@
+import { supportedUnitKeys } from "../js/serving-options.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { foods } from "../data/foods.js";
@@ -28,4 +29,15 @@ test("advertising cups cannot substitute for missing food-specific evidence", ()
   const unsupported = { ...rice, servingConversions: {} };
   assert.equal(convertServing(unsupported, { quantity: 1, unit: "cups" }).ok, false);
   assert.equal(convertServing(unsupported, { quantity: 1, unit: "grams" }).ok, true);
+});
+
+test("offered units follow catalog order and agree with independent conversion", () => {
+  for (const food of foods) {
+    const expected = food.supportedUnits.filter(unit =>
+      convertServing(food, { quantity: 1, unit }).ok
+    );
+    assert.deepEqual(supportedUnitKeys(food), expected, food.id);
+  }
+  const rice = foods.find(food => food.servingConversions?.cups);
+  assert.deepEqual(supportedUnitKeys({ ...rice, servingConversions: {} }), ["grams"]);
 });

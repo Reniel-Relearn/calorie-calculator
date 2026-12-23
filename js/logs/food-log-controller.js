@@ -4,6 +4,17 @@ function createDefaultRequestId() {
   return globalThis.crypto.randomUUID();
 }
 
+/**
+ * The controller retries the same command only when the user requests another save.
+ * A rejection is retryable. Only the active profile may receive a saved log.
+ * @param {object} options
+ * @param {{create(command: object): Promise<{ok: true, log: object, idempotent?: boolean} | {ok: false, code: string}>}} options.service
+ * @param {{resetFoodLogStatus(): void, setFoodLogBusy(busy: boolean, options?: {saved: boolean}): void,
+ *   showFoodLogError(message: string): void, showFoodLogSuccess(message: string): void}} options.view
+ * @param {() => Date} [options.now]
+ * @param {() => string} [options.createRequestId]
+ * @param {(log: object) => void} [options.onSaved]
+ */
 export function createFoodLogController({
   service,
   view,

@@ -164,3 +164,10 @@ test("rejects incomplete results, invalid timezones, and invalid nutrients safel
   };
   assert.equal(mapResult(result).code, "INVALID_NUTRITION");
 });
+
+test("a missing zone uses the dashboard default but cannot create a snapshot", () => {
+  const instant = new Date("2026-12-23T12:00:00Z");
+  const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  assert.equal(getLocalDate(instant), getLocalDate(instant, deviceZone));
+  assert.equal(mapResult(null, { profile: {} }).code, "INVALID_PROFILE");
+});

@@ -706,3 +706,7 @@ At 320 × 480 with 150% text, focus the private shell using `preventScroll`. Wai
 ### P2-00.4 brand assets
 
 Compare each renamed image with its original Git blob. Run `npm run check:paths`, `npm run check` and the four-browser mobile fixture. Verify the source URLs and the built HTML and CSS resolve to the expected PNG bytes. Check the default and explicit Light logo, explicit Dark after reload, and System under both OS preferences. The favicon must always decode as the light asset. Inspect the browser tab manually for cached icons. Preserve the historical names in dated reports.
+
+## P2-00.5 application contracts
+
+Run `npm run check` and the mobile fixture above. Compare offered units with independent conversions for every catalog record, including descriptor-only choices. Verify existing application exports and injected catalogs. Check numeric log fields against explicit expected values in both readers, including missing fields, zero, null and historical metadata. Exercise late saves after a profile switch through both adapters. Test device-zone fallback for display and rejection of a missing profile zone for saves.

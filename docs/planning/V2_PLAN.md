@@ -2,11 +2,11 @@
 
 ## Phase 2 — User requests, 2026-12-23
 
-**Next action:** Recheck PR #68 at the acceptance commit before merge. Verify [P2-00.4 brand assets](PHASE_2_USER_REQUESTED_FEATURES.md#p2-004-layout-and-naming) in production and synchronize main. P2-00.5 has not started. F10 remains deferred.
+**Next action:** Verify PR #69 at the acceptance commit before merge, then confirm the production bundle and synchronize main. P2-00.6 is pending and F10 remains deferred.
 
 The owner moved community testing behind the user-requested work. Use the [final checklist](#current-overall-progress-checklist---through-community-testing) for live status. Earlier sequence notes describe historical approvals. No new version has started.
 
-**Current authority:** Owner approved PR #68 publication after all gates pass, production verification and main synchronization. Stop before P2-00.5.
+**Current authority:** Recheck PR #69, merge only if all gates pass, verify production and synchronize main. Stop before P2-00.6.
 
 ## 13b — Public tester guide refresh, 2026-12-23
 
@@ -1110,8 +1110,8 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 - [x] **P2-00.2 publication.** PR #66 merged at `97e05d4`. Production verified, main synchronized and owner production checks passed.
 - [x] **P2-00.3 documentation and staging.** Owner accepted the [index and move register](../README.md), PR branch navigation and protected Preview at `9f13ee9`.
 - [x] **P2-00.3 publication.** PR #67 merged at `dedeea3`. Production and default-branch navigation verified, main synchronized and owner checks passed.
-- [ ] **P2-00.4 Repository layout and naming.** Owner accepted staging at `a6330f5` on PR #68. [Production verification](PHASE_2_USER_REQUESTED_FEATURES.md#p2-004-layout-and-naming) pending.
-- [ ] **P2-00.5 Refactoring.** Resolve approved findings with focused, behavior-preserving changes. Compare against baseline and update the feature path map.
+- [x] **P2-00.4 Repository layout and naming.** PR #68 merged at `1824561`. Production theme assets, favicon and owner checks passed.
+- [ ] **P2-00.5 Refactoring.** Shared unit rules, pure analysis, local dates, saved log mapping and the narrower log view passed [staging review](PHASE_2_USER_REQUESTED_FEATURES.md#p2-005-local-refactoring) at `ae4b558`. Production verification pending.
 - [ ] **P2-00.6 Closeout.** Reconcile every file, verify tests and navigation, complete owner and release reviews for approved changes and record acceptance before requesting P2-01.
 
 ### Features after P2-00 acceptance
@@ -1150,4 +1150,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Recheck PR #68 at the acceptance commit before merge. Verify [P2-00.4 brand assets](PHASE_2_USER_REQUESTED_FEATURES.md#p2-004-layout-and-naming) in production and synchronize main. P2-00.5 has not started. F10 remains deferred.
+**Next action:** Verify PR #69 at the acceptance commit before merge, then confirm the production bundle and synchronize main. P2-00.6 is pending and F10 remains deferred.
