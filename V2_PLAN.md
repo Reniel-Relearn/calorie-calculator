@@ -2,11 +2,11 @@
 
 ## Phase 2 — User requests, 2026-12-23
 
-**Next action:** Verify the [WebKit focus correction](PHASE_2_USER_REQUESTED_FEATURES.md#progress-and-handoff) on the protected Preview and review the draft PR. Production and P2-00.3 require separate approval. F10 remains deferred.
+**Next action:** Recheck PR #66 on the acceptance commit, merge only after all gates pass, verify the public build and synchronize main. Stop before P2-00.3. F10 remains deferred.
 
 The owner moved community testing behind the user-requested work. Use the [final checklist](#current-overall-progress-checklist---through-community-testing) for live status. Earlier sequence notes describe historical approvals. No new version has started.
 
-**Current authority:** Three scoped commits, push and draft PR for Preview review only on `maintenance/contributor-guidance`. No merge, production deployment or restructuring.
+**Current authority:** Owner approved PR #66 production publication subject to passing gates. No restructuring or subsequent phase authorized.
 
 ## 13b — Public tester guide refresh, 2026-12-23
 
@@ -1106,7 +1106,8 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 - [x] **P2-00.1 Audit accepted.** Reviewed 293 tracked paths at `7d3c99b`, 60 proposed moves, 559 passing Node tests and intermittent WebKit failures. No moves authorized.
 - [x] **P2-00.2 Guidance and tests.** Owner accepted the engineering standards, characterization tests, path checks and investigation locally. Publication pending.
 - [x] **P2-00.2 WebKit follow-up.** Owner approved the correction and regression checks locally.
-- [ ] **P2-00.2 publication.** Review [verification results](PHASE_2_USER_REQUESTED_FEATURES.md#progress-and-handoff), draft PR checks and protected Preview. Production approval remains separate.
+- [x] **P2-00.2 staging.** Owner accepted the protected Preview at `570562c` and approved conditional release of PR #66. See [verification results](PHASE_2_USER_REQUESTED_FEATURES.md#progress-and-handoff).
+- [ ] **P2-00.2 publication.** Recheck acceptance head, merge after passing gates, verify production and synchronize main. Record final owner acceptance separately.
 - [ ] **P2-00.3 Documentation.** Establish a docs index, migrate approved groups, repair paths and verify all readers, examples, links and templates.
 - [ ] **P2-00.4 Repository layout.** Review remaining folders and apply justified moves in independently reversible batches. Record keep decisions and verify build, scripts and runtime paths.
 - [ ] **P2-00.5 Refactoring.** Resolve approved findings with focused, behavior-preserving changes. Compare against baseline and update the feature path map.
@@ -1148,4 +1149,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Verify the [WebKit focus correction](PHASE_2_USER_REQUESTED_FEATURES.md#progress-and-handoff) on the protected Preview and review the draft PR. Production and P2-00.3 require separate approval. F10 remains deferred.
+**Next action:** Recheck PR #66 on the acceptance commit, merge only after all gates pass, verify the public build and synchronize main. Stop before P2-00.3. F10 remains deferred.

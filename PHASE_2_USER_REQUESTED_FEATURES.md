@@ -1,6 +1,6 @@
 # CalorieCheck Phase 2 — User-requested features
 
-**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 approved locally · WebKit correction locally approved**
+**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 approved locally · PR #66 staging accepted**
 
 Phase 2 is a post-freeze workstream. The frozen V2 scope, published 13b guide and existing account, data and food contracts remain in force. P2-01 through P2-07 are new planning IDs independent of the historical V2-P2 milestone. No new product version or freeze is implied.
 
@@ -14,7 +14,7 @@ The owner deferred F10 on 2026-12-23. Keep invitations, organized community test
 
 ## P2-00 — Architecture, readability and repository organization
 
-**Current step · P2-00.2 local review.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
+**Current step · P2-00.2 publication.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
 
 ### Execution order and review points
 
@@ -184,4 +184,6 @@ After Phase 2, review deferred or blocked items and Phase 3 operational readines
 
 The [mobile fixture](tests/integration/mobile-review.mjs) passed on WebKit, Chrome, Edge, Firefox, then WebKit twice more. It checks stable shell focus, offscreen control visibility, single-click editor opening, Escape, weight and height editing, pending edits and Back. Local Supabase preparation initially failed during Docker startup. After retry, the isolated review server started and all 279 pgTAP tests across 13 files passed. The final `npm run check` passed again with 566 tests, 84 foods, successful build and security checks, and the existing local reference warning. The local page and corrected module both returned HTTP 200. The DOM fixture uses simulated sessions. Physical Safari, the separate full authenticated browser journey and hosted review remain unverified in this step.
 
-**Current stop:** Review the local focus change before any commit or push. No documentation or code moves until separately authorized. P2-00.3 remains pending.
+**Staging acceptance.** The owner passed the protected Preview of PR #66 at `570562c` and authorized production publication after fresh checks. The clean clone passed `npm run check` with 566 Node tests, 84 catalog records, build, audit and scanner. All five PR checks passed on the reviewed source. The Preview bundle included the focus correction. Device and browser details were not reported.
+
+**Release boundary.** Recheck all gates after this documentation commit. Verify production and synchronize main after merge. Owner production acceptance remains separate. Stop before P2-00.3.
