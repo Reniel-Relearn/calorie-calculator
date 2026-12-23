@@ -2,10 +2,6 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { posix as path } from "node:path";
 
-// Local-only captures documented in the historical Shanghai report.
-const localEvidence = new Set(["choices", "pork", "related"].map(
-  name => ".vercel/shanghai/browser/" + name + "-390.png"
-));
 const errors = [];
 const files = new Set(execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean));
 // Include new implementation files before staging without scanning private uploads.
@@ -38,11 +34,8 @@ function verify(file, link, kind) {
     target = relative.slice(1);
     if (kind === "asset" && files.has("public/" + target)) target = "public/" + target;
   }
-  if (file.endsWith("/V2_SHANGHAI_LOCAL_VERIFICATION.md") || file === "V2_SHANGHAI_LOCAL_VERIFICATION.md") {
-    if (localEvidence.has(target)) return;
-  }
   if (kind === "module" && target.startsWith(".vercel/")) return;
-  if (file === "V2_DESIGN_TRACEABILITY.md" && target === "assets/reference/v2-ui/links.txt" &&
+  if (file === "docs/design/V2_DESIGN_TRACEABILITY.md" && target === "assets/reference/v2-ui/links.txt" &&
       files.has(target) && !existsSync(target)) {
     console.warn("Known local deletion of tracked UI reference. Review separately before staging.");
     return;
@@ -79,13 +72,25 @@ for (const file of ["AGENTS.md", "package.json", "tests/fixtures/shanghai-source
   for (const [link] of text.matchAll(/[\w./-]+\.(?:md|mjs|html)\b/g)) verify(file, link, "entry");
 }
 
+// Keep every relocated guide discoverable from the index.
+const index = sources.get("docs/README.md") ?? "";
+const entries = new Set();
+for (const [, link] of index.matchAll(/\]\(([^)#]+\.md)(?:#[^)]*)?\)/g)) {
+  entries.add(path.join("docs", link));
+}
+for (const file of files) {
+  if (file.startsWith("docs/") && file.endsWith(".md") && file !== "docs/README.md" && !entries.has(file)) {
+    errors.push("Missing from documentation index " + file);
+  }
+}
+
 const marker = "## Current Overall Progress Checklist - Through Community Testing";
 function checklist(file) {
   const parts = sources.get(file)?.split(marker);
   if (parts?.length !== 2 || !parts[1].trim()) errors.push("Missing or duplicate checklist in " + file);
   return parts?.[1]?.replaceAll("\r\n", "\n").trim();
 }
-if (checklist("V2_PLAN.md") !== checklist("V2_STATUS.md")) errors.push("Overall checklists differ");
+if (checklist("docs/planning/V2_PLAN.md") !== checklist("docs/planning/V2_STATUS.md")) errors.push("Overall checklists differ");
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;

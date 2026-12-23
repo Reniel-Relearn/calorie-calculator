@@ -6,31 +6,31 @@ This repository contains a mobile-first food calorie and nutrition calculator.
 
 The product is being developed incrementally in clearly defined versions.
 
-Before making meaningful changes, understand the project documentation.
+Before making meaningful changes, consult the [documentation index](docs/README.md). Resolve instruction paths from the repository root.
 
 ## Required Reading
 
 Read these files before implementing substantial changes:
 
-1. PROJECT.md
-2. ROADMAP.md
-3. DESIGN.md
-4. ARCHITECTURE.md
-5. DECISIONS.md
-6. TESTING.md
+1. docs/product/PROJECT.md
+2. docs/planning/ROADMAP.md
+3. docs/design/DESIGN.md
+4. docs/engineering/ARCHITECTURE.md
+5. docs/engineering/DECISIONS.md
+6. docs/engineering/TESTING.md
 7. README.md
 
-Use PROMPTS.md when continuing the implementation sequence.
+Use docs/history/PROMPTS.md when continuing the implementation sequence.
 
-Use UI_REFERENCE_PROMPT.md only for understanding how the approved visual reference was intended to be generated.
+Use docs/history/UI_REFERENCE_PROMPT.md only for understanding how the approved visual reference was intended to be generated.
 
 ## Current Scope
 
 CURRENT VERSION: Version 2 COMPLETE / FROZEN (2026-12-16)
 
-Version 1 and Version 2 are complete and frozen within their recorded scopes. Read V2_P14_FREEZE.md for the verified release and deferred work. No later version starts automatically.
+Version 1 and Version 2 are complete and frozen within their recorded scopes. Read docs/releases/V2_P14_FREEZE.md for the verified release and deferred work. No later version starts automatically.
 
-No implementation phase is currently assigned. Implement only explicitly authorized maintenance or a separately approved post-freeze phase recorded in `V2_STATUS.md` and its applicable plan. Do not start catalog expansion, provider setup or a later version automatically.
+No implementation phase is currently assigned. Implement only explicitly authorized maintenance or a separately approved post-freeze phase recorded in `docs/planning/V2_STATUS.md` and its applicable plan. Do not start catalog expansion, provider setup or a later version automatically.
 
 ## Primary User
 
@@ -171,11 +171,11 @@ Use the current plan, tracker, explicit owner decisions and verified results. In
 
 ## Documentation Update Rule
 
-For Version 2 phases, `V2_STATUS.md` is the operational tracker and `V2_PLAN.md` is the executable roadmap. Update the applicable V2 documents after each phase. `PROMPTS.md` remains the Version 1 historical prompt tracker unless the user explicitly changes its role.
+For Version 2 phases, `docs/planning/V2_STATUS.md` is the operational tracker and `docs/planning/V2_PLAN.md` is the executable roadmap. Update the applicable V2 documents after each phase. `docs/history/PROMPTS.md` remains the Version 1 historical prompt tracker unless the user explicitly changes its role.
 
 After completing a planned implementation prompt:
 
-1. Update PROMPTS.md:
+1. Update docs/history/PROMPTS.md:
    - mark the completed prompt as DONE
    - preserve future prompts as NOT SENT
    - do not mark future work complete
@@ -185,16 +185,16 @@ After completing a planned implementation prompt:
    - setup instructions changed
    - project status changed
 
-3. Update ROADMAP.md only when:
+3. Update docs/planning/ROADMAP.md only when:
    - a milestone changes status
    - Version 1 is formally completed
    - the user explicitly approves movement to a later version
 
-4. Update DECISIONS.md only when:
+4. Update docs/engineering/DECISIONS.md only when:
    - a new architectural/product decision is made
    - an existing accepted decision changes
 
-5. Update TESTING.md only when:
+5. Update docs/engineering/TESTING.md only when:
    - acceptance criteria change
    - a newly required test case is introduced
 
@@ -248,12 +248,12 @@ Prioritize:
 Whenever the user says **“Proceed with the next V2 phase.”** or an equivalent instruction:
 
 1. Read `AGENTS.md`.
-2. Read `V2_MASTER_SPEC.md`.
-3. Read `V2_PLAN.md`.
-4. Read `V2_STATUS.md`.
-5. Read `V2_DECISIONS.md`.
-6. Read the relevant entries in `V2_RESEARCH.md`.
-7. Determine the next unfinished phase from `V2_STATUS.md` and `V2_PLAN.md`.
+2. Read `docs/product/V2_MASTER_SPEC.md`.
+3. Read `docs/planning/V2_PLAN.md`.
+4. Read `docs/planning/V2_STATUS.md`.
+5. Read `docs/engineering/V2_DECISIONS.md`.
+6. Read the relevant entries in `docs/product/V2_RESEARCH.md`.
+7. Determine the next unfinished phase from `docs/planning/V2_STATUS.md` and `docs/planning/V2_PLAN.md`.
 8. Execute only that phase.
 9. Perform required research when the phase calls for it, using current authoritative sources.
 10. Implement the phase scope.
@@ -261,14 +261,14 @@ Whenever the user says **“Proceed with the next V2 phase.”** or an equivalen
 12. Fix failures within phase scope.
 13. Update the relevant documentation.
 14. Mark the phase `DONE` only after every acceptance criterion passes.
-15. Update `V2_STATUS.md` with the completed phase, next phase, blockers, human actions, verified tests, and next intended action.
+15. Update `docs/planning/V2_STATUS.md` with the completed phase, next phase, blockers, human actions, verified tests, and next intended action.
 16. Inspect git status and the relevant diff.
 17. Report the phase results and changed files.
 18. Recommend one commit message; do not commit, push, tag, merge, or create a branch unless the user explicitly asks.
 19. Stop for human review. Do not begin the next phase in the same turn unless the active phase explicitly requires it.
 
-The user does not need to provide the detailed phase prompt again. `V2_PLAN.md` is the executable phase specification.
+The user does not need to provide the detailed phase prompt again. `docs/planning/V2_PLAN.md` is the executable phase specification.
 
 At the end of a successful phase, state the next planned phase and tell the user they can say **“Proceed with the next V2 phase.”** after review and any desired commit/push.
 
-If a mandatory external action is genuinely required, complete all independent work first, then set the phase to `BLOCKED — USER ACTION REQUIRED` in `V2_STATUS.md`. Provide exact beginner-friendly instructions, including where to click, what non-secret value belongs in each field, what must never be exposed, and what successful completion looks like. Never invent provider IDs, keys, URLs, credentials, or deployment values.
+If a mandatory external action is genuinely required, complete all independent work first, then set the phase to `BLOCKED — USER ACTION REQUIRED` in `docs/planning/V2_STATUS.md`. Provide exact beginner-friendly instructions, including where to click, what non-secret value belongs in each field, what must never be exposed, and what successful completion looks like. Never invent provider IDs, keys, URLs, credentials, or deployment values.
