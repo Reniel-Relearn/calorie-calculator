@@ -702,3 +702,7 @@ Run `node tests/integration/mobile-review.mjs chrome msedge firefox webkit` sepa
 ### WebKit focus regression
 
 At 320 × 480 with 150% text, focus the private shell using `preventScroll`. Wait two animation frames and verify the page stays at its original position. Focus the offscreen goal button and verify it clears the header and fixed navigation. A single click must open the editor. Escape must close it. Check weight and height fields become visible after one click, including with pending edits. Preserve pointer, keyboard and browser Back coverage. Run the full mobile fixture across Chrome, Edge, Firefox and WebKit, repeating WebKit twice more to check for intermittency.
+
+### P2-00.4 brand assets
+
+Compare each renamed image with its original Git blob. Run `npm run check:paths`, `npm run check` and the four-browser mobile fixture. Verify the source URLs and the built HTML and CSS resolve to the expected PNG bytes. Check the default and explicit Light logo, explicit Dark after reload, and System under both OS preferences. The favicon must always decode as the light asset. Inspect the browser tab manually for cached icons. Preserve the historical names in dated reports.

@@ -1,6 +1,6 @@
 # CalorieCheck Phase 2 — User-requested features
 
-**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 production accepted · P2-00.3 staging accepted**
+**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 production accepted · P2-00.3 production accepted · P2-00.4 staging accepted**
 
 Phase 2 is a post-freeze workstream. The frozen V2 scope, published 13b guide and existing account, data and food contracts remain in force. P2-01 through P2-07 are new planning IDs independent of the historical V2-P2 milestone. No new product version or freeze is implied.
 
@@ -10,18 +10,18 @@ The planning baseline is main at `7d3c99b` (PR #65), including 84 foods, the fou
 
 The owner deferred F10 on 2026-12-23. Keep invitations, organized community testing, campaign feedback collection, triage and follow-up review on hold. Existing reporting and support channels stay available. Continue ordinary incident handling. This plan requires no community outreach. No dependency upgrades, provider changes, schema changes, remote tests or deployments are approved.
 
-**Sequencing update.** PR #65 published the seven-feature plan. The owner now requires P2-00 before those features. The owner accepted the audit, guidance and WebKit release and authorized local documentation restructuring.
+**Sequencing update.** PR #65 published the seven-feature plan. The owner now requires P2-00 before those features. The owner accepted the audit, guidance and WebKit release and accepted the documentation release and authorized local repository organization and naming standardization.
 
 ## P2-00 — Architecture, readability and repository organization
 
-**Current step · P2-00.3 publication.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
+**Current step · P2-00.4 publication.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
 
 ### Execution order and review points
 
 1. **P2-00.1 · Read-only audit and baseline.** After separate approval, read the repository instructions, current contracts, decisions, implementation and tests. Record the revision, working tree and tool versions. Run existing checks in an isolated workspace, establish the current build and test results, and identify pre-existing failures. Present the inventory, findings and proposed moves for review before changing the repository. No remote writes.
 2. **P2-00.2 · Contributor guidance and regression protection.** After audit approval, update the root `AGENTS.md` with the rules below. Add missing characterization tests for the behaviors the approved changes touch. Document any baseline defect separately rather than silently preserving or fixing it. Establish a repeatable link and path check using existing tools where possible.
 3. **P2-00.3 · Organize documentation first.** Publish an index and move the approved documentation in small groups. Repair all consumers in each group. Separate changes in wording or policy from mechanical moves. Keep a searchable old-path → new-path record. Verify each group before the next.
-4. **P2-00.4 · Organize the remaining repository.** Review every non-document path, including tests, fixtures, scripts, styles, assets, prototypes and infrastructure. Move only approved groups that improve discoverability or dependency direction. Keep working conventions where moving files adds risk without helping readers. Verify one group at a time. Record the rationale for areas retained as-is.
+4. **P2-00.4 · Organize the remaining repository and standardize names.** Apply the [naming rules](../../AGENTS.md#file-and-folder-names), repair consumers and verify asset identity, favicon and theme behavior. Review every non-document path, including tests, fixtures, scripts, styles, assets, prototypes and infrastructure. Move only approved groups that improve discoverability or dependency direction. Keep working conventions where moving files adds risk without helping readers. Verify one group at a time. Record the rationale for areas retained as-is.
 5. **P2-00.5 · Refactor approved code.** Tackle one demonstrated duplication or responsibility problem per change with before/after tests. Keep file relocations separate from logic changes. Preserve external behavior, labels, accessibility, numerical results, data contracts and error semantics. Recheck all seven downstream feature briefs against the resulting paths and boundaries.
 6. **P2-00.6 · Verify and close.** Compare against the baseline, resolve regressions, document remaining risks and verify discoverability with a human walkthrough. Apply the delivery gates below to each implementation PR. Require owner acceptance of P2-00 before separately requesting P2-01. Do not start an unapproved feature as part of cleanup.
 
@@ -194,4 +194,34 @@ The [mobile fixture](../../tests/integration/mobile-review.mjs) passed on WebKit
 
 **Staging acceptance.** The owner accepted the documentation and protected Preview at `9f13ee9` on PR #67. All five checks passed. GitHub rendered 68 reviewed pages with 589 local links, 36 heading references and all 60 relocated documents accessible from the index. No broken links were detected in that check. External bookmarks to former root filenames still need updating.
 
-**Publication boundary.** The owner authorized merge after fresh checks on the acceptance commit. Verify production and default-branch navigation, synchronize main and stop before P2-00.4.
+**P2-00.3 production accepted.** PR #67 merged at `dedeea3` after five passing checks. Production and the default branch were verified, including 68 GitHub-rendered pages, 587 internal links, 34 heading references and 60 register destinations. Main was synchronized and the owner confirmed production checks.
+
+### P2-00.4 layout and naming
+
+The local branch is `maintenance/repository-layout`. The audit covered all 297 tracked paths at `dedeea3`. The 71 Markdown files retain the previous phase's navigation and discovery conventions. The other 226 paths are accounted for below.
+
+| Area | Paths | Decision and reason |
+|---|---:|---|
+| Root | 9 | Retain package, lock, environment template, ignores, runtime pin, HTML and build/deployment entry points. Update the favicon URL. |
+| GitHub | 6 | Preserve workflow, Dependabot and issue template names. Public report links use exact filenames. |
+| Assets | 8 | Rename the two brand PNGs as a pair. Retain icon paths, placeholders and historical references. Exclude private uploads. |
+| CSS | 14 | Retain existing names and cascade order. Change only the logo paths in main and mobile styles. |
+| JavaScript | 62 | Retain domain folders and stable module imports. Separate logic review belongs to P2-00.5. |
+| Food data | 17 | Keep the public catalog entry, source groups, validator and identifiers stable. |
+| Prototypes and public | 7 | Preserve the foundations build input, prototype URLs and prepaint appearance script. |
+| Scripts | 5 | Keep existing npm commands. Include new brand paths in pre-staging checks without scanning private reference uploads. |
+| Supabase | 28 | Keep project configuration, Edge Function entry points, applied migrations and database test conventions unchanged. |
+| Tests | 70 | Keep runner discovery, historical phase names and evidence fixture paths. Exercise logo and favicon loading in the mobile fixture. |
+
+No directory moves are justified by this inventory. Existing domain names identify their owners. A general rename would introduce import and deployment churn without improving navigation.
+
+| Previous path | Current path | Role |
+|---|---|---|
+| `assets/brand/caloriecheck-logo.png` | [caloriecheck-logo-light.png](../../assets/brand/caloriecheck-logo-light.png) | Light, System with light preference, and the favicon in all modes |
+| `assets/brand/CalorieCheck Sprout Logo Recolor.png` | [caloriecheck-logo-dark.png](../../assets/brand/caloriecheck-logo-dark.png) | Dark and System with dark preference |
+
+Both files retain their original bytes. The suffix identifies the background theme. Historical reports keep original filenames. Roll back the pair together with HTML, styles and test expectations if a consumer fails.
+
+**Local verification.** An isolated candidate identified two exact renames and 11 related updates. The path check, 84-food validation, 566 Node tests, production build, npm audit (zero reported vulnerabilities) and 309-file scan passed. Built CSS and favicon references resolve to unchanged PNG bytes. The first Light test used an exact accessible name that excluded the selected checkmark. After matching the pressed state, the full fixture passed Chrome, Edge, Firefox and WebKit. Docker startup needed a retry. The isolated local page and both logos returned HTTP 200 and 279 database assertions passed. The pre-existing local UI reference deletion remains excluded. These local checks exclude physical devices and browser tab caches.
+
+**Staging acceptance.** The owner passed PR #68 at `a6330f5`. All five checks passed. Preview HTML and CSS referenced the light favicon and correct theme assets. Both downloaded PNGs matched the approved files byte for byte. Recheck the final commit before merging, repeat the [brand verification steps](../engineering/TESTING.md#p2-004-brand-assets) in production and synchronize main. Stop before P2-00.5.
