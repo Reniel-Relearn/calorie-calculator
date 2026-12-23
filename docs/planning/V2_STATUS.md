@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-23 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** P2-00.3 documentation organization on `maintenance/docs-structure`. Staging and documentation accepted. Production publication authorized.
-**Current status:** The owner confirmed production after PR #66 merged at `97e05d4`. Its five checks, production build and post-merge workflows passed. The local documentation candidate moves 60 root documents into eight groups. Path checks and 566 tests passed in the isolated candidate. The working tree retains the existing local reference deletion. All seven feature requests remain pending.
+**Current phase:** P2-00.3 production accepted.
+**Current status:** PR #67 merged at `dedeea3`. All 60 document destinations were verified on main. All seven feature requests remain pending.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Verify the [documentation index](../README.md), [move register](../README.md#former-root-paths) and production after merge. Record closeout separately. P2-00.4 requires approval. F10 remains deferred.
-**Authorization limit:** Owner authorized publication of PR #67 subject to fresh checks. Stop after production and default-branch verification and main synchronization. No P2-00.4.
+**Next action:** P2-00.3 complete. Repository layout follows under separate approval. F10 remains deferred.
+**Authorization limit:** PR #67 production verified and accepted. No further changes in this closeout.
 
 ## Review Files
 
@@ -706,7 +706,7 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 - [x] **P2-00.2 staging.** Owner accepted the protected Preview at `570562c` and approved conditional release of PR #66. See [verification results](PHASE_2_USER_REQUESTED_FEATURES.md#progress-and-handoff).
 - [x] **P2-00.2 publication.** PR #66 merged at `97e05d4`. Production verified, main synchronized and owner production checks passed.
 - [x] **P2-00.3 documentation and staging.** Owner accepted the [index and move register](../README.md), PR branch navigation and protected Preview at `9f13ee9`.
-- [ ] **P2-00.3 publication.** Recheck PR #67 gates, verify production and default-branch navigation, synchronize main and record [closeout](PHASE_2_USER_REQUESTED_FEATURES.md#progress-and-handoff).
+- [x] **P2-00.3 publication.** PR #67 merged at `dedeea3`. Production and default-branch navigation verified, main synchronized and owner checks passed.
 - [ ] **P2-00.4 Repository layout.** Review remaining folders and apply justified moves in independently reversible batches. Record keep decisions and verify build, scripts and runtime paths.
 - [ ] **P2-00.5 Refactoring.** Resolve approved findings with focused, behavior-preserving changes. Compare against baseline and update the feature path map.
 - [ ] **P2-00.6 Closeout.** Reconcile every file, verify tests and navigation, complete owner and release reviews for approved changes and record acceptance before requesting P2-01.
@@ -747,4 +747,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Verify the [documentation index](../README.md), [move register](../README.md#former-root-paths) and production after merge. Record closeout separately. P2-00.4 requires approval. F10 remains deferred.
+**Next action:** P2-00.3 complete. Repository layout follows under separate approval. F10 remains deferred.
