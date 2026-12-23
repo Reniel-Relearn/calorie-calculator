@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { calculateFoodInput, createApplicationController } from "../js/app.js";
 import { createFoodLogController } from "../js/logs/food-log-controller.js";
+import { createFoodLogService } from "../js/logs/food-log-service.js";
 
 function resultFor(input = "100g regular banana") {
   const calculation = calculateFoodInput(input);
@@ -44,6 +45,33 @@ function createController(service, overrides = {}) {
   controller.activate({ timezoneName: "Asia/Manila" });
   return { controller, saved, view };
 }
+
+test("real adapter and controller preserve retry identity after network and session errors", async () => {
+  const calls = [];
+  const service = createFoodLogService({
+    async rpc(name, args) {
+      calls.push({ name, args });
+      if (calls.length === 1) throw new Error("connection interrupted");
+      if (calls.length === 2) return { error: { status: 401 } };
+      return { data: { idempotent: true, log: { id: "replayed" } } };
+    },
+  });
+  const { controller, saved, view } = createController(service);
+  controller.setResult(resultFor());
+  await controller.save();
+  assert.match(view.errors[0], /connection/);
+  await controller.save();
+  assert.match(view.errors[1], /session/);
+  assert.equal(saved.length, 0);
+  await controller.save();
+  assert.equal(calls.length, 3);
+  assert.equal(calls[0].name, "create_food_log");
+  assert.ok(calls[0].args.p_request_id);
+  assert.deepEqual(calls[1], calls[0]);
+  assert.deepEqual(calls[2], calls[0]);
+  assert.deepEqual(saved.map(log => log.id), ["replayed"]);
+  assert.match(view.successes[0], /already added/);
+});
 
 test("analysis/result availability alone never writes a food log", () => {
   let writes = 0;

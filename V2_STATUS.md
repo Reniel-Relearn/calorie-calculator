@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-23 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** Phase 2 user requests. Plan approved for PR review. None of the seven features has entered implementation.
-**Current status:** PR #63 merged at `330bde9`. Production and owner checks passed. The live catalog still contains 84 foods. PR #64 merged at `60ad635`. The public guide and production app passed verification.
+**Current phase:** P2-00.2 staging accepted. Production publication authorized, verification pending.
+**Current status:** Local checks passed with 566 Node tests and one pre-existing reference warning. The focus guard now excludes the private shell. The regression reproduced a 1,228 px jump before the fix. All six browser runs including three WebKit runs passed, along with 279 local database checks. See the Phase 2 plan for limitations. PR #65 published the original plan at `7d3c99b`. All seven features remain unstarted. The 84-food app, public guide and existing data contracts are unchanged.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Review the [Phase 2 plan](PHASE_2_USER_REQUESTED_FEATURES.md) in the draft PR. Merge and P2-01 each need separate approval. F10 remains deferred.
-**Authorization limit:** Documentation commits and draft PR review only. No merge, implementation, provider changes or outreach.
+**Next action:** Recheck PR #66 on the acceptance commit, merge only after all gates pass, verify the public build and synchronize main. Stop before P2-00.3. F10 remains deferred.
+**Authorization limit:** Owner approved PR #66 production publication subject to passing gates. No restructuring or subsequent phase authorized.
 
 ## Review Files
 
@@ -694,7 +694,23 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 
 - [x] P2 plan prepared. See the [Phase 2 implementation plan](PHASE_2_USER_REQUESTED_FEATURES.md) for branch proposals, contracts, tests, approval points and rollback.
 - [x] Owner approved the Phase 2 plan and a documentation-only draft PR on 2026-12-23.
-- [ ] Review the planning PR. Wait for separate merge approval and explicit P2-01 authorization.
+- [x] PR #65 merged at `7d3c99b`. All five checks passed on `6093357`. Six published documents matched, seven feature sections rendered, main synchronized and main Security CI and CodeQL passed.
+- [x] Insert P2-00 before feature development. Record the proposed audit, guidelines, repository organization, dependencies and acceptance criteria.
+- [x] Owner approved the planning amendment and read-only audit.
+
+### P2-00 — Architecture and repository organization
+
+- [x] **P2-00.1 Audit accepted.** Reviewed 293 tracked paths at `7d3c99b`, 60 proposed moves, 559 passing Node tests and intermittent WebKit failures. No moves authorized.
+- [x] **P2-00.2 Guidance and tests.** Owner accepted the engineering standards, characterization tests, path checks and investigation locally. Publication pending.
+- [x] **P2-00.2 WebKit follow-up.** Owner approved the correction and regression checks locally.
+- [x] **P2-00.2 staging.** Owner accepted the protected Preview at `570562c` and approved conditional release of PR #66. See [verification results](PHASE_2_USER_REQUESTED_FEATURES.md#progress-and-handoff).
+- [ ] **P2-00.2 publication.** Recheck acceptance head, merge after passing gates, verify production and synchronize main. Record final owner acceptance separately.
+- [ ] **P2-00.3 Documentation.** Establish a docs index, migrate approved groups, repair paths and verify all readers, examples, links and templates.
+- [ ] **P2-00.4 Repository layout.** Review remaining folders and apply justified moves in independently reversible batches. Record keep decisions and verify build, scripts and runtime paths.
+- [ ] **P2-00.5 Refactoring.** Resolve approved findings with focused, behavior-preserving changes. Compare against baseline and update the feature path map.
+- [ ] **P2-00.6 Closeout.** Reconcile every file, verify tests and navigation, complete owner and release reviews for approved changes and record acceptance before requesting P2-01.
+
+### Features after P2-00 acceptance
 
 Each feature below is proposed. Check it off only after implementation, verification and owner acceptance. Record intermediate evidence alongside the feature. Use a separate approved branch and PR per feature.
 
@@ -730,4 +746,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Review the [Phase 2 plan](PHASE_2_USER_REQUESTED_FEATURES.md) in the draft PR. Merge and P2-01 each need separate approval. F10 remains deferred.
+**Next action:** Recheck PR #66 on the acceptance commit, merge only after all gates pass, verify the public build and synchronize main. Stop before P2-00.3. F10 remains deferred.

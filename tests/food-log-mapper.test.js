@@ -6,6 +6,7 @@ import {
   FOOD_LOG_SNAPSHOT_VERSION,
 } from "../js/logs/food-log-mapper.js";
 import { NUTRITION_DATASET_VERSION } from "../data/foods.js";
+import { getLocalDate } from "../js/dashboard/daily-summary.js";
 
 const PROFILE = Object.freeze({ timezoneName: "Asia/Manila" });
 const REQUEST_ID = "71000000-0000-0000-0000-000000000001";
@@ -34,6 +35,34 @@ function mapResult(result, options = {}) {
     ...options,
   });
 }
+
+test("dashboard and saved snapshot agree at midnight and both DST transitions", () => {
+  const meal = resultFor("100g regular banana");
+  for (const [zone, timestamp, expected] of [
+    ["Asia/Manila", "2026-03-07T15:59:59Z", "2026-03-07"],
+    ["Asia/Manila", "2026-03-07T16:00:00Z", "2026-03-08"],
+    ["America/New_York", "2026-03-08T06:59:59Z", "2026-03-08"],
+    ["America/New_York", "2026-03-08T07:00:00Z", "2026-03-08"],
+    ["America/New_York", "2026-11-01T05:30:00Z", "2026-11-01"],
+    ["America/New_York", "2026-11-01T06:30:00Z", "2026-11-01"],
+  ]) {
+    const consumedAt = new Date(timestamp);
+    assert.equal(getLocalDate(consumedAt, zone), expected);
+    const mapped = mapResult(meal, { consumedAt, profile: { timezoneName: zone } });
+    assert.equal(mapped.command.localDate, expected);
+    assert.equal(mapped.command.timezoneAtEntry, zone);
+  }
+});
+
+test("invalid dates and zones retain distinct display and save failures", () => {
+  const meal = resultFor("100g regular banana");
+  const consumedAt = new Date(NaN);
+  assert.equal(getLocalDate(consumedAt, "Asia/Manila"), null);
+  assert.equal(mapResult(meal, { consumedAt }).code, "INVALID_CONSUMED_AT");
+  const profile = { timezoneName: "Invalid/Zone" };
+  assert.equal(getLocalDate(new Date(), profile.timezoneName), null);
+  assert.equal(mapResult(meal, { profile }).code, "INVALID_TIMEZONE");
+});
 
 test("maps representative grams, cup, and milliliter results", () => {
   const grams = mapResult(resultFor("150g grilled chicken breast"));
