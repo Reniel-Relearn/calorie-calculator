@@ -1,3 +1,4 @@
+import { formatLocalDateParts } from "../local-date.js";
 import { countMeasurement, validRecipeEvidence } from "../count-reference.js";
 import { NUTRITION_DATASET_VERSION } from "../../data/foods.js";
 
@@ -28,19 +29,6 @@ function isNonNegativeFiniteOrNull(value) {
 
 function copyJson(value) {
   return value === undefined ? null : JSON.parse(JSON.stringify(value));
-}
-
-function getLocalDate(instant, timezoneName) {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    calendar: "gregory",
-    day: "2-digit",
-    month: "2-digit",
-    numberingSystem: "latn",
-    timeZone: timezoneName,
-    year: "numeric",
-  }).formatToParts(instant);
-  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
-  return `${values.year}-${values.month}-${values.day}`;
 }
 
 function getEnteredUnit(food, servingInput) {
@@ -116,7 +104,7 @@ export function createFoodLogCommand({
 
   let localDate;
   try {
-    localDate = getLocalDate(consumedAt, profile.timezoneName);
+    localDate = formatLocalDateParts(consumedAt, profile.timezoneName);
   } catch {
     return failure("INVALID_TIMEZONE", "The profile timezone is not supported.");
   }

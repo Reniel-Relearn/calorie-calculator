@@ -1,12 +1,15 @@
+import { supportedUnitKeys } from "./serving-options.js";
 import { getLocalDate } from "./dashboard/daily-summary.js";
 import { foods } from "../data/foods.js";
-import { searchFoods, FOOD_MATCH_STATUSES } from "./food-search.js";
-import { parseFoodInput } from "./input-parser.js";
+import { FOOD_MATCH_STATUSES } from "./food-search.js";
+import { analyzeFoodInput } from "./analysis.js";
 import { calculateNutrition } from "./nutrition-calculator.js";
 import { convertServing } from "./serving-converter.js";
 import { APP_STATES } from "./state.js";
 import { createUI } from "./ui.js";
 import { createFoodLogController } from "./logs/food-log-controller.js";
+
+export { analyzeFoodInput, calculateFoodInput } from "./analysis.js";
 
 const MEASUREMENT_ERROR_CODES = Object.freeze([
   "UNSUPPORTED_UNIT",
@@ -19,96 +22,6 @@ function isMeasurementError(code) {
   return MEASUREMENT_ERROR_CODES.includes(code);
 }
 
-// Pure analysis remains available independently of the DOM controller.
-export function analyzeFoodInput(rawInput, catalog = foods) {
-  const parsedInput = parseFoodInput(rawInput);
-
-  if (!parsedInput.isValid) {
-    return {
-      status: APP_STATES.INVALID,
-      parsedInput,
-      matches: [],
-      strategy: null,
-      amountProvided: parsedInput.quantity !== null,
-      needsAmount: false,
-      applicationState: APP_STATES.INVALID,
-    };
-  }
-
-  const matchResult = searchFoods(parsedInput, catalog);
-  const amountProvided = parsedInput.quantity !== null;
-  const needsAmount =
-    matchResult.status === FOOD_MATCH_STATUSES.MATCH && !amountProvided;
-
-  let applicationState = null;
-  if (matchResult.status === FOOD_MATCH_STATUSES.AMBIGUOUS) {
-    applicationState = APP_STATES.AMBIGUOUS;
-  } else if (matchResult.status === FOOD_MATCH_STATUSES.NOT_FOUND) {
-    applicationState = APP_STATES.NOT_FOUND;
-  } else if (needsAmount) {
-    applicationState = APP_STATES.NEEDS_AMOUNT;
-  }
-
-  return {
-    ...matchResult,
-    parsedInput,
-    amountProvided,
-    needsAmount,
-    applicationState,
-  };
-}
-
-export function calculateFoodInput(rawInput, catalog = foods) {
-  const analysis = analyzeFoodInput(rawInput, catalog);
-  const baseResult = {
-    ...analysis,
-    conversion: null,
-    nutritionCalculation: null,
-    eligibleForSuccess: false,
-  };
-
-  if (
-    analysis.status !== FOOD_MATCH_STATUSES.MATCH ||
-    analysis.needsAmount
-  ) {
-    return baseResult;
-  }
-
-  const food = analysis.matches[0];
-  const conversion = convertServing(food, {
-    quantity: analysis.parsedInput.quantity,
-    unit: analysis.parsedInput.unit,
-    servingDescriptor: analysis.parsedInput.servingDescriptor,
-  });
-
-  if (!conversion.ok) {
-    return {
-      ...baseResult,
-      conversion,
-      applicationState: APP_STATES.INVALID,
-    };
-  }
-
-  const nutritionCalculation = calculateNutrition(food, conversion);
-
-  if (!nutritionCalculation.ok) {
-    return {
-      ...baseResult,
-      conversion,
-      nutritionCalculation,
-      applicationState: APP_STATES.INVALID,
-    };
-  }
-
-  return {
-    ...baseResult,
-    conversion,
-    nutritionCalculation,
-    eligibleForSuccess: true,
-    applicationState: APP_STATES.SUCCESS,
-  };
-}
-
 function formatList(items) {
   if (items.length < 2) return items[0] ?? "a supported measurement";
   if (items.length === 2) return `${items[0]} or ${items[1]}`;
@@ -118,20 +31,12 @@ function formatList(items) {
 function getSupportedMeasurementMessage(food) {
   if (!food) return "Choose a measurement supported by this food.";
 
-  const labels = [];
-  for (const unit of food.supportedUnits ?? []) {
-    const isDirectUnit =
-      (food.measurementBasis === "mass" && unit === "grams") ||
-      (food.measurementBasis === "volume" && unit === "milliliters") ||
-      (food.measurementBasis === "count" && unit === (food.referenceUnit === "piece" ? "pieces" : "servings"));
-    if (isDirectUnit || food.servingConversions?.[unit]) labels.push(unit);
-  }
+  const labels = food.supportedUnits == null ? [] : supportedUnitKeys(food);
 
   for (const [descriptor, metadata] of Object.entries(
     food.servingDescriptors ?? {},
   )) {
-    const unit = metadata.unit === "pieces" ? "pieces" : metadata.unit;
-    labels.push(`${descriptor} ${unit}`);
+    labels.push(`${descriptor} ${metadata.unit}`);
   }
 
   return `${food.name} supports ${formatList(labels)} in the current demo dataset.`;
@@ -584,7 +489,12 @@ export function initializeApp({ foodLogService = null, onFoodLogSaved, onViewTod
   if (foodLogService) {
     foodLogController = createFoodLogController({
       service: foodLogService,
-      view: ui,
+      view: {
+        resetFoodLogStatus: ui.resetFoodLogStatus,
+        setFoodLogBusy: ui.setFoodLogBusy,
+        showFoodLogError: ui.showFoodLogError,
+        showFoodLogSuccess: ui.showFoodLogSuccess,
+      },
       onSaved: onFoodLogSaved,
     });
   }

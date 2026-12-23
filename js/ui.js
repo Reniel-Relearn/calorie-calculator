@@ -1,3 +1,4 @@
+import { supportedUnitKeys } from "./serving-options.js";
 import { icon } from "./sheets.js";
 import { APP_STATES } from "./state.js";
 import { getFoodVariety } from "../data/foods/food-families.js";
@@ -104,13 +105,7 @@ function titleCase(value) {
 function getServingChoices(food) {
   const choices = [];
 
-  for (const unit of food.supportedUnits) {
-    const isDirectUnit =
-      (food.measurementBasis === "mass" && unit === "grams") ||
-      (food.measurementBasis === "volume" && unit === "milliliters") ||
-      (food.measurementBasis === "count" && unit === (food.referenceUnit === "piece" ? "pieces" : "servings"));
-    if (!isDirectUnit && !food.servingConversions?.[unit]) continue;
-
+  for (const unit of supportedUnitKeys(food)) {
     const labels = {
       grams: "Grams (g)",
       milliliters: "Milliliters (mL)",

@@ -1,3 +1,5 @@
+import { mapLogRow } from "../logs/log-row.js";
+
 export const DASHBOARD_LOG_COLUMNS = [
   "id",
   "consumed_at",
@@ -41,29 +43,7 @@ function numberOrNull(value) {
 }
 
 export function normalizeDashboardLog(row) {
-  return {
-    id: row.id,
-    consumedAt: row.consumed_at,
-    timezoneAtEntry: row.timezone_at_entry,
-    localDate: row.local_date,
-    foodId: row.food_id,
-    foodNameSnapshot: row.food_name_snapshot,
-    enteredQuantity: Number(row.entered_quantity),
-    enteredUnit: row.entered_unit,
-    enteredDescriptor: row.entered_descriptor,
-    normalizedAmount: Number(row.normalized_amount),
-    normalizedUnit: row.normalized_unit,
-    caloriesKcal: Number(row.calories_kcal),
-    proteinG: numberOrNull(row.protein_g),
-    carbohydratesG: numberOrNull(row.carbohydrates_g),
-    fatG: numberOrNull(row.fat_g),
-    fiberG: numberOrNull(row.fiber_g),
-    sugarG: numberOrNull(row.sugar_g),
-    sodiumMg: numberOrNull(row.sodium_mg),
-    nutritionDatasetVersion: row.nutrition_dataset_version,
-    sourceReference: row.source_reference,
-    calculationSnapshot: row.calculation_snapshot,
-  };
+  return mapLogRow(row, numberOrNull);
 }
 
 export function normalizeDashboardTarget(row) {

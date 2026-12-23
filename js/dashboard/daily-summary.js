@@ -1,3 +1,4 @@
+import { formatLocalDateParts } from "../local-date.js";
 export const DAILY_NUTRIENTS = Object.freeze([
   "proteinG",
   "carbohydratesG",
@@ -43,16 +44,7 @@ export function getLocalDate(instant, timezoneName) {
   if (!Number.isFinite(date.getTime())) return null;
 
   try {
-    const parts = new Intl.DateTimeFormat("en-CA", {
-      calendar: "gregory",
-      day: "2-digit",
-      month: "2-digit",
-      numberingSystem: "latn",
-      timeZone: timezoneName,
-      year: "numeric",
-    }).formatToParts(date);
-    const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
-    const result = `${values.year}-${values.month}-${values.day}`;
+    const result = formatLocalDateParts(date, timezoneName);
     return isIsoDate(result) ? result : null;
   } catch {
     return null;
