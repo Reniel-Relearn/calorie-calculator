@@ -2,12 +2,12 @@
 
 **Updated:** 2026-12-23 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** P2-00.2 staging accepted. Production publication authorized, verification pending.
+**Current phase:** P2-00.2 production accepted.
 **Current status:** Local checks passed with 566 Node tests and one pre-existing reference warning. The focus guard now excludes the private shell. The regression reproduced a 1,228 px jump before the fix. All six browser runs including three WebKit runs passed, along with 279 local database checks. See the Phase 2 plan for limitations. PR #65 published the original plan at `7d3c99b`. All seven features remain unstarted. The 84-food app, public guide and existing data contracts are unchanged.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Recheck PR #66 on the acceptance commit, merge only after all gates pass, verify the public build and synchronize main. Stop before P2-00.3. F10 remains deferred.
-**Authorization limit:** Owner approved PR #66 production publication subject to passing gates. No restructuring or subsequent phase authorized.
+**Next action:** P2-00.2 complete. Documentation organization follows under separate approval.
+**Authorization limit:** PR #66 production verified and accepted. No further work included in this closeout.
 
 ## Review Files
 
@@ -701,10 +701,10 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 ### P2-00 — Architecture and repository organization
 
 - [x] **P2-00.1 Audit accepted.** Reviewed 293 tracked paths at `7d3c99b`, 60 proposed moves, 559 passing Node tests and intermittent WebKit failures. No moves authorized.
-- [x] **P2-00.2 Guidance and tests.** Owner accepted the engineering standards, characterization tests, path checks and investigation locally. Publication pending.
+- [x] **P2-00.2 Guidance and tests.** Owner accepted the engineering standards, characterization tests, path checks and investigation locally.
 - [x] **P2-00.2 WebKit follow-up.** Owner approved the correction and regression checks locally.
 - [x] **P2-00.2 staging.** Owner accepted the protected Preview at `570562c` and approved conditional release of PR #66. See [verification results](PHASE_2_USER_REQUESTED_FEATURES.md#progress-and-handoff).
-- [ ] **P2-00.2 publication.** Recheck acceptance head, merge after passing gates, verify production and synchronize main. Record final owner acceptance separately.
+- [x] **P2-00.2 publication.** PR #66 merged at `97e05d4`. Production verified, main synchronized and owner production checks passed.
 - [ ] **P2-00.3 Documentation.** Establish a docs index, migrate approved groups, repair paths and verify all readers, examples, links and templates.
 - [ ] **P2-00.4 Repository layout.** Review remaining folders and apply justified moves in independently reversible batches. Record keep decisions and verify build, scripts and runtime paths.
 - [ ] **P2-00.5 Refactoring.** Resolve approved findings with focused, behavior-preserving changes. Compare against baseline and update the feature path map.
@@ -746,4 +746,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Recheck PR #66 on the acceptance commit, merge only after all gates pass, verify the public build and synchronize main. Stop before P2-00.3. F10 remains deferred.
+**Next action:** P2-00.2 complete. Documentation organization follows under separate approval.

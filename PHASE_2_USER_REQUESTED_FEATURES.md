@@ -1,6 +1,6 @@
 # CalorieCheck Phase 2 — User-requested features
 
-**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 approved locally · PR #66 staging accepted**
+**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 approved locally · PR #66 production accepted**
 
 Phase 2 is a post-freeze workstream. The frozen V2 scope, published 13b guide and existing account, data and food contracts remain in force. P2-01 through P2-07 are new planning IDs independent of the historical V2-P2 milestone. No new product version or freeze is implied.
 
@@ -14,7 +14,7 @@ The owner deferred F10 on 2026-12-23. Keep invitations, organized community test
 
 ## P2-00 — Architecture, readability and repository organization
 
-**Current step · P2-00.2 publication.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
+**Current step · P2-00.2 production accepted.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
 
 ### Execution order and review points
 
@@ -186,4 +186,4 @@ The [mobile fixture](tests/integration/mobile-review.mjs) passed on WebKit, Chro
 
 **Staging acceptance.** The owner passed the protected Preview of PR #66 at `570562c` and authorized production publication after fresh checks. The clean clone passed `npm run check` with 566 Node tests, 84 catalog records, build, audit and scanner. All five PR checks passed on the reviewed source. The Preview bundle included the focus correction. Device and browser details were not reported.
 
-**Release boundary.** Recheck all gates after this documentation commit. Verify production and synchronize main after merge. Owner production acceptance remains separate. Stop before P2-00.3.
+**P2-00.2 production accepted.** PR #66 passed all five checks at `07930b6` and merged at `97e05d4`. The production bundle contained the corrected focus guard. Public routes, legacy redirect, mobile landing page and post-merge Security CI and CodeQL passed. Main was synchronized and the owner confirmed production checks.
