@@ -2,11 +2,11 @@
 
 ## Phase 2 — User requests, 2026-12-23
 
-**Next action:** P2-00.3 complete. Repository layout follows under separate approval. F10 remains deferred.
+**Next action:** Review the [P2-00.4 path inventory and brand checks](PHASE_2_USER_REQUESTED_FEATURES.md#p2-004-layout-and-naming) on the protected Preview and draft PR. Production needs separate approval. P2-00.5 has not started. F10 remains deferred.
 
 The owner moved community testing behind the user-requested work. Use the [final checklist](#current-overall-progress-checklist---through-community-testing) for live status. Earlier sequence notes describe historical approvals. No new version has started.
 
-**Current authority:** PR #67 production verified and accepted. No further changes in this closeout.
+**Current authority:** Owner approved separate commits, push and protected Preview review on `maintenance/repository-layout`. No merge, production deployment or P2-00.5.
 
 ## 13b — Public tester guide refresh, 2026-12-23
 
@@ -1110,7 +1110,7 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 - [x] **P2-00.2 publication.** PR #66 merged at `97e05d4`. Production verified, main synchronized and owner production checks passed.
 - [x] **P2-00.3 documentation and staging.** Owner accepted the [index and move register](../README.md), PR branch navigation and protected Preview at `9f13ee9`.
 - [x] **P2-00.3 publication.** PR #67 merged at `dedeea3`. Production and default-branch navigation verified, main synchronized and owner checks passed.
-- [ ] **P2-00.4 Repository layout.** Review remaining folders and apply justified moves in independently reversible batches. Record keep decisions and verify build, scripts and runtime paths.
+- [ ] **P2-00.4 Repository layout and naming.** Owner approved the local audit, naming guidance, logo pair and consumer updates. Review [verification and retained paths](PHASE_2_USER_REQUESTED_FEATURES.md#p2-004-layout-and-naming) before publication.
 - [ ] **P2-00.5 Refactoring.** Resolve approved findings with focused, behavior-preserving changes. Compare against baseline and update the feature path map.
 - [ ] **P2-00.6 Closeout.** Reconcile every file, verify tests and navigation, complete owner and release reviews for approved changes and record acceptance before requesting P2-01.
 
@@ -1150,4 +1150,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** P2-00.3 complete. Repository layout follows under separate approval. F10 remains deferred.
+**Next action:** Review the [P2-00.4 path inventory and brand checks](PHASE_2_USER_REQUESTED_FEATURES.md#p2-004-layout-and-naming) on the protected Preview and draft PR. Production needs separate approval. P2-00.5 has not started. F10 remains deferred.

@@ -408,3 +408,7 @@ Audit every tracked path and assess maintainability before proposing changes. Re
 ## V2-ADR-049 — Organize project documentation by reader task
 
 The owner accepted PR #66 in production and approved local P2-00.3. Keep README, AGENTS, CONTRIBUTING and SECURITY at the repository root for discovery. Keep component notes beside their subjects. Use the [index](../README.md) to locate moved files and the [operational checklist](../planning/V2_STATUS.md#current-overall-progress-checklist---through-community-testing) for current status. Preserve dated evidence and exact commit links. The execution and status checklists still require synchronization. The owner accepted the protected Preview and documentation review and authorized conditional publication of PR #67. Further repository organization and application refactoring require separate approval.
+
+## V2-ADR-050 — File and directory names
+
+After PR #67 production acceptance the owner approved local P2-00.4. Use [the repository naming rules](../../AGENTS.md#file-and-folder-names) and keep externally consumed paths stable. Name the two logos by the theme in which they appear. System reuses the matching logo and the favicon stays constant. The [inventory](../planning/PHASE_2_USER_REQUESTED_FEATURES.md#p2-004-layout-and-naming) records exceptions and the rationale for retaining existing directories. No application logic refactoring in this phase.

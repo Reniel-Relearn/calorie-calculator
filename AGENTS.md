@@ -91,6 +91,13 @@ Apply these checks to each change. Explain deliberate exceptions during review.
 - **Review.** Trace the affected flow, characterize behavior before refactoring, and test success, failure and boundary cases. Check mobile layout, keyboard focus, touch and accessibility. Keep structural moves separate from behavior changes.
 - **Navigation.** Keep AGENTS.md at the root. Update required reading, incoming and outgoing links, scripts, tests and fixtures in the same change as any approved move. Run `npm run check:paths` and the applicable regression checks. Review historical references and external bookmarks manually.
 
+### File and folder names
+
+- Prefer lowercase kebab-case for project-owned folders, JavaScript, CSS, tests and assets. Name the domain and purpose, for example `food-log-mapper.js` or `food-log-mapper.test.js`. Use the existing extension and runner convention.
+- Name visual variants for their intended use. The Light and Dark logo suffixes describe the surrounding theme. System selects the matching file. Keep the light logo as the favicon.
+- Preserve recognized entry points, existing documentation filenames, GitHub templates, SQL naming conventions, applied migration timestamps, fixture identifiers and original evidence. Avoid renaming for style alone when a path has an external contract.
+- Check exact case, callers, tests, documentation and built URLs together. Verify unchanged asset bytes for name-only moves. Keep dated records at their historical revision and provide a current path map when names change.
+
 ## Nutrition Data Rules
 
 Do not use AI to invent nutrition values.

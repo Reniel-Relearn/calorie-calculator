@@ -80,9 +80,22 @@ async function run(name) {
         await image.decode();
         return decodeURIComponent(new URL(image.src).pathname.split("/").pop());
       });
-      assert.equal(file, dark ? "CalorieCheck Sprout Logo Recolor.png" : "caloriecheck-logo.png");
+      assert.equal(file, dark ? "caloriecheck-logo-dark.png" : "caloriecheck-logo-light.png");
+      const favicon = await page.locator('link[rel="icon"]').evaluate(async link => {
+        const image = new Image();
+        image.src = link.href;
+        await image.decode();
+        return new URL(link.href).pathname;
+      });
+      assert.equal(favicon, "/assets/brand/caloriecheck-logo-light.png");
     };
     await checkLogo(false);
+    await page.emulateMedia({colorScheme:"dark"});
+    await click("#appearance");
+    await page.getByRole("button",{name:/^Light/, pressed:true}).click();
+    assert.equal(await page.locator("html").getAttribute("data-appearance"), "Light");
+    await checkLogo(false);
+    await page.emulateMedia({colorScheme:"light"});
     assert.equal(await page.textContent("#daily-percent"), "7%");
     assert.equal(await page.textContent("#daily-proteinG"), "Not available");
     assert.equal(await page.textContent("#daily-fatG"), "0 g");
