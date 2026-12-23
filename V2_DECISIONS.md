@@ -398,3 +398,9 @@ Approved for local implementation on 2026-12-22. The original freeze and its dar
 **2026-12-23 · Owner-approved sequencing decision only.** Keep 13b published and F10 on hold. Preserve invitations, organized feedback, triage and outcome review for explicit resumption. Existing support, reporting and routine incident response continue. Active security testing remains a separate isolated-environment decision.
 
 The owner approved the [Phase 2 plan](PHASE_2_USER_REQUESTED_FEATURES.md) and documentation branch `maintenance/phase-2-plan` for draft PR review. This leaves all seven features, target policy, data contracts, migrations, provider changes, outreach and version decisions pending. No merge or P2-01 work is authorized.
+
+## V2-ADR-048 — Prioritize human-readable code and repository organization before feature work
+
+**2026-12-23 · Sequencing and audit accepted. Local guidance and regression protection approved.** PR #65 published the original plan at `7d3c99b`. The owner inserted [P2-00](PHASE_2_USER_REQUESTED_FEATURES.md#p2-00--architecture-readability-and-repository-organization) before P2-01 through P2-07. F10 remains deferred.
+
+Audit every tracked path and assess maintainability before proposing changes. Review the evidence and path map before moving documentation or code. Once approved, codify readability, DRY, KISS and SOLID in root AGENTS.md, organize documentation and remaining folders, implement justified refactoring and verify compatibility. Preserve public entry points and historical evidence. Exact moves and code changes require review. P2-00.2 is limited to local work. The owner accepted the guidance locally and authorized the narrow WebKit focus correction and regression checks. File moves and publication still require separate approval.

@@ -1,22 +1,93 @@
 # CalorieCheck Phase 2 — User-requested features
 
-**2026-12-23 · Plan approved for draft PR review · No implementation started**
+**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 approved locally · WebKit correction locally approved**
 
 Phase 2 is a post-freeze workstream. The frozen V2 scope, published 13b guide and existing account, data and food contracts remain in force. P2-01 through P2-07 are new planning IDs independent of the historical V2-P2 milestone. No new product version or freeze is implied.
 
 ## Starting point and decisions
 
-The baseline is main at `60ad635` (PR #64), including 84 foods, the four-tab interface, manual log corrections and the revised [tester guide](README.md). See the [roadmap](V2_PLAN.md), [operational tracker](V2_STATUS.md), [decision record](V2_DECISIONS.md), [data contracts](V2_DATA_CONTRACTS.md), [original freeze](V2_P14_FREEZE.md) and [test conventions](TESTING.md).
+The planning baseline is main at `7d3c99b` (PR #65), including 84 foods, the four-tab interface, manual log corrections and the revised [tester guide](README.md). See the [roadmap](V2_PLAN.md), [operational tracker](V2_STATUS.md), [decision record](V2_DECISIONS.md), [data contracts](V2_DATA_CONTRACTS.md), [original freeze](V2_P14_FREEZE.md) and [test conventions](TESTING.md).
 
 The owner deferred F10 on 2026-12-23. Keep invitations, organized community testing, campaign feedback collection, triage and follow-up review on hold. Existing reporting and support channels stay available. Continue ordinary incident handling. This plan requires no community outreach. No dependency upgrades, provider changes, schema changes, remote tests or deployments are approved.
 
-**Plan approved.** The owner authorized documentation commits and draft PR review only. Feature-specific policies and implementation decisions remain open at their respective review points.
+**Sequencing update.** PR #65 published the seven-feature plan. The owner now requires P2-00 before those features. The owner accepted the audit and authorized local guidance, characterization tests, path checks and WebKit investigation.
 
-## Work order and dependencies
+## P2-00 — Architecture, readability and repository organization
+
+**Current step · P2-00.2 local review.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
+
+### Execution order and review points
+
+1. **P2-00.1 · Read-only audit and baseline.** After separate approval, read the repository instructions, current contracts, decisions, implementation and tests. Record the revision, working tree and tool versions. Run existing checks in an isolated workspace, establish the current build and test results, and identify pre-existing failures. Present the inventory, findings and proposed moves for review before changing the repository. No remote writes.
+2. **P2-00.2 · Contributor guidance and regression protection.** After audit approval, update the root `AGENTS.md` with the rules below. Add missing characterization tests for the behaviors the approved changes touch. Document any baseline defect separately rather than silently preserving or fixing it. Establish a repeatable link and path check using existing tools where possible.
+3. **P2-00.3 · Organize documentation first.** Publish an index and move the approved documentation in small groups. Repair all consumers in each group. Separate changes in wording or policy from mechanical moves. Keep a searchable old-path → new-path record. Verify each group before the next.
+4. **P2-00.4 · Organize the remaining repository.** Review every non-document path, including tests, fixtures, scripts, styles, assets, prototypes and infrastructure. Move only approved groups that improve discoverability or dependency direction. Keep working conventions where moving files adds risk without helping readers. Verify one group at a time. Record the rationale for areas retained as-is.
+5. **P2-00.5 · Refactor approved code.** Tackle one demonstrated duplication or responsibility problem per change with before/after tests. Keep file relocations separate from logic changes. Preserve external behavior, labels, accessibility, numerical results, data contracts and error semantics. Recheck all seven downstream feature briefs against the resulting paths and boundaries.
+6. **P2-00.6 · Verify and close.** Compare against the baseline, resolve regressions, document remaining risks and verify discoverability with a human walkthrough. Apply the delivery gates below to each implementation PR. Require owner acceptance of P2-00 before separately requesting P2-01. Do not start an unapproved feature as part of cleanup.
+
+**Proposed branches after approval.** Use `maintenance/architecture-audit` for publishing findings if requested, `maintenance/contributor-guidance` for instructions and regression protection, `maintenance/docs-structure` for documentation, `maintenance/repository-layout` for justified non-document moves and `refactor/shared-rules` or a narrower branch for each approved code change. Start each from current synchronized main. Skip empty branches. Do not combine all moves into a single unreviewable PR.
+
+### What the audit must produce
+
+- Build a ledger from `git ls-files -z` at the audit revision. One row per tracked path with purpose, owning area, reader, current consumers, proposed action (keep, move, split, merge or investigate), destination, rationale, risk, required checks and rollback. Require complete coverage, unique destinations and a case-insensitive collision check. Resolve every unknown explicitly before its batch. Do not treat an apparently unused file as permission to delete it.
+- Inventory untracked changes and ignored categories separately by safe metadata. Preserve the existing reference moves and uploads. Never publish private filenames, credentials, personal records or private research in audit artifacts. Exclude generated output, local databases, caches, secrets and vendor trees from moves. Review tracked reference provenance before proposing relocation. Do not promote private material to public docs.
+- Map imports, entry points, state ownership, injected interfaces, circular dependencies, browser assets, build scripts, RPCs and test fixtures. Trace sign-in and recovery, profile → target history, search → serving → calculation → save, edit/delete → day/week and account deletion. Identify where a future maintainer changes each rule and which tests prove it.
+- For each finding record path and symbol, observed evidence, affected workflows, failure risk, smallest useful correction, alternative of keeping it, tests and priority. Separate confirmed problems from hypotheses. Keep deliberate independent checks at trust boundaries. Deliver the findings, diagram, inventory, proposed tree, migration batches and acceptance checklist for owner review.
+
+### Engineering rules for AGENTS.md
+
+The local [contributor instructions](AGENTS.md#engineering-standards-and-change-checklist) apply these rules.
+
+| Principle | Practical rule for future changes |
+| --- | --- |
+| Readability | Use domain names, explicit units and timezone semantics, short cohesive functions and straightforward control flow. Explain why a constraint exists. Avoid clever one-liners, arbitrary line limits and mechanical splitting. |
+| DRY | Give each shared business rule one owner. Reuse the rule in messages and controls. Keep independent server validation and independent test expectations. Similar-looking code with different semantics can stay separate. |
+| KISS | Prefer direct vanilla JS and existing tools. Add abstractions only for demonstrated variation or complexity. Keep the smallest public API that serves current callers. |
+| Single responsibility | Keep parsing, calculation, persistence, orchestration and rendering independently testable. Name each module's reason to change. |
+| Open/closed | Extend stable metadata or strategies where variation is established. Do not put food-specific exceptions in unrelated screens or invent a plugin framework. |
+| Liskov substitution | Document observable success, error, retry and side-effect behavior. Require compatible implementations and test doubles to satisfy the same contract. No inheritance hierarchy is required. |
+| Interface segregation | Pass only the view or service operations a consumer uses. Avoid dependency bags spanning unrelated workflows. |
+| Dependency inversion | Keep business logic independent of DOM, Supabase and system time. Supply external dependencies at the composition boundary when needed. |
+
+Add a short change checklist to the instructions covering readable names, ownership, deliberate duplication, dependency direction, accessibility, tests, documentation navigation and path checks. Retain existing mobile, privacy, nutrition, approval and Git rules. Update required-reading paths in the same change as any move. Never move the root instructions out of discovery scope.
+
+**Starting audit leads, not approved edits.** Compare `getSupportedMeasurementMessage` in `js/app.js` with unit option logic in `js/ui.js` and conversion validation in `js/serving-converter.js`. Compare local-date helpers in `js/dashboard/daily-summary.js` and `js/logs/food-log-mapper.js`, including invalid inputs and timezone errors before sharing code. Review whether Analyze orchestration and UI rendering need narrower responsibilities. Preserve the existing weekly reuse of daily functions and the injected log service, clock and request ID. Check tests against real service contracts. Module size alone is not evidence of a defect.
+
+### Documentation layout proposed for review
+
+At `7d3c99b`, Git lists 293 tracked paths, including 70 Markdown files. Of those, 64 are at the root. This is a planning inventory, not a completed content audit. The proposal keeps four root entry points and six context-specific Markdown files in place, grouping the other 60 under `docs/`. Keep filenames stable initially. Add `docs/README.md` as a reader-oriented index for setup, product behavior, architecture, testing, current work, evidence and historical releases. Link it from the public README without burying the six-step tester guide.
+
+| Destination | Count | Current files |
+| --- | ---: | --- |
+| Repository root | 4 | `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `SECURITY.md` |
+| docs/catalog/ | 20 | `FOOD_CATALOG.md`, `V2_F1_SOURCE_REVALIDATION.md`, `V2_F2_CATALOG_FOUNDATION.md`, `V2_F3_CATALOG_REVIEW.md`, `V2_F4_MATCHING_SERVING_VERIFICATION.md`, `V2_F5_CLOSEOUT.md`, `V2_F5_STAGING_VERIFICATION.md`, `V2_F6_CLOSEOUT.md`, `V2_F6_DOMAIN_REVIEW.md`, `V2_F7_REQUEST_INTAKE_REVIEW.md`, `V2_F8_CONTRIBUTION_REVIEW.md`, `V2_F9_TESTER_GUIDE_REVIEW.md`, `V2_FOOD_CATALOG_PLAN.md`, `V2_FOOD_FOLLOWUP_STAGING_REVIEW.md`, `V2_FOOD_SOURCE_MATRIX.md`, `V2_SHANGHAI_HOSTED_PREFLIGHT.md`, `V2_SHANGHAI_LOCAL_VERIFICATION.md`, `V2_SHANGHAI_PRODUCTION_VERIFICATION.md`, `V2_SHANGHAI_REFERENCE_CONTRACT_REVIEW.md`, `V2_SHANGHAI_STAGING_REVIEW.md` |
+| docs/design/ | 12 | `DESIGN.md`, `V2_DESIGN_REFERENCES.md`, `V2_DESIGN_REVISION_AUDIT.md`, `V2_DESIGN_REVISION_PLAN_PROPOSAL.md`, `V2_DESIGN_TRACEABILITY.md`, `V2_DESIGN_VERIFICATION.md`, `V2_DESIGN_WIREFRAMES.md`, `V2_HISTORY_SETTINGS_REVISION.md`, `V2_MOBILE_UI_REDESIGN_REVIEW.md`, `V2_NAVIGATION_REVISION.md`, `V2_PRIMARY_FLOWS_REVISION.md`, `V2_VISUAL_FOUNDATIONS.md` |
+| docs/engineering/ | 5 | `ARCHITECTURE.md`, `DECISIONS.md`, `TESTING.md`, `V2_DATA_CONTRACTS.md`, `V2_DECISIONS.md` |
+| docs/history/ | 2 | `PROMPTS.md`, `UI_REFERENCE_PROMPT.md` |
+| docs/planning/ | 4 | `PHASE_2_USER_REQUESTED_FEATURES.md`, `ROADMAP.md`, `V2_PLAN.md`, `V2_STATUS.md` |
+| docs/product/ | 4 | `PROJECT.md`, `V2_LOSE_GAIN_TARGET_PLAN.md`, `V2_MASTER_SPEC.md`, `V2_RESEARCH.md` |
+| docs/releases/ | 4 | `V2_G3_STAGING_VERIFICATION.md`, `V2_P11_ACCESSIBILITY_VERIFICATION.md`, `V2_P12_RELEASE_VERIFICATION.md`, `V2_P14_FREEZE.md` |
+| docs/security/ | 9 | `AUTH_EMAIL_DELIVERY_INCIDENT.md`, `SECURITY_AUDIT.md`, `SECURITY_TEST_REPORT.md`, `V2_P10_SECURITY_VERIFICATION.md`, `V2_P13_CLOSEOUT.md`, `V2_P13_FINAL_AUDIT.md`, `V2_PUBLIC_SECURITY_HARDENING_PLAN.md`, `V2_SECURITY_OPERATIONS.md`, `V2_SECURITY_THREAT_MODEL.md` |
+| Keep with component or evidence | 6 | `.github/PULL_REQUEST_TEMPLATE.md`, `assets/icons/README.md`, `assets/reference/approved-responsive-notes.md`, `assets/reference/v2-goal-methodology/CALORIECHECK_DIRECTIONAL_TARGET_SAFETY_RESEARCH.md`, `assets/reference/v2-goal-methodology/CALORIECHECK_WEIGHT_CHANGE_METHOD_RESEARCH.md`, `prototypes/v2-ui/README.md` |
+
+These destinations are provisional. Keep the GitHub PR template in its recognized location and retain nearby component instructions. Label historical evidence clearly. Identify one authoritative owner for each current fact. Consider replacing duplicated live checklists with one linked source only after reviewing the existing synchronization requirement. Until then keep both identical.
+
+### Safe migration and acceptance
+
+- **References.** Audit Markdown links, anchors, images, bare file references, absolute GitHub URLs, entry-point instructions, issue/PR templates, documented shell commands and developer checklists. Include links *from* moved files and links *to* them. Check Windows and case-sensitive Linux paths. Keep dated commit permalinks intact. Identify public links outside repository control and agree on compatibility pointers for important old locations before moving. A path map alone cannot redirect external bookmarks.
+- **Known coupling.** `tests/filipino-catalog.test.js` reads `V2_F1_SOURCE_REVALIDATION.md` and parses table rows as evidence. Update the reader and preserve its assertions and table semantics in the same batch. Check `tests/fixtures/shanghai-source-evidence.json` and references to the Shanghai contract. Keep public catalog identity, attribution and source history intact. No mass replacement of paths inside historical records.
+- **Runtime layout.** Inspect `index.html`, module and dynamic imports, CSS imports and URLs, SVG and PNG references, `public/appearance.js`, Vite inputs, Vercel routes, environment loading, npm scripts, security scan coverage, CI workflow paths and Supabase CLI paths. Retain tool-discovered locations unless an equivalent setup is proven. Preserve applied migrations, function names, RPC contracts, stable URLs, redirect behavior and auth callbacks. No provider or database changes in cleanup.
+- **Checks.** Before and after each batch, reconcile old and new inventories, check unexpected file/content changes, local links and anchors, duplicate destinations and stale live references. Run `git diff --check`, catalog validation and affected tests. Run `npm.cmd run check` before publication and verify the built site and CI on a clean checkout. Verify rendered GitHub docs, required reading, issue/PR discovery and instructions. For source moves or refactors also run the applicable browser, local auth, database and security checks in the delivery gates below. Compare calculated values, partial nutrients, saved snapshots, timezones, retries and session behavior. Record baseline failures and coverage gaps truthfully.
+- **Human review.** Have a reader locate the setup guide, active plan, decision log, food evidence, bug-report route and test command, then trace a food log from UI to persistence. Document unresolved navigation problems. Confirm the public quick start and app still work on phone and desktop. Check exact PR contents, protected Preview and production separately under owner approval.
+- **Rollback.** Make each batch independently reversible. If a path or behavior breaks, stop dependent changes. Repair the affected consumer or revert the complete batch including links and configuration through a reviewed change. Recheck the previous known-good state. Never reset unrelated working changes or rewrite Git history.
+
+## Feature order after P2-00
+
+All seven features depend on P2-00 closeout. Independence in this table refers only to dependencies between features. The code paths below describe the planning baseline. Reconcile them against the approved path map after restructuring.
 
 | ID | Proposed feature branch | Start condition and impact |
 | --- | --- | --- |
-| P2-01 | `feature/confirmation-manual-login` | First proposed task. Verify callback and session behavior locally. Provider changes conditional. |
+| P2-01 | `feature/confirmation-manual-login` | After P2-00 and separate approval, verify callback and session behavior locally. Provider changes conditional. |
 | P2-02 | `feature/custom-calorie-target` | Independent of P2-01. Requires a reviewed safety policy and versioned target contract before coding. |
 | P2-03 | `feature/log-consumption-date` | Independent of custom mode. Reuse the log command if date validation passes. Test historical targets with every available mode. |
 | P2-04 | `feature/meal-groups` | Build on the accepted P2-03 save and edit flow. Add persisted grouping only after data review. |
@@ -24,7 +95,7 @@ The owner deferred F10 on 2026-12-23. Keep invitations, organized community test
 | P2-06 | `feature/filipino-food-batch-02` | Evidence review can be separate. Use stable P2-05 capabilities for new units. Existing supported bases need no new unit work. |
 | P2-07 | `feature/home-screen-install` | Independent of catalog work. Retest P2-01 links and privacy across browser and standalone contexts. |
 
-Use one short-lived branch and one PR per approved feature, from synchronized main after its dependencies land. Do not stack unrelated work. If evidence or safety review blocks a feature, record it and ask before changing order. The approved documentation branch is `maintenance/phase-2-plan`, with separate 13b closeout and planning commits. Keep reference uploads, deletions, secrets and local artifacts out of every commit.
+Use one short-lived branch and one PR per approved feature, from synchronized main after its dependencies land. Do not stack unrelated work. If evidence or safety review blocks a feature, record it and ask before changing order. The original planning branch merged through PR #65. Use a separate documentation branch for this amendment only if authorized. Keep reference uploads, deletions, secrets and local artifacts out of every commit.
 
 ### P2-01 — Confirm the account, then return to login
 
@@ -105,4 +176,12 @@ Use the matching final checklists in [V2_PLAN.md](V2_PLAN.md#current-overall-pro
 
 After Phase 2, review deferred or blocked items and Phase 3 operational readiness. Keep F10 in Phase 4 until explicitly resumed. Revalidate the published guide against the then-current interface first. Active community security testing remains separately gated by isolation and written scope. Phase 5 release consolidation needs its own version and freeze decision.
 
-**Current stop:** Draft PR review. No merge, P2-01 investigation or implementation is authorized.
+**P2-00.1 accepted.** The local audit of main at `7d3c99b` covered 293 tracked paths, including 60 proposed documentation moves. Baseline checks passed for 84 catalog records, 559 Node tests, build, dependency audit and scanner. Chrome, Edge and Firefox passed the DOM fixture. WebKit passed one of three runs. The audit packet remains outside the repository.
+
+**P2-00.2 guidance approved locally.** The approved branch is `maintenance/contributor-guidance`. See [verification instructions](TESTING.md#p2-002-regression-protection) for coverage and local limitations. Exclude the pre-existing tracked reference deletion and private uploads from publication. Local `npm run check` passed with a warning for that deletion. All 84 foods validated, 566 Node tests passed (7 new, 0 failures or skips), Vite built, npm audit reported zero vulnerabilities and the scanner passed for 323 files. These are the initial guidance results before the WebKit follow-up.
+
+**WebKit follow-up approved locally.** In the original trace, pointer-down hit Height at scroll position 198. Focus moved to the private shell, the page scrolled to 502 and click landed on the panel. The new deterministic test reproduced a 1,228 px jump at 320 × 480 with 150% text before the correction. The [focus guard](js/navigation/navigation-view.js) now skips the private shell and Analyze container. Descendant controls retain clearance.
+
+The [mobile fixture](tests/integration/mobile-review.mjs) passed on WebKit, Chrome, Edge, Firefox, then WebKit twice more. It checks stable shell focus, offscreen control visibility, single-click editor opening, Escape, weight and height editing, pending edits and Back. Local Supabase preparation initially failed during Docker startup. After retry, the isolated review server started and all 279 pgTAP tests across 13 files passed. The final `npm run check` passed again with 566 tests, 84 foods, successful build and security checks, and the existing local reference warning. The local page and corrected module both returned HTTP 200. The DOM fixture uses simulated sessions. Physical Safari, the separate full authenticated browser journey and hosted review remain unverified in this step.
+
+**Current stop:** Review the local focus change before any commit or push. No documentation or code moves until separately authorized. P2-00.3 remains pending.

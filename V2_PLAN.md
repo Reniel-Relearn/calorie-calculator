@@ -2,11 +2,11 @@
 
 ## Phase 2 — User requests, 2026-12-23
 
-**Next action:** Review the [Phase 2 plan](PHASE_2_USER_REQUESTED_FEATURES.md) in the draft PR. Merge and P2-01 each need separate approval. F10 remains deferred.
+**Next action:** Verify the [WebKit focus correction](PHASE_2_USER_REQUESTED_FEATURES.md#progress-and-handoff) on the protected Preview and review the draft PR. Production and P2-00.3 require separate approval. F10 remains deferred.
 
 The owner moved community testing behind the user-requested work. Use the [final checklist](#current-overall-progress-checklist---through-community-testing) for live status. Earlier sequence notes describe historical approvals. No new version has started.
 
-**Current authority:** Documentation commits and draft PR review only. No merge, implementation, provider changes or outreach.
+**Current authority:** Three scoped commits, push and draft PR for Preview review only on `maintenance/contributor-guidance`. No merge, production deployment or restructuring.
 
 ## 13b — Public tester guide refresh, 2026-12-23
 
@@ -1097,7 +1097,22 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 
 - [x] P2 plan prepared. See the [Phase 2 implementation plan](PHASE_2_USER_REQUESTED_FEATURES.md) for branch proposals, contracts, tests, approval points and rollback.
 - [x] Owner approved the Phase 2 plan and a documentation-only draft PR on 2026-12-23.
-- [ ] Review the planning PR. Wait for separate merge approval and explicit P2-01 authorization.
+- [x] PR #65 merged at `7d3c99b`. All five checks passed on `6093357`. Six published documents matched, seven feature sections rendered, main synchronized and main Security CI and CodeQL passed.
+- [x] Insert P2-00 before feature development. Record the proposed audit, guidelines, repository organization, dependencies and acceptance criteria.
+- [x] Owner approved the planning amendment and read-only audit.
+
+### P2-00 — Architecture and repository organization
+
+- [x] **P2-00.1 Audit accepted.** Reviewed 293 tracked paths at `7d3c99b`, 60 proposed moves, 559 passing Node tests and intermittent WebKit failures. No moves authorized.
+- [x] **P2-00.2 Guidance and tests.** Owner accepted the engineering standards, characterization tests, path checks and investigation locally. Publication pending.
+- [x] **P2-00.2 WebKit follow-up.** Owner approved the correction and regression checks locally.
+- [ ] **P2-00.2 publication.** Review [verification results](PHASE_2_USER_REQUESTED_FEATURES.md#progress-and-handoff), draft PR checks and protected Preview. Production approval remains separate.
+- [ ] **P2-00.3 Documentation.** Establish a docs index, migrate approved groups, repair paths and verify all readers, examples, links and templates.
+- [ ] **P2-00.4 Repository layout.** Review remaining folders and apply justified moves in independently reversible batches. Record keep decisions and verify build, scripts and runtime paths.
+- [ ] **P2-00.5 Refactoring.** Resolve approved findings with focused, behavior-preserving changes. Compare against baseline and update the feature path map.
+- [ ] **P2-00.6 Closeout.** Reconcile every file, verify tests and navigation, complete owner and release reviews for approved changes and record acceptance before requesting P2-01.
+
+### Features after P2-00 acceptance
 
 Each feature below is proposed. Check it off only after implementation, verification and owner acceptance. Record intermediate evidence alongside the feature. Use a separate approved branch and PR per feature.
 
@@ -1133,4 +1148,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Review the [Phase 2 plan](PHASE_2_USER_REQUESTED_FEATURES.md) in the draft PR. Merge and P2-01 each need separate approval. F10 remains deferred.
+**Next action:** Verify the [WebKit focus correction](PHASE_2_USER_REQUESTED_FEATURES.md#progress-and-handoff) on the protected Preview and review the draft PR. Production and P2-00.3 require separate approval. F10 remains deferred.
