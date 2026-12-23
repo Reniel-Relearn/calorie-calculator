@@ -1,6 +1,6 @@
 # CalorieCheck Phase 2 — User-requested features
 
-**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 production accepted · P2-00.3 locally approved**
+**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 production accepted · P2-00.3 staging accepted**
 
 Phase 2 is a post-freeze workstream. The frozen V2 scope, published 13b guide and existing account, data and food contracts remain in force. P2-01 through P2-07 are new planning IDs independent of the historical V2-P2 milestone. No new product version or freeze is implied.
 
@@ -14,7 +14,7 @@ The owner deferred F10 on 2026-12-23. Keep invitations, organized community test
 
 ## P2-00 — Architecture, readability and repository organization
 
-**Current step · P2-00.3 staging and PR review.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
+**Current step · P2-00.3 publication.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
 
 ### Execution order and review points
 
@@ -192,4 +192,6 @@ The [mobile fixture](../../tests/integration/mobile-review.mjs) passed on WebKit
 
 **Local verification.** A temporary clean checkout identified 60 renames, one new index and no removals. The path checker, 566 Node tests, validation of 84 catalog records, Vite build, npm audit and security scan passed. The working copy retains a pre-existing local deletion of the UI reference list. It remains tracked in the publication candidate. No application, database or hosted behavior changed.
 
-**Review boundary.** Confirm a reader can find local setup, the live checklist, current decisions, food evidence, bug reporting, tests and the food-log trace. The map cannot redirect old external bookmarks. The owner approved separate commits, push, GitHub rendering checks and protected Preview review. Stop before merging. No application refactoring, P2-00.4 or community campaign in this step.
+**Staging acceptance.** The owner accepted the documentation and protected Preview at `9f13ee9` on PR #67. All five checks passed. GitHub rendered 68 reviewed pages with 589 local links, 36 heading references and all 60 relocated documents accessible from the index. No broken links were detected in that check. External bookmarks to former root filenames still need updating.
+
+**Publication boundary.** The owner authorized merge after fresh checks on the acceptance commit. Verify production and default-branch navigation, synchronize main and stop before P2-00.4.
