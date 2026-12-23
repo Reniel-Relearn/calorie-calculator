@@ -1,6 +1,6 @@
 # CalorieCheck V2 Filipino-First Food Catalog Expansion Plan
 
-**Current position, 2026-12-23.** F1–F9 are complete. Production has 84 foods including the three Shanghai and related spring-roll estimates. The four-tab and logo releases passed owner review. The 13b tester guide passed local review and awaits staging acceptance. F10 has not started. See the [operational checklist](V2_STATUS.md#current-overall-progress-checklist---through-community-testing).
+**Current position, 2026-12-23.** F1–F9 are complete. Production has 84 foods including the three Shanghai and related spring-roll estimates. The four-tab and logo releases passed owner review. The 13b tester guide passed staging review and is approved for gated publication. F10 has not started. See the [operational checklist](V2_STATUS.md#current-overall-progress-checklist---through-community-testing).
 
 The original program and dated milestones follow. Use F8 evidence rules for future food proposals, including the unresolved combined munggo recipe.
 

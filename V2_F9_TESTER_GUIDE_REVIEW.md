@@ -1,8 +1,8 @@
 # V2-F9 - Public tester guide review
 
-## 13b — Local documentation review, 2026-12-23
+## 13b — Staging accepted and publication approved, 2026-12-23
 
-F9 shipped in PR #61. The owner accepted the redesigned app and subsequent logo maintenance in production. The owner approved local 13b documentation and separate commits for staging review only. The draft updates [README.md](README.md#public-tester-quick-start) for PRs #62 and #63. The public guide has not been republished yet.
+F9 shipped in PR #61. The owner accepted the redesigned app and subsequent logo maintenance in production. The owner approved local 13b documentation and separate commits for staging review only. The draft updates [README.md](README.md#public-tester-quick-start) for PRs #62 and #63. The owner accepted staging at `4a2784d` and approved PR #64 publication after fresh checks. The rendered guide, both form targets and the protected Preview passed staging verification. No F10 invitation is authorized.
 
 1. Review the six quick steps for a first-time phone tester and the direct bug and food forms.
 2. Expand the detailed notes. Check Edit Food, Advanced input, recent suggestions, chart versus day navigation, appearance, profile review and reporting privacy.
