@@ -690,3 +690,11 @@ The older localhost API persistence harness is kept compatible with native count
 ## Post-F9 mobile redesign checks
 
 Run `npm.cmd run check` and `node tests/integration/mobile-review.mjs chrome msedge firefox webkit` with the corresponding browsers installed. With the existing local browser cache in PowerShell, set `$env:PLAYWRIGHT_BROWSERS_PATH = (Resolve-Path .vercel/p11-browsers).Path` first. The browser harness serves a loopback fixture using the real private app with synthetic service responses. It makes no real account changes and captures no images. Run the existing SQL tests against the disposable review stack with `npm.cmd run supabase -- test db --local --workdir .vercel/mobile-local` after startup. Keep legacy image-producing flows out of this review. See [manual acceptance](V2_MOBILE_UI_REDESIGN_REVIEW.md).
+
+## P2-00.2 regression protection
+
+Run `npm run check:paths` from the repository root before and after each move, then `npm run check`. The checker reads Git paths with exact case, selected new source paths, local inline Markdown links and simple heading anchors, static relative imports, asset references, key entry paths and matching overall tracker sections. Three historical Shanghai captures are local evidence. A locally absent but still tracked UI reference warns until its disposition is reviewed. A staged deletion with a dangling link fails. Check computed paths, absolute public URLs, historical references and external bookmarks manually.
+
+Keep independent expectations for direct and descriptor-only units, date boundaries and invalid zones, historical log snapshots and idempotent RPC retries. An omitted nutrient column currently yields NaN through the save adapter and null through dashboard normalization. This characterizes a malformed response for review. Explicit SQL null and zero remain distinct.
+
+Run `node tests/integration/mobile-review.mjs chrome msedge firefox webkit` separately with the corresponding browsers installed. Record every failure. Verify Settings opens the intended editor on a single press, including at large text sizes, and check Escape, cancel and focus clearance. Synthetic browser runs do not cover physical devices, hosted authentication or database policy tests.

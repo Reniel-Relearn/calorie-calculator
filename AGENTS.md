@@ -77,6 +77,20 @@ Use clear names.
 
 Preserve working unrelated code when making changes.
 
+### Engineering standards and change checklist
+
+Apply these checks to each change. Explain deliberate exceptions during review.
+
+- **Readability and KISS.** Use domain names, explicit units and timezone semantics, short cohesive functions and direct control flow. Explain why constraints matter. Prefer existing vanilla JS and tools. Introduce an abstraction only for a demonstrated need.
+- **DRY.** Identify one owner for each shared business rule. Reuse it across controls and messages. Preserve independent server validation, independent expected test values and intentional differences in error handling.
+- **Single responsibility.** Separate parsing, calculation, storage, orchestration and rendering by reason to change. Avoid mechanical splits based on line count.
+- **Open/closed.** Extend existing verified metadata or strategies for established variation. Keep food-specific rules out of unrelated screens.
+- **Liskov substitution.** Document observable results, failures, retries and side effects. Check real adapters and test doubles against the same expectations.
+- **Interface segregation.** Pass the smallest useful set of service and view operations to each consumer.
+- **Dependency inversion.** Keep core rules independent of the DOM, Supabase and system clock. Supply external services and time where workflows are assembled.
+- **Review.** Trace the affected flow, characterize behavior before refactoring, and test success, failure and boundary cases. Check mobile layout, keyboard focus, touch and accessibility. Keep structural moves separate from behavior changes.
+- **Navigation.** Keep AGENTS.md at the root. Update required reading, incoming and outgoing links, scripts, tests and fixtures in the same change as any approved move. Run `npm run check:paths` and the applicable regression checks. Review historical references and external bookmarks manually.
+
 ## Nutrition Data Rules
 
 Do not use AI to invent nutrition values.
@@ -145,6 +159,15 @@ The application must work at minimum on:
 There must be no page-level horizontal overflow.
 
 Touch targets should remain comfortable on phones.
+
+## Roadmap reporting
+
+End every user-facing response for this repository, including brief answers and progress updates, with an overall roadmap table. Use the exact column names and order shown below.
+
+| Phase | Scope | Activity | Status |
+|---|---|---|---|
+
+Use the current plan, tracker, explicit owner decisions and verified results. Include completed, active, pending and deferred phases. Group unchanged phases for brevity and distinguish work awaiting review from accepted work.
 
 ## Documentation Update Rule
 
