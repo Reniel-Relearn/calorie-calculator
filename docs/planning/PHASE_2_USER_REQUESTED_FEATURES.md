@@ -1,6 +1,6 @@
 # CalorieCheck Phase 2 — User-requested features
 
-**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 production accepted · P2-00.3 production accepted · P2-00.4 production accepted**
+**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 production accepted · P2-00.3 production accepted · P2-00.4 production accepted / P2-00.5 staging review**
 
 Phase 2 is a post-freeze workstream. The frozen V2 scope, published 13b guide and existing account, data and food contracts remain in force. P2-01 through P2-07 are new planning IDs independent of the historical V2-P2 milestone. No new product version or freeze is implied.
 
@@ -10,11 +10,11 @@ The planning baseline is main at `7d3c99b` (PR #65), including 84 foods, the fou
 
 The owner deferred F10 on 2026-12-23. Keep invitations, organized community testing, campaign feedback collection, triage and follow-up review on hold. Existing reporting and support channels stay available. Continue ordinary incident handling. This plan requires no community outreach. No dependency upgrades, provider changes, schema changes, remote tests or deployments are approved.
 
-**Sequencing update.** PR #65 published the seven-feature plan. The owner now requires P2-00 before those features. The owner accepted the audit, guidance and WebKit release and accepted the documentation release and authorized local repository organization and naming standardization.
+**Sequencing update.** PR #65 published the seven-feature plan. The owner now requires P2-00 before those features. The owner accepted the audit, guidance and WebKit release and accepted the documentation and naming releases. The owner approved local refactoring for staging review.
 
 ## P2-00 — Architecture, readability and repository organization
 
-**Current step · P2-00.4 production accepted.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
+**Current step · P2-00.5 staging review.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
 
 ### Execution order and review points
 
@@ -51,7 +51,7 @@ The local [contributor instructions](../../AGENTS.md#engineering-standards-and-c
 
 Add a short change checklist to the instructions covering readable names, ownership, deliberate duplication, dependency direction, accessibility, tests, documentation navigation and path checks. Retain existing mobile, privacy, nutrition, approval and Git rules. Update required-reading paths in the same change as any move. Never move the root instructions out of discovery scope.
 
-**Starting audit leads, not approved edits.** Compare `getSupportedMeasurementMessage` in `js/app.js` with unit option logic in `js/ui.js` and conversion validation in `js/serving-converter.js`. Compare local-date helpers in `js/dashboard/daily-summary.js` and `js/logs/food-log-mapper.js`, including invalid inputs and timezone errors before sharing code. Review whether Analyze orchestration and UI rendering need narrower responsibilities. Preserve the existing weekly reuse of daily functions and the injected log service, clock and request ID. Check tests against real service contracts. Module size alone is not evidence of a defect.
+**Original audit leads.** Compare `getSupportedMeasurementMessage` in `js/app.js` with unit option logic in `js/ui.js` and conversion validation in `js/serving-converter.js`. Compare local-date helpers in `js/dashboard/daily-summary.js` and `js/logs/food-log-mapper.js`, including invalid inputs and timezone errors before sharing code. Review whether Analyze orchestration and UI rendering need narrower responsibilities. Preserve the existing weekly reuse of daily functions and the injected log service, clock and request ID. Check tests against real service contracts. Module size alone is not evidence of a defect.
 
 ### Documentation layout and original inventory
 
@@ -83,7 +83,7 @@ These destinations are implemented locally. Keep the GitHub PR template in its r
 
 ## Feature order after P2-00
 
-All seven features depend on P2-00 closeout. Independence in this table refers only to dependencies between features. The code paths below describe the planning baseline. Reconcile them against the approved path map after restructuring.
+All seven features depend on P2-00 closeout. Independence in this table refers only to dependencies between features. The [local refactoring review](#p2-005-local-refactoring) maps all seven briefs to current code.
 
 | ID | Proposed feature branch | Start condition and impact |
 | --- | --- | --- |
@@ -139,7 +139,7 @@ Use one short-lived branch and one PR per approved feature, from synchronized ma
 ### P2-05 — Consistent serving units
 
 1. Inventory the 84 foods against typed input, Advanced input, amount entry, result adjustment, recent selections and existing log edits. The Advanced select in `index.html` already lists grams, cups, milliliters, pieces and servings. Availability is food-specific. Matching and ambiguity resolution must precede any implied conversion.
-2. Align `js/input-parser.js`, `js/app.js`, `js/ui.js`, `js/count-reference.js`, `js/serving-converter.js` and `js/nutrition-calculator.js` around one supported-unit decision per food. Give both entry paths consistent choices after identification and a recovery path for invalid input. Keep entered text, preparation, quantity and focus where valid. Define increments and allowable fractions per unit. No silent quantity reinterpretation on switching.
+2. Reuse `js/serving-options.js` for offered units. Align `js/analysis.js`, `js/input-parser.js`, `js/app.js`, `js/ui.js`, `js/count-reference.js`, `js/serving-converter.js` and `js/nutrition-calculator.js` around one supported-unit decision per food. Give both entry paths consistent choices after identification and a recovery path for invalid input. Keep entered text, preparation, quantity and focus where valid. Define increments and allowable fractions per unit. No silent quantity reinterpretation on switching.
 3. Distinguish mass, volume, sourced conversions and native counts. Preserve Shanghai pieces/servings, descriptors, unavailable nutrients and explicit zeros. Never assume a universal cup or piece weight. Existing log edits retain original evidence. A new stored unit or snapshot format needs its own compatibility, RPC and migration review.
 
 **Acceptance.** Compare both paths for every supported unit and representative unsupported combinations. Check raw results, rounding, recalculation, increment/decrement, ambiguity, missing amounts, re-edit and saved snapshots. Include rice, milk, banana varieties, okra and all three Shanghai/related choices. Require no silent fallback and no unexplained changes to existing fixtures.
@@ -225,3 +225,23 @@ Both files retain their original bytes. The suffix identifies the background the
 **Local verification.** An isolated candidate identified two exact renames and 11 related updates. The path check, 84-food validation, 566 Node tests, production build, npm audit (zero reported vulnerabilities) and 309-file scan passed. Built CSS and favicon references resolve to unchanged PNG bytes. The first Light test used an exact accessible name that excluded the selected checkmark. After matching the pressed state, the full fixture passed Chrome, Edge, Firefox and WebKit. Docker startup needed a retry. The isolated local page and both logos returned HTTP 200 and 279 database assertions passed. The pre-existing local UI reference deletion remains excluded. These local checks exclude physical devices and browser tab caches.
 
 **Staging acceptance.** The owner passed PR #68 at `a6330f5`. All five checks passed. Preview HTML and CSS referenced the light favicon and correct theme assets. Both downloaded PNGs matched the approved files byte for byte. All five gates passed again at `0d82fe5`. PR #68 merged at `1824561`. Production served the expected HTML, styles, script and byte-identical PNGs. Main synchronized and the owner confirmed production.
+
+### P2-00.5 local refactoring
+
+The owner approved local changes for staging and PR review on `refactor/shared-rules` from `1824561`. Production publication and P2-00.6 require separate approval.
+
+| Feature | Ownership after refactoring |
+| --- | --- |
+| P2-01 Confirmation | Callback routing and session teardown stay in `js/auth/`. No login behavior changes. |
+| P2-02 Custom targets | Profile and Settings still share the profile target command. Energy equations and target history remain separate from log rows. |
+| P2-03 Consumption date | [Date formatting](../../js/local-date.js) shares calendar parts only. Daily validation still returns null on failure. The log mapper requires a profile zone and reports invalid zones. The controller owns the injected clock and retry identity. |
+| P2-04 Meal groups | [Log mapping](../../js/logs/log-row.js) projects existing snapshots. Update the dashboard column list and save adapter together for future fields. Daily and weekly queries remain independent. |
+| P2-05 Serving choices | [Supported units](../../js/serving-options.js) drives the identified-food selector and guidance. Descriptors remain separate. Conversion and discrete quantity validation remain independent. Advanced input parity is future work. |
+| P2-06 Food evidence | [Pure analysis](../../js/analysis.js) accepts an injected catalog. `js/app.js` preserves both public exports and owns transitions. No food, portion or source changes. |
+| P2-07 Home screen | The Vite entry, theme assets, favicon and browser storage remain unchanged. |
+
+The log controller receives four view operations. Tests cover real and simulated adapters, including responses after a profile change. The readers preserve the distinction between omitted nutrient values (dashboard null, save NaN) and explicit SQL null. Keep live-region announcements local pending screen reader verification as recommended in the audit.
+
+**Local evidence.** The original 566 Node tests passed. Four additional characterization cases passed before extraction. Both public analysis outputs matched the baseline across 387 inputs including names, aliases, unit queries and invalid cases. The final 572 tests passed with no skips. All 84 foods validated, Vite built, npm audit reported zero vulnerabilities and the scanner passed. Chrome, Edge, Firefox and WebKit passed the synthetic mobile fixture.
+
+The isolated Docker stack passed 279 database assertions and 19 security groups. The two security runners used in-memory local configuration and the review database container name for the cascade check. A disposable local SDK account passed sign-in, identity, logout and session clearing. This excludes the legacy screenshot-producing auth journey, hosted email, physical devices and screen readers. No migration changed. Private references and their existing local deletion remain excluded.
