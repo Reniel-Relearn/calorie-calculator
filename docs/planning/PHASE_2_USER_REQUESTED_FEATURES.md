@@ -1,6 +1,6 @@
 # CalorieCheck Phase 2 — User-requested features
 
-**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 production accepted · P2-00.3 production accepted · P2-00.4 staging accepted**
+**2026-12-23 · PR #65 published · P2-00.1 accepted · P2-00.2 production accepted · P2-00.3 production accepted · P2-00.4 production accepted**
 
 Phase 2 is a post-freeze workstream. The frozen V2 scope, published 13b guide and existing account, data and food contracts remain in force. P2-01 through P2-07 are new planning IDs independent of the historical V2-P2 milestone. No new product version or freeze is implied.
 
@@ -14,7 +14,7 @@ The owner deferred F10 on 2026-12-23. Keep invitations, organized community test
 
 ## P2-00 — Architecture, readability and repository organization
 
-**Current step · P2-00.4 publication.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
+**Current step · P2-00.4 production accepted.** Finish this workstream before P2-01 or other feature development. The goal is for a new contributor to find the right document, trace a user action from UI to storage and tests, and make one change without chasing conflicting copies of a rule. The existing seven feature briefs remain intact. F10 is deferred.
 
 ### Execution order and review points
 
@@ -224,4 +224,4 @@ Both files retain their original bytes. The suffix identifies the background the
 
 **Local verification.** An isolated candidate identified two exact renames and 11 related updates. The path check, 84-food validation, 566 Node tests, production build, npm audit (zero reported vulnerabilities) and 309-file scan passed. Built CSS and favicon references resolve to unchanged PNG bytes. The first Light test used an exact accessible name that excluded the selected checkmark. After matching the pressed state, the full fixture passed Chrome, Edge, Firefox and WebKit. Docker startup needed a retry. The isolated local page and both logos returned HTTP 200 and 279 database assertions passed. The pre-existing local UI reference deletion remains excluded. These local checks exclude physical devices and browser tab caches.
 
-**Staging acceptance.** The owner passed PR #68 at `a6330f5`. All five checks passed. Preview HTML and CSS referenced the light favicon and correct theme assets. Both downloaded PNGs matched the approved files byte for byte. Recheck the final commit before merging, repeat the [brand verification steps](../engineering/TESTING.md#p2-004-brand-assets) in production and synchronize main. Stop before P2-00.5.
+**Staging acceptance.** The owner passed PR #68 at `a6330f5`. All five checks passed. Preview HTML and CSS referenced the light favicon and correct theme assets. Both downloaded PNGs matched the approved files byte for byte. All five gates passed again at `0d82fe5`. PR #68 merged at `1824561`. Production served the expected HTML, styles, script and byte-identical PNGs. Main synchronized and the owner confirmed production.
