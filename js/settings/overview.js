@@ -92,7 +92,12 @@ export function createOverview(elements, edit, discard) {
     const dialog = sheet("Request a food", node("p", "Search in Analyze. If no food matches, choose Request this food. Share food details only."), open);
   }, "Request a food");
   row(help, "estimates", () => sheet("About calorie estimates", copyContent(disclaimer)), "About calorie estimates");
-  row(help, "about", () => sheet("About CalorieCheck", node("p", "CalorieCheck V2 helps you estimate nutrition and track food over time. The limited demo catalog includes USDA FoodData Central, DOST-FNRI PhilFCT, MEXT Japan and published recipe estimates. See individual results for sources. Portions vary."), node("p", "Support: " + support)), "About CalorieCheck");
+  row(help, "about", () => {
+    const updates = byId("update-settings");
+    const home = updates.parentNode;
+    const about = sheet("About CalorieCheck", node("p", "CalorieCheck V2 helps you estimate nutrition and track food over time. The limited demo catalog includes USDA FoodData Central, DOST-FNRI PhilFCT, MEXT Japan and published recipe estimates. See individual results for sources. Portions vary."), node("p", "Support: " + support), updates);
+    about.addEventListener("close", () => home.append(updates), { once:true });
+  }, "About CalorieCheck");
   const account = group("Account");
   account.append(byId("settings-account"));
   byId("logout-button").prepend(icon("M10 3H4v18h6M9 12h12m-5-5 5 5-5 5"));

@@ -119,7 +119,9 @@ export function createProfileEditor(elements, submit, clearErrors) {
     event.preventDefault();
     if (!busy) close();
   };
+  let confirmedReload = false;
   window.addEventListener("beforeunload", event => {
+    if (confirmedReload) { confirmedReload = false; return; }
     if (saved && (changed().length || mode)) {
       event.preventDefault();
       event.returnValue = true;
@@ -127,7 +129,11 @@ export function createProfileEditor(elements, submit, clearErrors) {
   });
   return {
     reset, close,
-    hasDraft: userId => Boolean(saved && saved.userId === userId && (mode || changed().length)),
+    hasDraft: (userId = saved?.userId) => Boolean(saved && saved.userId === userId && (mode || changed().length)),
+    allowConfirmedReload() {
+      confirmedReload = true;
+      setTimeout(() => { confirmedReload = false; }, 0);
+    },
     busy(value) {
       busy = cancel.disabled = value;
       save.setAttribute("aria-busy", String(value));

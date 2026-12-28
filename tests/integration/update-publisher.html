@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local update controls</title>
+<style>body{max-width:38rem;margin:5vh auto;padding:1rem;font:18px/1.5 system-ui;color:#0f172a}button,select,a{font:inherit;margin:.25rem;padding:.7rem;border:1px solid #2563eb;border-radius:.6rem;background:white;color:#1746a8}button:hover{background:#eff6ff}output{display:block;margin:1rem 0}</style>
+<h1>Local update controls</h1>
+<p>Synthetic data only. Keep this tab open. Use Reset, open the app, deploy B and then announce.</p>
+<button id="reset">Reset to A</button><a target="_blank" href="/">Open app</a>
+<h2>Stable build</h2>
+<button data-build="A">Deploy A</button><button data-build="B">Deploy B</button><button data-build="C">Deploy C</button>
+<h2>Announcement</h2>
+<button id="announce">Announce live build</button><button id="disable">Withdraw</button><button id="duplicate">Repeat event</button>
+<p><label>Test mode <select id="mode"><option value="normal">Normal</option><option value="offline">Offline check</option><option value="fail">Failed metadata</option><option value="pending">8-second save</option><option value="reject">Failed save</option></select></label></p>
+<output></output>
+<script>
+const report = text => document.querySelector("output").textContent = text;
+const emit = () => localStorage.setItem("lab-event",crypto.randomUUID());
+const mode = document.querySelector("#mode");
+mode.value = localStorage.getItem("lab-mode") || "normal";
+mode.onchange = () => {localStorage.setItem("lab-mode",mode.value);report(mode.selectedOptions[0].text)};
+async function deploy(label) {
+  const response = await fetch("/deploy/"+label,{method:"POST"});
+  report("Live build "+await response.text());
+}
+for (const button of document.querySelectorAll("[data-build]")) button.onclick = () => deploy(button.dataset.build);
+document.querySelector("#reset").onclick = async () => {
+  for(const key of ["lab-quantity","lab-weight","lab-release","lab-mode","caloriecheck.release.lab.dismissed"]) localStorage.removeItem(key);
+  mode.value="normal";await deploy("A");emit();
+};
+document.querySelector("#announce").onclick = async () => {
+  const {buildId}=await (await fetch("/version.json")).json();
+  const current=JSON.parse(localStorage.getItem("lab-release"));
+  if (!current?.enabled || current.build_id!==buildId) localStorage.setItem("lab-release",JSON.stringify({
+    environment:"lab",revision:crypto.randomUUID(),build_id:buildId,enabled:true}));
+  emit();report("Announced "+buildId);
+};
+document.querySelector("#disable").onclick = () => {localStorage.removeItem("lab-release");emit();report("Withdrawn")};
+document.querySelector("#duplicate").onclick = emit;
+</script></html>
