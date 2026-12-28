@@ -4,6 +4,8 @@
 
 ## Where to start
 
+For manual release notices, see [local review](releases/DEPLOYMENT_UPDATES.md#try-the-synthetic-review) and [shared Supabase staging](releases/DEPLOYMENT_UPDATES.md#shared-supabase-staging).
+
 | Task | First stop | Follow up |
 |---|---|---|
 | Find current work | [Live checklist](planning/V2_STATUS.md#current-overall-progress-checklist---through-community-testing) | [Phase 2 scope and approvals](planning/PHASE_2_USER_REQUESTED_FEATURES.md) and [execution plan](planning/V2_PLAN.md) |

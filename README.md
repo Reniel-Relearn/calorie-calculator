@@ -194,6 +194,8 @@ The current catalog contains **84 foods**, dataset `v2-recipe-demo-2026-12-19`: 
 
 ## Run Locally
 
+For the optional deployment notification review, run `npm run review:updates` and follow the [synthetic review steps](docs/releases/DEPLOYMENT_UPDATES.md). This separate lab uses loopback and mock data.
+
 ### Local four-tab design review
 
 With Docker Desktop running and Node 24 dependencies installed, run `npm.cmd run review:local`. The command starts an isolated Supabase project with local mail and serves the app on http://127.0.0.1:5173/. Use a disposable local account. Read [the review notes](docs/design/V2_MOBILE_UI_REDESIGN_REVIEW.md) before testing. Stop Vite with Ctrl+C, then use `npm.cmd run review:stop` to stop that local project.

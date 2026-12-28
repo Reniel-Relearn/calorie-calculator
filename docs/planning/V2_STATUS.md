@@ -1,13 +1,13 @@
 # CalorieCheck - Post-Freeze Food Expansion and Community Flow
 
-**Updated:** 2026-12-23 (Asia/Manila).
+**Updated:** 2026-12-28 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
-**Current phase:** Quantity-validation maintenance on `maintenance/quantity-validation`. Owner accepted staging. Publication approved subject to final checks.
-**Current status:** Owner accepted PR #69 in production. Per-entry limits and save feedback passed local checks (582 Node tests, four browser fixtures, 279 database assertions and 19 security groups). P2-00.6 and the seven features remain pending.
+**Current phase:** Manual deployment notices on `maintenance/deployment-update-detection` before P2-00.6.
+**Current status:** Quantity validation passed owner production review after refresh. Owner approved local notification behavior and the revised layout. Shared architecture accepted locally. Local migration replay, security reruns and two-audience delivery passed. Auth and retry corrections passed locally in both Chrome drivers, with 310 database assertions and three consecutive concurrency runs. Four-browser mobile checks passed. Owner review pending. Hosted configuration unchanged.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Recheck PR #70 at the acceptance commit before merging. Verify [quantity safeguards](PHASE_2_USER_REQUESTED_FEATURES.md#quantity-validation-maintenance) on production and synchronize main. P2-00.6 is pending and F10 remains deferred.
-**Authorization limit:** Recheck PR #70 and merge only after all gates pass. Verify production and synchronize main. Stop before P2-00.6.
+**Next action:** Review [Auth and retry maintenance](../engineering/TESTING.md#authentication-and-deletion-retry-maintenance). Confirm the stable Preview hostname and protection status using the [shared Supabase runbook](../releases/DEPLOYMENT_UPDATES.md#shared-supabase-staging). Separate approvals are required for publication and hosted work. P2-00.6 remains pending and F10 deferred.
+**Authorization limit:** Local notification approved. Shared architecture approved locally. Regression maintenance authorized locally only. No commits, pushes, hosted changes or live announcements.
 
 ## Review Files
 
@@ -709,7 +709,13 @@ Updated 2026-12-23 (Asia/Manila). This is the current checklist; completed relea
 - [x] **P2-00.3 publication.** PR #67 merged at `dedeea3`. Production and default-branch navigation verified, main synchronized and owner checks passed.
 - [x] **P2-00.4 Repository layout and naming.** PR #68 merged at `1824561`. Production theme assets, favicon and owner checks passed.
 - [x] **P2-00.5 Refactoring.** PR #69 merged at `7249a90`. Production bundle, assets and owner checks passed.
-- [ ] **Quantity validation maintenance.** Owner accepted [per-entry safeguards and save feedback](PHASE_2_USER_REQUESTED_FEATURES.md#quantity-validation-maintenance) at `9dc4b82` on PR #70. Production verification pending.
+- [x] **Quantity validation maintenance.** PR #70 merged at `929d93c`. Owner confirmed [quantity safeguards](PHASE_2_USER_REQUESTED_FEATURES.md#quantity-validation-maintenance) after refreshing production.
+- [x] **Deployment update notification — local.** Owner approved Adaptive Glass and the revised layout on 2026-12-24.
+- [x] **Hosting decision.** Reuse Supabase for Preview and Production. Require a separate staging database before F10.
+- [x] **Shared release controls — local.** Owner accepted scoped publishers, audience RLS and migration safeguards on 2026-12-28.
+- [ ] **Auth and retry maintenance.** Local verification passed on 2026-12-28. Owner review pending for the updated journey, large-text layout and forward migration `20261228090000` locally.
+- [ ] **Hosted preparation.** Verify migration CI and [operator steps](../releases/DEPLOYMENT_UPDATES.md#shared-supabase-staging). Hosted preflight, application and provisioning require separate approvals.
+- [ ] **Notification release.** Verify A/B on staging, obtain acceptance and publication approval, then test the default-branch workflow against staging. Production rollout and manual announcement require independent decisions.
 - [ ] **P2-00.6 Closeout.** Reconcile every file, verify tests and navigation, complete owner and release reviews for approved changes and record acceptance before requesting P2-01.
 
 ### Features after P2-00 acceptance
@@ -731,14 +737,14 @@ Continue routine monitoring. Bring environment isolation or device checks forwar
 
 - [ ] **Physical devices and accessibility.** Record iPhone model, iOS and Safari versions. Check signup, recovery, all tabs, Analyze presses and appearance. Include screen readers, large text, keyboard focus and zoom. Reported iPhone use and automated WebKit runs provide partial coverage.
 - [ ] **Email delivery.** Monitor Gmail SMTP limits, bounces, Inbox and Spam for confirmation and recovery. Review a transactional provider if needed. Keep credentials and message links private.
-- [ ] **Environment isolation.** Review separate hosted staging before high-impact remote changes. Isolate test data, secrets, redirects, mail and Turnstile from production before any active community security testing.
+- [ ] **Environment isolation before F10.** Provision and verify independent staging Supabase, synthetic accounts and data, secrets, redirects, mail and Turnstile before any community testing. Until then keep destructive and security exercises local.
 - [ ] **Security maintenance.** Review dependencies, provider settings, remaining verification gaps in [the audit](../security/SECURITY_AUDIT.md) and quotas for repeated authenticated writes. Preserve legitimate retries and test any changes in isolation. The initial audit and V2 freeze are complete.
 
 ### Phase 4 — Deferred community testing and follow-up
 
 Owner deferred F10 and the related campaign on 2026-12-23. No invitation drafting, distribution, organized intake or campaign triage until explicitly resumed. Recheck the 13b guide against the released app first. Existing support channels and normal incident response remain available. The numbers below retain the original checklist IDs.
 
-- [ ] 14. V2-F10 (DEFERRED). Owner approves community-testing scope and shares the canonical link. Start with functional/usability feedback using testers' own accounts and synthetic data; no unrestricted hacking invitation against the shared live backend.
+- [ ] 14. V2-F10 (DEFERRED). After verified isolation and explicit owner approval share only the agreed isolated target. Use synthetic data for functional and usability feedback.
 - [ ] 15. (DEFERRED) Collect and triage tester issues/food requests, remove private information from public reports, reproduce confirmed defects, review fixes and run relevant regression checks before approved releases. Record results and unresolved limitations.
 - [ ] 16. (DEFERRED) Review community-test outcomes and agree the next bounded catalog batch or follow-up; requested foods remain pending until their sources and records pass review.
 
@@ -748,4 +754,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Recheck PR #70 at the acceptance commit before merging. Verify [quantity safeguards](PHASE_2_USER_REQUESTED_FEATURES.md#quantity-validation-maintenance) on production and synchronize main. P2-00.6 is pending and F10 remains deferred.
+**Next action:** Review [Auth and retry maintenance](../engineering/TESTING.md#authentication-and-deletion-retry-maintenance). Confirm the stable Preview hostname and protection status using the [shared Supabase runbook](../releases/DEPLOYMENT_UPDATES.md#shared-supabase-staging). Separate approvals are required for publication and hosted work. P2-00.6 remains pending and F10 deferred.
