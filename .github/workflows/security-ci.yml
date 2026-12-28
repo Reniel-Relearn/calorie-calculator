@@ -15,6 +15,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  migrations:
+    name: Local migration and release isolation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - name: Start isolated Docker services using the locked CLI
+        run: |
+          if ! node_modules/.bin/supabase start -x studio,edge-runtime,logflare,vector,imgproxy > /dev/null 2>&1; then
+            echo "::error::Local stack startup or startup migration failed. Reproduce with the locked CLI locally."
+            exit 1
+          fi
+      - name: Replay SQL, pgTAP, historical snapshots and food persistence
+        run: npm run test:migrations:local
+      - name: Exercise both synthetic audiences via Auth, REST and Realtime
+        run: npm run test:releases:local
+      - name: Remove disposable local stack
+        if: always()
+        run: node_modules/.bin/supabase stop --no-backup
+
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 15

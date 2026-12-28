@@ -6,7 +6,8 @@ const errors = [];
 const files = new Set(execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0").filter(Boolean));
 // Include new implementation files before staging without scanning private uploads.
 const additions = execFileSync("git", ["ls-files", "-z", "--others", "--exclude-standard",
-  "--", "scripts", "tests", "docs", "js", "css", "data", "assets/brand"], { encoding: "utf8" });
+  "--", "scripts", "tests", "docs", "js", "css", "data", "assets/brand",
+  "supabase/migrations", "supabase/tests", ".github/workflows"], { encoding: "utf8" });
 for (const file of additions.split("\0").filter(Boolean)) files.add(file);
 const folded = new Map();
 const sources = new Map();
