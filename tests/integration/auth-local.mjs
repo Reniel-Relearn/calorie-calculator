@@ -593,9 +593,9 @@ async function run() {
       await page.evaluate("document.querySelectorAll('main:not([hidden])').length"),
       1,
     );
-    assert.equal(
+    assert.match(
       await page.evaluate("document.querySelector('#profile-home-greeting').textContent"),
-      "Welcome, Local Test User",
+      /^Good (morning|afternoon|evening), Local Test User$/,
     );
     assert.equal(
       await page.evaluate("Number(document.querySelector('#profile-home-target').textContent.replaceAll(',', '')) > 0"),
@@ -658,15 +658,13 @@ async function run() {
       [1280, 800],
     ]) {
       await page.setViewport(width, height);
-      assert.equal(
-        await page.evaluate("document.documentElement.scrollWidth === document.documentElement.clientWidth"),
-        true,
-        `The daily tracker overflowed at ${width}x${height}`,
-      );
+      await page.waitFor("document.documentElement.scrollWidth === document.documentElement.clientWidth",
+        `The weekly tracker overflowed at ${width}x${height}`);
       await click(page, '[data-navigate="today"]');
+      assert.ok(await page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Today overflow");
       assert.equal(
         await page.evaluate(`[
-          ...document.querySelectorAll('#daily-tracker button, #daily-tracker input, #daily-tracker a.button')
+          ...document.querySelectorAll('#daily-tracker button, #daily-tracker input:not(.date-face:not([hidden]) + input), #daily-tracker a.button')
         ].filter((control) => !control.closest('[hidden]') && control.getClientRects().length > 0)
           .every((control) => {
             const rect = control.getBoundingClientRect();
@@ -682,6 +680,14 @@ async function run() {
         ].filter((control) => !control.closest('[hidden]') && control.getClientRects().length > 0)
           .every((control) => {
             const rect = control.getBoundingClientRect();
+            // Preserve seven dates at narrow widths per V2_MOBILE_UI_REDESIGN_REVIEW.
+            // Each selectable date also has a separate full-size day button.
+            if (control.matches(".column") && control.parentElement.clientWidth < 7 * 44) {
+              const label = control.getAttribute("aria-label");
+              return rect.width >= 32 && rect.height >= 100 && (control.disabled ||
+                [...document.querySelectorAll("#weekly-day-list .open-day")].some(day =>
+                  day.getAttribute("aria-label") === label && day.getBoundingClientRect().width >= 44));
+            }
             return rect.height >= 44 && rect.width >= 44;
           })`),
         true,
@@ -690,6 +696,9 @@ async function run() {
     }
     await page.setViewport(390, 844);
 
+    // The native date input is clipped only when the replacement button is active.
+    await click(page, '#primary-navigation [data-navigate="today"]');
+    assert.ok(await page.evaluate("document.querySelector('.date-face:not([hidden]), #daily-date').getBoundingClientRect().width >= 44"));
     // The destination shell is independent of calculator state and data loads.
     for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1280, 800]]) {
       await page.setViewport(width, height);
@@ -729,7 +738,6 @@ async function run() {
     await page.evaluate('history.forward(); true');
     await page.waitFor('document.querySelector("#primary-navigation [aria-current=page]").dataset.navigate === "analyze"', 'Forward did not restore Analyze.');
     assert.equal(await page.evaluate('document.activeElement.id'), 'destination-title');
-    assert.equal(await page.evaluate('document.querySelector("#result-calories").value'), caloriesBeforeNavigation);
     assert.equal(await page.evaluate('document.querySelector("#result-calories").value'), caloriesBeforeNavigation);
     await waitForVisible(page, '#state-success');
     await page.navigate(`${APP_URL}?view=week`);
@@ -772,44 +780,50 @@ async function run() {
       );
     }
     await page.setViewport(390, 844);
+    async function reviewChange(field, change) {
+      await click(page, `[data-setting="${field}"]`);
+      await change();
+      await click(page, "#settings-profile-submit");
+      await waitForVisible(page, "#pending-edits");
+      await click(page, "#pending-edits .button--primary");
+      assert.ok(await page.evaluate("document.querySelector('#settings-profile-submit').disabled"));
+    }
+
+    async function confirmChange(goal) {
+      await click(page, "#settings-life-stage-confirmation");
+      if (goal !== "Maintain Weight") {
+        assert.ok(await page.evaluate("document.querySelector('#settings-profile-submit').disabled"));
+        await click(page, "#settings-directional-safety-confirmation");
+      }
+      await click(page, "#settings-profile-submit");
+      await page.waitForFunction(function(expected) {
+        return !document.querySelector("#edit-sheet").open &&
+          document.querySelector("#pending-edits").hidden &&
+          document.querySelector("#profile-home-goal").textContent === expected;
+      }, [goal], "Target change did not complete.");
+    }
+
+    await click(page, "#edit-profile");
     await setForm(page, { "#settings-display-name": "Updated Local User" });
     await click(page, "#settings-profile-submit");
     await page.waitFor(
-      "document.querySelector('#settings-panel').hidden && !document.querySelector('#private-shell').hidden && document.querySelector('#profile-home-greeting').textContent === 'Welcome, Updated Local User'",
-      "Display-name-only settings update did not refresh the profile.",
+      "!document.querySelector('#edit-sheet').open && document.querySelector('#profile-home-greeting').textContent.endsWith(', Updated Local User')",
+      "Name-only settings update did not complete.",
       15_000,
     );
-    await click(page, '#primary-navigation [data-navigate="settings"]');
-    await setForm(page, { "#settings-weight-kg": "64" });
-    await click(page, "#settings-life-stage-confirmation");
-    await click(page, "#settings-profile-submit");
-    await page.waitFor(
-      "document.querySelector('#settings-panel').hidden && !document.querySelector('#private-shell').hidden && document.querySelector('#profile-home-greeting').textContent === 'Welcome, Updated Local User'",
-      "Target-affecting settings update did not complete.",
-      15_000,
-    );
+    await reviewChange("weightKg", () => setForm(page, { "#settings-weight-kg": "64" }));
+    await confirmChange("Maintain Weight");
     const maintenanceTarget = Number(
       await page.evaluate(
         "document.querySelector('#profile-home-target').textContent.replaceAll(',', '')",
       ),
     );
 
-    await click(page, '#primary-navigation [data-navigate="settings"]');
-    assert.equal(
-      await page.evaluate(
-        "document.querySelector('#settings-panel > section:last-of-type').classList.contains('settings-estimate-disclaimer')",
-      ),
-      true,
-    );
-    await click(page, "#settings-goal-lose");
-    await click(page, "#settings-life-stage-confirmation");
-    await click(page, "#settings-directional-safety-confirmation");
-    await click(page, "#settings-profile-submit");
-    await page.waitFor(
-      "document.querySelector('#settings-panel').hidden && !document.querySelector('#private-shell').hidden && document.querySelector('#profile-home-goal').textContent === 'Lose Weight'",
-      "Eligible Lose settings did not create a directional target.",
-      15_000,
-    );
+    await click(page, '[data-setting="estimates"]');
+    await waitForVisible(page, 'dialog[open][aria-label="About calorie estimates"]');
+    await click(page, 'dialog[open].sheet button:last-child');
+    await reviewChange("goalType", () => click(page, "#settings-goal-lose"));
+    await confirmChange("Lose Weight");
     const loseTarget = Number(
       await page.evaluate(
         "document.querySelector('#profile-home-target').textContent.replaceAll(',', '')",
@@ -817,22 +831,11 @@ async function run() {
     );
     assert.equal(loseTarget < maintenanceTarget, true);
 
-    await click(page, '#primary-navigation [data-navigate="settings"]');
-    assert.equal(
-      await page.evaluate(
-        "!document.querySelector('#settings-life-stage-confirmation').checked && !document.querySelector('#settings-directional-safety-confirmation').checked",
-      ),
-      true,
-    );
-    await click(page, "#settings-goal-gain");
-    await click(page, "#settings-life-stage-confirmation");
-    await click(page, "#settings-directional-safety-confirmation");
-    await click(page, "#settings-profile-submit");
-    await page.waitFor(
-      "document.querySelector('#settings-panel').hidden && !document.querySelector('#private-shell').hidden && document.querySelector('#profile-home-goal').textContent === 'Gain Weight'",
-      "Eligible Gain settings did not create a directional target.",
-      15_000,
-    );
+    await reviewChange("goalType", () => click(page, "#settings-goal-gain"));
+    assert.ok(await page.evaluate(
+      "!document.querySelector('#settings-life-stage-confirmation').checked && !document.querySelector('#settings-directional-safety-confirmation').checked",
+    ));
+    await confirmChange("Gain Weight");
     const gainTarget = Number(
       await page.evaluate(
         "document.querySelector('#profile-home-target').textContent.replaceAll(',', '')",
@@ -848,6 +851,9 @@ async function run() {
     assert.equal(await page.evaluate('document.querySelector("#target-history-list li").textContent.includes("Gain Weight")'), true);
     await verifyPrimaryReflow('d5-settings-history');
     await page.capture('d5-settings-history');
+    await click(page, '#target-history-toggle');
+    await page.waitFor('document.querySelector("#target-history").hidden', 'History did not close before editing.');
+    await click(page, '#edit-profile');
     await setForm(page, { '#settings-display-name': '' });
     assert.equal(await page.evaluate('document.querySelector("#settings-profile-submit").disabled'), true);
     await setForm(page, { '#settings-display-name': 'Renamed Local Reviewer' });
@@ -869,8 +875,7 @@ async function run() {
     assert.equal(await page.evaluate('document.querySelector("#settings-display-name").value'), 'Renamed Local Reviewer');
     await page.capture('d5-settings-error');
     await click(page, '#settings-profile-submit');
-    await page.waitFor('document.querySelector("#settings-panel").hidden && !document.querySelector("#private-shell").hidden && document.querySelector("#profile-home-greeting").textContent.includes("Renamed Local Reviewer")', 'Name-only retry did not finish reloading the profile.');
-    await click(page, '#primary-navigation [data-navigate="settings"]');
+    await page.waitFor('!document.querySelector("#edit-sheet").open && !document.querySelector("#private-shell").hidden && document.querySelector("#profile-home-greeting").textContent.includes("Renamed Local Reviewer")', 'Name-only retry did not finish reloading the profile.');
     await click(page, '#target-history-toggle');
     await page.waitFor('document.querySelectorAll("#target-history-list > li").length === 4', 'Name-only edit changed target history.');
     await click(page, '#target-history-toggle');
@@ -893,14 +898,17 @@ async function run() {
     await page.capture('d5-history-error');
     await click(page, '#target-history-retry');
     await page.waitFor('document.querySelectorAll("#target-history-list > li").length === 4', 'Target history retry did not recover.');
-    await setForm(page, {'#settings-weight-kg': '75'});
+    await reviewChange('weightKg', () => setForm(page, {'#settings-weight-kg': '75'}));
     assert.equal(await page.evaluate('document.querySelector("#settings-profile-submit").disabled'), true);
     // Navigation preserves the in-memory settings draft; refresh restores canonical data.
-    await click(page, '#settings-close');
+    await click(page, '#cancel-field');
+    await click(page, '#primary-navigation [data-navigate="today"]');
     await click(page, '#primary-navigation [data-navigate="settings"]');
-    // Navigation preserves settings drafts; a full reload restores canonical values.
+    await waitForVisible(page, '#pending-edits');
     await page.navigate(APP_URL + '?view=settings');
     await waitForVisible(page, '#settings-panel', 15000);
+    assert.ok(await page.evaluate("document.querySelector('#pending-edits').hidden"));
+    assert.match(await page.evaluate("document.querySelector('[data-setting=weightKg]').textContent"), /64 kg/);
 
 
     await click(page, '[data-navigate="analyze"]');
@@ -1061,7 +1069,7 @@ async function run() {
       true,
     );
     await page.waitFor(
-      "document.querySelector('#weekly-day-list .weekly-day--today dd').textContent === '204 kcal'",
+      "document.querySelector('#week-chart .column[aria-pressed=true]').getAttribute('aria-label').includes('204 kcal')",
       "The weekly tracker did not refresh after the confirmed food log.",
       15_000,
     );
@@ -1202,7 +1210,11 @@ async function run() {
 
     await verifyPrimaryReflow('d5-week');
     await page.capture('d5-week');
-    assert.equal(await page.evaluate('[...document.querySelectorAll("#weekly-day-list > li")].every(row => row.classList.contains("weekly-day--future") ? !row.querySelector(".weekly-bar") : row.querySelector(".weekly-bar")?.getAttribute("aria-hidden") === "true")'), true);
+    assert.equal(await page.evaluate(`[...document.querySelectorAll("#week-chart .column")].every((column, index) => {
+      const row = document.querySelectorAll("#weekly-day-list > li")[index];
+      return row && column.getAttribute("aria-label") === row.firstElementChild.getAttribute("aria-label")
+        && column.disabled === !row.querySelector("button");
+    }) && document.querySelectorAll("#week-chart .column").length === 7`), true);
     await page.evaluate(`(() => {
       const original = window.fetch;
       window.__d5WeekFailOnce = true;
@@ -1243,9 +1255,9 @@ async function run() {
         return true;
       })()`);
       assert.equal(await page.evaluate('document.querySelector("#weekly-average-note").textContent.includes("2 of those days")'), true);
-      assert.equal(await page.evaluate('document.querySelector("#weekly-day-list li:nth-child(3)").textContent.includes("above target")'), true);
-      assert.equal(await page.evaluate('document.querySelectorAll("#weekly-day-list .weekly-bar__target").length'), 2);
-      assert.equal(await page.evaluate('document.querySelectorAll("#weekly-day-list .weekly-day--future").length'), 3);
+      assert.equal(await page.evaluate('document.querySelector("#weekly-day-list li:nth-child(3) button").getAttribute("aria-label").includes("above target")'), true);
+      assert.equal(await page.evaluate('document.querySelectorAll("#week-chart .column .target-line").length'), 7);
+      assert.equal(await page.evaluate('document.querySelectorAll("#week-chart .column:disabled").length'), 3);
       await verifyPrimaryReflow('d5-fixture-dense-partial-week');
       await page.capture('d5-fixture-dense-partial-week');
       await page.setViewport(1280,800);
@@ -1286,6 +1298,7 @@ async function run() {
     await click(page, '#primary-navigation [data-navigate="settings"]');
     await waitForVisible(page, "#settings-panel");
     await click(page, "#logout-button");
+    await click(page, 'dialog[open][aria-label="Log out?"] .button--primary');
     await waitForVisible(page, "#auth-signed-out");
     assert.equal(await page.evaluate("document.querySelector('#protected-app').hidden"), true);
     assert.deepEqual(await page.evaluate('["profile-home-greeting","log-edit-name","log-delete-name"].map(id=>document.getElementById(id).textContent)'), ['', '', '']);
@@ -1350,6 +1363,7 @@ async function run() {
     await click(page, '#primary-navigation [data-navigate="settings"]');
     await waitForVisible(page, "#settings-panel");
     await click(page, "#logout-button");
+    await click(page, 'dialog[open][aria-label="Log out?"] .button--primary');
     await waitForVisible(page, "#auth-signed-out");
 
     await click(page, '[data-auth-view="login"]');
@@ -1373,6 +1387,7 @@ async function run() {
     await click(page, '#primary-navigation [data-navigate="settings"]');
     await waitForVisible(page, "#settings-panel");
     await click(page, "#logout-button");
+    await click(page, 'dialog[open][aria-label="Log out?"] .button--primary');
     await waitForVisible(page, "#auth-signed-out");
     await click(page, '[data-auth-view="login"]');
     await setForm(page, {
@@ -1385,7 +1400,8 @@ async function run() {
 
     await click(page, '#primary-navigation [data-navigate="settings"]');
 
-    await click(page, '#settings-delete-open');
+    await click(page, '.delete-account');
+    await click(page, 'dialog[open][aria-label="Delete account?"] button:last-child');
     await page.waitFor('document.querySelector("#settings-delete-dialog").open', 'Account confirmation did not open.');
     assert.equal(await page.evaluate('document.activeElement.id'), 'settings-delete-cancel');
     assert.equal(await page.evaluate('document.querySelector("#settings-delete-submit").disabled'), true);
@@ -1393,11 +1409,12 @@ async function run() {
     await page.capture('d5-account-delete');
     if (DESIGN_AUDIT) await page.pressKey("Escape");
     else await click(page, '#settings-delete-cancel');
-    await page.waitFor('document.activeElement.id === "settings-delete-open"', 'Account cancel did not restore focus.');
+    await page.waitFor('document.activeElement.matches(".delete-account")', 'Account cancel did not restore focus.');
 
     // A trusted activation is required for native CloseWatcher cancellation.
     if (DESIGN_AUDIT) await page.pressEnter();
-    else await click(page, '#settings-delete-open');
+    else await click(page, '.delete-account');
+    await click(page, 'dialog[open][aria-label="Delete account?"] button:last-child');
     await page.evaluate(`(() => {
       const original = window.fetch;
       window.__d5ThrottleOnce = true;
