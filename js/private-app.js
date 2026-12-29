@@ -19,6 +19,10 @@ import { createTargetHistoryController } from "./settings/target-history-control
 import { createTargetHistoryView } from "./settings/target-history-view.js";
 import { createNavigationController } from "./navigation/navigation-controller.js";
 import { createNavigationView } from "./navigation/navigation-view.js";
+import { releaseEnabled, releaseSource } from "./updates/release-source.js";
+import { createUpdateController } from "./updates/update-controller.js";
+import { createUpdateView } from "./updates/update-view.js";
+import { createWriteGuard } from "./updates/write-guard.js";
 
 export function createPrivateApplication(client, options = {}) {
   let dailyController = null;
@@ -30,7 +34,9 @@ export function createPrivateApplication(client, options = {}) {
   let weekReturn = null;
   let lastSavedLog = null;
   let targetHistory = null;
-  const settingsService = createSettingsService(client);
+  const writes = createWriteGuard();
+  const settingsService = writes.track(createSettingsService(client), ["updateProfile","deleteAccount"]);
+  const logs = writes.track(createFoodLogService(client), ["create","update","delete"]);
   targetHistory = createTargetHistoryController({
     service: settingsService,
     view: createTargetHistoryView({
@@ -75,7 +81,7 @@ export function createPrivateApplication(client, options = {}) {
     onSubmitEdit: (values) => logManagementController?.submitEdit(values),
   });
   logManagementController = createLogManagementController({
-    service: createFoodLogService(client),
+    service: logs,
     view: logManagementView,
     onChanged: (detail) => {
       recents.refresh();
@@ -90,6 +96,10 @@ export function createPrivateApplication(client, options = {}) {
     onClosed: () => navigation?.returnFromSettings(),
     onSubmit: (values) => settingsController?.submit(values),
   }, options.captcha);
+  const environment = import.meta.env?.VITE_APP_ENV;
+  const enabled = releaseEnabled(environment, window.location.origin, import.meta.env?.VITE_RELEASE_NOTICES);
+  const source = options.releaseSource ?? (enabled ? releaseSource(client, environment, __CALORIECHECK_BUILD__) : null);
+  const updates = source && createUpdateController(source, createUpdateView(settingsView, writes));
   settingsController = createSettingsController({
     service: settingsService,
     view: settingsView,
@@ -131,7 +141,7 @@ export function createPrivateApplication(client, options = {}) {
   }
 
   const calculator = initializeApp({
-    foodLogService: createFoodLogService(client),
+    foodLogService: logs,
     onViewTodayLog: async () => {
       if (!navigation.navigate("today", { focus: false })) return;
       await dailyController.today();
@@ -152,7 +162,10 @@ export function createPrivateApplication(client, options = {}) {
   });
   const recents = createRecents(client, calculator.reviewRecent);
   const profileView = createProfileView({
-    onHomeShown: (options) => navigation.activate(options),
+    onHomeShown(options) {
+      navigation.activate(options);
+      updates?.start();
+    },
     onRetry: () => profileController?.retry(),
     onSubmit: (values) => profileController?.submit(values),
   });
@@ -168,6 +181,7 @@ export function createPrivateApplication(client, options = {}) {
       targetHistory.activate(profile);
     },
     onProfileUnavailable: () => {
+      updates?.stop();
       weekReturn = null;
       recents.refresh(null);
       lastSavedLog = null;
@@ -187,6 +201,7 @@ export function createPrivateApplication(client, options = {}) {
       if (!settingsView.hasDraft(user.id)) return profileController.activate(user, options);
     },
     initialize() {
+      updates?.stop();
       navigation.reset();
       profileController.reset();
       logManagementController.reset();

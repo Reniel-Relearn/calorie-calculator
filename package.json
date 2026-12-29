@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "review:updates": "node scripts/review-updates.mjs",
     "review:stop": "node scripts/review-local.mjs --stop",
     "review:local": "node scripts/review-local.mjs",
     "build": "vite build",
@@ -18,6 +19,7 @@
     "test:security:local": "node tests/integration/security-local.mjs",
     "test:security:supplement:local": "node tests/integration/security-supplement-local.mjs",
     "test:migrations:local": "node tests/integration/migrations-local.mjs",
+    "test:releases:local": "node tests/integration/release-environments-local.mjs",
     "test:design:local": "node tests/integration/design-foundations.mjs",
     "test:db": "supabase test db",
     "security:scan": "node scripts/security-scan.mjs",

@@ -208,3 +208,7 @@ V2-P9 adds authenticated corrections without rewriting provenance or effective h
 ## Hosted count-contract application - 2026-12-19
 
 Only the reviewed 20261219090000 migration was applied after fresh protected application backup/restore and compatibility checks. The nine-version ledger, source-identical validator/RPC bodies, execute privileges/search paths and validated constraints passed read-back; RLS, earlier constraints and table grants are preserved. The schema supports both legacy and count snapshots; public frontend release remains separate. See [hosted verification](../catalog/V2_SHANGHAI_HOSTED_PREFLIGHT.md).
+
+## Release notices under ADR 053
+
+One optional `public.app_releases` row per configured environment carries the build UUID, revision, enabled state and announcement time. Only private bound publisher functions may change it on behalf of operators. Repeating an enabled build is idempotent. Disable checks the expected build. Anonymous clients have no read access. Signed-in reads resolve exclusively to staging for enrolled tester UUIDs and production otherwise. Private membership cascades on account deletion. No nutrition, target, snapshot or existing application RPC contract changes. See [operator gates](../releases/DEPLOYMENT_UPDATES.md#shared-supabase-staging).

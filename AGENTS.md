@@ -140,6 +140,16 @@ Do not commit `.env`.
 
 Use `.env.example` only as documentation until environment variables are actually needed.
 
+### Mandatory database migration gates
+
+Staging and production currently share one Supabase project behind separate Vercel environments. Every hosted schema, policy, RPC or grant change reaches live users immediately. A Preview deployment does not isolate the database. Establish a separate staging database before starting F10 community testing.
+
+1. Inspect migration history and dependencies. Add a forward migration for any change to applied SQL. Review locks, timeouts, nulls, bounds, constraints, role grants, search paths, RLS, data preservation and compatibility with open tabs and the previous frontend. Prefer additive changes. Require a separate reviewed backfill or removal plan for breaking changes.
+2. Use local Docker, synthetic identities and disposable fixtures. Replay from a clean schema and test the upgrade from the prior relevant state. Run `npm run test:migrations:local`, the applicable Auth, security and integration suites, and `npm run check`. Test owner, non-owner, anonymous and publisher permissions as applicable. Verify snapshots, historical targets, retries, failures and rollback compatibility. Require the GitHub migration check for publication once available.
+3. Before hosted work obtain explicit authorization for the named target and preflight. Verify project identity, ledger, source hashes, existing row compatibility with aggregate-only checks, current encrypted backup and restore evidence, and a recovery owner and plan. Review the exact pending list with a dry run. A dry run alone does not execute or validate SQL. Stop on drift, unexpected files, unsafe locks, failed checks or missing recovery evidence.
+4. Report results and obtain explicit application approval for the exact migration set. Repeat the ledger, hash and dry-run checks immediately before applying. Never reset a hosted database, automatically apply migrations from CI or expose credentials or real rows in logs.
+5. Verify the ledger, grants, policies, schema lint, preservation counts and approved smoke checks. Record outcomes and unresolved risks. On failure halt rollout, preserve evidence and propose a reviewed forward fix or approved restore. A frontend rollback does not undo SQL. Migration, deployment and release announcement are separate approvals.
+
 ## Accessibility
 
 Use semantic HTML.

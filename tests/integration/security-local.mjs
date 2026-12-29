@@ -96,14 +96,18 @@ try {
   assert.equal(ownerDelete.ok,true);assert.equal(ownerDelete.data.length,1);check('owner food delete allowed');
   // Restore a row before checking the account cascade.
   await createFoodLogService(a.client).create({...mapped.command,requestId:randomUUID()});
-  assert.equal((await admin.auth.admin.deleteUser(a.id)).error,null);
   assert.match(a.id,/^[0-9a-f-]{36}$/);
-  for(const table of Object.keys(ids)) {
+  const container = process.env.SECURITY_TEST_PROJECT === 'caloriecheck-mobile-review'
+    ? 'supabase_db_caloriecheck-mobile-review' : 'supabase_db_calorie-calculator';
+  function countRows(table) {
     // service_role intentionally has no table grants; do not broaden them for a test.
-    const count=execFileSync('docker',['exec','supabase_db_calorie-calculator','psql','-U','postgres','-d','postgres','-Atc',
+    return execFileSync('docker',['exec',container,'psql','-U','postgres','-d','postgres','-Atc',
       `select count(*) from public.${table} where user_id='${a.id}'::uuid`],{encoding:'utf8'}).trim();
-    assert.equal(count,'0',`${table} account cascade`);
   }
+  // A different local container would return a misleading zero after deletion.
+  for (const table of Object.keys(ids)) assert.ok(Number(countRows(table))>0, `${table} fixture before cascade`);
+  assert.equal((await admin.auth.admin.deleteUser(a.id)).error,null);
+  for (const table of Object.keys(ids)) assert.equal(countRows(table),'0',`${table} account cascade`);
   const stale=await request('/rest/v1/food_logs',a.token);
   assert.ok(stale.status===401 || (stale.ok && stale.data.length===0),'deleted-owner JWT cannot retrieve private rows');
   check('account cascade and deleted-owner token isolation');

@@ -98,7 +98,10 @@ try {
     admin.rpc("consume_account_delete_attempt", { p_user_id: a.id })));
   assert.ok(attempts.every((result) => !result.error));
   assert.equal(attempts.filter((result) => result.data.allowed).length, 5);
-  assert.ok(attempts.every((result) => result.data.retryAfterSeconds >= 0 && result.data.retryAfterSeconds <= 900));
+  for (const { data } of attempts) {
+    assert.ok(Number.isInteger(data.retryAfterSeconds) && data.retryAfterSeconds >= 0 && data.retryAfterSeconds <= 900,
+      `Expected a retry delay within the 900-second window, received ${data.retryAfterSeconds} seconds`);
+  }
   checks.push("twelve simultaneous deletion-throttle requests allow exactly five; no password attempts sent");
 
   const capture = {};

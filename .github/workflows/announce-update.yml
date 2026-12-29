@@ -1,0 +1,50 @@
+name: Announce CalorieCheck Update
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [staging, production]
+        required: true
+      operation:
+        type: choice
+        options: [disable, announce]
+        required: true
+      build:
+        description: Verified stable build UUID
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: release-notice-${{ inputs.target }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.event.repository.default_branch == 'main' &&
+      github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner &&
+      (inputs.target == 'production' || inputs.target == 'staging')
+    environment: release-${{ inputs.target }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Verify stable build and apply scoped change
+        env:
+          RELEASE_TARGET: ${{ inputs.target }}
+          RELEASE_ACTION: ${{ inputs.operation }}
+          RELEASE_BUILD: ${{ inputs.build }}
+          PGHOST: ${{ vars.RELEASE_POOL_HOST }}
+          PGUSER: ${{ vars.RELEASE_POOL_USER }}
+          PGPASSWORD: ${{ secrets.RELEASE_PUBLISHER_PASSWORD }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+        run: node scripts/publish-release.mjs

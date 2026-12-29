@@ -5,7 +5,7 @@
   display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:.55rem;margin:0
 }
 #daily-tracker .daily-date-button,.date-face,#weekly-tracker .weekly-navigation button {
-  font-size:1.6rem;padding:0;background:transparent;color:var(--color-text);min-height:44px;border:none;display:flex;align-items:center;justify-content:center
+  min-width:44px;font-size:1.6rem;padding:0;background:transparent;color:var(--color-text);min-height:44px;border:none;display:flex;align-items:center;justify-content:center
 }
 #daily-tracker .daily-date-button:disabled,#weekly-tracker .weekly-navigation button:disabled {opacity:.4}
 #daily-tracker .date-face {font-size:1.2rem;font-weight:700;gap:.55rem;width:100%}

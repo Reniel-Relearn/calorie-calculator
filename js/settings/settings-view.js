@@ -110,6 +110,7 @@ export function createSettingsView(handlers, captcha) {
 
   return Object.freeze({
     hasDraft: editor.hasDraft,
+    allowConfirmedReload: editor.allowConfirmedReload,
     clearDeleteErrors: () => clearErrors(elements.deleteError, elements.deleteForm),
     clearProfileErrors: () =>
       clearErrors(elements.profileError, elements.profileForm),

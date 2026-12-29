@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(19);
+select plan(23);
 
 select has_table('private', 'account_delete_attempt_limits', 'server-only deletion throttle table exists');
 select ok(
@@ -46,10 +46,47 @@ select is((public.consume_account_delete_attempt('90000000-0000-0000-0000-000000
 select is((public.consume_account_delete_attempt('90000000-0000-0000-0000-000000000001')->>'allowed')::boolean, true, 'attempt four is allowed');
 select is((public.consume_account_delete_attempt('90000000-0000-0000-0000-000000000001')->>'allowed')::boolean, true, 'attempt five is allowed');
 select is((public.consume_account_delete_attempt('90000000-0000-0000-0000-000000000001')->>'allowed')::boolean, false, 'attempt six is rate limited');
-select ok(
-  (public.consume_account_delete_attempt('90000000-0000-0000-0000-000000000001')->>'retryAfterSeconds')::integer between 1 and 900,
-  'rate-limited response gives a bounded retry delay'
-);
+-- BETWEEN may evaluate its input twice. Consume exactly one attempt.
+with retry as materialized (
+  select public.consume_account_delete_attempt('90000000-0000-0000-0000-000000000001') as response
+)
+select ok((response->>'retryAfterSeconds')::integer between 1 and 900,
+  'rate-limited response gives a bounded retry delay') from retry;
+-- Model a request that started before another writer established the window.
+-- Both expressions share one statement timestamp, even on a slow runner.
+do $$
+begin
+  update private.account_delete_attempt_limits
+    set window_started_at = statement_timestamp() + interval '100 milliseconds'
+    where user_id = '90000000-0000-0000-0000-000000000001';
+  perform set_config('test.out_of_order', public.consume_account_delete_attempt(
+    '90000000-0000-0000-0000-000000000001')::text, true);
+end;
+$$;
+select is(current_setting('test.out_of_order')::jsonb,
+  '{"allowed":false,"retryAfterSeconds":900}'::jsonb,
+  'out-of-order statements stay denied and never report 901 seconds');
+select is((select attempt_count from private.account_delete_attempt_limits
+  where user_id = '90000000-0000-0000-0000-000000000001'), 8,
+  'the delayed attempt still counts');
+do $$
+begin
+  update private.account_delete_attempt_limits
+    set window_started_at = statement_timestamp() - interval '899.9 seconds'
+    where user_id = '90000000-0000-0000-0000-000000000001';
+  perform set_config('test.before_expiry', public.consume_account_delete_attempt(
+    '90000000-0000-0000-0000-000000000001')::text, true);
+  update private.account_delete_attempt_limits
+    set window_started_at = statement_timestamp() - interval '900 seconds'
+    where user_id = '90000000-0000-0000-0000-000000000001';
+  perform set_config('test.at_expiry', public.consume_account_delete_attempt(
+    '90000000-0000-0000-0000-000000000001')::text, true);
+end;
+$$;
+select is(current_setting('test.before_expiry')::jsonb,
+  '{"allowed":false,"retryAfterSeconds":1}'::jsonb, 'fractional seconds round up');
+select is(current_setting('test.at_expiry')::jsonb,
+  '{"allowed":true,"retryAfterSeconds":900}'::jsonb, 'exact expiry permits a fresh window');
 select is(
   (select count(*)::integer from information_schema.columns where table_schema = 'private' and table_name = 'account_delete_attempt_limits'),
   3,

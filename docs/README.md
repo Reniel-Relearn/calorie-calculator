@@ -1,8 +1,12 @@
 # CalorieCheck documentation
 
+See the [PR #76 infrastructure preflight](releases/PR76_INFRASTRUCTURE_PREFLIGHT.md) for the current Preview and migration gates.
+
 [Public tester quick start](../README.md#public-tester-quick-start) · [Run locally](../README.md#run-locally) · [Report a bug](https://github.com/Reniel-Relearn/calorie-calculator/issues/new?template=bug_report.yml) · [Report security concerns privately](../SECURITY.md)
 
 ## Where to start
+
+For manual release notices, see [local review](releases/DEPLOYMENT_UPDATES.md#try-the-synthetic-review) and [shared Supabase staging](releases/DEPLOYMENT_UPDATES.md#shared-supabase-staging).
 
 | Task | First stop | Follow up |
 |---|---|---|

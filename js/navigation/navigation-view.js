@@ -39,7 +39,8 @@ export function createNavigationView({ onNavigate }) {
 
   return Object.freeze({
     dismissDialog() {
-      const dialog = document.querySelector("dialog[open]");
+      // The reload confirmation can sit above a still-mounted draft editor.
+      const dialog = document.querySelector("#update-dialog[open]") ?? document.querySelector("dialog[open]");
       if (!dialog) return false;
       if (dialog.requestClose) dialog.requestClose();
       else if (dialog.dispatchEvent(new Event("cancel", {cancelable:true}))) dialog.close();

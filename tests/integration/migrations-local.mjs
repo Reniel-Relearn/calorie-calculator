@@ -22,6 +22,7 @@ try {
   sql(database,baseline);
   // Supabase supplies these schema grants independently of app migrations.
   sql(database,'grant usage on schema public, auth, extensions to anon, authenticated, service_role;');
+  sql(database,'create publication supabase_realtime;');
   const files=(await readdir('supabase/migrations')).filter(name=>name.endsWith('.sql')).sort();
   for(const name of files) sql(database,await readFile(`supabase/migrations/${name}`,'utf8'));
   let tests=0;

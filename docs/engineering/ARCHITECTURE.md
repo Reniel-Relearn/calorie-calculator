@@ -508,3 +508,9 @@ Avoid:
 - unnecessarily large libraries
 
 Version 1 should feel immediate on a normal smartphone connection.
+
+## Deployment updates
+
+The private shell owns one optional [release subscription](../../js/updates/release-source.js) after profile readiness. The [controller](../../js/updates/update-controller.js) reconciles durable state with same-origin metadata. The [view](../../js/updates/update-view.js) owns the fixed notice, native confirmation and draft checks. A [write guard](../../js/updates/write-guard.js) follows asynchronous mutations independently of form visibility. Logout disconnects and invalidates pending work. Delivery is optional and independent of calculation and account availability. See the [operator guide](../releases/DEPLOYMENT_UPDATES.md).
+
+Under [ADR 053](V2_DECISIONS.md#v2-adr-053---shared-project-release-isolation), RLS determines which durable announcement a signed-in reader may receive. The exact Vercel origin, build flag, environment filter and live UUID provide additional checks. Use INSERT and UPDATE events only. Withdrawal updates the existing row because [Postgres Changes](https://supabase.com/docs/guides/realtime/postgres-changes) cannot apply read policies to deleted records. Shared Auth and nutrition storage remain unchanged.

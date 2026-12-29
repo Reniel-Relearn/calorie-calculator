@@ -8,6 +8,7 @@ import { getSupabaseBrowserClient } from "./services/supabase-client.js";
 import { getPublicSecurityConfig } from "./config/environment.js";
 
 export async function initializeApplication() {
+  document.documentElement.dataset.buildId = __CALORIECHECK_BUILD__;
   let controller = null;
   let configurationError = null;
   let securityConfig;
