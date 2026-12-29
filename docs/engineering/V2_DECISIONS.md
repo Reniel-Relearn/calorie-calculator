@@ -428,3 +428,8 @@ Local maintenance before P2-00.6. Deployment creates an opaque build UUID and no
 Accepted locally on 2026-12-24. Continue ADR 037 across Vercel Preview and Production. Defer a dedicated staging Supabase project until before F10. This supersedes earlier notification-specific provisioning requirements. Database changes affect live users even for Preview. Require the repository migration gates, synthetic local regression and independent approval for each hosted step.
 
 Authorize readers through Auth identity and a private administrator-managed tester list. Authorize writers through separate restricted logins with one fixed-target function each. Bind clients to exact approved origins and verify the deployed build before offering a reload. No general-purpose publisher login. Preview still shares application data and operational quotas. Require proven separate infrastructure before community testing. See the [runbook](../releases/DEPLOYMENT_UPDATES.md#shared-supabase-staging).
+
+
+### ADR 053 preparation amendment ? 2026-12-29
+
+Retain the established git-feature staging alias and Vercel protection. Browser metadata checks use same-origin cookies. The manual Node publisher may use an environment-secret automation bypass header only for the fixed staging endpoint, never production, redirects, query strings or client bundles. Vercel grants the secret project-wide access; endpoint restriction is enforced by our publisher, not by the provider. Expired browser sessions fail closed. Alias reassignment and credential configuration require later hosted approval. See [preflight](../releases/PR76_INFRASTRUCTURE_PREFLIGHT.md).

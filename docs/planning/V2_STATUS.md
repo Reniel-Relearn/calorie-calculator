@@ -1,13 +1,13 @@
 # CalorieCheck - Post-Freeze Food Expansion and Community Flow
 
-**Updated:** 2026-12-28 (Asia/Manila).
+**Updated:** 2026-12-29 (Asia/Manila).
 **Original Version 2 baseline:** COMPLETE / FROZEN at f6292f1.
 **Current phase:** Manual deployment notices on `maintenance/deployment-update-detection` before P2-00.6.
-**Current status:** Quantity validation passed owner production review after refresh. Owner approved local notification behavior and the revised layout. Shared architecture accepted locally. Local migration replay, security reruns and two-audience delivery passed. Auth and retry corrections passed locally in both Chrome drivers, with 310 database assertions and three consecutive concurrency runs. Four-browser mobile checks passed. Owner review pending. Hosted configuration unchanged.
+**Current status:** PR #76 draft published previously. Owner approved preparation on 2026-12-29. Protected metadata access is implemented locally; backup and repeated verification results are in the preflight report. Preparation accepted locally; commit/push for PR review authorized. Hosted configuration unchanged.
 **Accepted catalog scope:** Original 81 facts preserved; three approved publisher recipe estimates use source-specific count references. Grams-only earlier additions and zero/null distinctions remain intact.
 **Application catalog now:** 84 production records at https://caloriecheck.vercel.app/; dataset v2-recipe-demo-2026-12-19. Earlier saved snapshots retain their original facts/versions.
-**Next action:** Review [Auth and retry maintenance](../engineering/TESTING.md#authentication-and-deletion-retry-maintenance). Confirm the stable Preview hostname and protection status using the [shared Supabase runbook](../releases/DEPLOYMENT_UPDATES.md#shared-supabase-staging). Separate approvals are required for publication and hosted work. P2-00.6 remains pending and F10 deferred.
-**Authorization limit:** Local notification approved. Shared architecture approved locally. Regression maintenance authorized locally only. No commits, pushes, hosted changes or live announcements.
+**Next action:** Review the [PR #76 preparation evidence](../releases/PR76_INFRASTRUCTURE_PREFLIGHT.md): protected metadata access implemented locally; established staging alias reassignment prepared; fresh backup and repeated migration verification recorded there. Owner approved separate commits and pushing this preparation for PR review with hosted notices disabled. Verify the new PR checks, then stop before hosted changes. Complete portable off-device recovery evidence before hosted migration approval. P2-00.6 remains pending and F10 deferred.
+**Authorization limit:** Reviewed preparation may be committed and pushed for PR review. No hosted settings, migration application, merge or announcements.
 
 ## Review Files
 
@@ -754,4 +754,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Review [Auth and retry maintenance](../engineering/TESTING.md#authentication-and-deletion-retry-maintenance). Confirm the stable Preview hostname and protection status using the [shared Supabase runbook](../releases/DEPLOYMENT_UPDATES.md#shared-supabase-staging). Separate approvals are required for publication and hosted work. P2-00.6 remains pending and F10 deferred.
+**Next action:** Review the [PR #76 preparation evidence](../releases/PR76_INFRASTRUCTURE_PREFLIGHT.md): protected metadata access implemented locally; established staging alias reassignment prepared; fresh backup and repeated migration verification recorded there. Owner approved separate commits and pushing this preparation for PR review with hosted notices disabled. Verify the new PR checks, then stop before hosted changes. Complete portable off-device recovery evidence before hosted migration approval. P2-00.6 remains pending and F10 deferred.

@@ -2,7 +2,7 @@
 
 ## Phase 2 — User requests, 2026-12-28
 
-**Next action:** Review [Auth and retry maintenance](../engineering/TESTING.md#authentication-and-deletion-retry-maintenance). Confirm the stable Preview hostname and protection status using the [shared Supabase runbook](../releases/DEPLOYMENT_UPDATES.md#shared-supabase-staging). Separate approvals are required for publication and hosted work. P2-00.6 remains pending and F10 deferred.
+**Next action:** Review the [PR #76 preparation evidence](../releases/PR76_INFRASTRUCTURE_PREFLIGHT.md): protected metadata access implemented locally; established staging alias reassignment prepared; fresh backup and repeated migration verification recorded there. Owner approved separate commits and pushing this preparation for PR review with hosted notices disabled. Verify the new PR checks, then stop before hosted changes. Complete portable off-device recovery evidence before hosted migration approval. P2-00.6 remains pending and F10 deferred.
 
 The owner moved community testing behind the user-requested work. Use the [final checklist](#current-overall-progress-checklist---through-community-testing) for live status. Earlier sequence notes describe historical approvals. No new version has started.
 
@@ -1157,4 +1157,4 @@ Owner deferred F10 and the related campaign on 2026-12-23. No invitation draftin
 
 - [ ] **Future release review.** After triage, agree on scope and version, resolve prioritized defects, repeat regression and security checks, update documentation and record a separately approved baseline.
 
-**Next action:** Review [Auth and retry maintenance](../engineering/TESTING.md#authentication-and-deletion-retry-maintenance). Confirm the stable Preview hostname and protection status using the [shared Supabase runbook](../releases/DEPLOYMENT_UPDATES.md#shared-supabase-staging). Separate approvals are required for publication and hosted work. P2-00.6 remains pending and F10 deferred.
+**Next action:** Review the [PR #76 preparation evidence](../releases/PR76_INFRASTRUCTURE_PREFLIGHT.md): protected metadata access implemented locally; established staging alias reassignment prepared; fresh backup and repeated migration verification recorded there. Owner approved separate commits and pushing this preparation for PR review with hosted notices disabled. Verify the new PR checks, then stop before hosted changes. Complete portable off-device recovery evidence before hosted migration approval. P2-00.6 remains pending and F10 deferred.

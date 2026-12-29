@@ -760,3 +760,14 @@ node tests/integration/update-safety.mjs
 - An inherited minimum width made the next-date arrow extend to 402 px on a 390 px viewport at 200% text size. The arrow now uses the 44 px grid track as its minimum. Verify Today after logging food, change dates, and inspect the Week chart at narrow widths. The full suite still checks target history, pending actions, confirmation and user isolation.
 - Repository checks passed with 594 Node tests, zero skips, 84 foods, production build, dependency audit and tracked/build scan. The manual notification suite passed in Chrome, Edge, Firefox and WebKit, plus touch, draft and recovery safety checks. No hosted testing or migration was performed.
 - The default Chrome driver also passed the full local Auth command. The mobile DOM suite passed Chrome, Edge, Firefox and WebKit. Edge initially timed out during fixture startup under concurrent load. The sequential rerun passed without changing the timeout. Physical device and hosted verification are still pending.
+
+
+## PR 76 protected metadata preparation ? 2026-12-29
+
+Local implementation only; no hosted credential configured or announcement executed. `npm.cmd run check` passed 596/596 Node tests (0 failed, 0 cancelled, 0 skipped), 84-food validation, repository paths, build and dependency audit (0 vulnerabilities). Selected-pattern scan passed 357 tracked/build paths. Focused `tests/updates.test.js`: 14/14 passed, included in the total.
+
+A loopback HTTP protection fixture imported the actual release-source module. Chrome and WebKit each passed 3/3 scenarios: missing cookie rejects redirect; HttpOnly same-origin cookie returns the exact build; expired/removed cookie rejects redirect again. Total 6/6, zero failed/skipped in the final run. WebKit initially could not launch because its pinned executable was absent; installing that test browser resolved the setup failure. No live Vercel credential was used. Node's first sandboxed test launch was blocked by EPERM; the authorized unsandboxed run passed. These are transport tests, not a full repeated visual or Auth matrix.
+
+Fresh local migration replay: 12 migrations, 14 suites, 310/310 SQL assertions; 84-food persistence, retry and edit checks passed with historical targets unchanged. Fresh encrypted backup decryption and disposable restore: 4/4 application tables matched row hashes, 9 baseline migrations replayed. Auth rows/provider configuration were not cloned; no complete hosted recovery claim. Docker was initially stopped; started locally before the successful backup retry. No permanent hosted changes.
+
+See [preflight and remaining gates](../releases/PR76_INFRASTRUCTURE_PREFLIGHT.md). Actual protected hosted metadata and scoped publisher delivery remain unverified until separately approved configuration. Keep the detector disabled until those checks pass.
