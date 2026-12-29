@@ -12,7 +12,7 @@ export function validId(value) {
 }
 
 export async function liveBuild(url, signal, request = fetch) {
-  const response = await request(url, { signal, cache: "no-store", credentials: "omit", redirect: "error" });
+  const response = await request(url, { signal, cache: "no-store", credentials: "same-origin", redirect: "error" });
   if (!response.ok || !response.headers.get("content-type")?.startsWith("application/json")) throw Error();
   const metadata = await response.json();
   if (!validId(metadata?.buildId) || Object.keys(metadata).length !== 1) throw Error();

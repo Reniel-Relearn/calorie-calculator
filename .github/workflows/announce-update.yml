@@ -46,4 +46,5 @@ jobs:
           PGHOST: ${{ vars.RELEASE_POOL_HOST }}
           PGUSER: ${{ vars.RELEASE_POOL_USER }}
           PGPASSWORD: ${{ secrets.RELEASE_PUBLISHER_PASSWORD }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: node scripts/publish-release.mjs

@@ -14,19 +14,25 @@ export function publisherCommand(target, user, host) {
   return "select release_control." + publishers[target] + "(:'build'::uuid, :'enabled'::boolean);";
 }
 
-export async function verifyRelease(target, action, build, request) {
+export async function verifyRelease(target, action, build, request = fetch, bypass = "") {
   if (!Object.hasOwn(origins, target) || !["announce", "disable"].includes(action) || !validId(build)) throw Error();
-  const current = await liveBuild(origins[target] + "/version.json", AbortSignal.timeout(8000), request);
+  const url = origins[target] + "/version.json";
+  // Only the fixed staging endpoint receives this server-side credential.
+  const metadataRequest = (endpoint, options) => request(endpoint, {
+    ...options, credentials: "omit",
+    ...(target === "staging" && bypass ? { headers: { "x-vercel-protection-bypass": bypass } } : {}),
+  });
+  const current = await liveBuild(url, AbortSignal.timeout(8000), metadataRequest);
   if (current !== build) throw Error();
 }
 
 if (import.meta.main) {
   const { RELEASE_TARGET: target, RELEASE_ACTION: action, RELEASE_BUILD: build,
-    PGHOST, PGUSER, PGPASSWORD } = process.env;
+    PGHOST, PGUSER, PGPASSWORD, VERCEL_AUTOMATION_BYPASS_SECRET } = process.env;
   try {
     if (!PGPASSWORD) throw Error();
     const input = publisherCommand(target, PGUSER, PGHOST);
-    await verifyRelease(target, action, build);
+    await verifyRelease(target, action, build, fetch, VERCEL_AUTOMATION_BYPASS_SECRET);
     execFileSync("psql", ["-Xw", "-v", "ON_ERROR_STOP=1",
       "-v", "build=" + build, "-v", "enabled=" + (action === "announce")], {
       input,

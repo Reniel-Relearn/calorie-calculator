@@ -3,11 +3,47 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createUpdateController } from "../js/updates/update-controller.js";
 import { publisherCommand, verifyRelease } from "../scripts/publish-release.mjs";
-import { origins, releaseEnabled, releaseSource } from "../js/updates/release-source.js";
+import { liveBuild, origins, releaseEnabled, releaseSource } from "../js/updates/release-source.js";
 import { createWriteGuard } from "../js/updates/write-guard.js";
 
 const id = () => crypto.randomUUID();
 const tick = () => new Promise(resolve => setImmediate(resolve));
+test("protected browser metadata uses same-origin cookies and refuses login responses", async () => {
+  const build = id();
+  assert.equal(await liveBuild("/version.json", undefined, async (url, options) => {
+    assert.equal(url, "/version.json");
+    assert.equal(options.credentials, "same-origin");
+    assert.equal(options.redirect, "error");
+    assert.equal(options.cache, "no-store");
+    assert.equal(options.headers, undefined);
+    return Response.json({ buildId: build });
+  }), build);
+  for (const response of [new Response("Login", {headers:{"content-type":"text/html"}}),
+    new Response(null, {status:302, headers:{location:"https://vercel.com/login"}}),
+    new Response(null, {status:401}), Response.json({buildId:"invalid"})]) {
+    await assert.rejects(liveBuild("/version.json", undefined, async () => response));
+  }
+});
+
+test("publisher bypass stays on the fixed staging endpoint and never follows redirects", async () => {
+  const build = id();
+  const synthetic = "local-test-value";
+  for (const target of ["staging", "production"]) {
+    await verifyRelease(target, "announce", build, async (url, options) => {
+      assert.equal(url, origins[target] + "/version.json");
+      assert.equal(options.credentials, "omit");
+      assert.equal(options.redirect, "error");
+      assert.equal(options.headers?.["x-vercel-protection-bypass"], target === "staging" ? synthetic : undefined);
+      assert.ok(!url.includes(synthetic));
+      return Response.json({buildId:build});
+    }, synthetic);
+  }
+  await assert.rejects(verifyRelease("staging", "announce", build, async () =>
+    new Response(null, {status:302, headers:{location:"https://example.com/"}}), synthetic));
+  let called = false;
+  await assert.rejects(verifyRelease("https://example.com", "announce", build, async () => {called = true}, synthetic));
+  assert.equal(called, false);
+});
 for (const target of ["staging", "production"]) {
   const other = target === "staging" ? "production" : "staging";
   test(target + " requires its own origin, login, wrapper and stable build", async () => {
